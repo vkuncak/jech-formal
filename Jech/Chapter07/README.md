@@ -5,10 +5,11 @@ printed pp. 73–89, one-based PDF pages 78–94. The chapter contains
 **16 numbered definitions/results, 28 numbered equations, and 33 exercises**.
 The complete text has been inventoried; the filter section (pp.73–77)
 and the exercise pages 86–87 have also been visually checked against
-the supplied PDF. The Boolean-algebra section and its exercise hints
-receive a separate visual review during their implementation.
+the supplied PDF. The Boolean-algebra section, its exercise hints,
+and the historical page were visually reviewed during their implementation;
+the final review checked the two inclusion cautions on pp.83–84 again.
 
-**Current status: in progress, with all 33 exercises checked.** The latest frozen scope also proves the arbitrary-language Lindenbaum construction with actual sentence and proof codes, the exact Borel sigma-ideal examples, and the Boolean completeness/duality terminology. Historical exposition is supplied with explicit bibliographic boundaries. Two mathematical cautions still require their shared concrete counterexample: an abstractly complete subalgebra need not preserve ambient suprema, and an antichain maximal in a subalgebra need not remain maximal in the larger algebra. These are the only remaining formal obligations in this inventory.
+**Current status: complete within the stated source and bibliographic boundaries.** All 16 numbered definitions/results, 28 equations, all 33 exercises, and the surrounding formal obligations are checked. The final additions include the arbitrary-language Lindenbaum construction with actual sentence and proof codes, the exact Borel sigma-ideal examples, and both inclusion counterexamples: the Stone range of the power-set algebra of omega is complete internally, but its singleton-image antichain loses maximality in the ambient power set and its inclusion fails to preserve a supremum. The counterexample uses explicit AC. Historical exposition is supplied with the metatheoretic and bibliographic boundaries stated below; these references are not claimed as new formal theorems.
 
 An item marked pending is a remaining obligation, not an axiom or a
 placeholder proof. Lean remains the primary textbook source. Default
@@ -101,8 +102,8 @@ proofs and Lean code are folded in the generated reader.
 | Complete power-set algebras and complete algebras of sets; small sums and products in ideal quotients. | Checked in `BooleanSetCompleteness.lean`, `BooleanQuotientCompleteness.lean` and `SetQuotientCompleteness.lean`; supplied representative families need no AC, while arbitrary class-family completeness exposes AC |
 | Completeness, complete subalgebras, regular subalgebras, dense subsets and completions; saturation and distributivity examples. | Completeness, complete/regular subalgebras, actual complete generation by intersection, dense subsets/completions, the universal two-sum law and full indexed distributivity checked. Least saturation, c.c.c. and its aleph-one form, complete-algebra partition equivalence, exact ideal/quotient antichain bridges, and full Theorem 7.15 checked. `BooleanDescendingChains.lean` proves the exact infinite-cardinal chain characterization through actual difference and tail-sum graphs, with no internal AC |
 | Borel-null and Borel-meager Boolean sigma-ideals; completeness and the dual filter convention on p.82. | Checked in `BorelBooleanIdeals.lean` and `BooleanCompletenessTerminology.lean`: actual Borel restrictions, exact measure/category membership, Boolean sum closure, both completeness dualities, and the algebra/ideal/filter aleph-one bridges with explicit hypotheses |
-| An abstractly complete subalgebra need not be an ambient-complete subalgebra (p.83). | Pending concrete counterexample; the definition distinction and preservation theorems are checked, but no counterexample is yet claimed |
-| An antichain maximal in a subalgebra need not remain maximal in the ambient algebra (p.84). | Pending concrete counterexample; the regularity definition and its positive preservation theorems are checked |
+| An abstractly complete subalgebra need not be an ambient-complete subalgebra (p.83). | Checked in `NonregularBooleanInclusions.lean`: actual Stone representation of the power set of omega, proved transport of abstract completeness, and a supremum whose ordinary ambient union omits an exhibited nonprincipal ultrafilter; explicit AC |
+| An antichain maximal in a subalgebra need not remain maximal in the ambient algebra (p.84). | Checked by the same actual singleton-image family in `NonregularBooleanInclusions.lean`: maximality in the Stone range, a missing ambient point, and failure of ambient maximality |
 | Historical attributions on p.89 and the stated independence/large-cardinal context. | Explained in `HistoricalNotes.lean`; historical and metatheoretic references are exposition. The cited Comfort–Hager sigma-complete strengthening of Exercise 7.32 is bibliographic, not an additional checked theorem |
 
 ## Exercises
@@ -201,3 +202,6 @@ proofs and Lean code are folded in the generated reader.
 
 - The p.79 Lindenbaum example uses an explicit pure classical first-order Hilbert calculus for arbitrary internal symbol/arity graphs. The actual sentence codes and finite proof trees are bounded internal sets, propositional schemes have a proved finite truth-table test, and nontriviality follows from an actual singleton set model. No completeness theorem for first-order logic is claimed or used.
 - The historical references to the relative strength of the Prime Ideal Theorem, non-provability of p-point existence in ZFC, and the Comfort–Hager sigma-complete strengthening are retained as source attributions. They are not extra internal axioms or newly formalized metatheoretic theorems.
+- The two cautions about inclusions are formal existence claims, not merely
+  expository caveats. Their checked shared example uses explicit AC to obtain
+  a nonprincipal ultrafilter; no free ultrafilter is introduced as an axiom.

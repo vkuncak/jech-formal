@@ -2,17 +2,17 @@
   "status": "passed",
   "renderer_version": "1.1.0",
   "manifest": "book/chapter10.json",
-  "manifest_sha256": "1dfcfc52da01709fb286e7fd3a7aff506c8ceac5210efa230558695bd1ae2323",
+  "manifest_sha256": "3933ceeb8989e6ded379d6dfe27bd666a9ef681d14e4187ad37371e9d0cce50d",
   "html_generated": true,
-  "module_count": 42,
-  "narrative_word_count": 12934,
-  "visible_narrative_word_count": 7565,
-  "folded_proof_word_count": 5369,
+  "module_count": 53,
+  "narrative_word_count": 16347,
+  "visible_narrative_word_count": 9711,
+  "folded_proof_word_count": 6636,
   "word_count_method": "All narrative Unicode word tokens, excluding mathematical spans, code, and declaration metadata; default-visible text and folded proof text are also counted separately",
-  "narrative_block_count": 42,
-  "formal_group_count": 84,
-  "proof_disclosure_count": 42,
-  "solution_disclosure_count": 1,
+  "narrative_block_count": 53,
+  "formal_group_count": 106,
+  "proof_disclosure_count": 53,
+  "solution_disclosure_count": 2,
   "proof_disclosures": [
     {
       "id": "proof-module-jech-chapter10-totalmeasures-1ab2cf0b7d-prose-1-1-3ddcb860f3",
@@ -434,15 +434,128 @@
       "removed_open_attribute": false,
       "path": "Jech/Chapter10/UlamConsequences.lean",
       "context": "module-jech-chapter10-ulamconsequences-6629dbf9b4-prose-1"
+    },
+    {
+      "id": "proof-module-jech-chapter10-realtranslations-fae190ff69-prose-1-1-dbbe7098c9",
+      "summary": "Proof of the translation and interval identities",
+      "kind": "Proof",
+      "heading": "Preparing the measure problem on the real line",
+      "closed_by_default": true,
+      "removed_open_attribute": false,
+      "path": "Jech/Chapter10/RealTranslations.lean",
+      "context": "module-jech-chapter10-realtranslations-fae190ff69-prose-1"
+    },
+    {
+      "id": "proof-module-jech-chapter10-lebesguetranslations-ac43ad8ee2-prose-1-1-ccc27a0e78",
+      "summary": "Proof of outer-measure invariance and measurable translation",
+      "kind": "Proof",
+      "heading": "Measurability is preserved too",
+      "closed_by_default": true,
+      "removed_open_attribute": false,
+      "path": "Jech/Chapter10/LebesgueTranslations.lean",
+      "context": "module-jech-chapter10-lebesguetranslations-ac43ad8ee2-prose-1"
+    },
+    {
+      "id": "proof-module-jech-chapter10-vitalirepresentatives-9b5b1062a3-prose-1-1-f1cb6b2858",
+      "summary": "Proof of existence and rational coverage",
+      "kind": "Proof",
+      "heading": "The set in Exercise 10.1",
+      "closed_by_default": true,
+      "removed_open_attribute": false,
+      "path": "Jech/Chapter10/VitaliRepresentatives.lean",
+      "context": "module-jech-chapter10-vitalirepresentatives-9b5b1062a3-prose-1"
+    },
+    {
+      "id": "proof-module-jech-chapter10-vitalitranslations-305eb47334-prose-1-1-f14168a8b2",
+      "summary": "Proof of the parameter, separation and interval bounds",
+      "kind": "Proof",
+      "heading": "One countable family between two intervals",
+      "closed_by_default": true,
+      "removed_open_attribute": false,
+      "path": "Jech/Chapter10/VitaliTranslations.lean",
+      "context": "module-jech-chapter10-vitalitranslations-305eb47334-prose-1"
+    },
+    {
+      "id": "proof-module-jech-chapter10-vitalicoverbounds-16f4f3649d-prose-1-1-9f75056295",
+      "summary": "Proof of the two inclusions and exact family properties",
+      "kind": "Proof",
+      "heading": "Assembling the family used in Exercise 10.1",
+      "closed_by_default": true,
+      "removed_open_attribute": false,
+      "path": "Jech/Chapter10/VitaliCoverBounds.lean",
+      "context": "module-jech-chapter10-vitalicoverbounds-16f4f3649d-prose-1"
+    },
+    {
+      "id": "proof-module-jech-chapter10-measurablefamilysums-aaf5271406-prose-1-1-84361e39f8",
+      "summary": "Proof of family additivity and the finite-mass consequence",
+      "kind": "Proof",
+      "heading": "Returning to a measure with a restricted domain",
+      "closed_by_default": true,
+      "removed_open_attribute": false,
+      "path": "Jech/Chapter10/MeasurableFamilySums.lean",
+      "context": "module-jech-chapter10-measurablefamilysums-aaf5271406-prose-1"
+    },
+    {
+      "id": "proof-module-jech-chapter10-vitalinonmeasurability-a1e78fc6a0-prose-1-1-24bf5da257",
+      "summary": "Solution to Exercise 10.1",
+      "kind": "Solution",
+      "heading": "Exercise 10.1 — A Vitali set is not Lebesgue measurable",
+      "closed_by_default": true,
+      "removed_open_attribute": false,
+      "path": "Jech/Chapter10/VitaliNonmeasurability.lean",
+      "context": "module-jech-chapter10-vitalinonmeasurability-a1e78fc6a0-prose-1",
+      "exercise": "10.1"
+    },
+    {
+      "id": "proof-module-jech-chapter10-localtranslations-448efe0daa-prose-1-1-2ccab08702",
+      "summary": "Proof of the separation and half-interval facts",
+      "kind": "Proof",
+      "heading": "The precise obstruction in the Measure Problem",
+      "closed_by_default": true,
+      "removed_open_attribute": false,
+      "path": "Jech/Chapter10/LocalTranslations.lean",
+      "context": "module-jech-chapter10-localtranslations-448efe0daa-prose-1"
+    },
+    {
+      "id": "proof-module-jech-chapter10-dyadictranslatefamilies-0155eedb45-prose-1-1-67088c1893",
+      "summary": "Proof of the countability, disjointness and bounds",
+      "kind": "Proof",
+      "heading": "A concrete family for the local measure argument",
+      "closed_by_default": true,
+      "removed_open_attribute": false,
+      "path": "Jech/Chapter10/DyadicTranslateFamilies.lean",
+      "context": "module-jech-chapter10-dyadictranslatefamilies-0155eedb45-prose-1"
+    },
+    {
+      "id": "proof-module-jech-chapter10-invariantnullsets-dc9a54c7ed-prose-1-1-56c73381a9",
+      "summary": "Proof of nullness in the half interval and the whole interval",
+      "kind": "Proof",
+      "heading": "What a hypothetical invariant total measure would imply",
+      "closed_by_default": true,
+      "removed_open_attribute": false,
+      "path": "Jech/Chapter10/InvariantNullSets.lean",
+      "context": "module-jech-chapter10-invariantnullsets-dc9a54c7ed-prose-1"
+    },
+    {
+      "id": "proof-module-jech-chapter10-translationobstruction-8fe92c0130-prose-1-1-c42635bdc3",
+      "summary": "Proof of the translation-invariance obstruction",
+      "kind": "Proof",
+      "heading": "Completing the opening argument of Chapter 10",
+      "closed_by_default": true,
+      "removed_open_attribute": false,
+      "path": "Jech/Chapter10/TranslationObstruction.lean",
+      "context": "module-jech-chapter10-translationobstruction-8fe92c0130-prose-1"
     }
   ],
   "exercise_coverage": {
     "status": "passed",
     "expected": [
-      "10.4"
+      "10.4",
+      "10.1"
     ],
     "observed": [
-      "10.4"
+      "10.4",
+      "10.1"
     ],
     "missing": [],
     "unexpected": [],
@@ -460,11 +573,22 @@
           "proof-module-jech-chapter10-twovaluedadditivity-f560c77679-prose-1-1-823d2e2240"
         ],
         "closed_by_default": true
+      },
+      {
+        "number": "10.1",
+        "heading": "Exercise 10.1 — A Vitali set is not Lebesgue measurable",
+        "id": "heading-asurability-a1e78fc6a0-exercise-10-1-a-vitali-set-is-not-lebesgue-measurable-749ab19c82",
+        "path": "Jech/Chapter10/VitaliNonmeasurability.lean",
+        "visible_statement_count": 1,
+        "solutions": [
+          "proof-module-jech-chapter10-vitalinonmeasurability-a1e78fc6a0-prose-1-1-24bf5da257"
+        ],
+        "closed_by_default": true
       }
     ]
   },
-  "public_declaration_count": 245,
-  "private_declaration_count": 19,
+  "public_declaration_count": 316,
+  "private_declaration_count": 22,
   "public_declarations": [
     "Jech.Chapter10.total_measure_isOuterMeasure",
     "Jech.Chapter10.IsNontrivialMeasure",
@@ -710,7 +834,78 @@
     "Jech.Chapter10.lemma_10_14",
     "Jech.Chapter10.lemma_10_13_ideal",
     "Jech.Chapter10.lemma_10_13",
-    "Jech.Chapter10.corollary_10_15"
+    "Jech.Chapter10.corollary_10_15",
+    "Jech.Chapter10.realTranslate",
+    "Jech.Chapter10.realTranslate_subset",
+    "Jech.Chapter10.realSub_add_right_cancel",
+    "Jech.Chapter10.mem_realTranslate",
+    "Jech.Chapter10.realTranslate_inverse",
+    "Jech.Chapter10.realTranslate_inverse_reverse",
+    "Jech.Chapter10.realTranslate_inter",
+    "Jech.Chapter10.realTranslate_diff",
+    "Jech.Chapter10.realSub_add_both",
+    "Jech.Chapter10.realTranslate_halfOpen",
+    "Jech.Chapter10.translatedIntervalCode",
+    "Jech.Chapter10.translatedIntervalCode_mem",
+    "Jech.Chapter10.translatedIntervalCode_set",
+    "Jech.Chapter10.translatedIntervalCode_cost",
+    "Jech.Chapter10.translatedLebesgueCover",
+    "Jech.Chapter10.translatedLebesgueCover_function",
+    "Jech.Chapter10.translatedLebesgueCover_cost",
+    "Jech.Chapter10.translatedLebesgueCover_covers",
+    "Jech.Chapter10.lebesgueOuter_translate",
+    "Jech.Chapter10.IsLebesgueMeasurable.translate",
+    "Jech.Chapter10.lebesgueMeasure_translate",
+    "Jech.Chapter10.rationalRealImage_neg",
+    "Jech.Chapter10.rational_difference_symm",
+    "Jech.Chapter10.IsRationallySeparated",
+    "Jech.Chapter10.IsVitaliRepresentative",
+    "Jech.Chapter10.exists_vitaliRepresentative",
+    "Jech.Chapter10.IsVitaliRepresentative.rational_cover",
+    "Jech.Chapter10.rationalRealImage_sub",
+    "Jech.Chapter10.rationalShiftParameters",
+    "Jech.Chapter10.mem_rationalShiftParameters",
+    "Jech.Chapter10.rationalShiftParameters_countable",
+    "Jech.Chapter10.dyadicRadius_mem_shiftParameters",
+    "Jech.Chapter10.dyadicShift_injection",
+    "Jech.Chapter10.rational_translates_disjoint",
+    "Jech.Chapter10.unit_difference_bounds",
+    "Jech.Chapter10.vitaliTranslateFamily",
+    "Jech.Chapter10.vitaliBoundingInterval",
+    "Jech.Chapter10.vitaliTranslateFamily_countable",
+    "Jech.Chapter10.vitaliTranslateFamily_disjoint",
+    "Jech.Chapter10.vitaliTranslateFamily_covers",
+    "Jech.Chapter10.vitaliTranslateFamily_bounded",
+    "Jech.Chapter10.vitaliShift_injection",
+    "Jech.Chapter10.vitaliTranslateFamily_infinite",
+    "Jech.Chapter10.countableSetFamilySequence_measurable",
+    "Jech.Chapter10.measure_countable_measurable_family_add",
+    "Jech.Chapter10.measurable_disjoint_threshold_finite",
+    "Jech.Chapter10.unitInterval_lebesgue_measure",
+    "Jech.Chapter10.vitaliBoundingInterval_measure",
+    "Jech.Chapter10.exercise_10_1",
+    "Jech.Chapter10.exists_nonmeasurable_unit_subset",
+    "Jech.Chapter10.IsTranslationInvariantOnUnit",
+    "Jech.Chapter10.IsRationallySeparated.subset",
+    "Jech.Chapter10.IsRationallySeparated.translate",
+    "Jech.Chapter10.halfUnitInterval",
+    "Jech.Chapter10.firstDyadic_double",
+    "Jech.Chapter10.halfUnit_translate_subset",
+    "Jech.Chapter10.upperHalf_translate_subset",
+    "Jech.Chapter10.dyadicTranslateFamily",
+    "Jech.Chapter10.dyadicTranslateFamily_countable",
+    "Jech.Chapter10.dyadicTranslateFamily_disjoint",
+    "Jech.Chapter10.dyadicTranslateFamily_bounded",
+    "Jech.Chapter10.dyadicTranslate_injection",
+    "Jech.Chapter10.dyadicTranslateFamily_infinite",
+    "Jech.Chapter10.invariant_half_separated_null",
+    "Jech.Chapter10.invariant_separated_null",
+    "Jech.Chapter10.clippedVitaliFamily",
+    "Jech.Chapter10.clippedVitaliFamily_countable",
+    "Jech.Chapter10.clippedVitaliFamily_union",
+    "Jech.Chapter10.vitali_no_invariant_probability",
+    "Jech.Chapter10.no_translationInvariant_unit_probability",
+    "Jech.Chapter10.no_translationInvariant_unit_measure"
   ],
   "private_declarations": [
     "Jech.Chapter10.ennListSum",
@@ -731,23 +926,26 @@
     "Jech.Chapter10.countable_inverse",
     "Jech.Chapter10.countableSetFamilySequence_at_image",
     "Jech.Chapter10.family_union_inside",
-    "Jech.Chapter10.small_trans"
+    "Jech.Chapter10.small_trans",
+    "Jech.Chapter10.outer_translate_le",
+    "Jech.Chapter10.add_mono_left",
+    "Jech.Chapter10.add_mono_left"
   ],
   "missing_attached_metadata": [],
   "source_coverage_exact": true,
-  "source_bytes": 352140,
-  "covered_bytes": 352140,
+  "source_bytes": 450632,
+  "covered_bytes": 450632,
   "source_accounting": "Contiguous, nonoverlapping spans reconstruct every source character exactly; complete original files and exact declaration spans are embedded for copy/download",
   "math_validation": "Complete TeX spans are protected before Markdown/HTML parsing; every source delimiter is accounted for and each exact expression must survive once; browser diagnostics additionally verify KaTeX errors and expected counts",
   "math_coverage": {
     "status": "passed",
     "all_source_math_accounted": true,
     "scope": "Every rendered narrative and attached declaration-metadata Markdown comment; code and escaped/HTML literals are classified separately",
-    "source_expression_count": 542,
-    "rendered_expression_count": 542,
+    "source_expression_count": 738,
+    "rendered_expression_count": 738,
     "source_dollar_accounting": {
-      "source": 1148,
-      "math": 1148,
+      "source": 1558,
+      "math": 1558,
       "code": 0,
       "html": 0,
       "escaped": 0
@@ -10293,11 +10491,3066 @@
         },
         "all_math_accounted": true,
         "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/RealTranslations.lean",
+        "context": "module-jech-chapter10-realtranslations-fae190ff69-prose-1",
+        "scope": "narrative",
+        "inline": 14,
+        "display": 1,
+        "source_expression_count": 15,
+        "rendered_expression_count": 15,
+        "source_dollar_accounting": {
+          "source": 32,
+          "math": 32,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math-0-realtranslations-fae190ff69-prose-1-jechprotectedmathbd0376497f3a5bb2x0end-26e74505cc",
+            "start": 259,
+            "end": 262,
+            "delimiter": "$",
+            "display": false,
+            "tex": "t"
+          },
+          {
+            "id": "math-0-realtranslations-fae190ff69-prose-1-jechprotectedmathbd0376497f3a5bb2x1end-a6f16c0c3e",
+            "start": 273,
+            "end": 294,
+            "delimiter": "$",
+            "display": false,
+            "tex": "A\\subseteq\\mathbb R"
+          },
+          {
+            "id": "math-0-realtranslations-fae190ff69-prose-1-jechprotectedmathbd0376497f3a5bb2x2end-f6dc29a59b",
+            "start": 303,
+            "end": 326,
+            "delimiter": "$$",
+            "display": true,
+            "tex": "A+t=\\{x+t:x\\in A\\}."
+          },
+          {
+            "id": "math-0-realtranslations-fae190ff69-prose-1-jechprotectedmathbd0376497f3a5bb2x3end-b0fbe54973",
+            "start": 405,
+            "end": 419,
+            "delimiter": "$",
+            "display": false,
+            "tex": "x\\mapsto x+t"
+          },
+          {
+            "id": "math-0-realtranslations-fae190ff69-prose-1-jechprotectedmathbd0376497f3a5bb2x4end-94ed4e6d35",
+            "start": 448,
+            "end": 462,
+            "delimiter": "$",
+            "display": false,
+            "tex": "y\\mapsto y-t"
+          },
+          {
+            "id": "math-0-realtranslations-fae190ff69-prose-1-jechprotectedmathbd0376497f3a5bb2x5end-4aac376db9",
+            "start": 552,
+            "end": 559,
+            "delimiter": "$",
+            "display": false,
+            "tex": "[a,b)"
+          },
+          {
+            "id": "math-0-realtranslations-fae190ff69-prose-1-jechprotectedmathbd0376497f3a5bb2x6end-8c2fb96496",
+            "start": 563,
+            "end": 574,
+            "delimiter": "$",
+            "display": false,
+            "tex": "[a+t,b+t)"
+          },
+          {
+            "id": "math-0-realtranslations-fae190ff69-prose-1-jechprotectedmathbd0376497f3a5bb2x7end-001a8d4fda",
+            "start": 621,
+            "end": 626,
+            "delimiter": "$",
+            "display": false,
+            "tex": "b-a"
+          },
+          {
+            "id": "math-0-realtranslations-fae190ff69-prose-1-jechprotectedmathbd0376497f3a5bb2x8end-37c892b973",
+            "start": 1466,
+            "end": 1477,
+            "delimiter": "$",
+            "display": false,
+            "tex": "(x+t)-t=x"
+          },
+          {
+            "id": "math-0-realtranslations-fae190ff69-prose-1-jechprotectedmathbd0376497f3a5bb2x9end-0a18b777a4",
+            "start": 1482,
+            "end": 1493,
+            "delimiter": "$",
+            "display": false,
+            "tex": "(x-t)+t=x"
+          },
+          {
+            "id": "math--realtranslations-fae190ff69-prose-1-jechprotectedmathbd0376497f3a5bb2x10end-137b6fb27c",
+            "start": 1508,
+            "end": 1511,
+            "delimiter": "$",
+            "display": false,
+            "tex": "y"
+          },
+          {
+            "id": "math--realtranslations-fae190ff69-prose-1-jechprotectedmathbd0376497f3a5bb2x11end-32fb7c4476",
+            "start": 1523,
+            "end": 1528,
+            "delimiter": "$",
+            "display": false,
+            "tex": "A+t"
+          },
+          {
+            "id": "math--realtranslations-fae190ff69-prose-1-jechprotectedmathbd0376497f3a5bb2x12end-425046c5b4",
+            "start": 1542,
+            "end": 1547,
+            "delimiter": "$",
+            "display": false,
+            "tex": "y-t"
+          },
+          {
+            "id": "math--realtranslations-fae190ff69-prose-1-jechprotectedmathbd0376497f3a5bb2x13end-9c928be24a",
+            "start": 1559,
+            "end": 1562,
+            "delimiter": "$",
+            "display": false,
+            "tex": "A"
+          },
+          {
+            "id": "math--realtranslations-fae190ff69-prose-1-jechprotectedmathbd0376497f3a5bb2x14end-0e3827b008",
+            "start": 2032,
+            "end": 2035,
+            "delimiter": "$",
+            "display": false,
+            "tex": "t"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter10/RealTranslations.lean",
+        "context": "decl-Jech.Chapter10.realTranslate-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/RealTranslations.lean",
+        "context": "decl-Jech.Chapter10.realTranslate_subset-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/RealTranslations.lean",
+        "context": "decl-Jech.Chapter10.realSub_add_right_cancel-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/RealTranslations.lean",
+        "context": "decl-Jech.Chapter10.mem_realTranslate-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/RealTranslations.lean",
+        "context": "decl-Jech.Chapter10.realTranslate_inverse-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/RealTranslations.lean",
+        "context": "decl-Jech.Chapter10.realTranslate_inverse_reverse-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/RealTranslations.lean",
+        "context": "decl-Jech.Chapter10.realTranslate_inter-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/RealTranslations.lean",
+        "context": "decl-Jech.Chapter10.realTranslate_diff-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/RealTranslations.lean",
+        "context": "decl-Jech.Chapter10.realSub_add_both-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/RealTranslations.lean",
+        "context": "decl-Jech.Chapter10.realTranslate_halfOpen-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/LebesgueTranslations.lean",
+        "context": "module-jech-chapter10-lebesguetranslations-ac43ad8ee2-prose-1",
+        "scope": "narrative",
+        "inline": 22,
+        "display": 1,
+        "source_expression_count": 23,
+        "rendered_expression_count": 23,
+        "source_dollar_accounting": {
+          "source": 48,
+          "math": 48,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math-besguetranslations-ac43ad8ee2-prose-1-jechprotectedmath6930b38fb727098ex0end-f2881f54d7",
+            "start": 205,
+            "end": 225,
+            "delimiter": "$$",
+            "display": true,
+            "tex": "\\mu(A+t)=\\mu(A)."
+          },
+          {
+            "id": "math-besguetranslations-ac43ad8ee2-prose-1-jechprotectedmath6930b38fb727098ex1end-3bf875b81d",
+            "start": 232,
+            "end": 235,
+            "delimiter": "$",
+            "display": false,
+            "tex": "A"
+          },
+          {
+            "id": "math-besguetranslations-ac43ad8ee2-prose-1-jechprotectedmath6930b38fb727098ex2end-08daee6918",
+            "start": 263,
+            "end": 266,
+            "delimiter": "$",
+            "display": false,
+            "tex": "t"
+          },
+          {
+            "id": "math-besguetranslations-ac43ad8ee2-prose-1-jechprotectedmath6930b38fb727098ex3end-db6b64580e",
+            "start": 1275,
+            "end": 1280,
+            "delimiter": "$",
+            "display": false,
+            "tex": "A+t"
+          },
+          {
+            "id": "math-besguetranslations-ac43ad8ee2-prose-1-jechprotectedmath6930b38fb727098ex4end-98567bc0f0",
+            "start": 1314,
+            "end": 1318,
+            "delimiter": "$",
+            "display": false,
+            "tex": "-t"
+          },
+          {
+            "id": "math-besguetranslations-ac43ad8ee2-prose-1-jechprotectedmath6930b38fb727098ex5end-feb5df2b23",
+            "start": 1343,
+            "end": 1346,
+            "delimiter": "$",
+            "display": false,
+            "tex": "A"
+          },
+          {
+            "id": "math-besguetranslations-ac43ad8ee2-prose-1-jechprotectedmath6930b38fb727098ex6end-bc03fe71fe",
+            "start": 1634,
+            "end": 1641,
+            "delimiter": "$",
+            "display": false,
+            "tex": "(a,b)"
+          },
+          {
+            "id": "math-besguetranslations-ac43ad8ee2-prose-1-jechprotectedmath6930b38fb727098ex7end-351b3ed8b0",
+            "start": 1647,
+            "end": 1658,
+            "delimiter": "$",
+            "display": false,
+            "tex": "(a+t,b+t)"
+          },
+          {
+            "id": "math-besguetranslations-ac43ad8ee2-prose-1-jechprotectedmath6930b38fb727098ex8end-ce54a9c517",
+            "start": 1762,
+            "end": 1769,
+            "delimiter": "$",
+            "display": false,
+            "tex": "[a,b)"
+          },
+          {
+            "id": "math-besguetranslations-ac43ad8ee2-prose-1-jechprotectedmath6930b38fb727098ex9end-33b55fd193",
+            "start": 1816,
+            "end": 1833,
+            "delimiter": "$",
+            "display": false,
+            "tex": "(b+t)-(a+t)=b-a"
+          },
+          {
+            "id": "math-esguetranslations-ac43ad8ee2-prose-1-jechprotectedmath6930b38fb727098ex10end-750d7ed506",
+            "start": 1984,
+            "end": 1987,
+            "delimiter": "$",
+            "display": false,
+            "tex": "A"
+          },
+          {
+            "id": "math-esguetranslations-ac43ad8ee2-prose-1-jechprotectedmath6930b38fb727098ex11end-9eea2903ad",
+            "start": 2021,
+            "end": 2026,
+            "delimiter": "$",
+            "display": false,
+            "tex": "A+t"
+          },
+          {
+            "id": "math-esguetranslations-ac43ad8ee2-prose-1-jechprotectedmath6930b38fb727098ex12end-51928cf90b",
+            "start": 2052,
+            "end": 2057,
+            "delimiter": "$",
+            "display": false,
+            "tex": "A+t"
+          },
+          {
+            "id": "math-esguetranslations-ac43ad8ee2-prose-1-jechprotectedmath6930b38fb727098ex13end-36bee8c2e4",
+            "start": 2087,
+            "end": 2090,
+            "delimiter": "$",
+            "display": false,
+            "tex": "A"
+          },
+          {
+            "id": "math-esguetranslations-ac43ad8ee2-prose-1-jechprotectedmath6930b38fb727098ex14end-f18c7a095d",
+            "start": 2132,
+            "end": 2136,
+            "delimiter": "$",
+            "display": false,
+            "tex": "-t"
+          },
+          {
+            "id": "math-esguetranslations-ac43ad8ee2-prose-1-jechprotectedmath6930b38fb727098ex15end-1860980cd8",
+            "start": 2260,
+            "end": 2263,
+            "delimiter": "$",
+            "display": false,
+            "tex": "A"
+          },
+          {
+            "id": "math-esguetranslations-ac43ad8ee2-prose-1-jechprotectedmath6930b38fb727098ex16end-ac7a826637",
+            "start": 2277,
+            "end": 2280,
+            "delimiter": "$",
+            "display": false,
+            "tex": "E"
+          },
+          {
+            "id": "math-esguetranslations-ac43ad8ee2-prose-1-jechprotectedmath6930b38fb727098ex17end-424fdd54ec",
+            "start": 2314,
+            "end": 2319,
+            "delimiter": "$",
+            "display": false,
+            "tex": "E-t"
+          },
+          {
+            "id": "math-esguetranslations-ac43ad8ee2-prose-1-jechprotectedmath6930b38fb727098ex18end-204c4769b6",
+            "start": 2397,
+            "end": 2400,
+            "delimiter": "$",
+            "display": false,
+            "tex": "E"
+          },
+          {
+            "id": "math-esguetranslations-ac43ad8ee2-prose-1-jechprotectedmath6930b38fb727098ex19end-f5b0428716",
+            "start": 2436,
+            "end": 2439,
+            "delimiter": "$",
+            "display": false,
+            "tex": "A"
+          },
+          {
+            "id": "math-esguetranslations-ac43ad8ee2-prose-1-jechprotectedmath6930b38fb727098ex20end-471b48ac4c",
+            "start": 2446,
+            "end": 2458,
+            "delimiter": "$",
+            "display": false,
+            "tex": "E\\cap(A+t)"
+          },
+          {
+            "id": "math-esguetranslations-ac43ad8ee2-prose-1-jechprotectedmath6930b38fb727098ex21end-4ce8f606f8",
+            "start": 2497,
+            "end": 2514,
+            "delimiter": "$",
+            "display": false,
+            "tex": "E\\setminus(A+t)"
+          },
+          {
+            "id": "math-esguetranslations-ac43ad8ee2-prose-1-jechprotectedmath6930b38fb727098ex22end-26d893df26",
+            "start": 2589,
+            "end": 2594,
+            "delimiter": "$",
+            "display": false,
+            "tex": "A+t"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter10/LebesgueTranslations.lean",
+        "context": "decl-Jech.Chapter10.translatedIntervalCode-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/LebesgueTranslations.lean",
+        "context": "decl-Jech.Chapter10.translatedIntervalCode_mem-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/LebesgueTranslations.lean",
+        "context": "decl-Jech.Chapter10.translatedIntervalCode_set-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/LebesgueTranslations.lean",
+        "context": "decl-Jech.Chapter10.translatedIntervalCode_cost-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/LebesgueTranslations.lean",
+        "context": "decl-Jech.Chapter10.translatedLebesgueCover-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/LebesgueTranslations.lean",
+        "context": "decl-Jech.Chapter10.translatedLebesgueCover_function-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/LebesgueTranslations.lean",
+        "context": "decl-Jech.Chapter10.translatedLebesgueCover_cost-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/LebesgueTranslations.lean",
+        "context": "decl-Jech.Chapter10.translatedLebesgueCover_covers-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/LebesgueTranslations.lean",
+        "context": "decl-Jech.Chapter10.lebesgueOuter_translate-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/LebesgueTranslations.lean",
+        "context": "decl-Jech.Chapter10.IsLebesgueMeasurable.translate-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/LebesgueTranslations.lean",
+        "context": "decl-Jech.Chapter10.lebesgueMeasure_translate-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/VitaliRepresentatives.lean",
+        "context": "module-jech-chapter10-vitalirepresentatives-9b5b1062a3-prose-1",
+        "scope": "narrative",
+        "inline": 13,
+        "display": 1,
+        "source_expression_count": 14,
+        "rendered_expression_count": 14,
+        "source_dollar_accounting": {
+          "source": 30,
+          "math": 30,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math-alirepresentatives-9b5b1062a3-prose-1-jechprotectedmath7915408e28eeb834x0end-2397489988",
+            "start": 375,
+            "end": 378,
+            "delimiter": "$",
+            "display": false,
+            "tex": "M"
+          },
+          {
+            "id": "math-alirepresentatives-9b5b1062a3-prose-1-jechprotectedmath7915408e28eeb834x1end-6a64bd5478",
+            "start": 382,
+            "end": 389,
+            "delimiter": "$",
+            "display": false,
+            "tex": "[0,1]"
+          },
+          {
+            "id": "math-alirepresentatives-9b5b1062a3-prose-1-jechprotectedmath7915408e28eeb834x2end-82d9221c65",
+            "start": 546,
+            "end": 549,
+            "delimiter": "$",
+            "display": false,
+            "tex": "M"
+          },
+          {
+            "id": "math-alirepresentatives-9b5b1062a3-prose-1-jechprotectedmath7915408e28eeb834x3end-bfa07fa10f",
+            "start": 706,
+            "end": 713,
+            "delimiter": "$",
+            "display": false,
+            "tex": "[0,1]"
+          },
+          {
+            "id": "math-alirepresentatives-9b5b1062a3-prose-1-jechprotectedmath7915408e28eeb834x4end-e62095b5ae",
+            "start": 774,
+            "end": 833,
+            "delimiter": "$$",
+            "display": true,
+            "tex": "\\forall x\\in[0,1]\\ \\exists y\\in M\\quad x-y\\in\\mathbb Q."
+          },
+          {
+            "id": "math-alirepresentatives-9b5b1062a3-prose-1-jechprotectedmath7915408e28eeb834x5end-69dfb9ab33",
+            "start": 904,
+            "end": 907,
+            "delimiter": "$",
+            "display": false,
+            "tex": "M"
+          },
+          {
+            "id": "math-alirepresentatives-9b5b1062a3-prose-1-jechprotectedmath7915408e28eeb834x6end-25b8ccadd6",
+            "start": 1320,
+            "end": 1323,
+            "delimiter": "$",
+            "display": false,
+            "tex": "M"
+          },
+          {
+            "id": "math-alirepresentatives-9b5b1062a3-prose-1-jechprotectedmath7915408e28eeb834x7end-5859dbe569",
+            "start": 2075,
+            "end": 2078,
+            "delimiter": "$",
+            "display": false,
+            "tex": "x"
+          },
+          {
+            "id": "math-alirepresentatives-9b5b1062a3-prose-1-jechprotectedmath7915408e28eeb834x8end-38081520f3",
+            "start": 2121,
+            "end": 2124,
+            "delimiter": "$",
+            "display": false,
+            "tex": "M"
+          },
+          {
+            "id": "math-alirepresentatives-9b5b1062a3-prose-1-jechprotectedmath7915408e28eeb834x9end-7467fef9c5",
+            "start": 2154,
+            "end": 2157,
+            "delimiter": "$",
+            "display": false,
+            "tex": "M"
+          },
+          {
+            "id": "math-lirepresentatives-9b5b1062a3-prose-1-jechprotectedmath7915408e28eeb834x10end-2028b81afb",
+            "start": 2165,
+            "end": 2172,
+            "delimiter": "$",
+            "display": false,
+            "tex": "x-x=0"
+          },
+          {
+            "id": "math-lirepresentatives-9b5b1062a3-prose-1-jechprotectedmath7915408e28eeb834x11end-182a9c5d8b",
+            "start": 2196,
+            "end": 2199,
+            "delimiter": "$",
+            "display": false,
+            "tex": "x"
+          },
+          {
+            "id": "math-lirepresentatives-9b5b1062a3-prose-1-jechprotectedmath7915408e28eeb834x12end-f528eff961",
+            "start": 2484,
+            "end": 2487,
+            "delimiter": "$",
+            "display": false,
+            "tex": "M"
+          },
+          {
+            "id": "math-lirepresentatives-9b5b1062a3-prose-1-jechprotectedmath7915408e28eeb834x13end-73ba387656",
+            "start": 2572,
+            "end": 2575,
+            "delimiter": "$",
+            "display": false,
+            "tex": "x"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter10/VitaliRepresentatives.lean",
+        "context": "decl-Jech.Chapter10.rationalRealImage_neg-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/VitaliRepresentatives.lean",
+        "context": "decl-Jech.Chapter10.rational_difference_symm-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/VitaliRepresentatives.lean",
+        "context": "decl-Jech.Chapter10.IsRationallySeparated-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/VitaliRepresentatives.lean",
+        "context": "decl-Jech.Chapter10.IsVitaliRepresentative-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/VitaliRepresentatives.lean",
+        "context": "decl-Jech.Chapter10.exists_vitaliRepresentative-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/VitaliRepresentatives.lean",
+        "context": "decl-Jech.Chapter10.IsVitaliRepresentative.rational_cover-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/VitaliTranslations.lean",
+        "context": "module-jech-chapter10-vitalitranslations-305eb47334-prose-1",
+        "scope": "narrative",
+        "inline": 26,
+        "display": 2,
+        "source_expression_count": 28,
+        "rendered_expression_count": 28,
+        "source_dollar_accounting": {
+          "source": 60,
+          "math": 60,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math-vitalitranslations-305eb47334-prose-1-jechprotectedmath3eeeecb5a5fa9c3cx0end-57acb81db9",
+            "start": 133,
+            "end": 137,
+            "delimiter": "$",
+            "display": false,
+            "tex": "-1"
+          },
+          {
+            "id": "math-vitalitranslations-305eb47334-prose-1-jechprotectedmath3eeeecb5a5fa9c3cx1end-3b65dfe63e",
+            "start": 142,
+            "end": 145,
+            "delimiter": "$",
+            "display": false,
+            "tex": "1"
+          },
+          {
+            "id": "math-vitalitranslations-305eb47334-prose-1-jechprotectedmath3eeeecb5a5fa9c3cx2end-220b15817c",
+            "start": 162,
+            "end": 187,
+            "delimiter": "$",
+            "display": false,
+            "tex": "Q_0=\\mathbb Q\\cap[-1,1]"
+          },
+          {
+            "id": "math-vitalitranslations-305eb47334-prose-1-jechprotectedmath3eeeecb5a5fa9c3cx3end-b5d9a26e82",
+            "start": 197,
+            "end": 222,
+            "delimiter": "$$",
+            "display": true,
+            "tex": "W_M=\\{M+q:q\\in Q_0\\}."
+          },
+          {
+            "id": "math-vitalitranslations-305eb47334-prose-1-jechprotectedmath3eeeecb5a5fa9c3cx4end-5e62e136ab",
+            "start": 418,
+            "end": 426,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\omega"
+          },
+          {
+            "id": "math-vitalitranslations-305eb47334-prose-1-jechprotectedmath3eeeecb5a5fa9c3cx5end-b128735113",
+            "start": 596,
+            "end": 599,
+            "delimiter": "$",
+            "display": false,
+            "tex": "M"
+          },
+          {
+            "id": "math-vitalitranslations-305eb47334-prose-1-jechprotectedmath3eeeecb5a5fa9c3cx6end-8579e1dba8",
+            "start": 665,
+            "end": 710,
+            "delimiter": "$$",
+            "display": true,
+            "tex": "[0,1]\\subseteq\\bigcup W_M\\subseteq[-1,2]."
+          },
+          {
+            "id": "math-vitalitranslations-305eb47334-prose-1-jechprotectedmath3eeeecb5a5fa9c3cx7end-21bd91610c",
+            "start": 760,
+            "end": 773,
+            "delimiter": "$",
+            "display": false,
+            "tex": "x,y\\in[0,1]"
+          },
+          {
+            "id": "math-vitalitranslations-305eb47334-prose-1-jechprotectedmath3eeeecb5a5fa9c3cx8end-21b09e5f73",
+            "start": 790,
+            "end": 795,
+            "delimiter": "$",
+            "display": false,
+            "tex": "x-y"
+          },
+          {
+            "id": "math-vitalitranslations-305eb47334-prose-1-jechprotectedmath3eeeecb5a5fa9c3cx9end-c8f1ba5279",
+            "start": 809,
+            "end": 813,
+            "delimiter": "$",
+            "display": false,
+            "tex": "-1"
+          },
+          {
+            "id": "math-italitranslations-305eb47334-prose-1-jechprotectedmath3eeeecb5a5fa9c3cx10end-cdd4bb74a7",
+            "start": 818,
+            "end": 821,
+            "delimiter": "$",
+            "display": false,
+            "tex": "1"
+          },
+          {
+            "id": "math-italitranslations-305eb47334-prose-1-jechprotectedmath3eeeecb5a5fa9c3cx11end-3989050b26",
+            "start": 851,
+            "end": 856,
+            "delimiter": "$",
+            "display": false,
+            "tex": "Q_0"
+          },
+          {
+            "id": "math-italitranslations-305eb47334-prose-1-jechprotectedmath3eeeecb5a5fa9c3cx12end-9cef8cb0dc",
+            "start": 910,
+            "end": 913,
+            "delimiter": "$",
+            "display": false,
+            "tex": "M"
+          },
+          {
+            "id": "math-italitranslations-305eb47334-prose-1-jechprotectedmath3eeeecb5a5fa9c3cx13end-933c6f1b64",
+            "start": 1063,
+            "end": 1072,
+            "delimiter": "$",
+            "display": false,
+            "tex": "a+r=b+s"
+          },
+          {
+            "id": "math-italitranslations-305eb47334-prose-1-jechprotectedmath3eeeecb5a5fa9c3cx14end-3815b18f45",
+            "start": 1085,
+            "end": 1094,
+            "delimiter": "$",
+            "display": false,
+            "tex": "a-b=s-r"
+          },
+          {
+            "id": "math-italitranslations-305eb47334-prose-1-jechprotectedmath3eeeecb5a5fa9c3cx15end-1fc11885bf",
+            "start": 1137,
+            "end": 1142,
+            "delimiter": "$",
+            "display": false,
+            "tex": "a=b"
+          },
+          {
+            "id": "math-italitranslations-305eb47334-prose-1-jechprotectedmath3eeeecb5a5fa9c3cx16end-8f5c4d1d71",
+            "start": 1176,
+            "end": 1181,
+            "delimiter": "$",
+            "display": false,
+            "tex": "r=s"
+          },
+          {
+            "id": "math-italitranslations-305eb47334-prose-1-jechprotectedmath3eeeecb5a5fa9c3cx17end-8c055979ba",
+            "start": 1188,
+            "end": 1191,
+            "delimiter": "$",
+            "display": false,
+            "tex": "M"
+          },
+          {
+            "id": "math-italitranslations-305eb47334-prose-1-jechprotectedmath3eeeecb5a5fa9c3cx18end-28fec33435",
+            "start": 1284,
+            "end": 1289,
+            "delimiter": "$",
+            "display": false,
+            "tex": "W_M"
+          },
+          {
+            "id": "math-italitranslations-305eb47334-prose-1-jechprotectedmath3eeeecb5a5fa9c3cx19end-b11265eac5",
+            "start": 1632,
+            "end": 1637,
+            "delimiter": "$",
+            "display": false,
+            "tex": "b+r"
+          },
+          {
+            "id": "math-italitranslations-305eb47334-prose-1-jechprotectedmath3eeeecb5a5fa9c3cx20end-d2cf5243cd",
+            "start": 1656,
+            "end": 1665,
+            "delimiter": "$",
+            "display": false,
+            "tex": "a+r=b+s"
+          },
+          {
+            "id": "math-italitranslations-305eb47334-prose-1-jechprotectedmath3eeeecb5a5fa9c3cx21end-3cfb692c8d",
+            "start": 1698,
+            "end": 1707,
+            "delimiter": "$",
+            "display": false,
+            "tex": "a-b=s-r"
+          },
+          {
+            "id": "math-italitranslations-305eb47334-prose-1-jechprotectedmath3eeeecb5a5fa9c3cx22end-8c4a8e74d7",
+            "start": 1839,
+            "end": 1847,
+            "delimiter": "$",
+            "display": false,
+            "tex": "0\\le x"
+          },
+          {
+            "id": "math-italitranslations-305eb47334-prose-1-jechprotectedmath3eeeecb5a5fa9c3cx23end-88120e5366",
+            "start": 1852,
+            "end": 1861,
+            "delimiter": "$",
+            "display": false,
+            "tex": "-1\\le-y"
+          },
+          {
+            "id": "math-italitranslations-305eb47334-prose-1-jechprotectedmath3eeeecb5a5fa9c3cx24end-f3563e952b",
+            "start": 1888,
+            "end": 1895,
+            "delimiter": "$",
+            "display": false,
+            "tex": "x\\le1"
+          },
+          {
+            "id": "math-italitranslations-305eb47334-prose-1-jechprotectedmath3eeeecb5a5fa9c3cx25end-47a6e087f1",
+            "start": 1900,
+            "end": 1908,
+            "delimiter": "$",
+            "display": false,
+            "tex": "-y\\le0"
+          },
+          {
+            "id": "math-italitranslations-305eb47334-prose-1-jechprotectedmath3eeeecb5a5fa9c3cx26end-143959c717",
+            "start": 1943,
+            "end": 1958,
+            "delimiter": "$",
+            "display": false,
+            "tex": "-1\\le x-y\\le1"
+          },
+          {
+            "id": "math-italitranslations-305eb47334-prose-1-jechprotectedmath3eeeecb5a5fa9c3cx27end-4ae14d1408",
+            "start": 2207,
+            "end": 2215,
+            "delimiter": "$",
+            "display": false,
+            "tex": "[-1,2]"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter10/VitaliTranslations.lean",
+        "context": "decl-Jech.Chapter10.rationalRealImage_sub-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/VitaliTranslations.lean",
+        "context": "decl-Jech.Chapter10.rationalShiftParameters-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/VitaliTranslations.lean",
+        "context": "decl-Jech.Chapter10.mem_rationalShiftParameters-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/VitaliTranslations.lean",
+        "context": "decl-Jech.Chapter10.rationalShiftParameters_countable-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/VitaliTranslations.lean",
+        "context": "decl-Jech.Chapter10.dyadicRadius_mem_shiftParameters-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/VitaliTranslations.lean",
+        "context": "decl-Jech.Chapter10.dyadicShift_injection-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/VitaliTranslations.lean",
+        "context": "decl-Jech.Chapter10.rational_translates_disjoint-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/VitaliTranslations.lean",
+        "context": "decl-Jech.Chapter10.unit_difference_bounds-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/VitaliCoverBounds.lean",
+        "context": "module-jech-chapter10-vitalicoverbounds-16f4f3649d-prose-1",
+        "scope": "narrative",
+        "inline": 11,
+        "display": 0,
+        "source_expression_count": 11,
+        "rendered_expression_count": 11,
+        "source_dollar_accounting": {
+          "source": 22,
+          "math": 22,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math--vitalicoverbounds-16f4f3649d-prose-1-jechprotectedmath198de433b97c9553x0end-f67a9cf671",
+            "start": 989,
+            "end": 997,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\omega"
+          },
+          {
+            "id": "math--vitalicoverbounds-16f4f3649d-prose-1-jechprotectedmath198de433b97c9553x1end-2d80d0237d",
+            "start": 1321,
+            "end": 1332,
+            "delimiter": "$",
+            "display": false,
+            "tex": "x\\in[0,1]"
+          },
+          {
+            "id": "math--vitalicoverbounds-16f4f3649d-prose-1-jechprotectedmath198de433b97c9553x2end-dc7ec9cf41",
+            "start": 1351,
+            "end": 1359,
+            "delimiter": "$",
+            "display": false,
+            "tex": "y\\in M"
+          },
+          {
+            "id": "math--vitalicoverbounds-16f4f3649d-prose-1-jechprotectedmath198de433b97c9553x3end-2c63fc217e",
+            "start": 1374,
+            "end": 1381,
+            "delimiter": "$",
+            "display": false,
+            "tex": "q=x-y"
+          },
+          {
+            "id": "math--vitalicoverbounds-16f4f3649d-prose-1-jechprotectedmath198de433b97c9553x4end-ae72460c5e",
+            "start": 1420,
+            "end": 1432,
+            "delimiter": "$",
+            "display": false,
+            "tex": "q\\in[-1,1]"
+          },
+          {
+            "id": "math--vitalicoverbounds-16f4f3649d-prose-1-jechprotectedmath198de433b97c9553x5end-e65df65085",
+            "start": 1462,
+            "end": 1473,
+            "delimiter": "$",
+            "display": false,
+            "tex": "y+(x-y)=x"
+          },
+          {
+            "id": "math--vitalicoverbounds-16f4f3649d-prose-1-jechprotectedmath198de433b97c9553x6end-a56f67cbee",
+            "start": 1479,
+            "end": 1482,
+            "delimiter": "$",
+            "display": false,
+            "tex": "x"
+          },
+          {
+            "id": "math--vitalicoverbounds-16f4f3649d-prose-1-jechprotectedmath198de433b97c9553x7end-08cff0217c",
+            "start": 1486,
+            "end": 1491,
+            "delimiter": "$",
+            "display": false,
+            "tex": "M+q"
+          },
+          {
+            "id": "math--vitalicoverbounds-16f4f3649d-prose-1-jechprotectedmath198de433b97c9553x8end-3464e007da",
+            "start": 1505,
+            "end": 1517,
+            "delimiter": "$",
+            "display": false,
+            "tex": "0\\le y\\le1"
+          },
+          {
+            "id": "math--vitalicoverbounds-16f4f3649d-prose-1-jechprotectedmath198de433b97c9553x9end-2144f18d34",
+            "start": 1522,
+            "end": 1535,
+            "delimiter": "$",
+            "display": false,
+            "tex": "-1\\le q\\le1"
+          },
+          {
+            "id": "math-vitalicoverbounds-16f4f3649d-prose-1-jechprotectedmath198de433b97c9553x10end-e4e8797ee4",
+            "start": 1542,
+            "end": 1557,
+            "delimiter": "$",
+            "display": false,
+            "tex": "-1\\le y+q\\le2"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter10/VitaliCoverBounds.lean",
+        "context": "decl-Jech.Chapter10.vitaliTranslateFamily-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/VitaliCoverBounds.lean",
+        "context": "decl-Jech.Chapter10.vitaliBoundingInterval-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/VitaliCoverBounds.lean",
+        "context": "decl-Jech.Chapter10.vitaliTranslateFamily_countable-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/VitaliCoverBounds.lean",
+        "context": "decl-Jech.Chapter10.vitaliTranslateFamily_disjoint-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/VitaliCoverBounds.lean",
+        "context": "decl-Jech.Chapter10.vitaliTranslateFamily_covers-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/VitaliCoverBounds.lean",
+        "context": "decl-Jech.Chapter10.vitaliTranslateFamily_bounded-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/VitaliCoverBounds.lean",
+        "context": "decl-Jech.Chapter10.vitaliShift_injection-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/VitaliCoverBounds.lean",
+        "context": "decl-Jech.Chapter10.vitaliTranslateFamily_infinite-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/MeasurableFamilySums.lean",
+        "context": "module-jech-chapter10-measurablefamilysums-aaf5271406-prose-1",
+        "scope": "narrative",
+        "inline": 12,
+        "display": 1,
+        "source_expression_count": 13,
+        "rendered_expression_count": 13,
+        "source_dollar_accounting": {
+          "source": 28,
+          "math": 28,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math-asurablefamilysums-aaf5271406-prose-1-jechprotectedmathc37ffe03987f9d91x0end-f79656c1f6",
+            "start": 432,
+            "end": 435,
+            "delimiter": "$",
+            "display": false,
+            "tex": "W"
+          },
+          {
+            "id": "math-asurablefamilysums-aaf5271406-prose-1-jechprotectedmathc37ffe03987f9d91x1end-ca45a05957",
+            "start": 496,
+            "end": 549,
+            "delimiter": "$$",
+            "display": true,
+            "tex": "\\mu\\!\\left(\\bigcup W\\right)\n=\\sum_{A\\in W}\\mu(A)."
+          },
+          {
+            "id": "math-asurablefamilysums-aaf5271406-prose-1-jechprotectedmathc37ffe03987f9d91x2end-ca48f1be67",
+            "start": 821,
+            "end": 824,
+            "delimiter": "$",
+            "display": false,
+            "tex": "W"
+          },
+          {
+            "id": "math-asurablefamilysums-aaf5271406-prose-1-jechprotectedmathc37ffe03987f9d91x3end-87822ff9a9",
+            "start": 1028,
+            "end": 1031,
+            "delimiter": "$",
+            "display": false,
+            "tex": "B"
+          },
+          {
+            "id": "math-asurablefamilysums-aaf5271406-prose-1-jechprotectedmathc37ffe03987f9d91x4end-cfc49de90e",
+            "start": 1089,
+            "end": 1094,
+            "delimiter": "$",
+            "display": false,
+            "tex": "c>0"
+          },
+          {
+            "id": "math-asurablefamilysums-aaf5271406-prose-1-jechprotectedmathc37ffe03987f9d91x5end-3b2e12b582",
+            "start": 1153,
+            "end": 1161,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\mu(B)"
+          },
+          {
+            "id": "math-asurablefamilysums-aaf5271406-prose-1-jechprotectedmathc37ffe03987f9d91x6end-2bcdd6b57a",
+            "start": 1484,
+            "end": 1487,
+            "delimiter": "$",
+            "display": false,
+            "tex": "W"
+          },
+          {
+            "id": "math-asurablefamilysums-aaf5271406-prose-1-jechprotectedmathc37ffe03987f9d91x7end-e42357b51d",
+            "start": 1493,
+            "end": 1501,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\omega"
+          },
+          {
+            "id": "math-asurablefamilysums-aaf5271406-prose-1-jechprotectedmathc37ffe03987f9d91x8end-284c827b69",
+            "start": 1704,
+            "end": 1715,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\bigcup W"
+          },
+          {
+            "id": "math-asurablefamilysums-aaf5271406-prose-1-jechprotectedmathc37ffe03987f9d91x9end-8328c0c09d",
+            "start": 1860,
+            "end": 1863,
+            "delimiter": "$",
+            "display": false,
+            "tex": "W"
+          },
+          {
+            "id": "math-surablefamilysums-aaf5271406-prose-1-jechprotectedmathc37ffe03987f9d91x10end-82b6a4c855",
+            "start": 1938,
+            "end": 1941,
+            "delimiter": "$",
+            "display": false,
+            "tex": "B"
+          },
+          {
+            "id": "math-surablefamilysums-aaf5271406-prose-1-jechprotectedmathc37ffe03987f9d91x11end-61b7de0f77",
+            "start": 1998,
+            "end": 2006,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\mu(B)"
+          },
+          {
+            "id": "math-surablefamilysums-aaf5271406-prose-1-jechprotectedmathc37ffe03987f9d91x12end-87cf0c980d",
+            "start": 2104,
+            "end": 2107,
+            "delimiter": "$",
+            "display": false,
+            "tex": "c"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter10/MeasurableFamilySums.lean",
+        "context": "decl-Jech.Chapter10.countableSetFamilySequence_measurable-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/MeasurableFamilySums.lean",
+        "context": "decl-Jech.Chapter10.measure_countable_measurable_family_add-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/MeasurableFamilySums.lean",
+        "context": "decl-Jech.Chapter10.measurable_disjoint_threshold_finite-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/VitaliNonmeasurability.lean",
+        "context": "module-jech-chapter10-vitalinonmeasurability-a1e78fc6a0-prose-1",
+        "scope": "narrative",
+        "inline": 23,
+        "display": 0,
+        "source_expression_count": 23,
+        "rendered_expression_count": 23,
+        "source_dollar_accounting": {
+          "source": 46,
+          "math": 46,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math-linonmeasurability-a1e78fc6a0-prose-1-jechprotectedmath90b56ca861687386x0end-d31eac6aa7",
+            "start": 78,
+            "end": 81,
+            "delimiter": "$",
+            "display": false,
+            "tex": "M"
+          },
+          {
+            "id": "math-linonmeasurability-a1e78fc6a0-prose-1-jechprotectedmath90b56ca861687386x1end-6f9ac789af",
+            "start": 97,
+            "end": 104,
+            "delimiter": "$",
+            "display": false,
+            "tex": "[0,1]"
+          },
+          {
+            "id": "math-linonmeasurability-a1e78fc6a0-prose-1-jechprotectedmath90b56ca861687386x2end-6c56b39515",
+            "start": 181,
+            "end": 191,
+            "delimiter": "$",
+            "display": false,
+            "tex": "x,y\\in M"
+          },
+          {
+            "id": "math-linonmeasurability-a1e78fc6a0-prose-1-jechprotectedmath90b56ca861687386x3end-6e5c75478b",
+            "start": 221,
+            "end": 226,
+            "delimiter": "$",
+            "display": false,
+            "tex": "x-y"
+          },
+          {
+            "id": "math-linonmeasurability-a1e78fc6a0-prose-1-jechprotectedmath90b56ca861687386x4end-e311f34289",
+            "start": 253,
+            "end": 256,
+            "delimiter": "$",
+            "display": false,
+            "tex": "M"
+          },
+          {
+            "id": "math-linonmeasurability-a1e78fc6a0-prose-1-jechprotectedmath90b56ca861687386x5end-9c4d3f6b2d",
+            "start": 369,
+            "end": 374,
+            "delimiter": "$",
+            "display": false,
+            "tex": "M+q"
+          },
+          {
+            "id": "math-linonmeasurability-a1e78fc6a0-prose-1-jechprotectedmath90b56ca861687386x6end-7b25b43345",
+            "start": 389,
+            "end": 401,
+            "delimiter": "$",
+            "display": false,
+            "tex": "q\\in[-1,1]"
+          },
+          {
+            "id": "math-linonmeasurability-a1e78fc6a0-prose-1-jechprotectedmath90b56ca861687386x7end-27d1e20c87",
+            "start": 487,
+            "end": 494,
+            "delimiter": "$",
+            "display": false,
+            "tex": "[0,1]"
+          },
+          {
+            "id": "math-linonmeasurability-a1e78fc6a0-prose-1-jechprotectedmath90b56ca861687386x8end-84878d72d4",
+            "start": 515,
+            "end": 523,
+            "delimiter": "$",
+            "display": false,
+            "tex": "[-1,2]"
+          },
+          {
+            "id": "math-linonmeasurability-a1e78fc6a0-prose-1-jechprotectedmath90b56ca861687386x9end-758acd2a0b",
+            "start": 596,
+            "end": 599,
+            "delimiter": "$",
+            "display": false,
+            "tex": "M"
+          },
+          {
+            "id": "math-inonmeasurability-a1e78fc6a0-prose-1-jechprotectedmath90b56ca861687386x10end-e345e958b5",
+            "start": 688,
+            "end": 691,
+            "delimiter": "$",
+            "display": false,
+            "tex": "M"
+          },
+          {
+            "id": "math-inonmeasurability-a1e78fc6a0-prose-1-jechprotectedmath90b56ca861687386x11end-8c4b7a6029",
+            "start": 1222,
+            "end": 1225,
+            "delimiter": "$",
+            "display": false,
+            "tex": "M"
+          },
+          {
+            "id": "math-inonmeasurability-a1e78fc6a0-prose-1-jechprotectedmath90b56ca861687386x12end-3a9c1ae579",
+            "start": 1439,
+            "end": 1442,
+            "delimiter": "$",
+            "display": false,
+            "tex": "M"
+          },
+          {
+            "id": "math-inonmeasurability-a1e78fc6a0-prose-1-jechprotectedmath90b56ca861687386x13end-9f88cad035",
+            "start": 1467,
+            "end": 1477,
+            "delimiter": "$",
+            "display": false,
+            "tex": "c=\\mu(M)"
+          },
+          {
+            "id": "math-inonmeasurability-a1e78fc6a0-prose-1-jechprotectedmath90b56ca861687386x14end-4f8021d68e",
+            "start": 1520,
+            "end": 1532,
+            "delimiter": "$",
+            "display": false,
+            "tex": "0\\le c\\le1"
+          },
+          {
+            "id": "math-inonmeasurability-a1e78fc6a0-prose-1-jechprotectedmath90b56ca861687386x15end-25aea3694c",
+            "start": 1552,
+            "end": 1555,
+            "delimiter": "$",
+            "display": false,
+            "tex": "c"
+          },
+          {
+            "id": "math-inonmeasurability-a1e78fc6a0-prose-1-jechprotectedmath90b56ca861687386x16end-42d11c1e0a",
+            "start": 1665,
+            "end": 1668,
+            "delimiter": "$",
+            "display": false,
+            "tex": "c"
+          },
+          {
+            "id": "math-inonmeasurability-a1e78fc6a0-prose-1-jechprotectedmath90b56ca861687386x17end-ea7a049e89",
+            "start": 1674,
+            "end": 1679,
+            "delimiter": "$",
+            "display": false,
+            "tex": "c=0"
+          },
+          {
+            "id": "math-inonmeasurability-a1e78fc6a0-prose-1-jechprotectedmath90b56ca861687386x18end-e680a420c7",
+            "start": 1788,
+            "end": 1795,
+            "delimiter": "$",
+            "display": false,
+            "tex": "1\\le0"
+          },
+          {
+            "id": "math-inonmeasurability-a1e78fc6a0-prose-1-jechprotectedmath90b56ca861687386x19end-ea9572f025",
+            "start": 1818,
+            "end": 1823,
+            "delimiter": "$",
+            "display": false,
+            "tex": "c>0"
+          },
+          {
+            "id": "math-inonmeasurability-a1e78fc6a0-prose-1-jechprotectedmath90b56ca861687386x20end-0720b22f86",
+            "start": 1867,
+            "end": 1875,
+            "delimiter": "$",
+            "display": false,
+            "tex": "[-1,2]"
+          },
+          {
+            "id": "math-inonmeasurability-a1e78fc6a0-prose-1-jechprotectedmath90b56ca861687386x21end-7da58c18ef",
+            "start": 2037,
+            "end": 2040,
+            "delimiter": "$",
+            "display": false,
+            "tex": "c"
+          },
+          {
+            "id": "math-inonmeasurability-a1e78fc6a0-prose-1-jechprotectedmath90b56ca861687386x22end-735fee146d",
+            "start": 2112,
+            "end": 2115,
+            "delimiter": "$",
+            "display": false,
+            "tex": "M"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter10/VitaliNonmeasurability.lean",
+        "context": "decl-Jech.Chapter10.unitInterval_lebesgue_measure-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/VitaliNonmeasurability.lean",
+        "context": "decl-Jech.Chapter10.vitaliBoundingInterval_measure-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/VitaliNonmeasurability.lean",
+        "context": "decl-Jech.Chapter10.exercise_10_1-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/VitaliNonmeasurability.lean",
+        "context": "decl-Jech.Chapter10.exists_nonmeasurable_unit_subset-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/LocalTranslations.lean",
+        "context": "module-jech-chapter10-localtranslations-448efe0daa-prose-1",
+        "scope": "narrative",
+        "inline": 26,
+        "display": 0,
+        "source_expression_count": 26,
+        "rendered_expression_count": 26,
+        "source_dollar_accounting": {
+          "source": 52,
+          "math": 52,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math--localtranslations-448efe0daa-prose-1-jechprotectedmath0b41bd490b6bb5edx0end-0efb217a6c",
+            "start": 211,
+            "end": 218,
+            "delimiter": "$",
+            "display": false,
+            "tex": "[0,1]"
+          },
+          {
+            "id": "math--localtranslations-448efe0daa-prose-1-jechprotectedmath0b41bd490b6bb5edx1end-0f90f7a793",
+            "start": 232,
+            "end": 235,
+            "delimiter": "$",
+            "display": false,
+            "tex": "A"
+          },
+          {
+            "id": "math--localtranslations-448efe0daa-prose-1-jechprotectedmath0b41bd490b6bb5edx2end-b0c5a2f9a2",
+            "start": 241,
+            "end": 246,
+            "delimiter": "$",
+            "display": false,
+            "tex": "A+t"
+          },
+          {
+            "id": "math--localtranslations-448efe0daa-prose-1-jechprotectedmath0b41bd490b6bb5edx3end-c18360a05e",
+            "start": 612,
+            "end": 619,
+            "delimiter": "$",
+            "display": false,
+            "tex": "[0,1]"
+          },
+          {
+            "id": "math--localtranslations-448efe0daa-prose-1-jechprotectedmath0b41bd490b6bb5edx4end-efe5875127",
+            "start": 742,
+            "end": 749,
+            "delimiter": "$",
+            "display": false,
+            "tex": "h=1/2"
+          },
+          {
+            "id": "math--localtranslations-448efe0daa-prose-1-jechprotectedmath0b41bd490b6bb5edx5end-f6465ce3f4",
+            "start": 754,
+            "end": 763,
+            "delimiter": "$",
+            "display": false,
+            "tex": "J=[0,h]"
+          },
+          {
+            "id": "math--localtranslations-448efe0daa-prose-1-jechprotectedmath0b41bd490b6bb5edx6end-78cf7a8b9c",
+            "start": 795,
+            "end": 798,
+            "delimiter": "$",
+            "display": false,
+            "tex": "N"
+          },
+          {
+            "id": "math--localtranslations-448efe0daa-prose-1-jechprotectedmath0b41bd490b6bb5edx7end-fdbeb6b499",
+            "start": 807,
+            "end": 810,
+            "delimiter": "$",
+            "display": false,
+            "tex": "J"
+          },
+          {
+            "id": "math--localtranslations-448efe0daa-prose-1-jechprotectedmath0b41bd490b6bb5edx8end-fe46a89468",
+            "start": 856,
+            "end": 868,
+            "delimiter": "$",
+            "display": false,
+            "tex": "2^{-(n+1)}"
+          },
+          {
+            "id": "math--localtranslations-448efe0daa-prose-1-jechprotectedmath0b41bd490b6bb5edx9end-e4b7ffa193",
+            "start": 881,
+            "end": 888,
+            "delimiter": "$",
+            "display": false,
+            "tex": "[0,1]"
+          },
+          {
+            "id": "math-localtranslations-448efe0daa-prose-1-jechprotectedmath0b41bd490b6bb5edx10end-efa39764e6",
+            "start": 1045,
+            "end": 1048,
+            "delimiter": "$",
+            "display": false,
+            "tex": "N"
+          },
+          {
+            "id": "math-localtranslations-448efe0daa-prose-1-jechprotectedmath0b41bd490b6bb5edx11end-d503ae3276",
+            "start": 1142,
+            "end": 1145,
+            "delimiter": "$",
+            "display": false,
+            "tex": "h"
+          },
+          {
+            "id": "math-localtranslations-448efe0daa-prose-1-jechprotectedmath0b41bd490b6bb5edx12end-3e2bc81a6f",
+            "start": 1176,
+            "end": 1179,
+            "delimiter": "$",
+            "display": false,
+            "tex": "J"
+          },
+          {
+            "id": "math-localtranslations-448efe0daa-prose-1-jechprotectedmath0b41bd490b6bb5edx13end-66634288a8",
+            "start": 1217,
+            "end": 1221,
+            "delimiter": "$",
+            "display": false,
+            "tex": "-h"
+          },
+          {
+            "id": "math-localtranslations-448efe0daa-prose-1-jechprotectedmath0b41bd490b6bb5edx14end-549892457c",
+            "start": 1240,
+            "end": 1243,
+            "delimiter": "$",
+            "display": false,
+            "tex": "J"
+          },
+          {
+            "id": "math-localtranslations-448efe0daa-prose-1-jechprotectedmath0b41bd490b6bb5edx15end-921f7b2e6d",
+            "start": 1702,
+            "end": 1707,
+            "delimiter": "$",
+            "display": false,
+            "tex": "x+t"
+          },
+          {
+            "id": "math-localtranslations-448efe0daa-prose-1-jechprotectedmath0b41bd490b6bb5edx16end-2a64d611e1",
+            "start": 1712,
+            "end": 1717,
+            "delimiter": "$",
+            "display": false,
+            "tex": "y+t"
+          },
+          {
+            "id": "math-localtranslations-448efe0daa-prose-1-jechprotectedmath0b41bd490b6bb5edx17end-111e06679f",
+            "start": 1739,
+            "end": 1744,
+            "delimiter": "$",
+            "display": false,
+            "tex": "x-y"
+          },
+          {
+            "id": "math-localtranslations-448efe0daa-prose-1-jechprotectedmath0b41bd490b6bb5edx18end-b442fe6c55",
+            "start": 1800,
+            "end": 1803,
+            "delimiter": "$",
+            "display": false,
+            "tex": "x"
+          },
+          {
+            "id": "math-localtranslations-448efe0daa-prose-1-jechprotectedmath0b41bd490b6bb5edx19end-dfb250838e",
+            "start": 1808,
+            "end": 1811,
+            "delimiter": "$",
+            "display": false,
+            "tex": "y"
+          },
+          {
+            "id": "math-localtranslations-448efe0daa-prose-1-jechprotectedmath0b41bd490b6bb5edx20end-bd34f702c7",
+            "start": 1873,
+            "end": 1878,
+            "delimiter": "$",
+            "display": false,
+            "tex": "1/2"
+          },
+          {
+            "id": "math-localtranslations-448efe0daa-prose-1-jechprotectedmath0b41bd490b6bb5edx21end-a401fad61a",
+            "start": 1937,
+            "end": 1950,
+            "delimiter": "$",
+            "display": false,
+            "tex": "0\\le x\\le h"
+          },
+          {
+            "id": "math-localtranslations-448efe0daa-prose-1-jechprotectedmath0b41bd490b6bb5edx22end-e3383b72df",
+            "start": 1955,
+            "end": 1968,
+            "delimiter": "$",
+            "display": false,
+            "tex": "0\\le q\\le h"
+          },
+          {
+            "id": "math-localtranslations-448efe0daa-prose-1-jechprotectedmath0b41bd490b6bb5edx23end-ee282f68e8",
+            "start": 1985,
+            "end": 1999,
+            "delimiter": "$",
+            "display": false,
+            "tex": "0\\le x+q\\le1"
+          },
+          {
+            "id": "math-localtranslations-448efe0daa-prose-1-jechprotectedmath0b41bd490b6bb5edx24end-8cf3d98ffa",
+            "start": 2004,
+            "end": 2016,
+            "delimiter": "$",
+            "display": false,
+            "tex": "h\\le x\\le1"
+          },
+          {
+            "id": "math-localtranslations-448efe0daa-prose-1-jechprotectedmath0b41bd490b6bb5edx25end-101cfbcaf5",
+            "start": 2036,
+            "end": 2051,
+            "delimiter": "$",
+            "display": false,
+            "tex": "0\\le x-h\\le h"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter10/LocalTranslations.lean",
+        "context": "decl-Jech.Chapter10.IsTranslationInvariantOnUnit-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/LocalTranslations.lean",
+        "context": "decl-Jech.Chapter10.IsRationallySeparated.subset-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/LocalTranslations.lean",
+        "context": "decl-Jech.Chapter10.IsRationallySeparated.translate-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/LocalTranslations.lean",
+        "context": "decl-Jech.Chapter10.halfUnitInterval-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/LocalTranslations.lean",
+        "context": "decl-Jech.Chapter10.firstDyadic_double-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/LocalTranslations.lean",
+        "context": "decl-Jech.Chapter10.halfUnit_translate_subset-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/LocalTranslations.lean",
+        "context": "decl-Jech.Chapter10.upperHalf_translate_subset-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/DyadicTranslateFamilies.lean",
+        "context": "module-jech-chapter10-dyadictranslatefamilies-0155eedb45-prose-1",
+        "scope": "narrative",
+        "inline": 6,
+        "display": 1,
+        "source_expression_count": 7,
+        "rendered_expression_count": 7,
+        "source_dollar_accounting": {
+          "source": 16,
+          "math": 16,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math-ctranslatefamilies-0155eedb45-prose-1-jechprotectedmathee698cc0d987c870x0end-80732451ed",
+            "start": 114,
+            "end": 133,
+            "delimiter": "$",
+            "display": false,
+            "tex": "N\\subseteq[0,1/2]"
+          },
+          {
+            "id": "math-ctranslatefamilies-0155eedb45-prose-1-jechprotectedmathee698cc0d987c870x1end-7a453ad2b4",
+            "start": 189,
+            "end": 232,
+            "delimiter": "$$",
+            "display": true,
+            "tex": "\\mathcal D_N=\\{N+2^{-(n+1)}:n<\\omega\\}."
+          },
+          {
+            "id": "math-ctranslatefamilies-0155eedb45-prose-1-jechprotectedmathee698cc0d987c870x2end-6789f709bc",
+            "start": 255,
+            "end": 262,
+            "delimiter": "$",
+            "display": false,
+            "tex": "[0,1]"
+          },
+          {
+            "id": "math-ctranslatefamilies-0155eedb45-prose-1-jechprotectedmathee698cc0d987c870x3end-f111656e4f",
+            "start": 309,
+            "end": 314,
+            "delimiter": "$",
+            "display": false,
+            "tex": "1/2"
+          },
+          {
+            "id": "math-ctranslatefamilies-0155eedb45-prose-1-jechprotectedmathee698cc0d987c870x4end-9f0585b14e",
+            "start": 458,
+            "end": 466,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\omega"
+          },
+          {
+            "id": "math-ctranslatefamilies-0155eedb45-prose-1-jechprotectedmathee698cc0d987c870x5end-2886da6b45",
+            "start": 472,
+            "end": 475,
+            "delimiter": "$",
+            "display": false,
+            "tex": "N"
+          },
+          {
+            "id": "math-ctranslatefamilies-0155eedb45-prose-1-jechprotectedmathee698cc0d987c870x6end-98a9a785f2",
+            "start": 1713,
+            "end": 1721,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\omega"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter10/DyadicTranslateFamilies.lean",
+        "context": "decl-Jech.Chapter10.dyadicTranslateFamily-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/DyadicTranslateFamilies.lean",
+        "context": "decl-Jech.Chapter10.dyadicTranslateFamily_countable-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/DyadicTranslateFamilies.lean",
+        "context": "decl-Jech.Chapter10.dyadicTranslateFamily_disjoint-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/DyadicTranslateFamilies.lean",
+        "context": "decl-Jech.Chapter10.dyadicTranslateFamily_bounded-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/DyadicTranslateFamilies.lean",
+        "context": "decl-Jech.Chapter10.dyadicTranslate_injection-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/DyadicTranslateFamilies.lean",
+        "context": "decl-Jech.Chapter10.dyadicTranslateFamily_infinite-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/InvariantNullSets.lean",
+        "context": "module-jech-chapter10-invariantnullsets-dc9a54c7ed-prose-1",
+        "scope": "narrative",
+        "inline": 20,
+        "display": 1,
+        "source_expression_count": 21,
+        "rendered_expression_count": 21,
+        "source_dollar_accounting": {
+          "source": 44,
+          "math": 44,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math--invariantnullsets-dc9a54c7ed-prose-1-jechprotectedmath099c737cf8f4eae8x0end-99cbfb93e2",
+            "start": 110,
+            "end": 115,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\mu"
+          },
+          {
+            "id": "math--invariantnullsets-dc9a54c7ed-prose-1-jechprotectedmath099c737cf8f4eae8x1end-a7a11970a6",
+            "start": 179,
+            "end": 186,
+            "delimiter": "$",
+            "display": false,
+            "tex": "[0,1]"
+          },
+          {
+            "id": "math--invariantnullsets-dc9a54c7ed-prose-1-jechprotectedmath099c737cf8f4eae8x2end-77f8b01f83",
+            "start": 316,
+            "end": 319,
+            "delimiter": "$",
+            "display": false,
+            "tex": "M"
+          },
+          {
+            "id": "math--invariantnullsets-dc9a54c7ed-prose-1-jechprotectedmath099c737cf8f4eae8x3end-7e52bac424",
+            "start": 371,
+            "end": 390,
+            "delimiter": "$",
+            "display": false,
+            "tex": "N\\subseteq[0,1/2]"
+          },
+          {
+            "id": "math--invariantnullsets-dc9a54c7ed-prose-1-jechprotectedmath099c737cf8f4eae8x4end-d74428ca6b",
+            "start": 395,
+            "end": 405,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\mu(N)>0"
+          },
+          {
+            "id": "math--invariantnullsets-dc9a54c7ed-prose-1-jechprotectedmath099c737cf8f4eae8x5end-a1883e370b",
+            "start": 412,
+            "end": 415,
+            "delimiter": "$",
+            "display": false,
+            "tex": "N"
+          },
+          {
+            "id": "math--invariantnullsets-dc9a54c7ed-prose-1-jechprotectedmath099c737cf8f4eae8x6end-7f150bfa99",
+            "start": 602,
+            "end": 605,
+            "delimiter": "$",
+            "display": false,
+            "tex": "N"
+          },
+          {
+            "id": "math--invariantnullsets-dc9a54c7ed-prose-1-jechprotectedmath099c737cf8f4eae8x7end-f0ceda6383",
+            "start": 693,
+            "end": 703,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\mu(N)=0"
+          },
+          {
+            "id": "math--invariantnullsets-dc9a54c7ed-prose-1-jechprotectedmath099c737cf8f4eae8x8end-b8bb627b8d",
+            "start": 720,
+            "end": 737,
+            "delimiter": "$",
+            "display": false,
+            "tex": "M\\subseteq[0,1]"
+          },
+          {
+            "id": "math--invariantnullsets-dc9a54c7ed-prose-1-jechprotectedmath099c737cf8f4eae8x9end-2454b147ea",
+            "start": 746,
+            "end": 793,
+            "delimiter": "$$",
+            "display": true,
+            "tex": "L=\\{x\\in M:x\\le1/2\\},\\qquad U=M\\setminus L."
+          },
+          {
+            "id": "math-invariantnullsets-dc9a54c7ed-prose-1-jechprotectedmath099c737cf8f4eae8x10end-4eef3f9e54",
+            "start": 851,
+            "end": 858,
+            "delimiter": "$",
+            "display": false,
+            "tex": "U-1/2"
+          },
+          {
+            "id": "math-invariantnullsets-dc9a54c7ed-prose-1-jechprotectedmath099c737cf8f4eae8x11end-e573251ea6",
+            "start": 872,
+            "end": 881,
+            "delimiter": "$",
+            "display": false,
+            "tex": "[0,1/2]"
+          },
+          {
+            "id": "math-invariantnullsets-dc9a54c7ed-prose-1-jechprotectedmath099c737cf8f4eae8x12end-cae502419a",
+            "start": 955,
+            "end": 965,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\mu(U)=0"
+          },
+          {
+            "id": "math-invariantnullsets-dc9a54c7ed-prose-1-jechprotectedmath099c737cf8f4eae8x13end-b328fa1de5",
+            "start": 1004,
+            "end": 1007,
+            "delimiter": "$",
+            "display": false,
+            "tex": "M"
+          },
+          {
+            "id": "math-invariantnullsets-dc9a54c7ed-prose-1-jechprotectedmath099c737cf8f4eae8x14end-ba377f634e",
+            "start": 1036,
+            "end": 1046,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\mu(M)=0"
+          },
+          {
+            "id": "math-invariantnullsets-dc9a54c7ed-prose-1-jechprotectedmath099c737cf8f4eae8x15end-e33c2c253e",
+            "start": 1675,
+            "end": 1682,
+            "delimiter": "$",
+            "display": false,
+            "tex": "[0,1]"
+          },
+          {
+            "id": "math-invariantnullsets-dc9a54c7ed-prose-1-jechprotectedmath099c737cf8f4eae8x16end-ea3c73ca8f",
+            "start": 1721,
+            "end": 1729,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\mu(N)"
+          },
+          {
+            "id": "math-invariantnullsets-dc9a54c7ed-prose-1-jechprotectedmath099c737cf8f4eae8x17end-38bff13d46",
+            "start": 1820,
+            "end": 1835,
+            "delimiter": "$",
+            "display": false,
+            "tex": "N=\\varnothing"
+          },
+          {
+            "id": "math-invariantnullsets-dc9a54c7ed-prose-1-jechprotectedmath099c737cf8f4eae8x18end-c70b6c3772",
+            "start": 2006,
+            "end": 2009,
+            "delimiter": "$",
+            "display": false,
+            "tex": "U"
+          },
+          {
+            "id": "math-invariantnullsets-dc9a54c7ed-prose-1-jechprotectedmath099c737cf8f4eae8x19end-b6c397c6df",
+            "start": 2062,
+            "end": 2069,
+            "delimiter": "$",
+            "display": false,
+            "tex": "U-1/2"
+          },
+          {
+            "id": "math-invariantnullsets-dc9a54c7ed-prose-1-jechprotectedmath099c737cf8f4eae8x20end-fbdefd3e24",
+            "start": 2217,
+            "end": 2228,
+            "delimiter": "$",
+            "display": false,
+            "tex": "L\\cup U=M"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter10/InvariantNullSets.lean",
+        "context": "decl-Jech.Chapter10.invariant_half_separated_null-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/InvariantNullSets.lean",
+        "context": "decl-Jech.Chapter10.invariant_separated_null-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/TranslationObstruction.lean",
+        "context": "module-jech-chapter10-translationobstruction-8fe92c0130-prose-1",
+        "scope": "narrative",
+        "inline": 14,
+        "display": 1,
+        "source_expression_count": 15,
+        "rendered_expression_count": 15,
+        "source_dollar_accounting": {
+          "source": 32,
+          "math": 32,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math-slationobstruction-8fe92c0130-prose-1-jechprotectedmath065529c71b7d553bx0end-826e3453dd",
+            "start": 193,
+            "end": 196,
+            "delimiter": "$",
+            "display": false,
+            "tex": "M"
+          },
+          {
+            "id": "math-slationobstruction-8fe92c0130-prose-1-jechprotectedmath065529c71b7d553bx1end-343c137af8",
+            "start": 279,
+            "end": 286,
+            "delimiter": "$",
+            "display": false,
+            "tex": "[0,1]"
+          },
+          {
+            "id": "math-slationobstruction-8fe92c0130-prose-1-jechprotectedmath065529c71b7d553bx2end-171450b853",
+            "start": 362,
+            "end": 369,
+            "delimiter": "$",
+            "display": false,
+            "tex": "[0,1]"
+          },
+          {
+            "id": "math-slationobstruction-8fe92c0130-prose-1-jechprotectedmath065529c71b7d553bx3end-808d155e96",
+            "start": 468,
+            "end": 480,
+            "delimiter": "$",
+            "display": false,
+            "tex": "q\\in[-1,1]"
+          },
+          {
+            "id": "math-slationobstruction-8fe92c0130-prose-1-jechprotectedmath065529c71b7d553bx4end-6f8d158dd3",
+            "start": 510,
+            "end": 533,
+            "delimiter": "$$",
+            "display": true,
+            "tex": "C_q=(M+q)\\cap[0,1]."
+          },
+          {
+            "id": "math-slationobstruction-8fe92c0130-prose-1-jechprotectedmath065529c71b7d553bx5end-77e47246e4",
+            "start": 541,
+            "end": 546,
+            "delimiter": "$",
+            "display": false,
+            "tex": "C_q"
+          },
+          {
+            "id": "math-slationobstruction-8fe92c0130-prose-1-jechprotectedmath065529c71b7d553bx6end-2f89db63f8",
+            "start": 692,
+            "end": 695,
+            "delimiter": "$",
+            "display": false,
+            "tex": "M"
+          },
+          {
+            "id": "math-slationobstruction-8fe92c0130-prose-1-jechprotectedmath065529c71b7d553bx7end-6150cb5ee8",
+            "start": 722,
+            "end": 729,
+            "delimiter": "$",
+            "display": false,
+            "tex": "[0,1]"
+          },
+          {
+            "id": "math-slationobstruction-8fe92c0130-prose-1-jechprotectedmath065529c71b7d553bx8end-38bbb80a43",
+            "start": 1689,
+            "end": 1713,
+            "delimiter": "$",
+            "display": false,
+            "tex": "q\\mapsto(M+q)\\cap[0,1]"
+          },
+          {
+            "id": "math-slationobstruction-8fe92c0130-prose-1-jechprotectedmath065529c71b7d553bx9end-3c451cd8f2",
+            "start": 1811,
+            "end": 1822,
+            "delimiter": "$",
+            "display": false,
+            "tex": "x\\in[0,1]"
+          },
+          {
+            "id": "math-lationobstruction-8fe92c0130-prose-1-jechprotectedmath065529c71b7d553bx10end-b7e122e760",
+            "start": 1865,
+            "end": 1873,
+            "delimiter": "$",
+            "display": false,
+            "tex": "y\\in M"
+          },
+          {
+            "id": "math-lationobstruction-8fe92c0130-prose-1-jechprotectedmath065529c71b7d553bx11end-77e70a9b56",
+            "start": 1890,
+            "end": 1897,
+            "delimiter": "$",
+            "display": false,
+            "tex": "q=x-y"
+          },
+          {
+            "id": "math-lationobstruction-8fe92c0130-prose-1-jechprotectedmath065529c71b7d553bx12end-ed4ffdfdf9",
+            "start": 1906,
+            "end": 1914,
+            "delimiter": "$",
+            "display": false,
+            "tex": "[-1,1]"
+          },
+          {
+            "id": "math-lationobstruction-8fe92c0130-prose-1-jechprotectedmath065529c71b7d553bx13end-561673b87d",
+            "start": 1919,
+            "end": 1922,
+            "delimiter": "$",
+            "display": false,
+            "tex": "x"
+          },
+          {
+            "id": "math-lationobstruction-8fe92c0130-prose-1-jechprotectedmath065529c71b7d553bx14end-0001b503f2",
+            "start": 2262,
+            "end": 2267,
+            "delimiter": "$",
+            "display": false,
+            "tex": "0=1"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter10/TranslationObstruction.lean",
+        "context": "decl-Jech.Chapter10.clippedVitaliFamily-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/TranslationObstruction.lean",
+        "context": "decl-Jech.Chapter10.clippedVitaliFamily_countable-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/TranslationObstruction.lean",
+        "context": "decl-Jech.Chapter10.clippedVitaliFamily_union-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/TranslationObstruction.lean",
+        "context": "decl-Jech.Chapter10.vitali_no_invariant_probability-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/TranslationObstruction.lean",
+        "context": "decl-Jech.Chapter10.no_translationInvariant_unit_probability-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/TranslationObstruction.lean",
+        "context": "decl-Jech.Chapter10.no_translationInvariant_unit_measure-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
       }
     ],
     "whole_source_dollar_accounting": {
-      "source": 1148,
-      "rendered_markdown": 1148,
+      "source": 1558,
+      "rendered_markdown": 1558,
       "lean_source_or_plain_comments": 0,
       "exact": true
     }
@@ -10305,7 +13558,7 @@
   "compiled_audit_comparison": {
     "status": "passed",
     "audit_status": "passed",
-    "audit_declaration_count": 245,
+    "audit_declaration_count": 316,
     "missing_from_reader": [],
     "reader_only": []
   },
@@ -20320,10 +23573,2804 @@
           "bytes": 19
         }
       ]
+    },
+    {
+      "path": "Jech/Chapter10/RealTranslations.lean",
+      "title": "Translating sets of real numbers",
+      "kind": "main",
+      "anchor": "module-jech-chapter10-realtranslations-fae190ff69",
+      "source_sha256": "fd00c8502c12ec7d945b3ef92757491d04f9794952d769b9c297725677523645",
+      "source_bytes": 10172,
+      "covered_bytes": 10172,
+      "source_characters": 10024,
+      "covered_characters": 10024,
+      "coverage_exact": true,
+      "narrative_blocks": 1,
+      "narrative_word_count": 274,
+      "visible_narrative_word_count": 180,
+      "folded_proof_word_count": 94,
+      "proofs": [
+        {
+          "id": "proof-module-jech-chapter10-realtranslations-fae190ff69-prose-1-1-dbbe7098c9",
+          "summary": "Proof of the translation and interval identities",
+          "kind": "Proof",
+          "heading": "Preparing the measure problem on the real line",
+          "closed_by_default": true,
+          "removed_open_attribute": false,
+          "path": "Jech/Chapter10/RealTranslations.lean",
+          "context": "module-jech-chapter10-realtranslations-fae190ff69-prose-1"
+        }
+      ],
+      "exercises": [],
+      "narrative_math": {
+        "inline": 14,
+        "display": 1
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter10.realTranslate",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter10.realTranslate",
+          "private": false,
+          "start": 2654,
+          "end": 2735,
+          "line": 65,
+          "metadata_comments": 1,
+          "exact_code_sha256": "ae5ae432dc9e8a0d7754d6a07a15642195c7dcfd06b39bf9792ba25fcfc05c9c"
+        },
+        {
+          "name": "Jech.Chapter10.realTranslate_subset",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.realTranslate_subset",
+          "private": false,
+          "start": 3048,
+          "end": 3270,
+          "line": 71,
+          "metadata_comments": 1,
+          "exact_code_sha256": "ac8e61e3a4a401454eb5088ea4aef251fcd0311735c7126aa83aa8a1eb3712ee"
+        },
+        {
+          "name": "Jech.Chapter10.realSub_add_right_cancel",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.realSub_add_right_cancel",
+          "private": false,
+          "start": 3584,
+          "end": 3828,
+          "line": 81,
+          "metadata_comments": 1,
+          "exact_code_sha256": "b02b7171f06992f876f19576f1b97e51068ae88e2d2c55565790be48676f87c4"
+        },
+        {
+          "name": "Jech.Chapter10.mem_realTranslate",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.mem_realTranslate",
+          "private": false,
+          "start": 4196,
+          "end": 4561,
+          "line": 90,
+          "metadata_comments": 1,
+          "exact_code_sha256": "33f6a0221fca827661daa4ebafed860e7aaad6a4b9937e124e690494067c787e"
+        },
+        {
+          "name": "Jech.Chapter10.realTranslate_inverse",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.realTranslate_inverse",
+          "private": false,
+          "start": 4892,
+          "end": 5403,
+          "line": 104,
+          "metadata_comments": 1,
+          "exact_code_sha256": "9c48fbaea4ad2b378a83e37539d1afd97f6d0e078d988ac878454fdfa55a6bb6"
+        },
+        {
+          "name": "Jech.Chapter10.realTranslate_inverse_reverse",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.realTranslate_inverse_reverse",
+          "private": false,
+          "start": 5744,
+          "end": 5991,
+          "line": 122,
+          "metadata_comments": 1,
+          "exact_code_sha256": "f3f9523d08d43585685d1972f1c145141e3ca2315574324d7c913ff796014853"
+        },
+        {
+          "name": "Jech.Chapter10.realTranslate_inter",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.realTranslate_inter",
+          "private": false,
+          "start": 6307,
+          "end": 6932,
+          "line": 131,
+          "metadata_comments": 1,
+          "exact_code_sha256": "e87c00deaba67f8a36b5d9e38b8db4fd2304239640212cdc4096f2419d42a140"
+        },
+        {
+          "name": "Jech.Chapter10.realTranslate_diff",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.realTranslate_diff",
+          "private": false,
+          "start": 7297,
+          "end": 7909,
+          "line": 149,
+          "metadata_comments": 1,
+          "exact_code_sha256": "90c73425cdeb4e38557e30f0af4883cae6c52059b5141c51d5c935ab3bea1554"
+        },
+        {
+          "name": "Jech.Chapter10.realSub_add_both",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.realSub_add_both",
+          "private": false,
+          "start": 8281,
+          "end": 8678,
+          "line": 168,
+          "metadata_comments": 1,
+          "exact_code_sha256": "77dc6f68bff512f647cd605df70b17ac6d06ea326e19a5db6fc923d2973c1d15"
+        },
+        {
+          "name": "Jech.Chapter10.realTranslate_halfOpen",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.realTranslate_halfOpen",
+          "private": false,
+          "start": 9087,
+          "end": 10005,
+          "line": 179,
+          "metadata_comments": 1,
+          "exact_code_sha256": "8dcc5fc2c53c6c4de9b999c33199d0b71bb608293481b07f733c0a259bd981fd"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 41,
+          "bytes": 41
+        },
+        {
+          "kind": "narrative",
+          "start": 41,
+          "end": 2123,
+          "bytes": 2082
+        },
+        {
+          "kind": "context",
+          "start": 2123,
+          "end": 2298,
+          "bytes": 175
+        },
+        {
+          "kind": "metadata",
+          "start": 2298,
+          "end": 2653,
+          "bytes": 355
+        },
+        {
+          "kind": "context",
+          "start": 2653,
+          "end": 2654,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 2654,
+          "end": 2735,
+          "bytes": 81
+        },
+        {
+          "kind": "metadata",
+          "start": 2735,
+          "end": 3047,
+          "bytes": 312
+        },
+        {
+          "kind": "context",
+          "start": 3047,
+          "end": 3048,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3048,
+          "end": 3270,
+          "bytes": 235
+        },
+        {
+          "kind": "metadata",
+          "start": 3270,
+          "end": 3583,
+          "bytes": 313
+        },
+        {
+          "kind": "context",
+          "start": 3583,
+          "end": 3584,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3584,
+          "end": 3828,
+          "bytes": 250
+        },
+        {
+          "kind": "metadata",
+          "start": 3828,
+          "end": 4195,
+          "bytes": 367
+        },
+        {
+          "kind": "context",
+          "start": 4195,
+          "end": 4196,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 4196,
+          "end": 4561,
+          "bytes": 392
+        },
+        {
+          "kind": "metadata",
+          "start": 4561,
+          "end": 4891,
+          "bytes": 330
+        },
+        {
+          "kind": "context",
+          "start": 4891,
+          "end": 4892,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 4892,
+          "end": 5403,
+          "bytes": 538
+        },
+        {
+          "kind": "metadata",
+          "start": 5403,
+          "end": 5743,
+          "bytes": 340
+        },
+        {
+          "kind": "context",
+          "start": 5743,
+          "end": 5744,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 5744,
+          "end": 5991,
+          "bytes": 253
+        },
+        {
+          "kind": "metadata",
+          "start": 5991,
+          "end": 6306,
+          "bytes": 315
+        },
+        {
+          "kind": "context",
+          "start": 6306,
+          "end": 6307,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 6307,
+          "end": 6932,
+          "bytes": 641
+        },
+        {
+          "kind": "metadata",
+          "start": 6932,
+          "end": 7296,
+          "bytes": 364
+        },
+        {
+          "kind": "context",
+          "start": 7296,
+          "end": 7297,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 7297,
+          "end": 7909,
+          "bytes": 631
+        },
+        {
+          "kind": "metadata",
+          "start": 7909,
+          "end": 8280,
+          "bytes": 371
+        },
+        {
+          "kind": "context",
+          "start": 8280,
+          "end": 8281,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 8281,
+          "end": 8678,
+          "bytes": 406
+        },
+        {
+          "kind": "metadata",
+          "start": 8678,
+          "end": 9086,
+          "bytes": 408
+        },
+        {
+          "kind": "context",
+          "start": 9086,
+          "end": 9087,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 9087,
+          "end": 10005,
+          "bytes": 943
+        },
+        {
+          "kind": "context",
+          "start": 10005,
+          "end": 10024,
+          "bytes": 19
+        }
+      ]
+    },
+    {
+      "path": "Jech/Chapter10/LebesgueTranslations.lean",
+      "title": "Translation invariance of Lebesgue measure",
+      "kind": "main",
+      "anchor": "module-jech-chapter10-lebesguetranslations-ac43ad8ee2",
+      "source_sha256": "72a52c0706bd6f8f25740932f4f3c3f9ce8e9975d5995d1c4af956bdfc0fe752",
+      "source_bytes": 13485,
+      "covered_bytes": 13485,
+      "source_characters": 13388,
+      "covered_characters": 13388,
+      "coverage_exact": true,
+      "narrative_blocks": 1,
+      "narrative_word_count": 398,
+      "visible_narrative_word_count": 216,
+      "folded_proof_word_count": 182,
+      "proofs": [
+        {
+          "id": "proof-module-jech-chapter10-lebesguetranslations-ac43ad8ee2-prose-1-1-ccc27a0e78",
+          "summary": "Proof of outer-measure invariance and measurable translation",
+          "kind": "Proof",
+          "heading": "Measurability is preserved too",
+          "closed_by_default": true,
+          "removed_open_attribute": false,
+          "path": "Jech/Chapter10/LebesgueTranslations.lean",
+          "context": "module-jech-chapter10-lebesguetranslations-ac43ad8ee2-prose-1"
+        }
+      ],
+      "exercises": [],
+      "narrative_math": {
+        "inline": 22,
+        "display": 1
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter10.translatedIntervalCode",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter10.translatedIntervalCode",
+          "private": false,
+          "start": 3413,
+          "end": 3533,
+          "line": 81,
+          "metadata_comments": 1,
+          "exact_code_sha256": "2f2f6b38a821269cbdbdad50b096356ebee4a92c18223b8ffeb20f19df9fb8ef"
+        },
+        {
+          "name": "Jech.Chapter10.translatedIntervalCode_mem",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.translatedIntervalCode_mem",
+          "private": false,
+          "start": 3872,
+          "end": 4209,
+          "line": 88,
+          "metadata_comments": 1,
+          "exact_code_sha256": "f80393dfd3900cff003a532ebb674ea9f629da0c3d0310f3b0c4695b248153ec"
+        },
+        {
+          "name": "Jech.Chapter10.translatedIntervalCode_set",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.translatedIntervalCode_set",
+          "private": false,
+          "start": 4542,
+          "end": 5113,
+          "line": 98,
+          "metadata_comments": 1,
+          "exact_code_sha256": "f01b188f3a9f20a160a467e0165b868e37de0b5eacecd0a1f38fb18399b7a5d8"
+        },
+        {
+          "name": "Jech.Chapter10.translatedIntervalCode_cost",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.translatedIntervalCode_cost",
+          "private": false,
+          "start": 5480,
+          "end": 6037,
+          "line": 113,
+          "metadata_comments": 1,
+          "exact_code_sha256": "f6c92aaed3e3fc708325f7ca70e77b7483f00eecba50cac9f8faba87590f009e"
+        },
+        {
+          "name": "Jech.Chapter10.translatedLebesgueCover",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter10.translatedLebesgueCover",
+          "private": false,
+          "start": 6363,
+          "end": 6485,
+          "line": 127,
+          "metadata_comments": 1,
+          "exact_code_sha256": "fe11ea23ebe226967c3278806dd2bce1578b135d4c9efba47a2b1107db4cfcaf"
+        },
+        {
+          "name": "Jech.Chapter10.translatedLebesgueCover_function",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.translatedLebesgueCover_function",
+          "private": false,
+          "start": 6777,
+          "end": 7087,
+          "line": 134,
+          "metadata_comments": 1,
+          "exact_code_sha256": "7025a777c43c34d55c4827e714cc2af57cfc5e5d7335521bb29ba467306d5717"
+        },
+        {
+          "name": "Jech.Chapter10.translatedLebesgueCover_cost",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.translatedLebesgueCover_cost",
+          "private": false,
+          "start": 7419,
+          "end": 8207,
+          "line": 143,
+          "metadata_comments": 1,
+          "exact_code_sha256": "ec4bd8027b9293541bd3428c0c9dc7f3faeb1bae6163a5ff62994ed06a5537c3"
+        },
+        {
+          "name": "Jech.Chapter10.translatedLebesgueCover_covers",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.translatedLebesgueCover_covers",
+          "private": false,
+          "start": 8524,
+          "end": 9182,
+          "line": 161,
+          "metadata_comments": 1,
+          "exact_code_sha256": "dbd74efb2935055b321e9c67e43f32574810af59e8f82b4c0bdd68c6e56573b2"
+        },
+        {
+          "name": "Jech.Chapter10.outer_translate_le",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter10-lebesguetranslations-jech-chapter10-outer-translate-le-b33b93fac3",
+          "private": true,
+          "start": 9182,
+          "end": 10005,
+          "line": 175,
+          "metadata_comments": 0,
+          "exact_code_sha256": "4759463f6364dc504a609d2d7da7455ba051dc6234a2f24f2e2ea78089ebc311"
+        },
+        {
+          "name": "Jech.Chapter10.lebesgueOuter_translate",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.lebesgueOuter_translate",
+          "private": false,
+          "start": 10547,
+          "end": 10913,
+          "line": 195,
+          "metadata_comments": 1,
+          "exact_code_sha256": "fc2551424ea003cf5b5ce14aab6bb3a9fc7eba3951d6836858cd6b429ce88820"
+        },
+        {
+          "name": "Jech.Chapter10.IsLebesgueMeasurable.translate",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.IsLebesgueMeasurable.translate",
+          "private": false,
+          "start": 11421,
+          "end": 12468,
+          "line": 207,
+          "metadata_comments": 1,
+          "exact_code_sha256": "f64b80d162406c89ba075af494073c292e8a9c58eff404517c0a0dbc4f0984da"
+        },
+        {
+          "name": "Jech.Chapter10.lebesgueMeasure_translate",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.lebesgueMeasure_translate",
+          "private": false,
+          "start": 12984,
+          "end": 13369,
+          "line": 233,
+          "metadata_comments": 1,
+          "exact_code_sha256": "734d97dc939321db78e45114dd967873d776b03ebd3c4695f44a975f0da685c3"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 78,
+          "bytes": 78
+        },
+        {
+          "kind": "narrative",
+          "start": 78,
+          "end": 2901,
+          "bytes": 2823
+        },
+        {
+          "kind": "context",
+          "start": 2901,
+          "end": 3076,
+          "bytes": 175
+        },
+        {
+          "kind": "metadata",
+          "start": 3076,
+          "end": 3412,
+          "bytes": 336
+        },
+        {
+          "kind": "context",
+          "start": 3412,
+          "end": 3413,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3413,
+          "end": 3533,
+          "bytes": 120
+        },
+        {
+          "kind": "metadata",
+          "start": 3533,
+          "end": 3871,
+          "bytes": 338
+        },
+        {
+          "kind": "context",
+          "start": 3871,
+          "end": 3872,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3872,
+          "end": 4209,
+          "bytes": 346
+        },
+        {
+          "kind": "metadata",
+          "start": 4209,
+          "end": 4541,
+          "bytes": 332
+        },
+        {
+          "kind": "context",
+          "start": 4541,
+          "end": 4542,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 4542,
+          "end": 5113,
+          "bytes": 577
+        },
+        {
+          "kind": "metadata",
+          "start": 5113,
+          "end": 5479,
+          "bytes": 366
+        },
+        {
+          "kind": "context",
+          "start": 5479,
+          "end": 5480,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 5480,
+          "end": 6037,
+          "bytes": 563
+        },
+        {
+          "kind": "metadata",
+          "start": 6037,
+          "end": 6362,
+          "bytes": 325
+        },
+        {
+          "kind": "context",
+          "start": 6362,
+          "end": 6363,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 6363,
+          "end": 6485,
+          "bytes": 122
+        },
+        {
+          "kind": "metadata",
+          "start": 6485,
+          "end": 6776,
+          "bytes": 291
+        },
+        {
+          "kind": "context",
+          "start": 6776,
+          "end": 6777,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 6777,
+          "end": 7087,
+          "bytes": 313
+        },
+        {
+          "kind": "metadata",
+          "start": 7087,
+          "end": 7418,
+          "bytes": 331
+        },
+        {
+          "kind": "context",
+          "start": 7418,
+          "end": 7419,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 7419,
+          "end": 8207,
+          "bytes": 791
+        },
+        {
+          "kind": "metadata",
+          "start": 8207,
+          "end": 8523,
+          "bytes": 316
+        },
+        {
+          "kind": "context",
+          "start": 8523,
+          "end": 8524,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 8524,
+          "end": 9182,
+          "bytes": 683
+        },
+        {
+          "kind": "declaration",
+          "start": 9182,
+          "end": 10005,
+          "bytes": 843
+        },
+        {
+          "kind": "metadata",
+          "start": 10005,
+          "end": 10546,
+          "bytes": 541
+        },
+        {
+          "kind": "context",
+          "start": 10546,
+          "end": 10547,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 10547,
+          "end": 10913,
+          "bytes": 372
+        },
+        {
+          "kind": "metadata",
+          "start": 10913,
+          "end": 11420,
+          "bytes": 507
+        },
+        {
+          "kind": "context",
+          "start": 11420,
+          "end": 11421,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 11421,
+          "end": 12468,
+          "bytes": 1063
+        },
+        {
+          "kind": "metadata",
+          "start": 12468,
+          "end": 12983,
+          "bytes": 515
+        },
+        {
+          "kind": "context",
+          "start": 12983,
+          "end": 12984,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 12984,
+          "end": 13369,
+          "bytes": 388
+        },
+        {
+          "kind": "context",
+          "start": 13369,
+          "end": 13388,
+          "bytes": 19
+        }
+      ]
+    },
+    {
+      "path": "Jech/Chapter10/VitaliRepresentatives.lean",
+      "title": "Maximal rationally separated subsets of the unit interval",
+      "kind": "main",
+      "anchor": "module-jech-chapter10-vitalirepresentatives-9b5b1062a3",
+      "source_sha256": "443668d86db8010d0a3905e567042838c8c18bf2d7a6a195ea1fb5999d59efbb",
+      "source_bytes": 9470,
+      "covered_bytes": 9470,
+      "source_characters": 9264,
+      "covered_characters": 9264,
+      "coverage_exact": true,
+      "narrative_blocks": 1,
+      "narrative_word_count": 373,
+      "visible_narrative_word_count": 225,
+      "folded_proof_word_count": 148,
+      "proofs": [
+        {
+          "id": "proof-module-jech-chapter10-vitalirepresentatives-9b5b1062a3-prose-1-1-f1cb6b2858",
+          "summary": "Proof of existence and rational coverage",
+          "kind": "Proof",
+          "heading": "The set in Exercise 10.1",
+          "closed_by_default": true,
+          "removed_open_attribute": false,
+          "path": "Jech/Chapter10/VitaliRepresentatives.lean",
+          "context": "module-jech-chapter10-vitalirepresentatives-9b5b1062a3-prose-1"
+        }
+      ],
+      "exercises": [],
+      "narrative_math": {
+        "inline": 13,
+        "display": 1
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter10.rationalRealImage_neg",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.rationalRealImage_neg",
+          "private": false,
+          "start": 3216,
+          "end": 3569,
+          "line": 76,
+          "metadata_comments": 1,
+          "exact_code_sha256": "9967afa154b63f0a2bdfe49afa1e53a877162be6db8fe75c2e9fd5ca42750cd3"
+        },
+        {
+          "name": "Jech.Chapter10.rational_difference_symm",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.rational_difference_symm",
+          "private": false,
+          "start": 3964,
+          "end": 4211,
+          "line": 88,
+          "metadata_comments": 1,
+          "exact_code_sha256": "5ead7b2eba19584fe8a1f96c345d65d7a73745823ec0bb07e72f0089bdc7699c"
+        },
+        {
+          "name": "Jech.Chapter10.IsRationallySeparated",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter10.IsRationallySeparated",
+          "private": false,
+          "start": 4557,
+          "end": 4673,
+          "line": 98,
+          "metadata_comments": 1,
+          "exact_code_sha256": "8606e98c5524dad67dde3808c8be69f9d2d39ddce2e87fa8e8a260c8e6fd5313"
+        },
+        {
+          "name": "Jech.Chapter10.IsVitaliRepresentative",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter10.IsVitaliRepresentative",
+          "private": false,
+          "start": 5060,
+          "end": 5224,
+          "line": 105,
+          "metadata_comments": 1,
+          "exact_code_sha256": "8da500db069a0dd4f31b7fe0a1f65280998daed2bdd19cbf79b3d23108dcb84d"
+        },
+        {
+          "name": "Jech.Chapter10.exists_vitaliRepresentative",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.exists_vitaliRepresentative",
+          "private": false,
+          "start": 5724,
+          "end": 7422,
+          "line": 114,
+          "metadata_comments": 1,
+          "exact_code_sha256": "2ed9ea37ac3ec8f32a9836c6514ef3e1e21bec9ca961187a84ff02cb92466f7a"
+        },
+        {
+          "name": "Jech.Chapter10.IsVitaliRepresentative.rational_cover",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.IsVitaliRepresentative.rational_cover",
+          "private": false,
+          "start": 7905,
+          "end": 9245,
+          "line": 160,
+          "metadata_comments": 1,
+          "exact_code_sha256": "b8f917e9e269abd1fad22f007829e677f9a6d2565623dbde4f9abff83dd5d9d6"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 102,
+          "bytes": 102
+        },
+        {
+          "kind": "narrative",
+          "start": 102,
+          "end": 2697,
+          "bytes": 2595
+        },
+        {
+          "kind": "context",
+          "start": 2697,
+          "end": 2887,
+          "bytes": 190
+        },
+        {
+          "kind": "metadata",
+          "start": 2887,
+          "end": 3215,
+          "bytes": 328
+        },
+        {
+          "kind": "context",
+          "start": 3215,
+          "end": 3216,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3216,
+          "end": 3569,
+          "bytes": 374
+        },
+        {
+          "kind": "metadata",
+          "start": 3569,
+          "end": 3963,
+          "bytes": 394
+        },
+        {
+          "kind": "context",
+          "start": 3963,
+          "end": 3964,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3964,
+          "end": 4211,
+          "bytes": 259
+        },
+        {
+          "kind": "metadata",
+          "start": 4211,
+          "end": 4556,
+          "bytes": 345
+        },
+        {
+          "kind": "context",
+          "start": 4556,
+          "end": 4557,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 4557,
+          "end": 4673,
+          "bytes": 135
+        },
+        {
+          "kind": "metadata",
+          "start": 4673,
+          "end": 5059,
+          "bytes": 386
+        },
+        {
+          "kind": "context",
+          "start": 5059,
+          "end": 5060,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 5060,
+          "end": 5224,
+          "bytes": 185
+        },
+        {
+          "kind": "metadata",
+          "start": 5224,
+          "end": 5723,
+          "bytes": 499
+        },
+        {
+          "kind": "context",
+          "start": 5723,
+          "end": 5724,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 5724,
+          "end": 7422,
+          "bytes": 1780
+        },
+        {
+          "kind": "metadata",
+          "start": 7422,
+          "end": 7904,
+          "bytes": 482
+        },
+        {
+          "kind": "context",
+          "start": 7904,
+          "end": 7905,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 7905,
+          "end": 9245,
+          "bytes": 1391
+        },
+        {
+          "kind": "context",
+          "start": 9245,
+          "end": 9264,
+          "bytes": 19
+        }
+      ]
+    },
+    {
+      "path": "Jech/Chapter10/VitaliTranslations.lean",
+      "title": "The disjoint rational translates",
+      "kind": "main",
+      "anchor": "module-jech-chapter10-vitalitranslations-305eb47334",
+      "source_sha256": "443bb6e8cc73445a33a315282c2e71f68bb8ce3b711f0bf5a7ecc57685b94b27",
+      "source_bytes": 9921,
+      "covered_bytes": 9921,
+      "source_characters": 9786,
+      "covered_characters": 9786,
+      "coverage_exact": true,
+      "narrative_blocks": 1,
+      "narrative_word_count": 283,
+      "visible_narrative_word_count": 181,
+      "folded_proof_word_count": 102,
+      "proofs": [
+        {
+          "id": "proof-module-jech-chapter10-vitalitranslations-305eb47334-prose-1-1-f14168a8b2",
+          "summary": "Proof of the parameter, separation and interval bounds",
+          "kind": "Proof",
+          "heading": "One countable family between two intervals",
+          "closed_by_default": true,
+          "removed_open_attribute": false,
+          "path": "Jech/Chapter10/VitaliTranslations.lean",
+          "context": "module-jech-chapter10-vitalitranslations-305eb47334-prose-1"
+        }
+      ],
+      "exercises": [],
+      "narrative_math": {
+        "inline": 26,
+        "display": 2
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter10.rationalRealImage_sub",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.rationalRealImage_sub",
+          "private": false,
+          "start": 2864,
+          "end": 3379,
+          "line": 72,
+          "metadata_comments": 1,
+          "exact_code_sha256": "4e13a06dfc7efc387eff80d75e849ba7b6d9123aa2f26dfd666c2f64b80c5370"
+        },
+        {
+          "name": "Jech.Chapter10.rationalShiftParameters",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter10.rationalShiftParameters",
+          "private": false,
+          "start": 3765,
+          "end": 3886,
+          "line": 86,
+          "metadata_comments": 1,
+          "exact_code_sha256": "977f5223f69a29de4d9f13a236d3bd1557406b479d7c23b02860bf9846c3d933"
+        },
+        {
+          "name": "Jech.Chapter10.mem_rationalShiftParameters",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.mem_rationalShiftParameters",
+          "private": false,
+          "start": 4171,
+          "end": 4331,
+          "line": 93,
+          "metadata_comments": 1,
+          "exact_code_sha256": "cac1f1e9e559f59b81b4025bc0760b153d324e8429aaea8dbf677b9d6fc313f3"
+        },
+        {
+          "name": "Jech.Chapter10.rationalShiftParameters_countable",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.rationalShiftParameters_countable",
+          "private": false,
+          "start": 4654,
+          "end": 4821,
+          "line": 100,
+          "metadata_comments": 1,
+          "exact_code_sha256": "1ead415fa53acc213d8c40640f01ea384159b092982073a44a24a2f1b52fd847"
+        },
+        {
+          "name": "Jech.Chapter10.dyadicRadius_mem_shiftParameters",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.dyadicRadius_mem_shiftParameters",
+          "private": false,
+          "start": 5199,
+          "end": 6111,
+          "line": 107,
+          "metadata_comments": 1,
+          "exact_code_sha256": "27793e268b6525ac29200d12ad80936ca25cff39111a95470eaec59b92a1759a"
+        },
+        {
+          "name": "Jech.Chapter10.dyadicShift_injection",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.dyadicShift_injection",
+          "private": false,
+          "start": 6508,
+          "end": 6941,
+          "line": 128,
+          "metadata_comments": 1,
+          "exact_code_sha256": "c18476eaa99d1f23ab64beabc7002bcec74b88e4c252e7e30a2c8a04ec4c89bb"
+        },
+        {
+          "name": "Jech.Chapter10.rational_translates_disjoint",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.rational_translates_disjoint",
+          "private": false,
+          "start": 7351,
+          "end": 8430,
+          "line": 140,
+          "metadata_comments": 1,
+          "exact_code_sha256": "4a6986bc861650e1f1ee595a0fd755cc78cac92dde2cadba84f3fabc8ea16556"
+        },
+        {
+          "name": "Jech.Chapter10.add_mono_left",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter10-vitalitranslations-jech-chapter10-add-mono-left-31434e903a",
+          "private": true,
+          "start": 8430,
+          "end": 8596,
+          "line": 164,
+          "metadata_comments": 0,
+          "exact_code_sha256": "100c8fbf9c2427e108abf94e47d5c585f90ef2c8a3b16eaacd55380e63110894"
+        },
+        {
+          "name": "Jech.Chapter10.unit_difference_bounds",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.unit_difference_bounds",
+          "private": false,
+          "start": 8963,
+          "end": 9767,
+          "line": 172,
+          "metadata_comments": 1,
+          "exact_code_sha256": "6cc39b072bcc9f2e51ee1fb1bfb8de4b14f1f6474f8130e2730047a751fab6bb"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 110,
+          "bytes": 110
+        },
+        {
+          "kind": "narrative",
+          "start": 110,
+          "end": 2345,
+          "bytes": 2235
+        },
+        {
+          "kind": "context",
+          "start": 2345,
+          "end": 2520,
+          "bytes": 175
+        },
+        {
+          "kind": "metadata",
+          "start": 2520,
+          "end": 2863,
+          "bytes": 343
+        },
+        {
+          "kind": "context",
+          "start": 2863,
+          "end": 2864,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 2864,
+          "end": 3379,
+          "bytes": 547
+        },
+        {
+          "kind": "metadata",
+          "start": 3379,
+          "end": 3764,
+          "bytes": 385
+        },
+        {
+          "kind": "context",
+          "start": 3764,
+          "end": 3765,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3765,
+          "end": 3886,
+          "bytes": 129
+        },
+        {
+          "kind": "metadata",
+          "start": 3886,
+          "end": 4170,
+          "bytes": 284
+        },
+        {
+          "kind": "context",
+          "start": 4170,
+          "end": 4171,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 4171,
+          "end": 4331,
+          "bytes": 178
+        },
+        {
+          "kind": "metadata",
+          "start": 4331,
+          "end": 4653,
+          "bytes": 322
+        },
+        {
+          "kind": "context",
+          "start": 4653,
+          "end": 4654,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 4654,
+          "end": 4821,
+          "bytes": 167
+        },
+        {
+          "kind": "metadata",
+          "start": 4821,
+          "end": 5198,
+          "bytes": 377
+        },
+        {
+          "kind": "context",
+          "start": 5198,
+          "end": 5199,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 5199,
+          "end": 6111,
+          "bytes": 934
+        },
+        {
+          "kind": "metadata",
+          "start": 6111,
+          "end": 6507,
+          "bytes": 396
+        },
+        {
+          "kind": "context",
+          "start": 6507,
+          "end": 6508,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 6508,
+          "end": 6941,
+          "bytes": 436
+        },
+        {
+          "kind": "metadata",
+          "start": 6941,
+          "end": 7350,
+          "bytes": 409
+        },
+        {
+          "kind": "context",
+          "start": 7350,
+          "end": 7351,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 7351,
+          "end": 8430,
+          "bytes": 1100
+        },
+        {
+          "kind": "declaration",
+          "start": 8430,
+          "end": 8596,
+          "bytes": 172
+        },
+        {
+          "kind": "metadata",
+          "start": 8596,
+          "end": 8962,
+          "bytes": 366
+        },
+        {
+          "kind": "context",
+          "start": 8962,
+          "end": 8963,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 8963,
+          "end": 9767,
+          "bytes": 829
+        },
+        {
+          "kind": "context",
+          "start": 9767,
+          "end": 9786,
+          "bytes": 19
+        }
+      ]
+    },
+    {
+      "path": "Jech/Chapter10/VitaliCoverBounds.lean",
+      "title": "A bounded cover by disjoint translates",
+      "kind": "main",
+      "anchor": "module-jech-chapter10-vitalicoverbounds-16f4f3649d",
+      "source_sha256": "e0e380ac337e6262573f8cbc95416e6069114688f3db271f5fadfc94b945e2ab",
+      "source_bytes": 9603,
+      "covered_bytes": 9603,
+      "source_characters": 9503,
+      "covered_characters": 9503,
+      "coverage_exact": true,
+      "narrative_blocks": 1,
+      "narrative_word_count": 279,
+      "visible_narrative_word_count": 185,
+      "folded_proof_word_count": 94,
+      "proofs": [
+        {
+          "id": "proof-module-jech-chapter10-vitalicoverbounds-16f4f3649d-prose-1-1-9f75056295",
+          "summary": "Proof of the two inclusions and exact family properties",
+          "kind": "Proof",
+          "heading": "Assembling the family used in Exercise 10.1",
+          "closed_by_default": true,
+          "removed_open_attribute": false,
+          "path": "Jech/Chapter10/VitaliCoverBounds.lean",
+          "context": "module-jech-chapter10-vitalicoverbounds-16f4f3649d-prose-1"
+        }
+      ],
+      "exercises": [],
+      "narrative_math": {
+        "inline": 11,
+        "display": 0
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter10.vitaliTranslateFamily",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter10.vitaliTranslateFamily",
+          "private": false,
+          "start": 2609,
+          "end": 2726,
+          "line": 61,
+          "metadata_comments": 1,
+          "exact_code_sha256": "782257274aa4024badbfa55e33806fd7e847fcef2fc1ab24daf2d0c03e1f75f4"
+        },
+        {
+          "name": "Jech.Chapter10.vitaliBoundingInterval",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter10.vitaliBoundingInterval",
+          "private": false,
+          "start": 3058,
+          "end": 3176,
+          "line": 68,
+          "metadata_comments": 1,
+          "exact_code_sha256": "720e1cf4eec8db2287611f1b7761aedb7074908b0ddc6eec8a7d71c2e7dbd1a2"
+        },
+        {
+          "name": "Jech.Chapter10.vitaliTranslateFamily_countable",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.vitaliTranslateFamily_countable",
+          "private": false,
+          "start": 3517,
+          "end": 3700,
+          "line": 75,
+          "metadata_comments": 1,
+          "exact_code_sha256": "6d9d67b2abec952ff9d6385942a08113bb2a6a298ed0b983c9a91016571d1f14"
+        },
+        {
+          "name": "Jech.Chapter10.vitaliTranslateFamily_disjoint",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.vitaliTranslateFamily_disjoint",
+          "private": false,
+          "start": 4103,
+          "end": 4569,
+          "line": 82,
+          "metadata_comments": 1,
+          "exact_code_sha256": "545bc1bde31060fae7969dfc40d03929fc7e53a367f1eb313358d2ec40e622ff"
+        },
+        {
+          "name": "Jech.Chapter10.vitaliTranslateFamily_covers",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.vitaliTranslateFamily_covers",
+          "private": false,
+          "start": 4993,
+          "end": 5653,
+          "line": 95,
+          "metadata_comments": 1,
+          "exact_code_sha256": "e3731e827d738cf4416bcd12b2dd96dbbefaa64492dcd9fab46a230503e08e92"
+        },
+        {
+          "name": "Jech.Chapter10.add_mono_left",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter10-vitalicoverbounds-jech-chapter10-add-mono-left-9ae2fe13f8",
+          "private": true,
+          "start": 5653,
+          "end": 5819,
+          "line": 108,
+          "metadata_comments": 0,
+          "exact_code_sha256": "100c8fbf9c2427e108abf94e47d5c585f90ef2c8a3b16eaacd55380e63110894"
+        },
+        {
+          "name": "Jech.Chapter10.vitaliTranslateFamily_bounded",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.vitaliTranslateFamily_bounded",
+          "private": false,
+          "start": 6221,
+          "end": 7443,
+          "line": 116,
+          "metadata_comments": 1,
+          "exact_code_sha256": "1a5b4718a3b3f85e5ba95b299e342457e700ca03138cc1c0ad87f0774fb65f79"
+        },
+        {
+          "name": "Jech.Chapter10.vitaliShift_injection",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.vitaliShift_injection",
+          "private": false,
+          "start": 7915,
+          "end": 8656,
+          "line": 144,
+          "metadata_comments": 1,
+          "exact_code_sha256": "d9ca5ac64b646d4c0a8d82efa07e56beb03159028253bce8757c5669f85d7636"
+        },
+        {
+          "name": "Jech.Chapter10.vitaliTranslateFamily_infinite",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.vitaliTranslateFamily_infinite",
+          "private": false,
+          "start": 9097,
+          "end": 9484,
+          "line": 163,
+          "metadata_comments": 1,
+          "exact_code_sha256": "6713450fa9b69f6d9552a6acc126da08bb09be93c09df91695cddb91a4be1586"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 42,
+          "bytes": 42
+        },
+        {
+          "kind": "narrative",
+          "start": 42,
+          "end": 2056,
+          "bytes": 2014
+        },
+        {
+          "kind": "context",
+          "start": 2056,
+          "end": 2231,
+          "bytes": 175
+        },
+        {
+          "kind": "metadata",
+          "start": 2231,
+          "end": 2608,
+          "bytes": 377
+        },
+        {
+          "kind": "context",
+          "start": 2608,
+          "end": 2609,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 2609,
+          "end": 2726,
+          "bytes": 117
+        },
+        {
+          "kind": "metadata",
+          "start": 2726,
+          "end": 3057,
+          "bytes": 331
+        },
+        {
+          "kind": "context",
+          "start": 3057,
+          "end": 3058,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3058,
+          "end": 3176,
+          "bytes": 118
+        },
+        {
+          "kind": "metadata",
+          "start": 3176,
+          "end": 3516,
+          "bytes": 340
+        },
+        {
+          "kind": "context",
+          "start": 3516,
+          "end": 3517,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3517,
+          "end": 3700,
+          "bytes": 183
+        },
+        {
+          "kind": "metadata",
+          "start": 3700,
+          "end": 4102,
+          "bytes": 402
+        },
+        {
+          "kind": "context",
+          "start": 4102,
+          "end": 4103,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 4103,
+          "end": 4569,
+          "bytes": 474
+        },
+        {
+          "kind": "metadata",
+          "start": 4569,
+          "end": 4992,
+          "bytes": 423
+        },
+        {
+          "kind": "context",
+          "start": 4992,
+          "end": 4993,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 4993,
+          "end": 5653,
+          "bytes": 686
+        },
+        {
+          "kind": "declaration",
+          "start": 5653,
+          "end": 5819,
+          "bytes": 172
+        },
+        {
+          "kind": "metadata",
+          "start": 5819,
+          "end": 6220,
+          "bytes": 401
+        },
+        {
+          "kind": "context",
+          "start": 6220,
+          "end": 6221,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 6221,
+          "end": 7443,
+          "bytes": 1255
+        },
+        {
+          "kind": "metadata",
+          "start": 7443,
+          "end": 7914,
+          "bytes": 471
+        },
+        {
+          "kind": "context",
+          "start": 7914,
+          "end": 7915,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 7915,
+          "end": 8656,
+          "bytes": 760
+        },
+        {
+          "kind": "metadata",
+          "start": 8656,
+          "end": 9096,
+          "bytes": 440
+        },
+        {
+          "kind": "context",
+          "start": 9096,
+          "end": 9097,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 9097,
+          "end": 9484,
+          "bytes": 395
+        },
+        {
+          "kind": "context",
+          "start": 9484,
+          "end": 9503,
+          "bytes": 19
+        }
+      ]
+    },
+    {
+      "path": "Jech/Chapter10/MeasurableFamilySums.lean",
+      "title": "Adding a countable measurable family",
+      "kind": "main",
+      "anchor": "module-jech-chapter10-measurablefamilysums-aaf5271406",
+      "source_sha256": "37b41b9b85ced9cc38b1e4ab10c0bf63cddf8e261b06df96366d4a84589c0312",
+      "source_bytes": 6169,
+      "covered_bytes": 6169,
+      "source_characters": 6107,
+      "covered_characters": 6107,
+      "coverage_exact": true,
+      "narrative_blocks": 1,
+      "narrative_word_count": 312,
+      "visible_narrative_word_count": 205,
+      "folded_proof_word_count": 107,
+      "proofs": [
+        {
+          "id": "proof-module-jech-chapter10-measurablefamilysums-aaf5271406-prose-1-1-84361e39f8",
+          "summary": "Proof of family additivity and the finite-mass consequence",
+          "kind": "Proof",
+          "heading": "Returning to a measure with a restricted domain",
+          "closed_by_default": true,
+          "removed_open_attribute": false,
+          "path": "Jech/Chapter10/MeasurableFamilySums.lean",
+          "context": "module-jech-chapter10-measurablefamilysums-aaf5271406-prose-1"
+        }
+      ],
+      "exercises": [],
+      "narrative_math": {
+        "inline": 12,
+        "display": 1
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter10.countableSetFamilySequence_measurable",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.countableSetFamilySequence_measurable",
+          "private": false,
+          "start": 2850,
+          "end": 3320,
+          "line": 68,
+          "metadata_comments": 1,
+          "exact_code_sha256": "8b124b5ecc53889fa908e28f0d46cbb94ec5bc679bc7b3bb676a8feb1277a0cf"
+        },
+        {
+          "name": "Jech.Chapter10.measure_countable_measurable_family_add",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.measure_countable_measurable_family_add",
+          "private": false,
+          "start": 3868,
+          "end": 4978,
+          "line": 86,
+          "metadata_comments": 1,
+          "exact_code_sha256": "ced1fb982b7d3f08341f07e71583783276d5c178b9e7ca4a5c8b1aa8d882ce44"
+        },
+        {
+          "name": "Jech.Chapter10.measurable_disjoint_threshold_finite",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.measurable_disjoint_threshold_finite",
+          "private": false,
+          "start": 5467,
+          "end": 6088,
+          "line": 113,
+          "metadata_comments": 1,
+          "exact_code_sha256": "866bdd6776b03ba268ca75dbdeac4f80475053cb26d946f824eba30e6fadd806"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 128,
+          "bytes": 128
+        },
+        {
+          "kind": "narrative",
+          "start": 128,
+          "end": 2255,
+          "bytes": 2127
+        },
+        {
+          "kind": "context",
+          "start": 2255,
+          "end": 2430,
+          "bytes": 175
+        },
+        {
+          "kind": "metadata",
+          "start": 2430,
+          "end": 2849,
+          "bytes": 419
+        },
+        {
+          "kind": "context",
+          "start": 2849,
+          "end": 2850,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 2850,
+          "end": 3320,
+          "bytes": 478
+        },
+        {
+          "kind": "metadata",
+          "start": 3320,
+          "end": 3867,
+          "bytes": 547
+        },
+        {
+          "kind": "context",
+          "start": 3867,
+          "end": 3868,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3868,
+          "end": 4978,
+          "bytes": 1137
+        },
+        {
+          "kind": "metadata",
+          "start": 4978,
+          "end": 5466,
+          "bytes": 488
+        },
+        {
+          "kind": "context",
+          "start": 5466,
+          "end": 5467,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 5467,
+          "end": 6088,
+          "bytes": 648
+        },
+        {
+          "kind": "context",
+          "start": 6088,
+          "end": 6107,
+          "bytes": 19
+        }
+      ]
+    },
+    {
+      "path": "Jech/Chapter10/VitaliNonmeasurability.lean",
+      "title": "Exercise 10.1: a Vitali set is not Lebesgue measurable",
+      "kind": "main",
+      "anchor": "module-jech-chapter10-vitalinonmeasurability-a1e78fc6a0",
+      "source_sha256": "927cb5f51cccd920c136af62de80dc2ec63af08b9028e6b2e8d1d44343b09a3b",
+      "source_bytes": 8642,
+      "covered_bytes": 8642,
+      "source_characters": 8579,
+      "covered_characters": 8579,
+      "coverage_exact": true,
+      "narrative_blocks": 1,
+      "narrative_word_count": 313,
+      "visible_narrative_word_count": 194,
+      "folded_proof_word_count": 119,
+      "proofs": [
+        {
+          "id": "proof-module-jech-chapter10-vitalinonmeasurability-a1e78fc6a0-prose-1-1-24bf5da257",
+          "summary": "Solution to Exercise 10.1",
+          "kind": "Solution",
+          "heading": "Exercise 10.1 — A Vitali set is not Lebesgue measurable",
+          "closed_by_default": true,
+          "removed_open_attribute": false,
+          "path": "Jech/Chapter10/VitaliNonmeasurability.lean",
+          "context": "module-jech-chapter10-vitalinonmeasurability-a1e78fc6a0-prose-1",
+          "exercise": "10.1"
+        }
+      ],
+      "exercises": [
+        {
+          "number": "10.1",
+          "heading": "Exercise 10.1 — A Vitali set is not Lebesgue measurable",
+          "id": "heading-asurability-a1e78fc6a0-exercise-10-1-a-vitali-set-is-not-lebesgue-measurable-749ab19c82",
+          "path": "Jech/Chapter10/VitaliNonmeasurability.lean",
+          "visible_statement_count": 1,
+          "solutions": [
+            "proof-module-jech-chapter10-vitalinonmeasurability-a1e78fc6a0-prose-1-1-24bf5da257"
+          ],
+          "closed_by_default": true
+        }
+      ],
+      "narrative_math": {
+        "inline": 23,
+        "display": 0
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter10.unitInterval_lebesgue_measure",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.unitInterval_lebesgue_measure",
+          "private": false,
+          "start": 2959,
+          "end": 3510,
+          "line": 69,
+          "metadata_comments": 1,
+          "exact_code_sha256": "f9e7b92888e9b4ce38b0cb04c3ee8dc99ca654bfa427a5ed1f3506915ebc7bbc"
+        },
+        {
+          "name": "Jech.Chapter10.vitaliBoundingInterval_measure",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.vitaliBoundingInterval_measure",
+          "private": false,
+          "start": 3886,
+          "end": 4802,
+          "line": 82,
+          "metadata_comments": 1,
+          "exact_code_sha256": "095bd1ffc0079d2d8261eeffe2a2060edcd81c8a927ebd43bb2f8d730981057e"
+        },
+        {
+          "name": "Jech.Chapter10.exercise_10_1",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.exercise_10_1",
+          "private": false,
+          "start": 5534,
+          "end": 7778,
+          "line": 103,
+          "metadata_comments": 1,
+          "exact_code_sha256": "fe59026876fb8eed8240adfd726b0fc1fad905e60fb928c35cd62d32a474fc76"
+        },
+        {
+          "name": "Jech.Chapter10.exists_nonmeasurable_unit_subset",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.exists_nonmeasurable_unit_subset",
+          "private": false,
+          "start": 8320,
+          "end": 8560,
+          "line": 149,
+          "metadata_comments": 1,
+          "exact_code_sha256": "169db97cf20e717753c5316a22ebc4cf8a7e8a4c4dad8759146e713589a49520"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 127,
+          "bytes": 127
+        },
+        {
+          "kind": "narrative",
+          "start": 127,
+          "end": 2410,
+          "bytes": 2285
+        },
+        {
+          "kind": "context",
+          "start": 2410,
+          "end": 2600,
+          "bytes": 190
+        },
+        {
+          "kind": "metadata",
+          "start": 2600,
+          "end": 2958,
+          "bytes": 358
+        },
+        {
+          "kind": "context",
+          "start": 2958,
+          "end": 2959,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 2959,
+          "end": 3510,
+          "bytes": 559
+        },
+        {
+          "kind": "metadata",
+          "start": 3510,
+          "end": 3885,
+          "bytes": 375
+        },
+        {
+          "kind": "context",
+          "start": 3885,
+          "end": 3886,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3886,
+          "end": 4802,
+          "bytes": 925
+        },
+        {
+          "kind": "metadata",
+          "start": 4802,
+          "end": 5533,
+          "bytes": 731
+        },
+        {
+          "kind": "context",
+          "start": 5533,
+          "end": 5534,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 5534,
+          "end": 7778,
+          "bytes": 2272
+        },
+        {
+          "kind": "metadata",
+          "start": 7778,
+          "end": 8319,
+          "bytes": 541
+        },
+        {
+          "kind": "context",
+          "start": 8319,
+          "end": 8320,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 8320,
+          "end": 8560,
+          "bytes": 256
+        },
+        {
+          "kind": "context",
+          "start": 8560,
+          "end": 8579,
+          "bytes": 19
+        }
+      ]
+    },
+    {
+      "path": "Jech/Chapter10/LocalTranslations.lean",
+      "title": "Translation invariance inside the unit interval",
+      "kind": "main",
+      "anchor": "module-jech-chapter10-localtranslations-448efe0daa",
+      "source_sha256": "25968303857289319d25263083134c9dab3effe2bbe6992ecc12a059b506eebd",
+      "source_bytes": 8492,
+      "covered_bytes": 8492,
+      "source_characters": 8377,
+      "covered_characters": 8377,
+      "coverage_exact": true,
+      "narrative_blocks": 1,
+      "narrative_word_count": 299,
+      "visible_narrative_word_count": 218,
+      "folded_proof_word_count": 81,
+      "proofs": [
+        {
+          "id": "proof-module-jech-chapter10-localtranslations-448efe0daa-prose-1-1-2ccab08702",
+          "summary": "Proof of the separation and half-interval facts",
+          "kind": "Proof",
+          "heading": "The precise obstruction in the Measure Problem",
+          "closed_by_default": true,
+          "removed_open_attribute": false,
+          "path": "Jech/Chapter10/LocalTranslations.lean",
+          "context": "module-jech-chapter10-localtranslations-448efe0daa-prose-1"
+        }
+      ],
+      "exercises": [],
+      "narrative_math": {
+        "inline": 26,
+        "display": 0
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter10.IsTranslationInvariantOnUnit",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter10.IsTranslationInvariantOnUnit",
+          "private": false,
+          "start": 2829,
+          "end": 3011,
+          "line": 67,
+          "metadata_comments": 1,
+          "exact_code_sha256": "4bea87b9bae201851cf9ba1d19a330b9acc8aeb2e868c6e66c4056158a906900"
+        },
+        {
+          "name": "Jech.Chapter10.IsRationallySeparated.subset",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.IsRationallySeparated.subset",
+          "private": false,
+          "start": 3316,
+          "end": 3497,
+          "line": 75,
+          "metadata_comments": 1,
+          "exact_code_sha256": "7dd366471c2fb22dfe438f158ac0a74c3ac7bb2c2776da7b7fe8b340ed9c6e56"
+        },
+        {
+          "name": "Jech.Chapter10.IsRationallySeparated.translate",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.IsRationallySeparated.translate",
+          "private": false,
+          "start": 3883,
+          "end": 4286,
+          "line": 83,
+          "metadata_comments": 1,
+          "exact_code_sha256": "b82662821918ccc8568ad3f260cc3c9db9ca4e7d0b0a98b4c0b9a2e6183766ed"
+        },
+        {
+          "name": "Jech.Chapter10.halfUnitInterval",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter10.halfUnitInterval",
+          "private": false,
+          "start": 4693,
+          "end": 4788,
+          "line": 96,
+          "metadata_comments": 1,
+          "exact_code_sha256": "7c2efec36a75787569cf6510449b8206518b616f6631ef114be10471cd8f0759"
+        },
+        {
+          "name": "Jech.Chapter10.firstDyadic_double",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.firstDyadic_double",
+          "private": false,
+          "start": 5091,
+          "end": 5437,
+          "line": 102,
+          "metadata_comments": 1,
+          "exact_code_sha256": "cf6f15dc780b9f6c69da45feba39f323346cc12ff6ef2d776de35e97448c69d1"
+        },
+        {
+          "name": "Jech.Chapter10.halfUnit_translate_subset",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.halfUnit_translate_subset",
+          "private": false,
+          "start": 5793,
+          "end": 6671,
+          "line": 114,
+          "metadata_comments": 1,
+          "exact_code_sha256": "a469b1911ea78ea6434dd2e0c1813c30105dcc6d4b6ea7565ad4347b99051642"
+        },
+        {
+          "name": "Jech.Chapter10.upperHalf_translate_subset",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.upperHalf_translate_subset",
+          "private": false,
+          "start": 7114,
+          "end": 8358,
+          "line": 136,
+          "metadata_comments": 1,
+          "exact_code_sha256": "c6fded264f0e423144a6b174f3cadf004db23132230b3e54283513b208e8b8f3"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 78,
+          "bytes": 78
+        },
+        {
+          "kind": "narrative",
+          "start": 78,
+          "end": 2260,
+          "bytes": 2182
+        },
+        {
+          "kind": "context",
+          "start": 2260,
+          "end": 2435,
+          "bytes": 175
+        },
+        {
+          "kind": "metadata",
+          "start": 2435,
+          "end": 2828,
+          "bytes": 393
+        },
+        {
+          "kind": "context",
+          "start": 2828,
+          "end": 2829,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 2829,
+          "end": 3011,
+          "bytes": 199
+        },
+        {
+          "kind": "metadata",
+          "start": 3011,
+          "end": 3315,
+          "bytes": 304
+        },
+        {
+          "kind": "context",
+          "start": 3315,
+          "end": 3316,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3316,
+          "end": 3497,
+          "bytes": 184
+        },
+        {
+          "kind": "metadata",
+          "start": 3497,
+          "end": 3882,
+          "bytes": 385
+        },
+        {
+          "kind": "context",
+          "start": 3882,
+          "end": 3883,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3883,
+          "end": 4286,
+          "bytes": 417
+        },
+        {
+          "kind": "metadata",
+          "start": 4286,
+          "end": 4692,
+          "bytes": 406
+        },
+        {
+          "kind": "context",
+          "start": 4692,
+          "end": 4693,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 4693,
+          "end": 4788,
+          "bytes": 98
+        },
+        {
+          "kind": "metadata",
+          "start": 4788,
+          "end": 5090,
+          "bytes": 302
+        },
+        {
+          "kind": "context",
+          "start": 5090,
+          "end": 5091,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 5091,
+          "end": 5437,
+          "bytes": 346
+        },
+        {
+          "kind": "metadata",
+          "start": 5437,
+          "end": 5792,
+          "bytes": 355
+        },
+        {
+          "kind": "context",
+          "start": 5792,
+          "end": 5793,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 5793,
+          "end": 6671,
+          "bytes": 914
+        },
+        {
+          "kind": "metadata",
+          "start": 6671,
+          "end": 7113,
+          "bytes": 442
+        },
+        {
+          "kind": "context",
+          "start": 7113,
+          "end": 7114,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 7114,
+          "end": 8358,
+          "bytes": 1286
+        },
+        {
+          "kind": "context",
+          "start": 8358,
+          "end": 8377,
+          "bytes": 19
+        }
+      ]
+    },
+    {
+      "path": "Jech/Chapter10/DyadicTranslateFamilies.lean",
+      "title": "Infinitely many translates inside the carrier",
+      "kind": "main",
+      "anchor": "module-jech-chapter10-dyadictranslatefamilies-0155eedb45",
+      "source_sha256": "9ead3b3becf09b530d0eb7452758cc2637f4004ca61fe39383dbd018470d9425",
+      "source_bytes": 6977,
+      "covered_bytes": 6977,
+      "source_characters": 6910,
+      "covered_characters": 6910,
+      "coverage_exact": true,
+      "narrative_blocks": 1,
+      "narrative_word_count": 247,
+      "visible_narrative_word_count": 138,
+      "folded_proof_word_count": 109,
+      "proofs": [
+        {
+          "id": "proof-module-jech-chapter10-dyadictranslatefamilies-0155eedb45-prose-1-1-67088c1893",
+          "summary": "Proof of the countability, disjointness and bounds",
+          "kind": "Proof",
+          "heading": "A concrete family for the local measure argument",
+          "closed_by_default": true,
+          "removed_open_attribute": false,
+          "path": "Jech/Chapter10/DyadicTranslateFamilies.lean",
+          "context": "module-jech-chapter10-dyadictranslatefamilies-0155eedb45-prose-1"
+        }
+      ],
+      "exercises": [],
+      "narrative_math": {
+        "inline": 6,
+        "display": 1
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter10.dyadicTranslateFamily",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter10.dyadicTranslateFamily",
+          "private": false,
+          "start": 2376,
+          "end": 2490,
+          "line": 59,
+          "metadata_comments": 1,
+          "exact_code_sha256": "ac8cd0bfcee332a0c976fef62aaf1ba4c9fdc5dba622c58a2e7eb5881f839c25"
+        },
+        {
+          "name": "Jech.Chapter10.dyadicTranslateFamily_countable",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.dyadicTranslateFamily_countable",
+          "private": false,
+          "start": 2795,
+          "end": 2984,
+          "line": 66,
+          "metadata_comments": 1,
+          "exact_code_sha256": "ed7dc68e5d0eca2ca74186669b652d2cc4d95f4fbe31276dad9a442ccb20e630"
+        },
+        {
+          "name": "Jech.Chapter10.dyadicTranslateFamily_disjoint",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.dyadicTranslateFamily_disjoint",
+          "private": false,
+          "start": 3387,
+          "end": 3907,
+          "line": 73,
+          "metadata_comments": 1,
+          "exact_code_sha256": "a1cb963ac51dbc4910c192041799e2d307c4e906d66bc45ffd19189617f5b1f6"
+        },
+        {
+          "name": "Jech.Chapter10.dyadicTranslateFamily_bounded",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.dyadicTranslateFamily_bounded",
+          "private": false,
+          "start": 4320,
+          "end": 4710,
+          "line": 87,
+          "metadata_comments": 1,
+          "exact_code_sha256": "fc66c3b17f7388768611936339ae069562271c13c3f7944549e04d77fa7cff1f"
+        },
+        {
+          "name": "Jech.Chapter10.dyadicTranslate_injection",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.dyadicTranslate_injection",
+          "private": false,
+          "start": 5180,
+          "end": 6242,
+          "line": 99,
+          "metadata_comments": 1,
+          "exact_code_sha256": "4739d8fb602510c1d5a186b710688a81f1560eef33a0d33ebf6b334445eaf7e7"
+        },
+        {
+          "name": "Jech.Chapter10.dyadicTranslateFamily_infinite",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.dyadicTranslateFamily_infinite",
+          "private": false,
+          "start": 6628,
+          "end": 6891,
+          "line": 126,
+          "metadata_comments": 1,
+          "exact_code_sha256": "8bdda7698814e148accfa56985688c037c2948b5df491e6cf2f33e2bcb3a5a67"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 41,
+          "bytes": 41
+        },
+        {
+          "kind": "narrative",
+          "start": 41,
+          "end": 1802,
+          "bytes": 1761
+        },
+        {
+          "kind": "context",
+          "start": 1802,
+          "end": 1977,
+          "bytes": 175
+        },
+        {
+          "kind": "metadata",
+          "start": 1977,
+          "end": 2375,
+          "bytes": 398
+        },
+        {
+          "kind": "context",
+          "start": 2375,
+          "end": 2376,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 2376,
+          "end": 2490,
+          "bytes": 114
+        },
+        {
+          "kind": "metadata",
+          "start": 2490,
+          "end": 2794,
+          "bytes": 304
+        },
+        {
+          "kind": "context",
+          "start": 2794,
+          "end": 2795,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 2795,
+          "end": 2984,
+          "bytes": 189
+        },
+        {
+          "kind": "metadata",
+          "start": 2984,
+          "end": 3386,
+          "bytes": 402
+        },
+        {
+          "kind": "context",
+          "start": 3386,
+          "end": 3387,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3387,
+          "end": 3907,
+          "bytes": 531
+        },
+        {
+          "kind": "metadata",
+          "start": 3907,
+          "end": 4319,
+          "bytes": 412
+        },
+        {
+          "kind": "context",
+          "start": 4319,
+          "end": 4320,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 4320,
+          "end": 4710,
+          "bytes": 404
+        },
+        {
+          "kind": "metadata",
+          "start": 4710,
+          "end": 5179,
+          "bytes": 469
+        },
+        {
+          "kind": "context",
+          "start": 5179,
+          "end": 5180,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 5180,
+          "end": 6242,
+          "bytes": 1092
+        },
+        {
+          "kind": "metadata",
+          "start": 6242,
+          "end": 6627,
+          "bytes": 385
+        },
+        {
+          "kind": "context",
+          "start": 6627,
+          "end": 6628,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 6628,
+          "end": 6891,
+          "bytes": 275
+        },
+        {
+          "kind": "context",
+          "start": 6891,
+          "end": 6910,
+          "bytes": 19
+        }
+      ]
+    },
+    {
+      "path": "Jech/Chapter10/InvariantNullSets.lean",
+      "title": "Rationally separated unit subsets must be null",
+      "kind": "main",
+      "anchor": "module-jech-chapter10-invariantnullsets-dc9a54c7ed",
+      "source_sha256": "1b128cfa29dbc175817c24a839bcca2e4580e8bbc5e7715967ff69f4c9973df3",
+      "source_bytes": 7599,
+      "covered_bytes": 7599,
+      "source_characters": 7500,
+      "covered_characters": 7500,
+      "coverage_exact": true,
+      "narrative_blocks": 1,
+      "narrative_word_count": 306,
+      "visible_narrative_word_count": 186,
+      "folded_proof_word_count": 120,
+      "proofs": [
+        {
+          "id": "proof-module-jech-chapter10-invariantnullsets-dc9a54c7ed-prose-1-1-56c73381a9",
+          "summary": "Proof of nullness in the half interval and the whole interval",
+          "kind": "Proof",
+          "heading": "What a hypothetical invariant total measure would imply",
+          "closed_by_default": true,
+          "removed_open_attribute": false,
+          "path": "Jech/Chapter10/InvariantNullSets.lean",
+          "context": "module-jech-chapter10-invariantnullsets-dc9a54c7ed-prose-1"
+        }
+      ],
+      "exercises": [],
+      "narrative_math": {
+        "inline": 20,
+        "display": 1
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter10.invariant_half_separated_null",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.invariant_half_separated_null",
+          "private": false,
+          "start": 3123,
+          "end": 5011,
+          "line": 71,
+          "metadata_comments": 1,
+          "exact_code_sha256": "0b1617cd46d7996fe7161dc508278f4f9831bc44e730bd91e96af8e9e2ebff39"
+        },
+        {
+          "name": "Jech.Chapter10.invariant_separated_null",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.invariant_separated_null",
+          "private": false,
+          "start": 5540,
+          "end": 7481,
+          "line": 118,
+          "metadata_comments": 1,
+          "exact_code_sha256": "d154553f45e3c7f615f45ab0d60424d73bb2da7d1fd8418db3332e805b261623"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 90,
+          "bytes": 90
+        },
+        {
+          "kind": "narrative",
+          "start": 90,
+          "end": 2355,
+          "bytes": 2265
+        },
+        {
+          "kind": "context",
+          "start": 2355,
+          "end": 2530,
+          "bytes": 175
+        },
+        {
+          "kind": "metadata",
+          "start": 2530,
+          "end": 3122,
+          "bytes": 592
+        },
+        {
+          "kind": "context",
+          "start": 3122,
+          "end": 3123,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3123,
+          "end": 5011,
+          "bytes": 1938
+        },
+        {
+          "kind": "metadata",
+          "start": 5011,
+          "end": 5539,
+          "bytes": 528
+        },
+        {
+          "kind": "context",
+          "start": 5539,
+          "end": 5540,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 5540,
+          "end": 7481,
+          "bytes": 1990
+        },
+        {
+          "kind": "context",
+          "start": 7481,
+          "end": 7500,
+          "bytes": 19
+        }
+      ]
+    },
+    {
+      "path": "Jech/Chapter10/TranslationObstruction.lean",
+      "title": "No invariant measure on every unit subset",
+      "kind": "main",
+      "anchor": "module-jech-chapter10-translationobstruction-8fe92c0130",
+      "source_sha256": "bce675f7bc2a898b69bfa830f278863502bb4cb89298061dd9508a4d4d057412",
+      "source_bytes": 7962,
+      "covered_bytes": 7962,
+      "source_characters": 7908,
+      "covered_characters": 7908,
+      "coverage_exact": true,
+      "narrative_blocks": 1,
+      "narrative_word_count": 329,
+      "visible_narrative_word_count": 218,
+      "folded_proof_word_count": 111,
+      "proofs": [
+        {
+          "id": "proof-module-jech-chapter10-translationobstruction-8fe92c0130-prose-1-1-c42635bdc3",
+          "summary": "Proof of the translation-invariance obstruction",
+          "kind": "Proof",
+          "heading": "Completing the opening argument of Chapter 10",
+          "closed_by_default": true,
+          "removed_open_attribute": false,
+          "path": "Jech/Chapter10/TranslationObstruction.lean",
+          "context": "module-jech-chapter10-translationobstruction-8fe92c0130-prose-1"
+        }
+      ],
+      "exercises": [],
+      "narrative_math": {
+        "inline": 14,
+        "display": 1
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter10.clippedVitaliFamily",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter10.clippedVitaliFamily",
+          "private": false,
+          "start": 3144,
+          "end": 3280,
+          "line": 73,
+          "metadata_comments": 1,
+          "exact_code_sha256": "1c578d94006d325f76b35e90f66c5c359162c92abc7fc567541a70afd06cb5c6"
+        },
+        {
+          "name": "Jech.Chapter10.clippedVitaliFamily_countable",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.clippedVitaliFamily_countable",
+          "private": false,
+          "start": 3593,
+          "end": 3797,
+          "line": 80,
+          "metadata_comments": 1,
+          "exact_code_sha256": "bcc549fe5eb3535428f0bbb20341e60cafda18990991cdae87fa0c5da3faf03c"
+        },
+        {
+          "name": "Jech.Chapter10.clippedVitaliFamily_union",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.clippedVitaliFamily_union",
+          "private": false,
+          "start": 4170,
+          "end": 4736,
+          "line": 88,
+          "metadata_comments": 1,
+          "exact_code_sha256": "a67d09225eb8fcc1a462c8b802d1a8893f72d24ed89138fa6ebdcf2c92c87f04"
+        },
+        {
+          "name": "Jech.Chapter10.vitali_no_invariant_probability",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.vitali_no_invariant_probability",
+          "private": false,
+          "start": 5330,
+          "end": 6350,
+          "line": 108,
+          "metadata_comments": 1,
+          "exact_code_sha256": "19bb55a279184f2ee4e91f0ca9b6d0b444a8806c1f0c7887588148812faabb29"
+        },
+        {
+          "name": "Jech.Chapter10.no_translationInvariant_unit_probability",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.no_translationInvariant_unit_probability",
+          "private": false,
+          "start": 6914,
+          "end": 7233,
+          "line": 132,
+          "metadata_comments": 1,
+          "exact_code_sha256": "0997795b530ccf51c23bd20d7f134d11081e3347410f5c09d058030c6daa0fa6"
+        },
+        {
+          "name": "Jech.Chapter10.no_translationInvariant_unit_measure",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.no_translationInvariant_unit_measure",
+          "private": false,
+          "start": 7655,
+          "end": 7889,
+          "line": 144,
+          "metadata_comments": 1,
+          "exact_code_sha256": "9ce4aa578a28d83e5e31c46588492c4fd9ad15c4d1900a89956610a13c6deb5f"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 114,
+          "bytes": 114
+        },
+        {
+          "kind": "narrative",
+          "start": 114,
+          "end": 2525,
+          "bytes": 2411
+        },
+        {
+          "kind": "context",
+          "start": 2525,
+          "end": 2730,
+          "bytes": 205
+        },
+        {
+          "kind": "metadata",
+          "start": 2730,
+          "end": 3143,
+          "bytes": 413
+        },
+        {
+          "kind": "context",
+          "start": 3143,
+          "end": 3144,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3144,
+          "end": 3280,
+          "bytes": 136
+        },
+        {
+          "kind": "metadata",
+          "start": 3280,
+          "end": 3592,
+          "bytes": 312
+        },
+        {
+          "kind": "context",
+          "start": 3592,
+          "end": 3593,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3593,
+          "end": 3797,
+          "bytes": 204
+        },
+        {
+          "kind": "metadata",
+          "start": 3797,
+          "end": 4169,
+          "bytes": 372
+        },
+        {
+          "kind": "context",
+          "start": 4169,
+          "end": 4170,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 4170,
+          "end": 4736,
+          "bytes": 596
+        },
+        {
+          "kind": "metadata",
+          "start": 4736,
+          "end": 5329,
+          "bytes": 593
+        },
+        {
+          "kind": "context",
+          "start": 5329,
+          "end": 5330,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 5330,
+          "end": 6350,
+          "bytes": 1038
+        },
+        {
+          "kind": "metadata",
+          "start": 6350,
+          "end": 6913,
+          "bytes": 563
+        },
+        {
+          "kind": "context",
+          "start": 6913,
+          "end": 6914,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 6914,
+          "end": 7233,
+          "bytes": 324
+        },
+        {
+          "kind": "metadata",
+          "start": 7233,
+          "end": 7654,
+          "bytes": 421
+        },
+        {
+          "kind": "context",
+          "start": 7654,
+          "end": 7655,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 7655,
+          "end": 7889,
+          "bytes": 235
+        },
+        {
+          "kind": "context",
+          "start": 7889,
+          "end": 7908,
+          "bytes": 19
+        }
+      ]
     }
   ],
-  "html_bytes": 6113001,
-  "html_sha256": "79dc54cbc3bfed1a96436d880691c82de3eb6bcd2e13dab5ec38dc17f5766299",
+  "html_bytes": 7589770,
+  "html_sha256": "d697c527efed49d8b60dd143f9853f580174572d710fe47d0afe9d4874f55064",
   "chapter_progress_status": "in_progress",
-  "progress_ledger_sha256": "cdd5d35c64051c35da1a211ad38012f915df5a5fefa692ff327bcc06ec3f9c90"
+  "progress_ledger_sha256": "0bf574c6ec9ef9da134d2fb41867737f6be595eaf2b15c1e120c9b4252352119"
 }

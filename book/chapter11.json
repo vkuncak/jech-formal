@@ -1,5 +1,5 @@
 {
-  "title": "Chapter 11 — Polish spaces, Borel levels, and universal open sets",
+  "title": "Chapter 11 — Borel hierarchy and universal sets",
   "chapter": "11",
   "modules": [
     {
@@ -33,8 +33,32 @@
     {
       "path": "Jech/Chapter11/UniversalOpen.lean",
       "title": "UniversalOpen"
+    },
+    {
+      "path": "Jech/Chapter11/BaireCoordinates.lean",
+      "title": "BaireCoordinates"
+    },
+    {
+      "path": "Jech/Chapter11/UniversalUnion.lean",
+      "title": "UniversalUnion"
+    },
+    {
+      "path": "Jech/Chapter11/BorelSchedules.lean",
+      "title": "BorelSchedules"
+    },
+    {
+      "path": "Jech/Chapter11/UniversalBorel.lean",
+      "title": "UniversalBorel"
+    },
+    {
+      "path": "Jech/Chapter11/BorelSubspaces.lean",
+      "title": "BorelSubspaces"
+    },
+    {
+      "path": "Jech/Chapter11/BorelStrictPolish.lean",
+      "title": "BorelStrictPolish"
     }
   ],
   "expected_exercises": [],
-  "subtitle": "Chapter 11 · Borel hierarchy, continuous preimages, and universal open sets · Work in progress"
+  "subtitle": "Chapter 11 · Universal Borel sets at every countable rank · Work in progress"
 }

@@ -4,9 +4,9 @@
   "chapter": 7,
   "scope": "Manifest-selected view of the passed overall audit; not an independent compilation",
   "parent_audit": "verification/overall-audit-report.json",
-  "parent_audit_sha256": "e50f55bcbbf73a3ad3c6cbe924f8755098de8104d453e31a76bea3bebc81009f",
-  "parent_declaration_count": 7002,
-  "declaration_count": 1305,
+  "parent_audit_sha256": "f680b3fae4f02f75b3942e1bcd8da3c40ad1902fdeba35d26c6f84ec3891e0d9",
+  "parent_declaration_count": 7243,
+  "declaration_count": 1317,
   "declarations": [
     {
       "raw_body_paths": {
@@ -17891,6 +17891,112 @@
     {
       "raw_body_paths": {
         "ConLeche.SetTheory.univChain_tg": [
+          "Jech.Chapter07.IsBooleanEmbedding.image_antichain",
+          "Jech.Chapter01.value",
+          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_tg"
+        ],
+        "ConLeche.SetTheory.univChain_mem": [
+          "Jech.Chapter07.IsBooleanEmbedding.image_antichain",
+          "Jech.Chapter01.value",
+          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_mem"
+        ],
+        "ConLeche.SetTheory.univChain": [
+          "Jech.Chapter07.IsBooleanEmbedding.image_antichain",
+          "Jech.Chapter01.value",
+          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain"
+        ],
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": [
+          "Jech.Chapter07.IsBooleanEmbedding.image_antichain",
+          "Jech.Chapter01.value",
+          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.regularity"
+        ],
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter07.IsBooleanEmbedding.image_antichain",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter07.IsBooleanEmbedding.image_antichain",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter07.IsBooleanEmbedding.image_antichain",
+          "Jech.Chapter01.value",
+          "ConLeche.SetTheory.sep",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter07.IsBooleanEmbedding.image_antichain",
+          "Jech.Chapter01.value",
+          "ConLeche.SetTheory.sep",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter07.IsBooleanEmbedding.image_antichain",
+          "Jech.Chapter01.value",
+          "ConLeche.SetTheory.sep",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "paths_outside_bootstrap": {
+        "ConLeche.SetTheory.univChain_tg": null,
+        "ConLeche.SetTheory.univChain_mem": null,
+        "ConLeche.SetTheory.univChain": null,
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": null,
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter07.IsBooleanEmbedding.image_antichain",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter07.IsBooleanEmbedding.image_antichain",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter07.IsBooleanEmbedding.image_antichain",
+          "Jech.Chapter01.value",
+          "ConLeche.SetTheory.sep",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter07.IsBooleanEmbedding.image_antichain",
+          "Jech.Chapter01.value",
+          "ConLeche.SetTheory.sep",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter07.IsBooleanEmbedding.image_antichain",
+          "Jech.Chapter01.value",
+          "ConLeche.SetTheory.sep",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "name": "Jech.Chapter07.IsBooleanEmbedding.image_antichain",
+      "kind": "theorem",
+      "kernel_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "documented": true
+    },
+    {
+      "raw_body_paths": {
+        "ConLeche.SetTheory.univChain_tg": [
           "Jech.Chapter07.IsBooleanEmbedding.map_finite_supremum",
           "Jech.Chapter01.ran",
           "ConLeche.SetTheory.sep",
@@ -22714,6 +22820,112 @@
         ]
       },
       "name": "Jech.Chapter07.IsBooleanIsomorphism.orderIsomorphism",
+      "kind": "theorem",
+      "kernel_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "documented": true
+    },
+    {
+      "raw_body_paths": {
+        "ConLeche.SetTheory.univChain_tg": [
+          "Jech.Chapter07.IsBooleanIsomorphism.target_complete",
+          "Jech.Chapter01.inverse",
+          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_tg"
+        ],
+        "ConLeche.SetTheory.univChain_mem": [
+          "Jech.Chapter07.IsBooleanIsomorphism.target_complete",
+          "Jech.Chapter01.inverse",
+          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_mem"
+        ],
+        "ConLeche.SetTheory.univChain": [
+          "Jech.Chapter07.IsBooleanIsomorphism.target_complete",
+          "Jech.Chapter01.inverse",
+          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain"
+        ],
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": [
+          "Jech.Chapter07.IsBooleanIsomorphism.target_complete",
+          "Jech.Chapter01.inverse",
+          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.regularity"
+        ],
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter07.IsBooleanIsomorphism.target_complete",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter07.IsBooleanIsomorphism.target_complete",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter07.IsBooleanIsomorphism.target_complete",
+          "Jech.Chapter01.inverse",
+          "ConLeche.SetTheory.sep",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter07.IsBooleanIsomorphism.target_complete",
+          "Jech.Chapter01.inverse",
+          "ConLeche.SetTheory.sep",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter07.IsBooleanIsomorphism.target_complete",
+          "Jech.Chapter01.inverse",
+          "ConLeche.SetTheory.sep",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "paths_outside_bootstrap": {
+        "ConLeche.SetTheory.univChain_tg": null,
+        "ConLeche.SetTheory.univChain_mem": null,
+        "ConLeche.SetTheory.univChain": null,
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": null,
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter07.IsBooleanIsomorphism.target_complete",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter07.IsBooleanIsomorphism.target_complete",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter07.IsBooleanIsomorphism.target_complete",
+          "Jech.Chapter01.inverse",
+          "ConLeche.SetTheory.sep",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter07.IsBooleanIsomorphism.target_complete",
+          "Jech.Chapter01.inverse",
+          "ConLeche.SetTheory.sep",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter07.IsBooleanIsomorphism.target_complete",
+          "Jech.Chapter01.inverse",
+          "ConLeche.SetTheory.sep",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "name": "Jech.Chapter07.IsBooleanIsomorphism.target_complete",
       "kind": "theorem",
       "kernel_axioms": [
         "propext",
@@ -38036,6 +38248,112 @@
       },
       "name": "Jech.Chapter07.IsUltrafilterOn",
       "kind": "inductive",
+      "kernel_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "documented": true
+    },
+    {
+      "raw_body_paths": {
+        "ConLeche.SetTheory.univChain_tg": [
+          "Jech.Chapter07.IsUltrafilterOn.booleanUltrafilter",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_tg"
+        ],
+        "ConLeche.SetTheory.univChain_mem": [
+          "Jech.Chapter07.IsUltrafilterOn.booleanUltrafilter",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_mem"
+        ],
+        "ConLeche.SetTheory.univChain": [
+          "Jech.Chapter07.IsUltrafilterOn.booleanUltrafilter",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain"
+        ],
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": [
+          "Jech.Chapter07.IsUltrafilterOn.booleanUltrafilter",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.regularity"
+        ],
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter07.IsUltrafilterOn.booleanUltrafilter",
+          "Jech.Chapter07.setAlgebra_isBoolean",
+          "Jech.Chapter01.mem_diff",
+          "ConLeche.SetTheory.mem_sep",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter07.IsUltrafilterOn.booleanUltrafilter",
+          "Jech.Chapter01.diff",
+          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter07.IsUltrafilterOn.booleanUltrafilter",
+          "Jech.Chapter01.diff",
+          "ConLeche.SetTheory.sep",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter07.IsUltrafilterOn.booleanUltrafilter",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter07.IsUltrafilterOn.booleanUltrafilter",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose",
+          "Classical.indefiniteDescription",
+          "Classical.choice"
+        ]
+      },
+      "paths_outside_bootstrap": {
+        "ConLeche.SetTheory.univChain_tg": null,
+        "ConLeche.SetTheory.univChain_mem": null,
+        "ConLeche.SetTheory.univChain": null,
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": null,
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter07.IsUltrafilterOn.booleanUltrafilter",
+          "Jech.Chapter07.setAlgebra_isBoolean",
+          "Jech.Chapter01.mem_diff",
+          "ConLeche.SetTheory.mem_sep",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter07.IsUltrafilterOn.booleanUltrafilter",
+          "Jech.Chapter01.diff",
+          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter07.IsUltrafilterOn.booleanUltrafilter",
+          "Jech.Chapter01.diff",
+          "ConLeche.SetTheory.sep",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter07.IsUltrafilterOn.booleanUltrafilter",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter07.IsUltrafilterOn.booleanUltrafilter",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose",
+          "Classical.indefiniteDescription",
+          "Classical.choice"
+        ]
+      },
+      "name": "Jech.Chapter07.IsUltrafilterOn.booleanUltrafilter",
+      "kind": "theorem",
       "kernel_axioms": [
         "propext",
         "Classical.choice",
@@ -72943,6 +73261,107 @@
     {
       "raw_body_paths": {
         "ConLeche.SetTheory.univChain_tg": [
+          "Jech.Chapter07.complete_subalgebra_and_maximal_antichain_counterexample",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_tg"
+        ],
+        "ConLeche.SetTheory.univChain_mem": [
+          "Jech.Chapter07.complete_subalgebra_and_maximal_antichain_counterexample",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_mem"
+        ],
+        "ConLeche.SetTheory.univChain": [
+          "Jech.Chapter07.complete_subalgebra_and_maximal_antichain_counterexample",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.univChain"
+        ],
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": [
+          "Jech.Chapter07.complete_subalgebra_and_maximal_antichain_counterexample",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.regularity"
+        ],
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter07.complete_subalgebra_and_maximal_antichain_counterexample",
+          "Jech.Chapter07.stoneAlgebra_complete",
+          "Jech.Chapter07.stoneAlgebra_isSetAlgebra",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter07.complete_subalgebra_and_maximal_antichain_counterexample",
+          "Jech.Chapter07.stoneAlgebra",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter07.complete_subalgebra_and_maximal_antichain_counterexample",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.sep",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter07.complete_subalgebra_and_maximal_antichain_counterexample",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter07.complete_subalgebra_and_maximal_antichain_counterexample",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose",
+          "Classical.indefiniteDescription",
+          "Classical.choice"
+        ]
+      },
+      "paths_outside_bootstrap": {
+        "ConLeche.SetTheory.univChain_tg": null,
+        "ConLeche.SetTheory.univChain_mem": null,
+        "ConLeche.SetTheory.univChain": null,
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": null,
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter07.complete_subalgebra_and_maximal_antichain_counterexample",
+          "Jech.Chapter07.stoneAlgebra_complete",
+          "Jech.Chapter07.stoneAlgebra_isSetAlgebra",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter07.complete_subalgebra_and_maximal_antichain_counterexample",
+          "Jech.Chapter07.stoneAlgebra",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter07.complete_subalgebra_and_maximal_antichain_counterexample",
+          "Jech.Chapter01.diff",
+          "ConLeche.SetTheory.sep",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter07.complete_subalgebra_and_maximal_antichain_counterexample",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter07.complete_subalgebra_and_maximal_antichain_counterexample",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose",
+          "Classical.indefiniteDescription",
+          "Classical.choice"
+        ]
+      },
+      "name": "Jech.Chapter07.complete_subalgebra_and_maximal_antichain_counterexample",
+      "kind": "theorem",
+      "kernel_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "documented": true
+    },
+    {
+      "raw_body_paths": {
+        "ConLeche.SetTheory.univChain_tg": [
           "Jech.Chapter07.completionTransfer",
           "Jech.Chapter01.value",
           "ConLeche.SetTheory.sep",
@@ -101184,6 +101603,102 @@
     {
       "raw_body_paths": {
         "ConLeche.SetTheory.univChain_tg": [
+          "Jech.Chapter07.mem_stoneAtomFamily_power",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_tg"
+        ],
+        "ConLeche.SetTheory.univChain_mem": [
+          "Jech.Chapter07.mem_stoneAtomFamily_power",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_mem"
+        ],
+        "ConLeche.SetTheory.univChain": [
+          "Jech.Chapter07.mem_stoneAtomFamily_power",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain"
+        ],
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": [
+          "Jech.Chapter07.mem_stoneAtomFamily_power",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.regularity"
+        ],
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter07.mem_stoneAtomFamily_power",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter07.mem_stoneAtomFamily_power",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter07.mem_stoneAtomFamily_power",
+          "Jech.Chapter01.diff",
+          "ConLeche.SetTheory.sep",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter07.mem_stoneAtomFamily_power",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter07.mem_stoneAtomFamily_power",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose",
+          "Classical.indefiniteDescription",
+          "Classical.choice"
+        ]
+      },
+      "paths_outside_bootstrap": {
+        "ConLeche.SetTheory.univChain_tg": null,
+        "ConLeche.SetTheory.univChain_mem": null,
+        "ConLeche.SetTheory.univChain": null,
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": null,
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter07.mem_stoneAtomFamily_power",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter07.mem_stoneAtomFamily_power",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter07.mem_stoneAtomFamily_power",
+          "Jech.Chapter01.diff",
+          "ConLeche.SetTheory.sep",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter07.mem_stoneAtomFamily_power",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter07.mem_stoneAtomFamily_power",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose",
+          "Classical.indefiniteDescription",
+          "Classical.choice"
+        ]
+      },
+      "name": "Jech.Chapter07.mem_stoneAtomFamily_power",
+      "kind": "theorem",
+      "kernel_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "documented": true
+    },
+    {
+      "raw_body_paths": {
+        "ConLeche.SetTheory.univChain_tg": [
           "Jech.Chapter07.mem_stoneSet",
           "ConLeche.SetTheory.mem_sep",
           "ConLeche.SetTheory.empty",
@@ -116775,6 +117290,106 @@
     {
       "raw_body_paths": {
         "ConLeche.SetTheory.univChain_tg": [
+          "Jech.Chapter07.stoneAlgebra_complete",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_tg"
+        ],
+        "ConLeche.SetTheory.univChain_mem": [
+          "Jech.Chapter07.stoneAlgebra_complete",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_mem"
+        ],
+        "ConLeche.SetTheory.univChain": [
+          "Jech.Chapter07.stoneAlgebra_complete",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain"
+        ],
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": [
+          "Jech.Chapter07.stoneAlgebra_complete",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.regularity"
+        ],
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter07.stoneAlgebra_complete",
+          "Jech.Chapter07.stoneAlgebra_isSetAlgebra",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter07.stoneAlgebra_complete",
+          "Jech.Chapter07.stoneAlgebra",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter07.stoneAlgebra_complete",
+          "Jech.Chapter01.diff",
+          "ConLeche.SetTheory.sep",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter07.stoneAlgebra_complete",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter07.stoneAlgebra_complete",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose",
+          "Classical.indefiniteDescription",
+          "Classical.choice"
+        ]
+      },
+      "paths_outside_bootstrap": {
+        "ConLeche.SetTheory.univChain_tg": null,
+        "ConLeche.SetTheory.univChain_mem": null,
+        "ConLeche.SetTheory.univChain": null,
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": null,
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter07.stoneAlgebra_complete",
+          "Jech.Chapter07.stoneAlgebra_isSetAlgebra",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter07.stoneAlgebra_complete",
+          "Jech.Chapter07.stoneAlgebra",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter07.stoneAlgebra_complete",
+          "Jech.Chapter01.diff",
+          "ConLeche.SetTheory.sep",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter07.stoneAlgebra_complete",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter07.stoneAlgebra_complete",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose",
+          "Classical.indefiniteDescription",
+          "Classical.choice"
+        ]
+      },
+      "name": "Jech.Chapter07.stoneAlgebra_complete",
+      "kind": "theorem",
+      "kernel_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "documented": true
+    },
+    {
+      "raw_body_paths": {
+        "ConLeche.SetTheory.univChain_tg": [
           "Jech.Chapter07.stoneAlgebra_isSetAlgebra",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
@@ -116860,6 +117475,498 @@
         ]
       },
       "name": "Jech.Chapter07.stoneAlgebra_isSetAlgebra",
+      "kind": "theorem",
+      "kernel_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "documented": true
+    },
+    {
+      "raw_body_paths": {
+        "ConLeche.SetTheory.univChain_tg": [
+          "Jech.Chapter07.stoneAlgebra_subalgebra",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_tg"
+        ],
+        "ConLeche.SetTheory.univChain_mem": [
+          "Jech.Chapter07.stoneAlgebra_subalgebra",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_mem"
+        ],
+        "ConLeche.SetTheory.univChain": [
+          "Jech.Chapter07.stoneAlgebra_subalgebra",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain"
+        ],
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": [
+          "Jech.Chapter07.stoneAlgebra_subalgebra",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.regularity"
+        ],
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter07.stoneAlgebra_subalgebra",
+          "Jech.Chapter07.stoneAlgebra_isSetAlgebra",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter07.stoneAlgebra_subalgebra",
+          "Jech.Chapter07.stoneAlgebra",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter07.stoneAlgebra_subalgebra",
+          "Jech.Chapter01.diff",
+          "ConLeche.SetTheory.sep",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter07.stoneAlgebra_subalgebra",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter07.stoneAlgebra_subalgebra",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose",
+          "Classical.indefiniteDescription",
+          "Classical.choice"
+        ]
+      },
+      "paths_outside_bootstrap": {
+        "ConLeche.SetTheory.univChain_tg": null,
+        "ConLeche.SetTheory.univChain_mem": null,
+        "ConLeche.SetTheory.univChain": null,
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": null,
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter07.stoneAlgebra_subalgebra",
+          "Jech.Chapter07.stoneAlgebra_isSetAlgebra",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter07.stoneAlgebra_subalgebra",
+          "Jech.Chapter07.stoneAlgebra",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter07.stoneAlgebra_subalgebra",
+          "Jech.Chapter01.diff",
+          "ConLeche.SetTheory.sep",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter07.stoneAlgebra_subalgebra",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter07.stoneAlgebra_subalgebra",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose",
+          "Classical.indefiniteDescription",
+          "Classical.choice"
+        ]
+      },
+      "name": "Jech.Chapter07.stoneAlgebra_subalgebra",
+      "kind": "theorem",
+      "kernel_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "documented": true
+    },
+    {
+      "raw_body_paths": {
+        "ConLeche.SetTheory.univChain_tg": [
+          "Jech.Chapter07.stoneAtomFamily",
+          "Jech.Chapter01.value",
+          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_tg"
+        ],
+        "ConLeche.SetTheory.univChain_mem": [
+          "Jech.Chapter07.stoneAtomFamily",
+          "Jech.Chapter01.value",
+          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_mem"
+        ],
+        "ConLeche.SetTheory.univChain": [
+          "Jech.Chapter07.stoneAtomFamily",
+          "Jech.Chapter01.value",
+          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain"
+        ],
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": [
+          "Jech.Chapter07.stoneAtomFamily",
+          "Jech.Chapter01.value",
+          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.regularity"
+        ],
+        "ConLeche.SetTheory.mem_image": null,
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter07.stoneAtomFamily",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter07.stoneAtomFamily",
+          "Jech.Chapter01.value",
+          "ConLeche.SetTheory.sep",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter07.stoneAtomFamily",
+          "Jech.Chapter01.value",
+          "ConLeche.SetTheory.sep",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter07.stoneAtomFamily",
+          "Jech.Chapter01.value",
+          "ConLeche.SetTheory.sep",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "paths_outside_bootstrap": {
+        "ConLeche.SetTheory.univChain_tg": null,
+        "ConLeche.SetTheory.univChain_mem": null,
+        "ConLeche.SetTheory.univChain": null,
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": null,
+        "ConLeche.SetTheory.mem_image": null,
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter07.stoneAtomFamily",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter07.stoneAtomFamily",
+          "Jech.Chapter01.value",
+          "ConLeche.SetTheory.sep",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter07.stoneAtomFamily",
+          "Jech.Chapter01.value",
+          "ConLeche.SetTheory.sep",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter07.stoneAtomFamily",
+          "Jech.Chapter01.value",
+          "ConLeche.SetTheory.sep",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "name": "Jech.Chapter07.stoneAtomFamily",
+      "kind": "definition",
+      "kernel_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "documented": true
+    },
+    {
+      "raw_body_paths": {
+        "ConLeche.SetTheory.univChain_tg": [
+          "Jech.Chapter07.stoneAtomFamily_maximal",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_tg"
+        ],
+        "ConLeche.SetTheory.univChain_mem": [
+          "Jech.Chapter07.stoneAtomFamily_maximal",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_mem"
+        ],
+        "ConLeche.SetTheory.univChain": [
+          "Jech.Chapter07.stoneAtomFamily_maximal",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain"
+        ],
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": [
+          "Jech.Chapter07.stoneAtomFamily_maximal",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.regularity"
+        ],
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter07.stoneAtomFamily_maximal",
+          "Jech.Chapter07.stoneAlgebra_isSetAlgebra",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter07.stoneAtomFamily_maximal",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter07.stoneAtomFamily_maximal",
+          "Jech.Chapter07.maximalBooleanAntichain_iff_partition",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter07.stoneAtomFamily_maximal",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter07.stoneAtomFamily_maximal",
+          "Jech.Chapter07.maximalBooleanAntichain_iff_partition",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "paths_outside_bootstrap": {
+        "ConLeche.SetTheory.univChain_tg": null,
+        "ConLeche.SetTheory.univChain_mem": null,
+        "ConLeche.SetTheory.univChain": null,
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": null,
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter07.stoneAtomFamily_maximal",
+          "Jech.Chapter07.stoneAlgebra_isSetAlgebra",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter07.stoneAtomFamily_maximal",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter07.stoneAtomFamily_maximal",
+          "Jech.Chapter07.maximalBooleanAntichain_iff_partition",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter07.stoneAtomFamily_maximal",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter07.stoneAtomFamily_maximal",
+          "Jech.Chapter07.maximalBooleanAntichain_iff_partition",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "name": "Jech.Chapter07.stoneAtomFamily_maximal",
+      "kind": "theorem",
+      "kernel_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "documented": true
+    },
+    {
+      "raw_body_paths": {
+        "ConLeche.SetTheory.univChain_tg": [
+          "Jech.Chapter07.stoneAtomFamily_power_not_ambient_maximal",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_tg"
+        ],
+        "ConLeche.SetTheory.univChain_mem": [
+          "Jech.Chapter07.stoneAtomFamily_power_not_ambient_maximal",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_mem"
+        ],
+        "ConLeche.SetTheory.univChain": [
+          "Jech.Chapter07.stoneAtomFamily_power_not_ambient_maximal",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain"
+        ],
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": [
+          "Jech.Chapter07.stoneAtomFamily_power_not_ambient_maximal",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.regularity"
+        ],
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter07.stoneAtomFamily_power_not_ambient_maximal",
+          "Jech.Chapter07.stoneAtomFamily_power_union_missing",
+          "Jech.Chapter07.mem_stoneAtomFamily_power",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter07.stoneAtomFamily_power_not_ambient_maximal",
+          "Jech.Chapter07.stoneAtomFamily",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter07.stoneAtomFamily_power_not_ambient_maximal",
+          "Jech.Chapter07.maximalBooleanAntichain_iff_partition",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter07.stoneAtomFamily_power_not_ambient_maximal",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter07.stoneAtomFamily_power_not_ambient_maximal",
+          "Jech.Chapter07.maximalBooleanAntichain_iff_partition",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "paths_outside_bootstrap": {
+        "ConLeche.SetTheory.univChain_tg": null,
+        "ConLeche.SetTheory.univChain_mem": null,
+        "ConLeche.SetTheory.univChain": null,
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": null,
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter07.stoneAtomFamily_power_not_ambient_maximal",
+          "Jech.Chapter07.stoneAtomFamily_power_union_missing",
+          "Jech.Chapter07.mem_stoneAtomFamily_power",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter07.stoneAtomFamily_power_not_ambient_maximal",
+          "Jech.Chapter07.stoneAtomFamily",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter07.stoneAtomFamily_power_not_ambient_maximal",
+          "Jech.Chapter07.maximalBooleanAntichain_iff_partition",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter07.stoneAtomFamily_power_not_ambient_maximal",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter07.stoneAtomFamily_power_not_ambient_maximal",
+          "Jech.Chapter07.maximalBooleanAntichain_iff_partition",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "name": "Jech.Chapter07.stoneAtomFamily_power_not_ambient_maximal",
+      "kind": "theorem",
+      "kernel_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "documented": true
+    },
+    {
+      "raw_body_paths": {
+        "ConLeche.SetTheory.univChain_tg": [
+          "Jech.Chapter07.stoneAtomFamily_power_union_missing",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_tg"
+        ],
+        "ConLeche.SetTheory.univChain_mem": [
+          "Jech.Chapter07.stoneAtomFamily_power_union_missing",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_mem"
+        ],
+        "ConLeche.SetTheory.univChain": [
+          "Jech.Chapter07.stoneAtomFamily_power_union_missing",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain"
+        ],
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": [
+          "Jech.Chapter07.stoneAtomFamily_power_union_missing",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.regularity"
+        ],
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter07.stoneAtomFamily_power_union_missing",
+          "Jech.Chapter07.mem_stoneAtomFamily_power",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter07.stoneAtomFamily_power_union_missing",
+          "Jech.Chapter07.mem_stoneAtomFamily_power",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter07.stoneAtomFamily_power_union_missing",
+          "Jech.Chapter01.diff",
+          "ConLeche.SetTheory.sep",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter07.stoneAtomFamily_power_union_missing",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter07.stoneAtomFamily_power_union_missing",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose",
+          "Classical.indefiniteDescription",
+          "Classical.choice"
+        ]
+      },
+      "paths_outside_bootstrap": {
+        "ConLeche.SetTheory.univChain_tg": null,
+        "ConLeche.SetTheory.univChain_mem": null,
+        "ConLeche.SetTheory.univChain": null,
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": null,
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter07.stoneAtomFamily_power_union_missing",
+          "Jech.Chapter07.mem_stoneAtomFamily_power",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter07.stoneAtomFamily_power_union_missing",
+          "Jech.Chapter07.mem_stoneAtomFamily_power",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter07.stoneAtomFamily_power_union_missing",
+          "Jech.Chapter01.diff",
+          "ConLeche.SetTheory.sep",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter07.stoneAtomFamily_power_union_missing",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter07.stoneAtomFamily_power_union_missing",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose",
+          "Classical.indefiniteDescription",
+          "Classical.choice"
+        ]
+      },
+      "name": "Jech.Chapter07.stoneAtomFamily_power_union_missing",
       "kind": "theorem",
       "kernel_axioms": [
         "propext",
@@ -117068,6 +118175,108 @@
         ]
       },
       "name": "Jech.Chapter07.stoneMap_bijective",
+      "kind": "theorem",
+      "kernel_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "documented": true
+    },
+    {
+      "raw_body_paths": {
+        "ConLeche.SetTheory.univChain_tg": [
+          "Jech.Chapter07.stonePowerAlgebra_not_completeSubalgebra",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_tg"
+        ],
+        "ConLeche.SetTheory.univChain_mem": [
+          "Jech.Chapter07.stonePowerAlgebra_not_completeSubalgebra",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_mem"
+        ],
+        "ConLeche.SetTheory.univChain": [
+          "Jech.Chapter07.stonePowerAlgebra_not_completeSubalgebra",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain"
+        ],
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": [
+          "Jech.Chapter07.stonePowerAlgebra_not_completeSubalgebra",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.regularity"
+        ],
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter07.stonePowerAlgebra_not_completeSubalgebra",
+          "Jech.Chapter07.stoneAtomFamily_maximal",
+          "Jech.Chapter07.stoneAlgebra_isSetAlgebra",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter07.stonePowerAlgebra_not_completeSubalgebra",
+          "Jech.Chapter07.stoneAlgebra",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter07.stonePowerAlgebra_not_completeSubalgebra",
+          "Jech.Chapter01.diff",
+          "ConLeche.SetTheory.sep",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter07.stonePowerAlgebra_not_completeSubalgebra",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter07.stonePowerAlgebra_not_completeSubalgebra",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose",
+          "Classical.indefiniteDescription",
+          "Classical.choice"
+        ]
+      },
+      "paths_outside_bootstrap": {
+        "ConLeche.SetTheory.univChain_tg": null,
+        "ConLeche.SetTheory.univChain_mem": null,
+        "ConLeche.SetTheory.univChain": null,
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": null,
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter07.stonePowerAlgebra_not_completeSubalgebra",
+          "Jech.Chapter07.stoneAtomFamily_maximal",
+          "Jech.Chapter07.stoneAlgebra_isSetAlgebra",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter07.stonePowerAlgebra_not_completeSubalgebra",
+          "Jech.Chapter07.stoneAlgebra",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter07.stonePowerAlgebra_not_completeSubalgebra",
+          "Jech.Chapter01.diff",
+          "ConLeche.SetTheory.sep",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter07.stonePowerAlgebra_not_completeSubalgebra",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter07.stonePowerAlgebra_not_completeSubalgebra",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose",
+          "Classical.indefiniteDescription",
+          "Classical.choice"
+        ]
+      },
+      "name": "Jech.Chapter07.stonePowerAlgebra_not_completeSubalgebra",
       "kind": "theorem",
       "kernel_axioms": [
         "propext",

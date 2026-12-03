@@ -1,6 +1,6 @@
 {
   "title": "Filters, Ultrafilters and Boolean Algebras",
-  "subtitle": "Chapter 7 · The Lindenbaum algebra and all thirty-three exercises · Work in progress",
+  "subtitle": "Chapter 7 · Complete mathematical inventory, with explicit bibliographic boundaries",
   "chapter": "7",
   "expected_exercises": [
     "7.1",
@@ -353,6 +353,10 @@
     {
       "path": "Jech/Chapter07/RegularSubalgebras.lean",
       "title": "Regular subalgebras and open dense families"
+    },
+    {
+      "path": "Jech/Chapter07/NonregularBooleanInclusions.lean",
+      "title": "When a larger algebra changes the supremum"
     },
     {
       "path": "Jech/Chapter07/BooleanInfinitaryLaws.lean",

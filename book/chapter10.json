@@ -1,9 +1,10 @@
 {
   "title": "Measurable Cardinals",
-  "subtitle": "Chapter 10 · Complete additivity, Ulam matrices, and weak inaccessibility · Work in progress",
+  "subtitle": "Chapter 10 · Vitali sets and the translation-invariance obstruction · Work in progress",
   "chapter": "10",
   "expected_exercises": [
-    "10.4"
+    "10.4",
+    "10.1"
   ],
   "modules": [
     {
@@ -173,6 +174,50 @@
     {
       "path": "Jech/Chapter10/UlamConsequences.lean",
       "title": "The first uncountable cardinal and weak inaccessibility"
+    },
+    {
+      "path": "Jech/Chapter10/RealTranslations.lean",
+      "title": "Translating sets of real numbers"
+    },
+    {
+      "path": "Jech/Chapter10/LebesgueTranslations.lean",
+      "title": "Translation invariance of Lebesgue measure"
+    },
+    {
+      "path": "Jech/Chapter10/VitaliRepresentatives.lean",
+      "title": "Maximal rationally separated subsets of the unit interval"
+    },
+    {
+      "path": "Jech/Chapter10/VitaliTranslations.lean",
+      "title": "The disjoint rational translates"
+    },
+    {
+      "path": "Jech/Chapter10/VitaliCoverBounds.lean",
+      "title": "A bounded cover by disjoint translates"
+    },
+    {
+      "path": "Jech/Chapter10/MeasurableFamilySums.lean",
+      "title": "Adding a countable measurable family"
+    },
+    {
+      "path": "Jech/Chapter10/VitaliNonmeasurability.lean",
+      "title": "Exercise 10.1: a Vitali set is not Lebesgue measurable"
+    },
+    {
+      "path": "Jech/Chapter10/LocalTranslations.lean",
+      "title": "Translation invariance inside the unit interval"
+    },
+    {
+      "path": "Jech/Chapter10/DyadicTranslateFamilies.lean",
+      "title": "Infinitely many translates inside the carrier"
+    },
+    {
+      "path": "Jech/Chapter10/InvariantNullSets.lean",
+      "title": "Rationally separated unit subsets must be null"
+    },
+    {
+      "path": "Jech/Chapter10/TranslationObstruction.lean",
+      "title": "No invariant measure on every unit subset"
     }
   ]
 }

@@ -2,16 +2,16 @@
   "status": "passed",
   "renderer_version": "1.1.0",
   "manifest": "book/chapter11.json",
-  "manifest_sha256": "5225a678eaca684baa9fcb262aacd384aa0ec174011ba432b534bce765b9a514",
+  "manifest_sha256": "c339117b5415352dfbbef6f94b392d1bb7f57a6cc517d0479d090e808345d0cb",
   "html_generated": true,
-  "module_count": 8,
-  "narrative_word_count": 3574,
-  "visible_narrative_word_count": 2829,
-  "folded_proof_word_count": 745,
+  "module_count": 14,
+  "narrative_word_count": 5384,
+  "visible_narrative_word_count": 3929,
+  "folded_proof_word_count": 1455,
   "word_count_method": "All narrative Unicode word tokens, excluding mathematical spans, code, and declaration metadata; default-visible text and folded proof text are also counted separately",
-  "narrative_block_count": 22,
-  "formal_group_count": 30,
-  "proof_disclosure_count": 9,
+  "narrative_block_count": 30,
+  "formal_group_count": 44,
+  "proof_disclosure_count": 17,
   "solution_disclosure_count": 0,
   "proof_disclosures": [
     {
@@ -103,6 +103,86 @@
       "removed_open_attribute": false,
       "path": "Jech/Chapter11/UniversalOpen.lean",
       "context": "module-jech-chapter11-universalopen-2dda59ac70-prose-1"
+    },
+    {
+      "id": "proof-module-jech-chapter11-bairecoordinates-62a5fa9935-prose-1-1-d5420de065",
+      "summary": "Proof of the coding and continuity statements",
+      "kind": "Proof",
+      "heading": "One sequence can carry a countable list of sequences",
+      "closed_by_default": true,
+      "removed_open_attribute": false,
+      "path": "Jech/Chapter11/BaireCoordinates.lean",
+      "context": "module-jech-chapter11-bairecoordinates-62a5fa9935-prose-1"
+    },
+    {
+      "id": "proof-module-jech-chapter11-universalunion-1e45b6d77b-prose-1-1-eef9470da5",
+      "summary": "Proof that finite padding preserves the union",
+      "kind": "Proof",
+      "heading": "Fitting a description to a fixed sequence of ranks",
+      "closed_by_default": true,
+      "removed_open_attribute": false,
+      "path": "Jech/Chapter11/UniversalUnion.lean",
+      "context": "module-jech-chapter11-universalunion-1e45b6d77b-prose-1"
+    },
+    {
+      "id": "proof-module-jech-chapter11-universalunion-1e45b6d77b-prose-2-1-57f2086dbc",
+      "summary": "Proof of the universal union construction",
+      "kind": "Proof",
+      "heading": "Combining the earlier universal sets",
+      "closed_by_default": true,
+      "removed_open_attribute": false,
+      "path": "Jech/Chapter11/UniversalUnion.lean",
+      "context": "module-jech-chapter11-universalunion-1e45b6d77b-prose-2"
+    },
+    {
+      "id": "proof-module-jech-chapter11-borelschedules-d1c60d9901-prose-1-1-2f1299896d",
+      "summary": "Proof of the limit schedule",
+      "kind": "Proof",
+      "heading": "Why all countable stages can be reached",
+      "closed_by_default": true,
+      "removed_open_attribute": false,
+      "path": "Jech/Chapter11/BorelSchedules.lean",
+      "context": "module-jech-chapter11-borelschedules-d1c60d9901-prose-1"
+    },
+    {
+      "id": "proof-module-jech-chapter11-universalborel-18150814db-prose-1-1-8c04608cec",
+      "summary": "Proof of Lemma 11.2",
+      "kind": "Proof",
+      "heading": "The successor and limit constructions",
+      "closed_by_default": true,
+      "removed_open_attribute": false,
+      "path": "Jech/Chapter11/UniversalBorel.lean",
+      "context": "module-jech-chapter11-universalborel-18150814db-prose-1"
+    },
+    {
+      "id": "proof-module-jech-chapter11-universalborel-18150814db-prose-2-1-c658d895bf",
+      "summary": "Proof of strictness and of the next-level distinction",
+      "kind": "Proof",
+      "heading": "Corollary 11.3 — the hierarchy does not collapse",
+      "closed_by_default": true,
+      "removed_open_attribute": false,
+      "path": "Jech/Chapter11/UniversalBorel.lean",
+      "context": "module-jech-chapter11-universalborel-18150814db-prose-2"
+    },
+    {
+      "id": "proof-module-jech-chapter11-borelsubspaces-c8bb5e7b34-prose-1-1-c4fb1f7a6d",
+      "summary": "Proof of the extension theorem",
+      "kind": "Proof",
+      "heading": "A relative Borel description is an ambient description restricted to the subspace",
+      "closed_by_default": true,
+      "removed_open_attribute": false,
+      "path": "Jech/Chapter11/BorelSubspaces.lean",
+      "context": "module-jech-chapter11-borelsubspaces-c8bb5e7b34-prose-1"
+    },
+    {
+      "id": "proof-module-jech-chapter11-borelstrictpolish-e2a0d758dd-prose-1-1-379290a63a",
+      "summary": "Proof that the transports preserve a strictness witness",
+      "kind": "Proof",
+      "heading": "Transporting the witnesses beyond Baire space",
+      "closed_by_default": true,
+      "removed_open_attribute": false,
+      "path": "Jech/Chapter11/BorelStrictPolish.lean",
+      "context": "module-jech-chapter11-borelstrictpolish-e2a0d758dd-prose-1"
     }
   ],
   "exercise_coverage": {
@@ -116,8 +196,8 @@
     "missing_collapsed_solution": [],
     "exercises": []
   },
-  "public_declaration_count": 147,
-  "private_declaration_count": 6,
+  "public_declaration_count": 207,
+  "private_declaration_count": 7,
   "public_declarations": [
     "Jech.Chapter11.pullbackMetric",
     "Jech.Chapter11.metricDistance_pullback",
@@ -265,7 +345,67 @@
     "Jech.Chapter11.openSetCode_mem",
     "Jech.Chapter11.openSetCode_section",
     "Jech.Chapter11.universalBorelSigma_one",
-    "Jech.Chapter11.borel_strict_one"
+    "Jech.Chapter11.borel_strict_one",
+    "Jech.Chapter11.baireRows",
+    "Jech.Chapter11.baireRows_function",
+    "Jech.Chapter11.baireRow",
+    "Jech.Chapter11.baireRow_mem",
+    "Jech.Chapter11.baireRowMap",
+    "Jech.Chapter11.value_baireRowMap",
+    "Jech.Chapter11.baireRowMap_continuous",
+    "Jech.Chapter11.baireCodeRows",
+    "Jech.Chapter11.baireCodeRows_mem",
+    "Jech.Chapter11.baireRows_code",
+    "Jech.Chapter11.baireRow_code",
+    "Jech.Chapter11.baireRows_surjective",
+    "Jech.Chapter11.bairePairRowMap",
+    "Jech.Chapter11.bairePairRowMap_function",
+    "Jech.Chapter11.value_bairePairRowMap",
+    "Jech.Chapter11.bairePairRowMap_continuous",
+    "Jech.Chapter11.kpair_mem_bairePairRow_preimage",
+    "Jech.Chapter11.IsBorelRankSchedule",
+    "Jech.Chapter11.borelFinitePart",
+    "Jech.Chapter11.mem_borelFinitePart",
+    "Jech.Chapter11.borelFinitePart_mem_pi",
+    "Jech.Chapter11.borelFiniteParts",
+    "Jech.Chapter11.value_borelFiniteParts",
+    "Jech.Chapter11.borelFiniteParts_rank",
+    "Jech.Chapter11.borelFiniteParts_cover",
+    "Jech.Chapter11.universalRowUnion",
+    "Jech.Chapter11.kpair_mem_universalRowUnion",
+    "Jech.Chapter11.universalRowUnion_sigma",
+    "Jech.Chapter11.universalRowUnion_isUniversal",
+    "Jech.Chapter11.constantBorelRanks",
+    "Jech.Chapter11.constantBorelRanks_schedule",
+    "Jech.Chapter11.positiveCofinalRanks",
+    "Jech.Chapter11.positiveCofinalRanks_nonzero",
+    "Jech.Chapter11.positiveCofinalRanks_increasing",
+    "Jech.Chapter11.increasingCofinal_borelRankSchedule",
+    "Jech.Chapter11.countableLimit_borelRankSchedule",
+    "Jech.Chapter11.universalSuccessorSet",
+    "Jech.Chapter11.kpair_mem_universalSuccessorSet",
+    "Jech.Chapter11.universalBorelSigma_successor",
+    "Jech.Chapter11.universalBorelSigma_limit_construction",
+    "Jech.Chapter11.lemma_11_2",
+    "Jech.Chapter11.corollary_11_3",
+    "Jech.Chapter11.borelPi_not_sigma",
+    "Jech.Chapter11.borelSigma_strict_successor",
+    "Jech.Chapter11.subspaceInclusionMap",
+    "Jech.Chapter11.subspaceInclusionMap_function",
+    "Jech.Chapter11.subspaceInclusionMap_preimage",
+    "Jech.Chapter11.subspaceInclusionMap_continuous",
+    "Jech.Chapter11.subspace_complement_trace",
+    "Jech.Chapter11.borelSigma_subspace_iff",
+    "Jech.Chapter11.borelPi_subspace_iff",
+    "Jech.Chapter11.borelSigma_homeomorphism_image",
+    "Jech.Chapter11.borelPi_homeomorphism_image",
+    "Jech.Chapter11.injection_preimage_image",
+    "Jech.Chapter11.borel_strict_homeomorphism",
+    "Jech.Chapter11.borel_strict_of_subspace",
+    "Jech.Chapter11.cantor_borel_strict",
+    "Jech.Chapter11.polish_uncountable_cantor_copy",
+    "Jech.Chapter11.polish_borel_strict",
+    "Jech.Chapter11.polish_borelSigma_strict_successor"
   ],
   "private_declarations": [
     "Jech.Chapter11.borelSigmaRule",
@@ -273,23 +413,24 @@
     "Jech.Chapter11.binaryUnionSequence",
     "Jech.Chapter11.binaryUnionSequence_union",
     "Jech.Chapter11.finite_union_closed",
-    "Jech.Chapter11.finite_intersection_closed"
+    "Jech.Chapter11.finite_intersection_closed",
+    "Jech.Chapter11.coordinate_graph_eq"
   ],
   "missing_attached_metadata": [],
   "source_coverage_exact": true,
-  "source_bytes": 142255,
-  "covered_bytes": 142255,
+  "source_bytes": 213729,
+  "covered_bytes": 213729,
   "source_accounting": "Contiguous, nonoverlapping spans reconstruct every source character exactly; complete original files and exact declaration spans are embedded for copy/download",
   "math_validation": "Complete TeX spans are protected before Markdown/HTML parsing; every source delimiter is accounted for and each exact expression must survive once; browser diagnostics additionally verify KaTeX errors and expected counts",
   "math_coverage": {
     "status": "passed",
     "all_source_math_accounted": true,
     "scope": "Every rendered narrative and attached declaration-metadata Markdown comment; code and escaped/HTML literals are classified separately",
-    "source_expression_count": 109,
-    "rendered_expression_count": 109,
+    "source_expression_count": 170,
+    "rendered_expression_count": 170,
     "source_dollar_accounting": {
-      "source": 230,
-      "math": 230,
+      "source": 354,
+      "math": 354,
       "code": 0,
       "html": 0,
       "escaped": 0
@@ -4222,11 +4363,1730 @@
         },
         "all_math_accounted": true,
         "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/BaireCoordinates.lean",
+        "context": "module-jech-chapter11-bairecoordinates-62a5fa9935-prose-1",
+        "scope": "narrative",
+        "inline": 8,
+        "display": 0,
+        "source_expression_count": 8,
+        "rendered_expression_count": 8,
+        "source_dollar_accounting": {
+          "source": 16,
+          "math": 16,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math-1-bairecoordinates-62a5fa9935-prose-1-jechprotectedmath907e2d3d84c1acd8x0end-29ff7d6e03",
+            "start": 314,
+            "end": 333,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\mathcal N^\\omega"
+          },
+          {
+            "id": "math-1-bairecoordinates-62a5fa9935-prose-1-jechprotectedmath907e2d3d84c1acd8x1end-c5ee9d8bb6",
+            "start": 338,
+            "end": 350,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\mathcal N"
+          },
+          {
+            "id": "math-1-bairecoordinates-62a5fa9935-prose-1-jechprotectedmath907e2d3d84c1acd8x2end-8e208d0c70",
+            "start": 403,
+            "end": 412,
+            "delimiter": "$",
+            "display": false,
+            "tex": "y_{(n)}"
+          },
+          {
+            "id": "math-1-bairecoordinates-62a5fa9935-prose-1-jechprotectedmath907e2d3d84c1acd8x3end-ca0605c101",
+            "start": 421,
+            "end": 424,
+            "delimiter": "$",
+            "display": false,
+            "tex": "n"
+          },
+          {
+            "id": "math-1-bairecoordinates-62a5fa9935-prose-1-jechprotectedmath907e2d3d84c1acd8x4end-76f3558b59",
+            "start": 513,
+            "end": 516,
+            "delimiter": "$",
+            "display": false,
+            "tex": "y"
+          },
+          {
+            "id": "math-1-bairecoordinates-62a5fa9935-prose-1-jechprotectedmath907e2d3d84c1acd8x5end-dee36ffa9a",
+            "start": 863,
+            "end": 883,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\omega\\times\\omega"
+          },
+          {
+            "id": "math-1-bairecoordinates-62a5fa9935-prose-1-jechprotectedmath907e2d3d84c1acd8x6end-a9e3887bd5",
+            "start": 903,
+            "end": 911,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\omega"
+          },
+          {
+            "id": "math-1-bairecoordinates-62a5fa9935-prose-1-jechprotectedmath907e2d3d84c1acd8x7end-cea0b8feba",
+            "start": 1384,
+            "end": 1409,
+            "delimiter": "$",
+            "display": false,
+            "tex": "(x,y)\\mapsto(x,y_{(n)})"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter11/BaireCoordinates.lean",
+        "context": "decl-Jech.Chapter11.baireRows-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/BaireCoordinates.lean",
+        "context": "decl-Jech.Chapter11.baireRows_function-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/BaireCoordinates.lean",
+        "context": "decl-Jech.Chapter11.baireRow-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/BaireCoordinates.lean",
+        "context": "decl-Jech.Chapter11.baireRow_mem-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/BaireCoordinates.lean",
+        "context": "decl-Jech.Chapter11.baireRowMap-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/BaireCoordinates.lean",
+        "context": "decl-Jech.Chapter11.value_baireRowMap-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/BaireCoordinates.lean",
+        "context": "decl-Jech.Chapter11.baireRowMap_continuous-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/BaireCoordinates.lean",
+        "context": "decl-Jech.Chapter11.baireCodeRows-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/BaireCoordinates.lean",
+        "context": "decl-Jech.Chapter11.baireCodeRows_mem-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/BaireCoordinates.lean",
+        "context": "decl-Jech.Chapter11.baireRows_code-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/BaireCoordinates.lean",
+        "context": "decl-Jech.Chapter11.baireRow_code-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/BaireCoordinates.lean",
+        "context": "decl-Jech.Chapter11.baireRows_surjective-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/BaireCoordinates.lean",
+        "context": "decl-Jech.Chapter11.bairePairRowMap-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/BaireCoordinates.lean",
+        "context": "decl-Jech.Chapter11.bairePairRowMap_function-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/BaireCoordinates.lean",
+        "context": "decl-Jech.Chapter11.value_bairePairRowMap-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/BaireCoordinates.lean",
+        "context": "decl-Jech.Chapter11.bairePairRowMap_continuous-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/BaireCoordinates.lean",
+        "context": "decl-Jech.Chapter11.kpair_mem_bairePairRow_preimage-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/UniversalUnion.lean",
+        "context": "module-jech-chapter11-universalunion-1e45b6d77b-prose-1",
+        "scope": "narrative",
+        "inline": 19,
+        "display": 0,
+        "source_expression_count": 19,
+        "rendered_expression_count": 19,
+        "source_dollar_accounting": {
+          "source": 38,
+          "math": 38,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math-r11-universalunion-1e45b6d77b-prose-1-jechprotectedmath4ad77233c1dc6bcax0end-b2003f999b",
+            "start": 132,
+            "end": 148,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\alpha=\\beta+1"
+          },
+          {
+            "id": "math-r11-universalunion-1e45b6d77b-prose-1-jechprotectedmath4ad77233c1dc6bcax1end-aa393742b2",
+            "start": 202,
+            "end": 215,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\Pi^0_\\beta"
+          },
+          {
+            "id": "math-r11-universalunion-1e45b6d77b-prose-1-jechprotectedmath4ad77233c1dc6bcax2end-cb57ccdeb0",
+            "start": 276,
+            "end": 284,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\alpha"
+          },
+          {
+            "id": "math-r11-universalunion-1e45b6d77b-prose-1-jechprotectedmath4ad77233c1dc6bcax3end-afa8d5a885",
+            "start": 346,
+            "end": 358,
+            "delimiter": "$",
+            "display": false,
+            "tex": "(\\alpha_n)"
+          },
+          {
+            "id": "math-r11-universalunion-1e45b6d77b-prose-1-jechprotectedmath4ad77233c1dc6bcax4end-df23bdab42",
+            "start": 391,
+            "end": 401,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\alpha_n"
+          },
+          {
+            "id": "math-r11-universalunion-1e45b6d77b-prose-1-jechprotectedmath4ad77233c1dc6bcax5end-ac602d4ef9",
+            "start": 414,
+            "end": 417,
+            "delimiter": "$",
+            "display": false,
+            "tex": "n"
+          },
+          {
+            "id": "math-r11-universalunion-1e45b6d77b-prose-1-jechprotectedmath4ad77233c1dc6bcax6end-794d270cd8",
+            "start": 485,
+            "end": 502,
+            "delimiter": "$",
+            "display": false,
+            "tex": "A=\\bigcup_m A_m"
+          },
+          {
+            "id": "math-r11-universalunion-1e45b6d77b-prose-1-jechprotectedmath4ad77233c1dc6bcax7end-c58415f8d7",
+            "start": 521,
+            "end": 524,
+            "delimiter": "$",
+            "display": false,
+            "tex": "m"
+          },
+          {
+            "id": "math-r11-universalunion-1e45b6d77b-prose-1-jechprotectedmath4ad77233c1dc6bcax8end-ddb8ce22a4",
+            "start": 549,
+            "end": 559,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\alpha_m"
+          },
+          {
+            "id": "math-r11-universalunion-1e45b6d77b-prose-1-jechprotectedmath4ad77233c1dc6bcax9end-8002e799e8",
+            "start": 641,
+            "end": 644,
+            "delimiter": "$",
+            "display": false,
+            "tex": "n"
+          },
+          {
+            "id": "math-11-universalunion-1e45b6d77b-prose-1-jechprotectedmath4ad77233c1dc6bcax10end-cb860d1dab",
+            "start": 683,
+            "end": 699,
+            "delimiter": "$",
+            "display": false,
+            "tex": "A_0,\\ldots,A_n"
+          },
+          {
+            "id": "math-11-universalunion-1e45b6d77b-prose-1-jechprotectedmath4ad77233c1dc6bcax11end-6414bbdc07",
+            "start": 723,
+            "end": 741,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\Pi^0_{\\alpha_n}"
+          },
+          {
+            "id": "math-11-universalunion-1e45b6d77b-prose-1-jechprotectedmath4ad77233c1dc6bcax12end-4aaaab7a9f",
+            "start": 1410,
+            "end": 1415,
+            "delimiter": "$",
+            "display": false,
+            "tex": "A_m"
+          },
+          {
+            "id": "math-11-universalunion-1e45b6d77b-prose-1-jechprotectedmath4ad77233c1dc6bcax13end-e41c8e67ac",
+            "start": 1439,
+            "end": 1453,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\beta<\\alpha"
+          },
+          {
+            "id": "math-11-universalunion-1e45b6d77b-prose-1-jechprotectedmath4ad77233c1dc6bcax14end-fc6b9edb02",
+            "start": 1482,
+            "end": 1490,
+            "delimiter": "$",
+            "display": false,
+            "tex": "n\\ge m"
+          },
+          {
+            "id": "math-11-universalunion-1e45b6d77b-prose-1-jechprotectedmath4ad77233c1dc6bcax15end-7ba5598b0e",
+            "start": 1496,
+            "end": 1514,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\beta\\le\\alpha_n"
+          },
+          {
+            "id": "math-11-universalunion-1e45b6d77b-prose-1-jechprotectedmath4ad77233c1dc6bcax16end-f18a9ca53d",
+            "start": 1553,
+            "end": 1558,
+            "delimiter": "$",
+            "display": false,
+            "tex": "A_m"
+          },
+          {
+            "id": "math-11-universalunion-1e45b6d77b-prose-1-jechprotectedmath4ad77233c1dc6bcax17end-1a15cd0f73",
+            "start": 1562,
+            "end": 1580,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\Pi^0_{\\alpha_n}"
+          },
+          {
+            "id": "math-11-universalunion-1e45b6d77b-prose-1-jechprotectedmath4ad77233c1dc6bcax18end-63a3359562",
+            "start": 1623,
+            "end": 1626,
+            "delimiter": "$",
+            "display": false,
+            "tex": "n"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter11/UniversalUnion.lean",
+        "context": "decl-Jech.Chapter11.IsBorelRankSchedule-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/UniversalUnion.lean",
+        "context": "decl-Jech.Chapter11.borelFinitePart-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/UniversalUnion.lean",
+        "context": "decl-Jech.Chapter11.mem_borelFinitePart-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/UniversalUnion.lean",
+        "context": "decl-Jech.Chapter11.borelFinitePart_mem_pi-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/UniversalUnion.lean",
+        "context": "decl-Jech.Chapter11.borelFiniteParts-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/UniversalUnion.lean",
+        "context": "decl-Jech.Chapter11.value_borelFiniteParts-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/UniversalUnion.lean",
+        "context": "decl-Jech.Chapter11.borelFiniteParts_rank-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/UniversalUnion.lean",
+        "context": "decl-Jech.Chapter11.borelFiniteParts_cover-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/UniversalUnion.lean",
+        "context": "module-jech-chapter11-universalunion-1e45b6d77b-prose-2",
+        "scope": "narrative",
+        "inline": 8,
+        "display": 1,
+        "source_expression_count": 9,
+        "rendered_expression_count": 9,
+        "source_dollar_accounting": {
+          "source": 20,
+          "math": 20,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math-r11-universalunion-1e45b6d77b-prose-2-jechprotectedmath61bee532a1e1483fx0end-03fffa346a",
+            "start": 45,
+            "end": 50,
+            "delimiter": "$",
+            "display": false,
+            "tex": "U_n"
+          },
+          {
+            "id": "math-r11-universalunion-1e45b6d77b-prose-2-jechprotectedmath61bee532a1e1483fx1end-4b6f76daee",
+            "start": 92,
+            "end": 102,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\alpha_n"
+          },
+          {
+            "id": "math-r11-universalunion-1e45b6d77b-prose-2-jechprotectedmath61bee532a1e1483fx2end-4d8e40ca14",
+            "start": 120,
+            "end": 178,
+            "delimiter": "$$",
+            "display": true,
+            "tex": "W=\\{(x,y):\\text{for some }n,\\ (x,y_{(n)})\\notin U_n\\}."
+          },
+          {
+            "id": "math-r11-universalunion-1e45b6d77b-prose-2-jechprotectedmath61bee532a1e1483fx3end-0e37f42cdd",
+            "start": 247,
+            "end": 264,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\alpha_n<\\alpha"
+          },
+          {
+            "id": "math-r11-universalunion-1e45b6d77b-prose-2-jechprotectedmath61bee532a1e1483fx4end-3cfad05779",
+            "start": 313,
+            "end": 321,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\alpha"
+          },
+          {
+            "id": "math-r11-universalunion-1e45b6d77b-prose-2-jechprotectedmath61bee532a1e1483fx5end-79d0b0fa95",
+            "start": 484,
+            "end": 489,
+            "delimiter": "$",
+            "display": false,
+            "tex": "U_n"
+          },
+          {
+            "id": "math-r11-universalunion-1e45b6d77b-prose-2-jechprotectedmath61bee532a1e1483fx6end-fd90fd2a34",
+            "start": 613,
+            "end": 616,
+            "delimiter": "$",
+            "display": false,
+            "tex": "W"
+          },
+          {
+            "id": "math-r11-universalunion-1e45b6d77b-prose-2-jechprotectedmath61bee532a1e1483fx7end-82a33f12ed",
+            "start": 773,
+            "end": 776,
+            "delimiter": "$",
+            "display": false,
+            "tex": "W"
+          },
+          {
+            "id": "math-r11-universalunion-1e45b6d77b-prose-2-jechprotectedmath61bee532a1e1483fx8end-db08968dfe",
+            "start": 930,
+            "end": 935,
+            "delimiter": "$",
+            "display": false,
+            "tex": "U_n"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter11/UniversalUnion.lean",
+        "context": "decl-Jech.Chapter11.universalRowUnion-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/UniversalUnion.lean",
+        "context": "decl-Jech.Chapter11.kpair_mem_universalRowUnion-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/UniversalUnion.lean",
+        "context": "decl-Jech.Chapter11.universalRowUnion_sigma-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/UniversalUnion.lean",
+        "context": "decl-Jech.Chapter11.universalRowUnion_isUniversal-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/BorelSchedules.lean",
+        "context": "module-jech-chapter11-borelschedules-d1c60d9901-prose-1",
+        "scope": "narrative",
+        "inline": 11,
+        "display": 0,
+        "source_expression_count": 11,
+        "rendered_expression_count": 11,
+        "source_dollar_accounting": {
+          "source": 22,
+          "math": 22,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math-r11-borelschedules-d1c60d9901-prose-1-jechprotectedmath817b2653c227d2f3x0end-3f7f1e043d",
+            "start": 239,
+            "end": 248,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\beta+1"
+          },
+          {
+            "id": "math-r11-borelschedules-d1c60d9901-prose-1-jechprotectedmath817b2653c227d2f3x1end-60f50f89e5",
+            "start": 256,
+            "end": 267,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\beta\\ge1"
+          },
+          {
+            "id": "math-r11-borelschedules-d1c60d9901-prose-1-jechprotectedmath817b2653c227d2f3x2end-4c91b7e97a",
+            "start": 302,
+            "end": 309,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\beta"
+          },
+          {
+            "id": "math-r11-borelschedules-d1c60d9901-prose-1-jechprotectedmath817b2653c227d2f3x3end-e6bb2a6fd1",
+            "start": 350,
+            "end": 358,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\alpha"
+          },
+          {
+            "id": "math-r11-borelschedules-d1c60d9901-prose-1-jechprotectedmath817b2653c227d2f3x4end-7932aaf27e",
+            "start": 1060,
+            "end": 1063,
+            "delimiter": "$",
+            "display": false,
+            "tex": "f"
+          },
+          {
+            "id": "math-r11-borelschedules-d1c60d9901-prose-1-jechprotectedmath817b2653c227d2f3x5end-8ecabf0073",
+            "start": 1176,
+            "end": 1184,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\gamma"
+          },
+          {
+            "id": "math-r11-borelschedules-d1c60d9901-prose-1-jechprotectedmath817b2653c227d2f3x6end-8029ecb559",
+            "start": 1198,
+            "end": 1201,
+            "delimiter": "$",
+            "display": false,
+            "tex": "m"
+          },
+          {
+            "id": "math-r11-borelschedules-d1c60d9901-prose-1-jechprotectedmath817b2653c227d2f3x7end-5acceb7bd8",
+            "start": 1232,
+            "end": 1235,
+            "delimiter": "$",
+            "display": false,
+            "tex": "j"
+          },
+          {
+            "id": "math-r11-borelschedules-d1c60d9901-prose-1-jechprotectedmath817b2653c227d2f3x8end-6a4aa5e946",
+            "start": 1255,
+            "end": 1263,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\gamma"
+          },
+          {
+            "id": "math-r11-borelschedules-d1c60d9901-prose-1-jechprotectedmath817b2653c227d2f3x9end-79a1deecf1",
+            "start": 1268,
+            "end": 1281,
+            "delimiter": "$",
+            "display": false,
+            "tex": "n=\\max(m,j)"
+          },
+          {
+            "id": "math-11-borelschedules-d1c60d9901-prose-1-jechprotectedmath817b2653c227d2f3x10end-583d491293",
+            "start": 1328,
+            "end": 1336,
+            "delimiter": "$",
+            "display": false,
+            "tex": "m\\le n"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter11/BorelSchedules.lean",
+        "context": "decl-Jech.Chapter11.constantBorelRanks-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/BorelSchedules.lean",
+        "context": "decl-Jech.Chapter11.constantBorelRanks_schedule-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/BorelSchedules.lean",
+        "context": "decl-Jech.Chapter11.positiveCofinalRanks-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/BorelSchedules.lean",
+        "context": "decl-Jech.Chapter11.positiveCofinalRanks_nonzero-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/BorelSchedules.lean",
+        "context": "decl-Jech.Chapter11.positiveCofinalRanks_increasing-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/BorelSchedules.lean",
+        "context": "decl-Jech.Chapter11.increasingCofinal_borelRankSchedule-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/BorelSchedules.lean",
+        "context": "decl-Jech.Chapter11.countableLimit_borelRankSchedule-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/UniversalBorel.lean",
+        "context": "module-jech-chapter11-universalborel-18150814db-prose-1",
+        "scope": "narrative",
+        "inline": 8,
+        "display": 0,
+        "source_expression_count": 8,
+        "rendered_expression_count": 8,
+        "source_dollar_accounting": {
+          "source": 16,
+          "math": 16,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math-r11-universalborel-18150814db-prose-1-jechprotectedmath844e58bbdc3c1252x0end-331c9d5b1d",
+            "start": 963,
+            "end": 971,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\alpha"
+          },
+          {
+            "id": "math-r11-universalborel-18150814db-prose-1-jechprotectedmath844e58bbdc3c1252x1end-17a46a5dda",
+            "start": 1012,
+            "end": 1030,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\alpha=\\beta+1>1"
+          },
+          {
+            "id": "math-r11-universalborel-18150814db-prose-1-jechprotectedmath844e58bbdc3c1252x2end-303c5ea868",
+            "start": 1078,
+            "end": 1094,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\Sigma^0_\\beta"
+          },
+          {
+            "id": "math-r11-universalborel-18150814db-prose-1-jechprotectedmath844e58bbdc3c1252x3end-0d03cdf676",
+            "start": 1099,
+            "end": 1102,
+            "delimiter": "$",
+            "display": false,
+            "tex": "U"
+          },
+          {
+            "id": "math-r11-universalborel-18150814db-prose-1-jechprotectedmath844e58bbdc3c1252x4end-37b73aa17b",
+            "start": 1162,
+            "end": 1165,
+            "delimiter": "$",
+            "display": false,
+            "tex": "U"
+          },
+          {
+            "id": "math-r11-universalborel-18150814db-prose-1-jechprotectedmath844e58bbdc3c1252x5end-e915fae17f",
+            "start": 1244,
+            "end": 1252,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\alpha"
+          },
+          {
+            "id": "math-r11-universalborel-18150814db-prose-1-jechprotectedmath844e58bbdc3c1252x6end-993b26a4a0",
+            "start": 1325,
+            "end": 1337,
+            "delimiter": "$",
+            "display": false,
+            "tex": "(\\alpha_n)"
+          },
+          {
+            "id": "math-r11-universalborel-18150814db-prose-1-jechprotectedmath844e58bbdc3c1252x7end-eca8067be8",
+            "start": 1402,
+            "end": 1419,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\alpha_n<\\alpha"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter11/UniversalBorel.lean",
+        "context": "decl-Jech.Chapter11.universalSuccessorSet-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/UniversalBorel.lean",
+        "context": "decl-Jech.Chapter11.kpair_mem_universalSuccessorSet-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/UniversalBorel.lean",
+        "context": "decl-Jech.Chapter11.universalBorelSigma_successor-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/UniversalBorel.lean",
+        "context": "decl-Jech.Chapter11.universalBorelSigma_limit_construction-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/UniversalBorel.lean",
+        "context": "decl-Jech.Chapter11.lemma_11_2-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/UniversalBorel.lean",
+        "context": "module-jech-chapter11-universalborel-18150814db-prose-2",
+        "scope": "narrative",
+        "inline": 2,
+        "display": 0,
+        "source_expression_count": 2,
+        "rendered_expression_count": 2,
+        "source_dollar_accounting": {
+          "source": 4,
+          "math": 4,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math-r11-universalborel-18150814db-prose-2-jechprotectedmath8e0c23a468d793f4x0end-27c225ffa1",
+            "start": 503,
+            "end": 511,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\alpha"
+          },
+          {
+            "id": "math-r11-universalborel-18150814db-prose-2-jechprotectedmath8e0c23a468d793f4x1end-2329c941a4",
+            "start": 534,
+            "end": 544,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\alpha+1"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter11/UniversalBorel.lean",
+        "context": "decl-Jech.Chapter11.corollary_11_3-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/UniversalBorel.lean",
+        "context": "decl-Jech.Chapter11.borelPi_not_sigma-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/UniversalBorel.lean",
+        "context": "decl-Jech.Chapter11.borelSigma_strict_successor-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/BorelSubspaces.lean",
+        "context": "module-jech-chapter11-borelsubspaces-c8bb5e7b34-prose-1",
+        "scope": "narrative",
+        "inline": 4,
+        "display": 0,
+        "source_expression_count": 4,
+        "rendered_expression_count": 4,
+        "source_dollar_accounting": {
+          "source": 8,
+          "math": 8,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math-r11-borelsubspaces-c8bb5e7b34-prose-1-jechprotectedmatha41a9d3c24b72bbfx0end-b533cb8b66",
+            "start": 142,
+            "end": 156,
+            "delimiter": "$",
+            "display": false,
+            "tex": "Y\\subseteq X"
+          },
+          {
+            "id": "math-r11-borelsubspaces-c8bb5e7b34-prose-1-jechprotectedmatha41a9d3c24b72bbfx1end-3b476aac22",
+            "start": 221,
+            "end": 230,
+            "delimiter": "$",
+            "display": false,
+            "tex": "Y\\cap U"
+          },
+          {
+            "id": "math-r11-borelsubspaces-c8bb5e7b34-prose-1-jechprotectedmatha41a9d3c24b72bbfx2end-c037329ed5",
+            "start": 250,
+            "end": 253,
+            "delimiter": "$",
+            "display": false,
+            "tex": "X"
+          },
+          {
+            "id": "math-r11-borelsubspaces-c8bb5e7b34-prose-1-jechprotectedmatha41a9d3c24b72bbfx3end-410779545c",
+            "start": 337,
+            "end": 345,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\alpha"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter11/BorelSubspaces.lean",
+        "context": "decl-Jech.Chapter11.subspaceInclusionMap-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/BorelSubspaces.lean",
+        "context": "decl-Jech.Chapter11.subspaceInclusionMap_function-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/BorelSubspaces.lean",
+        "context": "decl-Jech.Chapter11.subspaceInclusionMap_preimage-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/BorelSubspaces.lean",
+        "context": "decl-Jech.Chapter11.subspaceInclusionMap_continuous-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/BorelSubspaces.lean",
+        "context": "decl-Jech.Chapter11.subspace_complement_trace-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/BorelSubspaces.lean",
+        "context": "decl-Jech.Chapter11.borelSigma_subspace_iff-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/BorelSubspaces.lean",
+        "context": "decl-Jech.Chapter11.borelPi_subspace_iff-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/BorelSubspaces.lean",
+        "context": "decl-Jech.Chapter11.borelSigma_homeomorphism_image-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/BorelSubspaces.lean",
+        "context": "decl-Jech.Chapter11.borelPi_homeomorphism_image-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/BorelSubspaces.lean",
+        "context": "decl-Jech.Chapter11.injection_preimage_image-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/BorelStrictPolish.lean",
+        "context": "module-jech-chapter11-borelstrictpolish-e2a0d758dd-prose-1",
+        "scope": "narrative",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/BorelStrictPolish.lean",
+        "context": "decl-Jech.Chapter11.borel_strict_homeomorphism-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/BorelStrictPolish.lean",
+        "context": "decl-Jech.Chapter11.borel_strict_of_subspace-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/BorelStrictPolish.lean",
+        "context": "decl-Jech.Chapter11.cantor_borel_strict-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/BorelStrictPolish.lean",
+        "context": "decl-Jech.Chapter11.polish_uncountable_cantor_copy-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/BorelStrictPolish.lean",
+        "context": "decl-Jech.Chapter11.polish_borel_strict-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/BorelStrictPolish.lean",
+        "context": "decl-Jech.Chapter11.polish_borelSigma_strict_successor-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
       }
     ],
     "whole_source_dollar_accounting": {
-      "source": 230,
-      "rendered_markdown": 230,
+      "source": 354,
+      "rendered_markdown": 354,
       "lean_source_or_plain_comments": 0,
       "exact": true
     }
@@ -4234,7 +6094,7 @@
   "compiled_audit_comparison": {
     "status": "passed",
     "audit_status": "passed",
-    "audit_declaration_count": 147,
+    "audit_declaration_count": 207,
     "missing_from_reader": [],
     "reader_only": []
   },
@@ -9276,10 +11136,2177 @@
           "bytes": 19
         }
       ]
+    },
+    {
+      "path": "Jech/Chapter11/BaireCoordinates.lean",
+      "title": "BaireCoordinates",
+      "kind": "main",
+      "anchor": "module-jech-chapter11-bairecoordinates-62a5fa9935",
+      "source_sha256": "37441d0d5eefb974ae83ce5dcc19cab8a4d628e2e3d291ddaeedaad79b3dfc5e",
+      "source_bytes": 13110,
+      "covered_bytes": 13110,
+      "source_characters": 12963,
+      "covered_characters": 12963,
+      "coverage_exact": true,
+      "narrative_blocks": 1,
+      "narrative_word_count": 231,
+      "visible_narrative_word_count": 141,
+      "folded_proof_word_count": 90,
+      "proofs": [
+        {
+          "id": "proof-module-jech-chapter11-bairecoordinates-62a5fa9935-prose-1-1-d5420de065",
+          "summary": "Proof of the coding and continuity statements",
+          "kind": "Proof",
+          "heading": "One sequence can carry a countable list of sequences",
+          "closed_by_default": true,
+          "removed_open_attribute": false,
+          "path": "Jech/Chapter11/BaireCoordinates.lean",
+          "context": "module-jech-chapter11-bairecoordinates-62a5fa9935-prose-1"
+        }
+      ],
+      "exercises": [],
+      "narrative_math": {
+        "inline": 8,
+        "display": 0
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter11.coordinate_graph_eq",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter11-bairecoordinates-jech-chapter11-coordinate-graph-eq-60ddc05df9",
+          "private": true,
+          "start": 1839,
+          "end": 2169,
+          "line": 48,
+          "metadata_comments": 0,
+          "exact_code_sha256": "481bab09443d1ac6a7320eaae1a9423c7c06fe6d09a96643944e200eecae26c1"
+        },
+        {
+          "name": "Jech.Chapter11.baireRows",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter11.baireRows",
+          "private": false,
+          "start": 2547,
+          "end": 2655,
+          "line": 61,
+          "metadata_comments": 1,
+          "exact_code_sha256": "235002fde4a33f2f24f17f3fa6e5033c080772274b1922c56e748c7f920fc831"
+        },
+        {
+          "name": "Jech.Chapter11.baireRows_function",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.baireRows_function",
+          "private": false,
+          "start": 2976,
+          "end": 3184,
+          "line": 68,
+          "metadata_comments": 1,
+          "exact_code_sha256": "f0fba6ed11b0e392763679394be50ae269541622224d59eb6f47ab1ecb19769b"
+        },
+        {
+          "name": "Jech.Chapter11.baireRow",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter11.baireRow",
+          "private": false,
+          "start": 3467,
+          "end": 3534,
+          "line": 76,
+          "metadata_comments": 1,
+          "exact_code_sha256": "d988722e43c9735c2691d20d47411c7c1e99e623af4fc219a60958c489a676e0"
+        },
+        {
+          "name": "Jech.Chapter11.baireRow_mem",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.baireRow_mem",
+          "private": false,
+          "start": 3803,
+          "end": 3976,
+          "line": 82,
+          "metadata_comments": 1,
+          "exact_code_sha256": "dc8a904b1f54fae19af8f79c331b15066d16b563ff88f84f26a5a89eb9e6e7e6"
+        },
+        {
+          "name": "Jech.Chapter11.baireRowMap",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter11.baireRowMap",
+          "private": false,
+          "start": 4270,
+          "end": 4357,
+          "line": 89,
+          "metadata_comments": 1,
+          "exact_code_sha256": "b7a637a4b295ed6c09c6514674ffdd4e49832f55cd4616b42ac157ddb6a8511b"
+        },
+        {
+          "name": "Jech.Chapter11.value_baireRowMap",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.value_baireRowMap",
+          "private": false,
+          "start": 4647,
+          "end": 4783,
+          "line": 95,
+          "metadata_comments": 1,
+          "exact_code_sha256": "1ecf6a915c4376512a430490485ce8a64399097f8ebbaa272717485acb6fc2a2"
+        },
+        {
+          "name": "Jech.Chapter11.baireRowMap_continuous",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.baireRowMap_continuous",
+          "private": false,
+          "start": 5109,
+          "end": 5833,
+          "line": 102,
+          "metadata_comments": 1,
+          "exact_code_sha256": "d71645debbdbfbaeac072815ef9774c95d5770df4f789a5a1a1a0c311fbb5e0f"
+        },
+        {
+          "name": "Jech.Chapter11.baireCodeRows",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter11.baireCodeRows",
+          "private": false,
+          "start": 6133,
+          "end": 6218,
+          "line": 121,
+          "metadata_comments": 1,
+          "exact_code_sha256": "71ca7031f7e1e3a686c8b57b12737caf60d1376ff4aa50f74a4729ccff04e194"
+        },
+        {
+          "name": "Jech.Chapter11.baireCodeRows_mem",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.baireCodeRows_mem",
+          "private": false,
+          "start": 6506,
+          "end": 6714,
+          "line": 127,
+          "metadata_comments": 1,
+          "exact_code_sha256": "9225731ea627f894ce45f8a9c31b2f221bf9969b4f891533a26936ce8ccec2fa"
+        },
+        {
+          "name": "Jech.Chapter11.baireRows_code",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.baireRows_code",
+          "private": false,
+          "start": 7006,
+          "end": 7210,
+          "line": 135,
+          "metadata_comments": 1,
+          "exact_code_sha256": "3b5790ada8510c79d10151bfbd8c9dede1b96f6129d6b49790ccd5b3419611ba"
+        },
+        {
+          "name": "Jech.Chapter11.baireRow_code",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.baireRow_code",
+          "private": false,
+          "start": 7494,
+          "end": 7662,
+          "line": 143,
+          "metadata_comments": 1,
+          "exact_code_sha256": "e3c7225ce73bcc471e3b093040b9cc9ebbc0ffb61bcd9c3a0e15bdb9c1e5f012"
+        },
+        {
+          "name": "Jech.Chapter11.baireRows_surjective",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.baireRows_surjective",
+          "private": false,
+          "start": 8059,
+          "end": 8298,
+          "line": 152,
+          "metadata_comments": 1,
+          "exact_code_sha256": "0741f828818ffe696a38ba50902123271cf43bc28d1498a50fed98b83bfa77de"
+        },
+        {
+          "name": "Jech.Chapter11.bairePairRowMap",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter11.bairePairRowMap",
+          "private": false,
+          "start": 8609,
+          "end": 8759,
+          "line": 160,
+          "metadata_comments": 1,
+          "exact_code_sha256": "c3f6d190f23bb2eec2ce92e1f38956c62ec21b2a5f62313390766be0afb30f2a"
+        },
+        {
+          "name": "Jech.Chapter11.bairePairRowMap_function",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.bairePairRowMap_function",
+          "private": false,
+          "start": 9068,
+          "end": 9371,
+          "line": 168,
+          "metadata_comments": 1,
+          "exact_code_sha256": "fa2aad29a90e94d0f5d49972c69965a6fa614528a30cd1c5314556216cddddf7"
+        },
+        {
+          "name": "Jech.Chapter11.value_bairePairRowMap",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.value_bairePairRowMap",
+          "private": false,
+          "start": 9665,
+          "end": 9957,
+          "line": 178,
+          "metadata_comments": 1,
+          "exact_code_sha256": "545a997c37a3a3e161ad868a9e7473094880a079647997d2935bb61763921c92"
+        },
+        {
+          "name": "Jech.Chapter11.bairePairRowMap_continuous",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.bairePairRowMap_continuous",
+          "private": false,
+          "start": 10362,
+          "end": 11957,
+          "line": 189,
+          "metadata_comments": 1,
+          "exact_code_sha256": "334782515682cf1b63f1201f035085885b8eddfbba24e5eff41f7259bbbf9e9e"
+        },
+        {
+          "name": "Jech.Chapter11.kpair_mem_bairePairRow_preimage",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.kpair_mem_bairePairRow_preimage",
+          "private": false,
+          "start": 12317,
+          "end": 12944,
+          "line": 222,
+          "metadata_comments": 1,
+          "exact_code_sha256": "f62bd9e4bcc80311fffa1fbc6c607bdf627ca07f846b8184bff9e44e569b268e"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 37,
+          "bytes": 37
+        },
+        {
+          "kind": "narrative",
+          "start": 37,
+          "end": 1664,
+          "bytes": 1627
+        },
+        {
+          "kind": "context",
+          "start": 1664,
+          "end": 1839,
+          "bytes": 175
+        },
+        {
+          "kind": "declaration",
+          "start": 1839,
+          "end": 2169,
+          "bytes": 341
+        },
+        {
+          "kind": "metadata",
+          "start": 2169,
+          "end": 2546,
+          "bytes": 379
+        },
+        {
+          "kind": "context",
+          "start": 2546,
+          "end": 2547,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 2547,
+          "end": 2655,
+          "bytes": 108
+        },
+        {
+          "kind": "metadata",
+          "start": 2655,
+          "end": 2975,
+          "bytes": 322
+        },
+        {
+          "kind": "context",
+          "start": 2975,
+          "end": 2976,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 2976,
+          "end": 3184,
+          "bytes": 211
+        },
+        {
+          "kind": "metadata",
+          "start": 3184,
+          "end": 3466,
+          "bytes": 284
+        },
+        {
+          "kind": "context",
+          "start": 3466,
+          "end": 3467,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3467,
+          "end": 3534,
+          "bytes": 67
+        },
+        {
+          "kind": "metadata",
+          "start": 3534,
+          "end": 3802,
+          "bytes": 270
+        },
+        {
+          "kind": "context",
+          "start": 3802,
+          "end": 3803,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3803,
+          "end": 3976,
+          "bytes": 182
+        },
+        {
+          "kind": "metadata",
+          "start": 3976,
+          "end": 4269,
+          "bytes": 293
+        },
+        {
+          "kind": "context",
+          "start": 4269,
+          "end": 4270,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 4270,
+          "end": 4357,
+          "bytes": 87
+        },
+        {
+          "kind": "metadata",
+          "start": 4357,
+          "end": 4646,
+          "bytes": 291
+        },
+        {
+          "kind": "context",
+          "start": 4646,
+          "end": 4647,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 4647,
+          "end": 4783,
+          "bytes": 139
+        },
+        {
+          "kind": "metadata",
+          "start": 4783,
+          "end": 5108,
+          "bytes": 325
+        },
+        {
+          "kind": "context",
+          "start": 5108,
+          "end": 5109,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 5109,
+          "end": 5833,
+          "bytes": 729
+        },
+        {
+          "kind": "metadata",
+          "start": 5833,
+          "end": 6132,
+          "bytes": 299
+        },
+        {
+          "kind": "context",
+          "start": 6132,
+          "end": 6133,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 6133,
+          "end": 6218,
+          "bytes": 85
+        },
+        {
+          "kind": "metadata",
+          "start": 6218,
+          "end": 6505,
+          "bytes": 287
+        },
+        {
+          "kind": "context",
+          "start": 6505,
+          "end": 6506,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 6506,
+          "end": 6714,
+          "bytes": 211
+        },
+        {
+          "kind": "metadata",
+          "start": 6714,
+          "end": 7005,
+          "bytes": 293
+        },
+        {
+          "kind": "context",
+          "start": 7005,
+          "end": 7006,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 7006,
+          "end": 7210,
+          "bytes": 204
+        },
+        {
+          "kind": "metadata",
+          "start": 7210,
+          "end": 7493,
+          "bytes": 283
+        },
+        {
+          "kind": "context",
+          "start": 7493,
+          "end": 7494,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 7494,
+          "end": 7662,
+          "bytes": 168
+        },
+        {
+          "kind": "metadata",
+          "start": 7662,
+          "end": 8058,
+          "bytes": 398
+        },
+        {
+          "kind": "context",
+          "start": 8058,
+          "end": 8059,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 8059,
+          "end": 8298,
+          "bytes": 257
+        },
+        {
+          "kind": "metadata",
+          "start": 8298,
+          "end": 8608,
+          "bytes": 312
+        },
+        {
+          "kind": "context",
+          "start": 8608,
+          "end": 8609,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 8609,
+          "end": 8759,
+          "bytes": 150
+        },
+        {
+          "kind": "metadata",
+          "start": 8759,
+          "end": 9067,
+          "bytes": 308
+        },
+        {
+          "kind": "context",
+          "start": 9067,
+          "end": 9068,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 9068,
+          "end": 9371,
+          "bytes": 310
+        },
+        {
+          "kind": "metadata",
+          "start": 9371,
+          "end": 9664,
+          "bytes": 295
+        },
+        {
+          "kind": "context",
+          "start": 9664,
+          "end": 9665,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 9665,
+          "end": 9957,
+          "bytes": 302
+        },
+        {
+          "kind": "metadata",
+          "start": 9957,
+          "end": 10361,
+          "bytes": 406
+        },
+        {
+          "kind": "context",
+          "start": 10361,
+          "end": 10362,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 10362,
+          "end": 11957,
+          "bytes": 1604
+        },
+        {
+          "kind": "metadata",
+          "start": 11957,
+          "end": 12316,
+          "bytes": 361
+        },
+        {
+          "kind": "context",
+          "start": 12316,
+          "end": 12317,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 12317,
+          "end": 12944,
+          "bytes": 674
+        },
+        {
+          "kind": "context",
+          "start": 12944,
+          "end": 12963,
+          "bytes": 19
+        }
+      ]
+    },
+    {
+      "path": "Jech/Chapter11/UniversalUnion.lean",
+      "title": "UniversalUnion",
+      "kind": "main",
+      "anchor": "module-jech-chapter11-universalunion-1e45b6d77b",
+      "source_sha256": "0d50e9fed9f44abd378fbb599c194d185c10f319ab8a24a88174c204263050f2",
+      "source_bytes": 16528,
+      "covered_bytes": 16528,
+      "source_characters": 16177,
+      "covered_characters": 16177,
+      "coverage_exact": true,
+      "narrative_blocks": 2,
+      "narrative_word_count": 403,
+      "visible_narrative_word_count": 254,
+      "folded_proof_word_count": 149,
+      "proofs": [
+        {
+          "id": "proof-module-jech-chapter11-universalunion-1e45b6d77b-prose-1-1-eef9470da5",
+          "summary": "Proof that finite padding preserves the union",
+          "kind": "Proof",
+          "heading": "Fitting a description to a fixed sequence of ranks",
+          "closed_by_default": true,
+          "removed_open_attribute": false,
+          "path": "Jech/Chapter11/UniversalUnion.lean",
+          "context": "module-jech-chapter11-universalunion-1e45b6d77b-prose-1"
+        },
+        {
+          "id": "proof-module-jech-chapter11-universalunion-1e45b6d77b-prose-2-1-57f2086dbc",
+          "summary": "Proof of the universal union construction",
+          "kind": "Proof",
+          "heading": "Combining the earlier universal sets",
+          "closed_by_default": true,
+          "removed_open_attribute": false,
+          "path": "Jech/Chapter11/UniversalUnion.lean",
+          "context": "module-jech-chapter11-universalunion-1e45b6d77b-prose-2"
+        }
+      ],
+      "exercises": [],
+      "narrative_math": {
+        "inline": 27,
+        "display": 1
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter11.IsBorelRankSchedule",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter11.IsBorelRankSchedule",
+          "private": false,
+          "start": 2465,
+          "end": 2676,
+          "line": 58,
+          "metadata_comments": 1,
+          "exact_code_sha256": "06cd200322f870fb497931764f6221c3fac6441047a61e59b860d22a3f298589"
+        },
+        {
+          "name": "Jech.Chapter11.borelFinitePart",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter11.borelFinitePart",
+          "private": false,
+          "start": 3079,
+          "end": 3218,
+          "line": 68,
+          "metadata_comments": 1,
+          "exact_code_sha256": "cfd22a9e9a5693f5953e87a9e3d7482d968b2e592d88c2213336658323f6cbd3"
+        },
+        {
+          "name": "Jech.Chapter11.mem_borelFinitePart",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.mem_borelFinitePart",
+          "private": false,
+          "start": 3515,
+          "end": 3970,
+          "line": 75,
+          "metadata_comments": 1,
+          "exact_code_sha256": "17af809cca15340b3e58395bfa4397cedd2464b86bd8ab9032acec2ad39cd231"
+        },
+        {
+          "name": "Jech.Chapter11.borelFinitePart_mem_pi",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.borelFinitePart_mem_pi",
+          "private": false,
+          "start": 4401,
+          "end": 4838,
+          "line": 91,
+          "metadata_comments": 1,
+          "exact_code_sha256": "0e966840da9df6bcd87408fdd58fd166b443a367929e6622f2a3682196bceed0"
+        },
+        {
+          "name": "Jech.Chapter11.borelFiniteParts",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter11.borelFiniteParts",
+          "private": false,
+          "start": 5138,
+          "end": 5256,
+          "line": 104,
+          "metadata_comments": 1,
+          "exact_code_sha256": "303e6e52df1cfba3471e64547417674621b0261284ff848d163b7e37f91b8fbc"
+        },
+        {
+          "name": "Jech.Chapter11.value_borelFiniteParts",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.value_borelFiniteParts",
+          "private": false,
+          "start": 5509,
+          "end": 5687,
+          "line": 111,
+          "metadata_comments": 1,
+          "exact_code_sha256": "73bd11984404520bf81e4ac1622c978ad2936fb3d9170962cd1b3434d74a9811"
+        },
+        {
+          "name": "Jech.Chapter11.borelFiniteParts_rank",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.borelFiniteParts_rank",
+          "private": false,
+          "start": 6006,
+          "end": 6431,
+          "line": 119,
+          "metadata_comments": 1,
+          "exact_code_sha256": "0bab66bb26f62670b2af4fc1b1cb78925144cf1b064f3d48deadcffdf73e39d4"
+        },
+        {
+          "name": "Jech.Chapter11.borelFiniteParts_cover",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.borelFiniteParts_cover",
+          "private": false,
+          "start": 6831,
+          "end": 8186,
+          "line": 132,
+          "metadata_comments": 1,
+          "exact_code_sha256": "ea3771065dab6b6b03de049bddddd14f380273df96b4e0ba7f34cd14b6a2d192"
+        },
+        {
+          "name": "Jech.Chapter11.universalRowUnion",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter11.universalRowUnion",
+          "private": false,
+          "start": 9742,
+          "end": 9919,
+          "line": 194,
+          "metadata_comments": 1,
+          "exact_code_sha256": "38622f24903410e0564cfe83a4be1824a1b1466bd0dc133ff9b6675a1fcbc889"
+        },
+        {
+          "name": "Jech.Chapter11.kpair_mem_universalRowUnion",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.kpair_mem_universalRowUnion",
+          "private": false,
+          "start": 10265,
+          "end": 11334,
+          "line": 203,
+          "metadata_comments": 1,
+          "exact_code_sha256": "7f2295e42160142c4bc0595e0f0cae90aba8c457bba90dc1ff52d03bf267c3a2"
+        },
+        {
+          "name": "Jech.Chapter11.universalRowUnion_sigma",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.universalRowUnion_sigma",
+          "private": false,
+          "start": 11766,
+          "end": 13049,
+          "line": 231,
+          "metadata_comments": 1,
+          "exact_code_sha256": "2b21c01e990445ebc34e1379ec8c81dd791f9686f70f5ca4490e4822825ae525"
+        },
+        {
+          "name": "Jech.Chapter11.universalRowUnion_isUniversal",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.universalRowUnion_isUniversal",
+          "private": false,
+          "start": 13597,
+          "end": 16158,
+          "line": 262,
+          "metadata_comments": 1,
+          "exact_code_sha256": "a911e123fca9e93fb8227afb4b1f2e2bbfd7655f4ab22f2f9e45eb2041658aaf"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 74,
+          "bytes": 74
+        },
+        {
+          "kind": "narrative",
+          "start": 74,
+          "end": 1819,
+          "bytes": 1745
+        },
+        {
+          "kind": "context",
+          "start": 1819,
+          "end": 1994,
+          "bytes": 175
+        },
+        {
+          "kind": "metadata",
+          "start": 1994,
+          "end": 2464,
+          "bytes": 472
+        },
+        {
+          "kind": "context",
+          "start": 2464,
+          "end": 2465,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 2465,
+          "end": 2676,
+          "bytes": 246
+        },
+        {
+          "kind": "metadata",
+          "start": 2676,
+          "end": 3078,
+          "bytes": 402
+        },
+        {
+          "kind": "context",
+          "start": 3078,
+          "end": 3079,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3079,
+          "end": 3218,
+          "bytes": 142
+        },
+        {
+          "kind": "metadata",
+          "start": 3218,
+          "end": 3514,
+          "bytes": 296
+        },
+        {
+          "kind": "context",
+          "start": 3514,
+          "end": 3515,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3515,
+          "end": 3970,
+          "bytes": 505
+        },
+        {
+          "kind": "metadata",
+          "start": 3970,
+          "end": 4400,
+          "bytes": 430
+        },
+        {
+          "kind": "context",
+          "start": 4400,
+          "end": 4401,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 4401,
+          "end": 4838,
+          "bytes": 449
+        },
+        {
+          "kind": "metadata",
+          "start": 4838,
+          "end": 5137,
+          "bytes": 301
+        },
+        {
+          "kind": "context",
+          "start": 5137,
+          "end": 5138,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 5138,
+          "end": 5256,
+          "bytes": 118
+        },
+        {
+          "kind": "metadata",
+          "start": 5256,
+          "end": 5508,
+          "bytes": 252
+        },
+        {
+          "kind": "context",
+          "start": 5508,
+          "end": 5509,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 5509,
+          "end": 5687,
+          "bytes": 181
+        },
+        {
+          "kind": "metadata",
+          "start": 5687,
+          "end": 6005,
+          "bytes": 318
+        },
+        {
+          "kind": "context",
+          "start": 6005,
+          "end": 6006,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 6006,
+          "end": 6431,
+          "bytes": 435
+        },
+        {
+          "kind": "metadata",
+          "start": 6431,
+          "end": 6830,
+          "bytes": 399
+        },
+        {
+          "kind": "context",
+          "start": 6830,
+          "end": 6831,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 6831,
+          "end": 8186,
+          "bytes": 1398
+        },
+        {
+          "kind": "narrative",
+          "start": 8186,
+          "end": 9385,
+          "bytes": 1199
+        },
+        {
+          "kind": "context",
+          "start": 9385,
+          "end": 9387,
+          "bytes": 2
+        },
+        {
+          "kind": "metadata",
+          "start": 9387,
+          "end": 9741,
+          "bytes": 356
+        },
+        {
+          "kind": "context",
+          "start": 9741,
+          "end": 9742,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 9742,
+          "end": 9919,
+          "bytes": 177
+        },
+        {
+          "kind": "metadata",
+          "start": 9919,
+          "end": 10264,
+          "bytes": 347
+        },
+        {
+          "kind": "context",
+          "start": 10264,
+          "end": 10265,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 10265,
+          "end": 11334,
+          "bytes": 1132
+        },
+        {
+          "kind": "metadata",
+          "start": 11334,
+          "end": 11765,
+          "bytes": 433
+        },
+        {
+          "kind": "context",
+          "start": 11765,
+          "end": 11766,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 11766,
+          "end": 13049,
+          "bytes": 1316
+        },
+        {
+          "kind": "metadata",
+          "start": 13049,
+          "end": 13596,
+          "bytes": 547
+        },
+        {
+          "kind": "context",
+          "start": 13596,
+          "end": 13597,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 13597,
+          "end": 16158,
+          "bytes": 2650
+        },
+        {
+          "kind": "context",
+          "start": 16158,
+          "end": 16177,
+          "bytes": 19
+        }
+      ]
+    },
+    {
+      "path": "Jech/Chapter11/BorelSchedules.lean",
+      "title": "BorelSchedules",
+      "kind": "main",
+      "anchor": "module-jech-chapter11-borelschedules-d1c60d9901",
+      "source_sha256": "df10356bedab3f125c4e3c1ffb2edd14cbb48f76676baee8809ce9f3b23a7739",
+      "source_bytes": 8364,
+      "covered_bytes": 8364,
+      "source_characters": 8237,
+      "covered_characters": 8237,
+      "coverage_exact": true,
+      "narrative_blocks": 1,
+      "narrative_word_count": 211,
+      "visible_narrative_word_count": 122,
+      "folded_proof_word_count": 89,
+      "proofs": [
+        {
+          "id": "proof-module-jech-chapter11-borelschedules-d1c60d9901-prose-1-1-2f1299896d",
+          "summary": "Proof of the limit schedule",
+          "kind": "Proof",
+          "heading": "Why all countable stages can be reached",
+          "closed_by_default": true,
+          "removed_open_attribute": false,
+          "path": "Jech/Chapter11/BorelSchedules.lean",
+          "context": "module-jech-chapter11-borelschedules-d1c60d9901-prose-1"
+        }
+      ],
+      "exercises": [],
+      "narrative_math": {
+        "inline": 11,
+        "display": 0
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter11.constantBorelRanks",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter11.constantBorelRanks",
+          "private": false,
+          "start": 2054,
+          "end": 2132,
+          "line": 51,
+          "metadata_comments": 1,
+          "exact_code_sha256": "95570ea2497f59bd887bba9e8e6e3218a374b9ef3045f9f1b33b4ccc6c5ab730"
+        },
+        {
+          "name": "Jech.Chapter11.constantBorelRanks_schedule",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.constantBorelRanks_schedule",
+          "private": false,
+          "start": 2462,
+          "end": 2922,
+          "line": 58,
+          "metadata_comments": 1,
+          "exact_code_sha256": "f01ae90226b50f281698a9e1bc365dfd462ca2c177a917d8bba6b88687b919c0"
+        },
+        {
+          "name": "Jech.Chapter11.positiveCofinalRanks",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter11.positiveCofinalRanks",
+          "private": false,
+          "start": 3245,
+          "end": 3343,
+          "line": 73,
+          "metadata_comments": 1,
+          "exact_code_sha256": "bcd8a0a9c5b96e94113ba1a2b41290a642a4bc43d2477c331f19310b4fc5f559"
+        },
+        {
+          "name": "Jech.Chapter11.positiveCofinalRanks_nonzero",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.positiveCofinalRanks_nonzero",
+          "private": false,
+          "start": 3669,
+          "end": 3870,
+          "line": 80,
+          "metadata_comments": 1,
+          "exact_code_sha256": "1cd1dc313019e993e2150c7a54adda1266b2f9972eaa330778e5280332477bb2"
+        },
+        {
+          "name": "Jech.Chapter11.positiveCofinalRanks_increasing",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.positiveCofinalRanks_increasing",
+          "private": false,
+          "start": 4303,
+          "end": 5343,
+          "line": 91,
+          "metadata_comments": 1,
+          "exact_code_sha256": "766b5928fcd519a787fe0a173b0acc31413e77c0fe0b08e383e5ad1825efb626"
+        },
+        {
+          "name": "Jech.Chapter11.increasingCofinal_borelRankSchedule",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.increasingCofinal_borelRankSchedule",
+          "private": false,
+          "start": 5736,
+          "end": 7178,
+          "line": 115,
+          "metadata_comments": 1,
+          "exact_code_sha256": "7b7655ecc45882cd370572afef5be8e6f91a55702b71eeaf9c10ccf5872f52a8"
+        },
+        {
+          "name": "Jech.Chapter11.countableLimit_borelRankSchedule",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.countableLimit_borelRankSchedule",
+          "private": false,
+          "start": 7731,
+          "end": 8218,
+          "line": 151,
+          "metadata_comments": 1,
+          "exact_code_sha256": "cbbf8d62073fdd3d9dc37430164061005854022a46fff2932f31af4a8be1b741"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 77,
+          "bytes": 77
+        },
+        {
+          "kind": "narrative",
+          "start": 77,
+          "end": 1599,
+          "bytes": 1522
+        },
+        {
+          "kind": "context",
+          "start": 1599,
+          "end": 1774,
+          "bytes": 175
+        },
+        {
+          "kind": "metadata",
+          "start": 1774,
+          "end": 2053,
+          "bytes": 279
+        },
+        {
+          "kind": "context",
+          "start": 2053,
+          "end": 2054,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 2054,
+          "end": 2132,
+          "bytes": 78
+        },
+        {
+          "kind": "metadata",
+          "start": 2132,
+          "end": 2461,
+          "bytes": 329
+        },
+        {
+          "kind": "context",
+          "start": 2461,
+          "end": 2462,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 2462,
+          "end": 2922,
+          "bytes": 478
+        },
+        {
+          "kind": "metadata",
+          "start": 2922,
+          "end": 3244,
+          "bytes": 322
+        },
+        {
+          "kind": "context",
+          "start": 3244,
+          "end": 3245,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3245,
+          "end": 3343,
+          "bytes": 98
+        },
+        {
+          "kind": "metadata",
+          "start": 3343,
+          "end": 3668,
+          "bytes": 325
+        },
+        {
+          "kind": "context",
+          "start": 3668,
+          "end": 3669,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3669,
+          "end": 3870,
+          "bytes": 206
+        },
+        {
+          "kind": "metadata",
+          "start": 3870,
+          "end": 4302,
+          "bytes": 432
+        },
+        {
+          "kind": "context",
+          "start": 4302,
+          "end": 4303,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 4303,
+          "end": 5343,
+          "bytes": 1056
+        },
+        {
+          "kind": "metadata",
+          "start": 5343,
+          "end": 5735,
+          "bytes": 392
+        },
+        {
+          "kind": "context",
+          "start": 5735,
+          "end": 5736,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 5736,
+          "end": 7178,
+          "bytes": 1513
+        },
+        {
+          "kind": "metadata",
+          "start": 7178,
+          "end": 7730,
+          "bytes": 552
+        },
+        {
+          "kind": "context",
+          "start": 7730,
+          "end": 7731,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 7731,
+          "end": 8218,
+          "bytes": 504
+        },
+        {
+          "kind": "context",
+          "start": 8218,
+          "end": 8237,
+          "bytes": 19
+        }
+      ]
+    },
+    {
+      "path": "Jech/Chapter11/UniversalBorel.lean",
+      "title": "UniversalBorel",
+      "kind": "main",
+      "anchor": "module-jech-chapter11-universalborel-18150814db",
+      "source_sha256": "6b594f34463225594d65f5fce03e9ced283f20a2d77b60969937bce4fea728ae",
+      "source_bytes": 13058,
+      "covered_bytes": 13058,
+      "source_characters": 12816,
+      "covered_characters": 12816,
+      "coverage_exact": true,
+      "narrative_blocks": 2,
+      "narrative_word_count": 429,
+      "visible_narrative_word_count": 244,
+      "folded_proof_word_count": 185,
+      "proofs": [
+        {
+          "id": "proof-module-jech-chapter11-universalborel-18150814db-prose-1-1-8c04608cec",
+          "summary": "Proof of Lemma 11.2",
+          "kind": "Proof",
+          "heading": "The successor and limit constructions",
+          "closed_by_default": true,
+          "removed_open_attribute": false,
+          "path": "Jech/Chapter11/UniversalBorel.lean",
+          "context": "module-jech-chapter11-universalborel-18150814db-prose-1"
+        },
+        {
+          "id": "proof-module-jech-chapter11-universalborel-18150814db-prose-2-1-c658d895bf",
+          "summary": "Proof of strictness and of the next-level distinction",
+          "kind": "Proof",
+          "heading": "Corollary 11.3 — the hierarchy does not collapse",
+          "closed_by_default": true,
+          "removed_open_attribute": false,
+          "path": "Jech/Chapter11/UniversalBorel.lean",
+          "context": "module-jech-chapter11-universalborel-18150814db-prose-2"
+        }
+      ],
+      "exercises": [],
+      "narrative_math": {
+        "inline": 10,
+        "display": 0
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter11.universalSuccessorSet",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter11.universalSuccessorSet",
+          "private": false,
+          "start": 2222,
+          "end": 2325,
+          "line": 54,
+          "metadata_comments": 1,
+          "exact_code_sha256": "04fce99478fd73055ff1f8acdd5c0a098871b0cdb8a35b84e7e602cff4768039"
+        },
+        {
+          "name": "Jech.Chapter11.kpair_mem_universalSuccessorSet",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.kpair_mem_universalSuccessorSet",
+          "private": false,
+          "start": 2701,
+          "end": 3215,
+          "line": 62,
+          "metadata_comments": 1,
+          "exact_code_sha256": "027e9e9001b4c7e7f4b8046a8da75564c1541c1fe96c97aabca9ea60ba2489de"
+        },
+        {
+          "name": "Jech.Chapter11.universalBorelSigma_successor",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.universalBorelSigma_successor",
+          "private": false,
+          "start": 3750,
+          "end": 4403,
+          "line": 84,
+          "metadata_comments": 1,
+          "exact_code_sha256": "22c07bb5c27bfa023541db5b2fe40884f3a79e5c2f8b6f539f0c1ffe1774d0fa"
+        },
+        {
+          "name": "Jech.Chapter11.universalBorelSigma_limit_construction",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.universalBorelSigma_limit_construction",
+          "private": false,
+          "start": 5107,
+          "end": 6352,
+          "line": 108,
+          "metadata_comments": 1,
+          "exact_code_sha256": "10a7fd2610f01b21d3f6b410a86eee7baa8f54fb141366c01e4862807f463108"
+        },
+        {
+          "name": "Jech.Chapter11.lemma_11_2",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.lemma_11_2",
+          "private": false,
+          "start": 6918,
+          "end": 8522,
+          "line": 136,
+          "metadata_comments": 1,
+          "exact_code_sha256": "fdc01a049a68d5d1fcaa8630c1aed94841f266c5dca3f16a09f0fe397476cfa6"
+        },
+        {
+          "name": "Jech.Chapter11.corollary_11_3",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.corollary_11_3",
+          "private": false,
+          "start": 10223,
+          "end": 10662,
+          "line": 203,
+          "metadata_comments": 1,
+          "exact_code_sha256": "47bb0a393c3cdd07bbb359c3a927a7ee52adea79f8ea437e9d757ae045406517"
+        },
+        {
+          "name": "Jech.Chapter11.borelPi_not_sigma",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.borelPi_not_sigma",
+          "private": false,
+          "start": 11046,
+          "end": 11693,
+          "line": 216,
+          "metadata_comments": 1,
+          "exact_code_sha256": "7415ed8dea98f843c832ea31686562916300dd389b1c4ef4ee9c5f4337691135"
+        },
+        {
+          "name": "Jech.Chapter11.borelSigma_strict_successor",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.borelSigma_strict_successor",
+          "private": false,
+          "start": 12129,
+          "end": 12797,
+          "line": 235,
+          "metadata_comments": 1,
+          "exact_code_sha256": "fbfcb74b546d7d5cc8e58bb66b3196d16ab4417897c0fba1df0d140475ccbce6"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 38,
+          "bytes": 38
+        },
+        {
+          "kind": "narrative",
+          "start": 38,
+          "end": 1720,
+          "bytes": 1682
+        },
+        {
+          "kind": "context",
+          "start": 1720,
+          "end": 1895,
+          "bytes": 175
+        },
+        {
+          "kind": "metadata",
+          "start": 1895,
+          "end": 2221,
+          "bytes": 326
+        },
+        {
+          "kind": "context",
+          "start": 2221,
+          "end": 2222,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 2222,
+          "end": 2325,
+          "bytes": 103
+        },
+        {
+          "kind": "metadata",
+          "start": 2325,
+          "end": 2700,
+          "bytes": 375
+        },
+        {
+          "kind": "context",
+          "start": 2700,
+          "end": 2701,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 2701,
+          "end": 3215,
+          "bytes": 558
+        },
+        {
+          "kind": "metadata",
+          "start": 3215,
+          "end": 3749,
+          "bytes": 534
+        },
+        {
+          "kind": "context",
+          "start": 3749,
+          "end": 3750,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3750,
+          "end": 4403,
+          "bytes": 657
+        },
+        {
+          "kind": "metadata",
+          "start": 4403,
+          "end": 5106,
+          "bytes": 703
+        },
+        {
+          "kind": "context",
+          "start": 5106,
+          "end": 5107,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 5107,
+          "end": 6352,
+          "bytes": 1304
+        },
+        {
+          "kind": "metadata",
+          "start": 6352,
+          "end": 6917,
+          "bytes": 567
+        },
+        {
+          "kind": "context",
+          "start": 6917,
+          "end": 6918,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 6918,
+          "end": 8522,
+          "bytes": 1655
+        },
+        {
+          "kind": "narrative",
+          "start": 8522,
+          "end": 9831,
+          "bytes": 1311
+        },
+        {
+          "kind": "context",
+          "start": 9831,
+          "end": 9833,
+          "bytes": 2
+        },
+        {
+          "kind": "metadata",
+          "start": 9833,
+          "end": 10222,
+          "bytes": 389
+        },
+        {
+          "kind": "context",
+          "start": 10222,
+          "end": 10223,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 10223,
+          "end": 10662,
+          "bytes": 463
+        },
+        {
+          "kind": "metadata",
+          "start": 10662,
+          "end": 11045,
+          "bytes": 385
+        },
+        {
+          "kind": "context",
+          "start": 11045,
+          "end": 11046,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 11046,
+          "end": 11693,
+          "bytes": 679
+        },
+        {
+          "kind": "metadata",
+          "start": 11693,
+          "end": 12128,
+          "bytes": 435
+        },
+        {
+          "kind": "context",
+          "start": 12128,
+          "end": 12129,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 12129,
+          "end": 12797,
+          "bytes": 690
+        },
+        {
+          "kind": "context",
+          "start": 12797,
+          "end": 12816,
+          "bytes": 19
+        }
+      ]
+    },
+    {
+      "path": "Jech/Chapter11/BorelSubspaces.lean",
+      "title": "BorelSubspaces",
+      "kind": "main",
+      "anchor": "module-jech-chapter11-borelsubspaces-c8bb5e7b34",
+      "source_sha256": "9d915ed2b59f4b988adbb1ca6b1c8e9647fc974c36ad1048fb028589d4149f97",
+      "source_bytes": 11582,
+      "covered_bytes": 11582,
+      "source_characters": 11298,
+      "covered_characters": 11298,
+      "coverage_exact": true,
+      "narrative_blocks": 1,
+      "narrative_word_count": 286,
+      "visible_narrative_word_count": 182,
+      "folded_proof_word_count": 104,
+      "proofs": [
+        {
+          "id": "proof-module-jech-chapter11-borelsubspaces-c8bb5e7b34-prose-1-1-c4fb1f7a6d",
+          "summary": "Proof of the extension theorem",
+          "kind": "Proof",
+          "heading": "A relative Borel description is an ambient description restricted to the subspace",
+          "closed_by_default": true,
+          "removed_open_attribute": false,
+          "path": "Jech/Chapter11/BorelSubspaces.lean",
+          "context": "module-jech-chapter11-borelsubspaces-c8bb5e7b34-prose-1"
+        }
+      ],
+      "exercises": [],
+      "narrative_math": {
+        "inline": 4,
+        "display": 0
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter11.subspaceInclusionMap",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter11.subspaceInclusionMap",
+          "private": false,
+          "start": 2355,
+          "end": 2429,
+          "line": 54,
+          "metadata_comments": 1,
+          "exact_code_sha256": "e5d691930213b2496aa6a51e80349d80466506167506e1e91f625af5b4e5fd54"
+        },
+        {
+          "name": "Jech.Chapter11.subspaceInclusionMap_function",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.subspaceInclusionMap_function",
+          "private": false,
+          "start": 2714,
+          "end": 2965,
+          "line": 60,
+          "metadata_comments": 1,
+          "exact_code_sha256": "f181362d3d9f7b255ff4524dc3542aa5b5fc4cf9a8d63e64b3df5173055fff91"
+        },
+        {
+          "name": "Jech.Chapter11.subspaceInclusionMap_preimage",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.subspaceInclusionMap_preimage",
+          "private": false,
+          "start": 3284,
+          "end": 3733,
+          "line": 69,
+          "metadata_comments": 1,
+          "exact_code_sha256": "13ceb50659ed93cb42805d2ca69f5604bc296dc799913ae98853c530c9a339c3"
+        },
+        {
+          "name": "Jech.Chapter11.subspaceInclusionMap_continuous",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.subspaceInclusionMap_continuous",
+          "private": false,
+          "start": 4063,
+          "end": 4357,
+          "line": 87,
+          "metadata_comments": 1,
+          "exact_code_sha256": "48944598df23ace44f14ece8f14cb2e0a482c308562c0c542e4115d42a3ad43b"
+        },
+        {
+          "name": "Jech.Chapter11.subspace_complement_trace",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.subspace_complement_trace",
+          "private": false,
+          "start": 4751,
+          "end": 5197,
+          "line": 99,
+          "metadata_comments": 1,
+          "exact_code_sha256": "16d5ca87c0cc00770e8147f8fd4a74288fc668fe968b95e70859b998c2a9e847"
+        },
+        {
+          "name": "Jech.Chapter11.borelSigma_subspace_iff",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.borelSigma_subspace_iff",
+          "private": false,
+          "start": 5742,
+          "end": 8089,
+          "line": 118,
+          "metadata_comments": 1,
+          "exact_code_sha256": "44d95dd9f6a7cf0f200d06ecdfcc263a3942379c567181903e6684bfc47fee31"
+        },
+        {
+          "name": "Jech.Chapter11.borelPi_subspace_iff",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.borelPi_subspace_iff",
+          "private": false,
+          "start": 8502,
+          "end": 9120,
+          "line": 176,
+          "metadata_comments": 1,
+          "exact_code_sha256": "dc087d0cac04b7562d072492a323f40f9cbc437faa0b71aed344a6e0dc0f9f42"
+        },
+        {
+          "name": "Jech.Chapter11.borelSigma_homeomorphism_image",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.borelSigma_homeomorphism_image",
+          "private": false,
+          "start": 9455,
+          "end": 9832,
+          "line": 194,
+          "metadata_comments": 1,
+          "exact_code_sha256": "251e2f4b11d7cc971fbbe846672a300a1ce585fd81e710439278d75ad767f5e3"
+        },
+        {
+          "name": "Jech.Chapter11.borelPi_homeomorphism_image",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.borelPi_homeomorphism_image",
+          "private": false,
+          "start": 10153,
+          "end": 10483,
+          "line": 206,
+          "metadata_comments": 1,
+          "exact_code_sha256": "fdfbe74c23d7fa16cfbe3d9abb1d33a4df9f58ef0907727aabc152874c826115"
+        },
+        {
+          "name": "Jech.Chapter11.injection_preimage_image",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.injection_preimage_image",
+          "private": false,
+          "start": 10825,
+          "end": 11279,
+          "line": 216,
+          "metadata_comments": 1,
+          "exact_code_sha256": "bc10414f054c88dc77e6802f021e1f15ae0e3c1214d32bd04b9123f8ef2fd732"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 38,
+          "bytes": 38
+        },
+        {
+          "kind": "narrative",
+          "start": 38,
+          "end": 1858,
+          "bytes": 1820
+        },
+        {
+          "kind": "context",
+          "start": 1858,
+          "end": 2033,
+          "bytes": 175
+        },
+        {
+          "kind": "metadata",
+          "start": 2033,
+          "end": 2354,
+          "bytes": 323
+        },
+        {
+          "kind": "context",
+          "start": 2354,
+          "end": 2355,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 2355,
+          "end": 2429,
+          "bytes": 74
+        },
+        {
+          "kind": "metadata",
+          "start": 2429,
+          "end": 2713,
+          "bytes": 286
+        },
+        {
+          "kind": "context",
+          "start": 2713,
+          "end": 2714,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 2714,
+          "end": 2965,
+          "bytes": 258
+        },
+        {
+          "kind": "metadata",
+          "start": 2965,
+          "end": 3283,
+          "bytes": 318
+        },
+        {
+          "kind": "context",
+          "start": 3283,
+          "end": 3284,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3284,
+          "end": 3733,
+          "bytes": 467
+        },
+        {
+          "kind": "metadata",
+          "start": 3733,
+          "end": 4062,
+          "bytes": 329
+        },
+        {
+          "kind": "context",
+          "start": 4062,
+          "end": 4063,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 4063,
+          "end": 4357,
+          "bytes": 305
+        },
+        {
+          "kind": "metadata",
+          "start": 4357,
+          "end": 4750,
+          "bytes": 393
+        },
+        {
+          "kind": "context",
+          "start": 4750,
+          "end": 4751,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 4751,
+          "end": 5197,
+          "bytes": 475
+        },
+        {
+          "kind": "metadata",
+          "start": 5197,
+          "end": 5741,
+          "bytes": 546
+        },
+        {
+          "kind": "context",
+          "start": 5741,
+          "end": 5742,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 5742,
+          "end": 8089,
+          "bytes": 2478
+        },
+        {
+          "kind": "metadata",
+          "start": 8089,
+          "end": 8501,
+          "bytes": 414
+        },
+        {
+          "kind": "context",
+          "start": 8501,
+          "end": 8502,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 8502,
+          "end": 9120,
+          "bytes": 657
+        },
+        {
+          "kind": "metadata",
+          "start": 9120,
+          "end": 9454,
+          "bytes": 336
+        },
+        {
+          "kind": "context",
+          "start": 9454,
+          "end": 9455,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 9455,
+          "end": 9832,
+          "bytes": 383
+        },
+        {
+          "kind": "metadata",
+          "start": 9832,
+          "end": 10152,
+          "bytes": 322
+        },
+        {
+          "kind": "context",
+          "start": 10152,
+          "end": 10153,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 10153,
+          "end": 10483,
+          "bytes": 336
+        },
+        {
+          "kind": "metadata",
+          "start": 10483,
+          "end": 10824,
+          "bytes": 343
+        },
+        {
+          "kind": "context",
+          "start": 10824,
+          "end": 10825,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 10825,
+          "end": 11279,
+          "bytes": 477
+        },
+        {
+          "kind": "context",
+          "start": 11279,
+          "end": 11298,
+          "bytes": 19
+        }
+      ]
+    },
+    {
+      "path": "Jech/Chapter11/BorelStrictPolish.lean",
+      "title": "BorelStrictPolish",
+      "kind": "main",
+      "anchor": "module-jech-chapter11-borelstrictpolish-e2a0d758dd",
+      "source_sha256": "fdac3fdb926afe2263ca54ff490af644b9a9e1f878db3768dfbcf9b6c7005602",
+      "source_bytes": 8832,
+      "covered_bytes": 8832,
+      "source_characters": 8639,
+      "covered_characters": 8639,
+      "coverage_exact": true,
+      "narrative_blocks": 1,
+      "narrative_word_count": 250,
+      "visible_narrative_word_count": 157,
+      "folded_proof_word_count": 93,
+      "proofs": [
+        {
+          "id": "proof-module-jech-chapter11-borelstrictpolish-e2a0d758dd-prose-1-1-379290a63a",
+          "summary": "Proof that the transports preserve a strictness witness",
+          "kind": "Proof",
+          "heading": "Transporting the witnesses beyond Baire space",
+          "closed_by_default": true,
+          "removed_open_attribute": false,
+          "path": "Jech/Chapter11/BorelStrictPolish.lean",
+          "context": "module-jech-chapter11-borelstrictpolish-e2a0d758dd-prose-1"
+        }
+      ],
+      "exercises": [],
+      "narrative_math": {
+        "inline": 0,
+        "display": 0
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter11.borel_strict_homeomorphism",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.borel_strict_homeomorphism",
+          "private": false,
+          "start": 2336,
+          "end": 2891,
+          "line": 55,
+          "metadata_comments": 1,
+          "exact_code_sha256": "72568921f81c339e93487811d8879df9fc0d08ac9415d251ee3a668ea3331ff1"
+        },
+        {
+          "name": "Jech.Chapter11.borel_strict_of_subspace",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.borel_strict_of_subspace",
+          "private": false,
+          "start": 3264,
+          "end": 3728,
+          "line": 72,
+          "metadata_comments": 1,
+          "exact_code_sha256": "930fdf74b3a510abf0d811debe2c5489d8f06cf8e3029dba660f883d5c543ff8"
+        },
+        {
+          "name": "Jech.Chapter11.cantor_borel_strict",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.cantor_borel_strict",
+          "private": false,
+          "start": 4161,
+          "end": 4725,
+          "line": 86,
+          "metadata_comments": 1,
+          "exact_code_sha256": "002478be07c8ecbf82f20d1196d0fe443337f6832baa36b534668fe76a4e5fc3"
+        },
+        {
+          "name": "Jech.Chapter11.polish_uncountable_cantor_copy",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.polish_uncountable_cantor_copy",
+          "private": false,
+          "start": 5304,
+          "end": 6150,
+          "line": 102,
+          "metadata_comments": 1,
+          "exact_code_sha256": "9e99807cbb99f9796e3e5ccd0cf4db2bc160e057a7b04a20586941e09cfa179b"
+        },
+        {
+          "name": "Jech.Chapter11.polish_borel_strict",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.polish_borel_strict",
+          "private": false,
+          "start": 6721,
+          "end": 7253,
+          "line": 126,
+          "metadata_comments": 1,
+          "exact_code_sha256": "f84cd89d477a9c8e57b07f91de9a4d648354834a504417762e8fc324cb96116b"
+        },
+        {
+          "name": "Jech.Chapter11.polish_borelSigma_strict_successor",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.polish_borelSigma_strict_successor",
+          "private": false,
+          "start": 7689,
+          "end": 8620,
+          "line": 140,
+          "metadata_comments": 1,
+          "exact_code_sha256": "ff2319961dfcb8a5165a8a81bce8c6f54a479e1a503a0658895460ae696d040c"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 121,
+          "bytes": 121
+        },
+        {
+          "kind": "narrative",
+          "start": 121,
+          "end": 1779,
+          "bytes": 1660
+        },
+        {
+          "kind": "context",
+          "start": 1779,
+          "end": 1954,
+          "bytes": 175
+        },
+        {
+          "kind": "metadata",
+          "start": 1954,
+          "end": 2335,
+          "bytes": 383
+        },
+        {
+          "kind": "context",
+          "start": 2335,
+          "end": 2336,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 2336,
+          "end": 2891,
+          "bytes": 589
+        },
+        {
+          "kind": "metadata",
+          "start": 2891,
+          "end": 3263,
+          "bytes": 374
+        },
+        {
+          "kind": "context",
+          "start": 3263,
+          "end": 3264,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3264,
+          "end": 3728,
+          "bytes": 505
+        },
+        {
+          "kind": "metadata",
+          "start": 3728,
+          "end": 4160,
+          "bytes": 434
+        },
+        {
+          "kind": "context",
+          "start": 4160,
+          "end": 4161,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 4161,
+          "end": 4725,
+          "bytes": 580
+        },
+        {
+          "kind": "metadata",
+          "start": 4725,
+          "end": 5303,
+          "bytes": 582
+        },
+        {
+          "kind": "context",
+          "start": 5303,
+          "end": 5304,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 5304,
+          "end": 6150,
+          "bytes": 880
+        },
+        {
+          "kind": "metadata",
+          "start": 6150,
+          "end": 6720,
+          "bytes": 570
+        },
+        {
+          "kind": "context",
+          "start": 6720,
+          "end": 6721,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 6721,
+          "end": 7253,
+          "bytes": 552
+        },
+        {
+          "kind": "metadata",
+          "start": 7253,
+          "end": 7688,
+          "bytes": 435
+        },
+        {
+          "kind": "context",
+          "start": 7688,
+          "end": 7689,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 7689,
+          "end": 8620,
+          "bytes": 967
+        },
+        {
+          "kind": "context",
+          "start": 8620,
+          "end": 8639,
+          "bytes": 19
+        }
+      ]
     }
   ],
-  "html_bytes": 3008133,
-  "html_sha256": "191a9d6b1cd798fb79d4ca2cf1f63fa23961929649eb1dc908e61f358e5da93f",
+  "html_bytes": 4137433,
+  "html_sha256": "6871a1c9e079231d6018764b48df8f63025048471adf846d6998e935a62c21e4",
   "chapter_progress_status": "in_progress",
-  "progress_ledger_sha256": "cdd5d35c64051c35da1a211ad38012f915df5a5fefa692ff327bcc06ec3f9c90"
+  "progress_ledger_sha256": "0bf574c6ec9ef9da134d2fb41867737f6be595eaf2b15c1e120c9b4252352119"
 }

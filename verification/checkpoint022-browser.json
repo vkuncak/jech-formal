@@ -1,0 +1,189 @@
+{
+  "status": "passed",
+  "chapters": [
+    {
+      "chapter": 7,
+      "html_sha256": "a496d812958a8c738cac88036f32e55601b9b8986ffb0f0e641139200630d248",
+      "entry_mode": "file://, network offline",
+      "diagnostics": {
+        "mathErrors": [],
+        "mathCount": 2251,
+        "expectedMathCount": 2251,
+        "mathCoverageMatches": true,
+        "sourceFiles": 129,
+        "searchItems": 2527,
+        "proofCount": 163,
+        "expectedProofCount": 163,
+        "solutionCount": 33
+      },
+      "proof_panels": 163,
+      "initially_open_proofs": 0,
+      "initially_open_formalizations": 0,
+      "exercise_headings": [
+        "Exercise 7.3: deciding a union",
+        "Exercise 7.1: restrict the carrier to a large set",
+        "Exercise 7.5: transport along a function",
+        "Exercise 7.4: an iterated ultrafilter on a product",
+        "Exercise 7.2: singleton requirements generate every finite requirement",
+        "Exercise 7.16: allowing fewer than kappa requirements",
+        "Exercise 7.13: a singular carrier forces principality",
+        "Exercise 7.14: measure zero as countable smallness",
+        "Exercise 7.15: category as countable smallness",
+        "Exercise 7.6: a unique limit for every bounded real sequence",
+        "Exercise 7.7: the decreasing-sequence characterization",
+        "Exercise 7.8 \u2014 Order type omega or its reverse",
+        "Exercise 7.9: constant or one-to-one on a large set",
+        "Exercise 7.10 \u2014 The fixed-point lemma",
+        "Exercise 7.11: mutual reducibility",
+        "Exercise 7.12: minimality is the Ramsey property",
+        "Exercise 7.26 \u2014 Sums alone characterize completeness",
+        "Exercise 7.27 \u2014 Distributive and De Morgan identities",
+        "Exercise 7.23 \u2014 A relative algebra as an ideal quotient",
+        "Exercise 7.21 \u2014 Representation by the atoms",
+        "Exercise 7.19",
+        "Exercise 7.29",
+        "Exercise 7.30 \u2014 Sikorski's extension theorem",
+        "Exercise 7.17",
+        "Exercise 7.18",
+        "Exercise 7.20",
+        "Exercise 7.33 \u2014 Small sums suffice under saturation",
+        "Exercise 7.24",
+        "Exercise 7.25",
+        "Exercise 7.31",
+        "Exercise 7.28",
+        "The finite step in Exercise 7.22",
+        "Exercise 7.22 \u2014 Uniqueness up to isomorphism",
+        "Stability for Exercise 7.32",
+        "Making the finite factors in Exercise 7.32 explicit",
+        "Exercise 7.32 \u2014 The carrier absorbs countable sequences"
+      ],
+      "heading_weights": [
+        "700"
+      ],
+      "missing_anchor_targets": [],
+      "search_opens_lean": true,
+      "mobile_document_width": 390,
+      "javascript_errors": [],
+      "external_requests": [],
+      "status": "passed"
+    },
+    {
+      "chapter": 9,
+      "html_sha256": "7a5d96e08d84424dbeb5dfddb580589b6c10ae80e65489a14b8993e7730ebd11",
+      "entry_mode": "file://, network offline",
+      "diagnostics": {
+        "mathErrors": [],
+        "mathCount": 1337,
+        "expectedMathCount": 1337,
+        "mathCoverageMatches": true,
+        "sourceFiles": 67,
+        "searchItems": 1259,
+        "proofCount": 90,
+        "expectedProofCount": 90,
+        "solutionCount": 12
+      },
+      "proof_panels": 90,
+      "initially_open_proofs": 0,
+      "initially_open_formalizations": 0,
+      "exercise_headings": [
+        "Exercise 9.1(i)",
+        "Exercise 9.1(ii)",
+        "Exercise 9.13: the simultaneous relation fails on omega",
+        "Exercise 9.5 \u2014 K\u00f6nig's lemma",
+        "Exercise 9.7",
+        "Exercise 9.6",
+        "Exercise 9.11",
+        "Exercise 9.12: the stationary almost-disjoint family",
+        "Exercise 9.10",
+        "Exercise 9.9",
+        "Exercise 9.4",
+        "Exercise 9.3"
+      ],
+      "heading_weights": [
+        "700"
+      ],
+      "missing_anchor_targets": [],
+      "search_opens_lean": true,
+      "mobile_document_width": 390,
+      "javascript_errors": [],
+      "external_requests": [],
+      "status": "passed"
+    },
+    {
+      "chapter": 10,
+      "html_sha256": "79dc54cbc3bfed1a96436d880691c82de3eb6bcd2e13dab5ec38dc17f5766299",
+      "entry_mode": "file://, network offline",
+      "diagnostics": {
+        "mathErrors": [],
+        "mathCount": 542,
+        "expectedMathCount": 542,
+        "mathCoverageMatches": true,
+        "sourceFiles": 42,
+        "searchItems": 606,
+        "proofCount": 42,
+        "expectedProofCount": 42,
+        "solutionCount": 1
+      },
+      "proof_panels": 42,
+      "initially_open_proofs": 0,
+      "initially_open_formalizations": 0,
+      "exercise_headings": [
+        "Exercise 10.4: two-valued measures and complete ultrafilters",
+        "Exercise 10.4 \u2014 The measure and ultrafilter forms agree"
+      ],
+      "heading_weights": [
+        "700"
+      ],
+      "missing_anchor_targets": [],
+      "search_opens_lean": true,
+      "mobile_document_width": 390,
+      "javascript_errors": [],
+      "external_requests": [],
+      "status": "passed"
+    },
+    {
+      "chapter": 11,
+      "html_sha256": "191a9d6b1cd798fb79d4ca2cf1f63fa23961929649eb1dc908e61f358e5da93f",
+      "entry_mode": "file://, network offline",
+      "diagnostics": {
+        "mathErrors": [],
+        "mathCount": 109,
+        "expectedMathCount": 109,
+        "mathCoverageMatches": true,
+        "sourceFiles": 8,
+        "searchItems": 247,
+        "proofCount": 9,
+        "expectedProofCount": 9,
+        "solutionCount": 0
+      },
+      "proof_panels": 9,
+      "initially_open_proofs": 0,
+      "initially_open_formalizations": 0,
+      "exercise_headings": [],
+      "heading_weights": [
+        "700"
+      ],
+      "missing_anchor_targets": [],
+      "search_opens_lean": true,
+      "mobile_document_width": 390,
+      "javascript_errors": [],
+      "external_requests": [],
+      "status": "passed"
+    }
+  ],
+  "archive": {
+    "filename": "boolean-logic-ulam-borel-022.zip",
+    "bytes": 25249278,
+    "sha256": "cd820d1152583bfe1f05ae87cb7e9ee2894ec95e72a3dceee3dfd8b84d73fab8",
+    "file_count": 1075
+  },
+  "checkpoint": "boolean-logic-ulam-borel-022",
+  "visual_review": {
+    "status": "passed",
+    "inspected": [
+      "chapter07-desktop.png",
+      "chapter11-mobile.png"
+    ]
+  },
+  "scope": "Browser checks of the immutable checkpoint source snapshot; HTML hashes match archive entries."
+}
