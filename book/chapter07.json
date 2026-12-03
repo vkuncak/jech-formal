@@ -1,6 +1,6 @@
 {
   "title": "Filters, Ultrafilters and Boolean Algebras",
-  "subtitle": "Chapter 7 · Infinite generation, ultrafilter cardinality, and completion extensions · Work in progress",
+  "subtitle": "Chapter 7 · The Lindenbaum algebra and all thirty-three exercises · Work in progress",
   "chapter": "7",
   "expected_exercises": [
     "7.1",
@@ -24,14 +24,17 @@
     "7.19",
     "7.20",
     "7.21",
+    "7.22",
     "7.23",
     "7.24",
     "7.25",
     "7.26",
     "7.27",
+    "7.28",
     "7.29",
     "7.30",
     "7.31",
+    "7.32",
     "7.33"
   ],
   "modules": [
@@ -240,6 +243,30 @@
       "title": "Operations on an actual quotient carrier"
     },
     {
+      "path": "Jech/Chapter07/FirstOrderSyntax.lean",
+      "title": "Sentences and substitution"
+    },
+    {
+      "path": "Jech/Chapter07/FirstOrderSyntaxCodes.lean",
+      "title": "Coding finite expressions as sets"
+    },
+    {
+      "path": "Jech/Chapter07/FirstOrderCalculus.lean",
+      "title": "Finite proofs and soundness"
+    },
+    {
+      "path": "Jech/Chapter07/ProvableEquivalence.lean",
+      "title": "Provable equivalence of sentences"
+    },
+    {
+      "path": "Jech/Chapter07/SingletonFirstOrderModel.lean",
+      "title": "An internal singleton model"
+    },
+    {
+      "path": "Jech/Chapter07/LindenbaumAlgebra.lean",
+      "title": "The Lindenbaum algebra"
+    },
+    {
       "path": "Jech/Chapter07/BooleanIdealQuotients.lean",
       "title": "The quotient by a Boolean ideal"
     },
@@ -330,6 +357,14 @@
     {
       "path": "Jech/Chapter07/BooleanInfinitaryLaws.lean",
       "title": "The infinitary laws that every complete Boolean algebra satisfies"
+    },
+    {
+      "path": "Jech/Chapter07/BorelBooleanIdeals.lean",
+      "title": "Null and meager Borel ideals"
+    },
+    {
+      "path": "Jech/Chapter07/BooleanCompletenessTerminology.lean",
+      "title": "Completeness and Boolean duality"
     },
     {
       "path": "Jech/Chapter07/RelativeBooleanAlgebras.lean",
@@ -441,23 +476,83 @@
     },
     {
       "path": "Jech/Chapter07/InfiniteBooleanGeneration.lean",
-      "title": "InfiniteBooleanGeneration"
+      "title": "The size of an infinitely generated Boolean algebra"
     },
     {
       "path": "Jech/Chapter07/BooleanUltrafilterSeparation.lean",
-      "title": "BooleanUltrafilterSeparation"
+      "title": "Separating Boolean elements by ultrafilters"
     },
     {
       "path": "Jech/Chapter07/BooleanUltrafilterCount.lean",
-      "title": "BooleanUltrafilterCount"
+      "title": "Counting the ultrafilters of a Boolean algebra"
     },
     {
       "path": "Jech/Chapter07/RegularBooleanEmbeddings.lean",
-      "title": "RegularBooleanEmbeddings"
+      "title": "Regular embeddings of Boolean algebras"
     },
     {
       "path": "Jech/Chapter07/BooleanCompletionExtensions.lean",
-      "title": "BooleanCompletionExtensions"
+      "title": "Extending embeddings to Boolean completions"
+    },
+    {
+      "path": "Jech/Chapter07/BooleanCornerEmbeddings.lean",
+      "title": "Embeddings into principal Boolean ideals"
+    },
+    {
+      "path": "Jech/Chapter07/BooleanCornerIteration.lean",
+      "title": "The Boolean Cantor–Bernstein iteration"
+    },
+    {
+      "path": "Jech/Chapter07/BooleanCornerPasting.lean",
+      "title": "Pasting the two Boolean isomorphisms"
+    },
+    {
+      "path": "Jech/Chapter07/BooleanCantorBernstein.lean",
+      "title": "The Boolean Cantor–Bernstein theorem"
+    },
+    {
+      "path": "Jech/Chapter07/FiniteBooleanSplitting.lean",
+      "title": "Splitting the atoms of a finite Boolean algebra"
+    },
+    {
+      "path": "Jech/Chapter07/FiniteBooleanExtensions.lean",
+      "title": "Extending a finite Boolean isomorphism"
+    },
+    {
+      "path": "Jech/Chapter07/FinitePartialBooleanIsomorphisms.lean",
+      "title": "Finite partial Boolean isomorphisms"
+    },
+    {
+      "path": "Jech/Chapter07/BooleanBackAndForth.lean",
+      "title": "The back-and-forth construction"
+    },
+    {
+      "path": "Jech/Chapter07/CountableAtomlessAlgebras.lean",
+      "title": "Countable atomless Boolean algebras"
+    },
+    {
+      "path": "Jech/Chapter07/BooleanPartitionProducts.lean",
+      "title": "Products along Boolean partitions"
+    },
+    {
+      "path": "Jech/Chapter07/RelativeBooleanAtoms.lean",
+      "title": "Atoms in relative algebras"
+    },
+    {
+      "path": "Jech/Chapter07/CardinalityStableBooleanParts.lean",
+      "title": "Parts of stable cardinality"
+    },
+    {
+      "path": "Jech/Chapter07/BooleanAtomicDecomposition.lean",
+      "title": "Atomic and atomless parts"
+    },
+    {
+      "path": "Jech/Chapter07/BooleanCountablePowers.lean",
+      "title": "Countable powers of complete algebras"
+    },
+    {
+      "path": "Jech/Chapter07/HistoricalNotes.lean",
+      "title": "Historical notes and the next chapter"
     }
   ]
 }

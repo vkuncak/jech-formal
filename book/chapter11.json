@@ -1,0 +1,40 @@
+{
+  "title": "Chapter 11 — Polish spaces, Borel levels, and universal open sets",
+  "chapter": "11",
+  "modules": [
+    {
+      "path": "Jech/Chapter11/PolishPreliminaries.lean",
+      "title": "PolishPreliminaries"
+    },
+    {
+      "path": "Jech/Chapter11/BorelOperations.lean",
+      "title": "BorelOperations"
+    },
+    {
+      "path": "Jech/Chapter11/BorelHierarchy.lean",
+      "title": "BorelHierarchy"
+    },
+    {
+      "path": "Jech/Chapter11/BorelRanks.lean",
+      "title": "BorelRanks"
+    },
+    {
+      "path": "Jech/Chapter11/PolishProducts.lean",
+      "title": "PolishProducts"
+    },
+    {
+      "path": "Jech/Chapter11/BorelClosure.lean",
+      "title": "BorelClosure"
+    },
+    {
+      "path": "Jech/Chapter11/BorelSections.lean",
+      "title": "BorelSections"
+    },
+    {
+      "path": "Jech/Chapter11/UniversalOpen.lean",
+      "title": "UniversalOpen"
+    }
+  ],
+  "expected_exercises": [],
+  "subtitle": "Chapter 11 · Borel hierarchy, continuous preimages, and universal open sets · Work in progress"
+}

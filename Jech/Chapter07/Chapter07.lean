@@ -49,6 +49,12 @@ import Jech.Chapter07.BooleanHomomorphisms
 import Jech.Chapter07.BooleanIdeals
 import Jech.Chapter07.BooleanDifferences
 import Jech.Chapter07.BooleanQuotientOperations
+import Jech.Chapter07.FirstOrderSyntax
+import Jech.Chapter07.FirstOrderSyntaxCodes
+import Jech.Chapter07.FirstOrderCalculus
+import Jech.Chapter07.ProvableEquivalence
+import Jech.Chapter07.SingletonFirstOrderModel
+import Jech.Chapter07.LindenbaumAlgebra
 import Jech.Chapter07.BooleanIdealQuotients
 import Jech.Chapter07.SetIdealQuotients
 import Jech.Chapter07.BooleanCompleteness
@@ -72,6 +78,8 @@ import Jech.Chapter07.CompleteSubalgebras
 import Jech.Chapter07.BooleanAntichains
 import Jech.Chapter07.RegularSubalgebras
 import Jech.Chapter07.BooleanInfinitaryLaws
+import Jech.Chapter07.BorelBooleanIdeals
+import Jech.Chapter07.BooleanCompletenessTerminology
 import Jech.Chapter07.RelativeBooleanAlgebras
 import Jech.Chapter07.BooleanFirstIsomorphism
 import Jech.Chapter07.BooleanAtoms
@@ -104,15 +112,29 @@ import Jech.Chapter07.BooleanUltrafilterSeparation
 import Jech.Chapter07.BooleanUltrafilterCount
 import Jech.Chapter07.RegularBooleanEmbeddings
 import Jech.Chapter07.BooleanCompletionExtensions
+import Jech.Chapter07.BooleanCornerEmbeddings
+import Jech.Chapter07.BooleanCornerIteration
+import Jech.Chapter07.BooleanCornerPasting
+import Jech.Chapter07.BooleanCantorBernstein
+import Jech.Chapter07.FiniteBooleanSplitting
+import Jech.Chapter07.FiniteBooleanExtensions
+import Jech.Chapter07.FinitePartialBooleanIsomorphisms
+import Jech.Chapter07.BooleanBackAndForth
+import Jech.Chapter07.CountableAtomlessAlgebras
+import Jech.Chapter07.BooleanPartitionProducts
+import Jech.Chapter07.RelativeBooleanAtoms
+import Jech.Chapter07.CardinalityStableBooleanParts
+import Jech.Chapter07.BooleanAtomicDecomposition
+import Jech.Chapter07.BooleanCountablePowers
+import Jech.Chapter07.HistoricalNotes
 
 /-!
-# Chapter 7: Infinite generation, ultrafilter cardinality, and completion extensions
+# Chapter 7: The Lindenbaum algebra and all thirty-three exercises
 
-The infinite-generator cardinal bound and Exercises 7.24–7.25 now include actual separating subalgebras, lifted distinct ultrafilters and the selector graph that proves the ultrafilter-carrier lower bound. Exercise 7.31 proves the exact extension of a regular Boolean subalgebra embedding to arbitrary completions, including the actual commuting graph, completeness and graph-level uniqueness. The earlier saturation, finite generation, complete algebra, filter and representation results remain included.
+The reader includes all thirty-three Chapter 7 exercises and all subparts. Two explicit counterexamples concerning complete subalgebras and ambient maximality remain pending after final source comparison. The final batches construct the partition-product and atomic/atomless decomposition for Exercise 7.32, the actual first-order syntax and finite proof codes, the Boolean algebra of provable-equivalence classes, and the exact Borel null/meager examples. Historical notes distinguish the cited Comfort–Hager sigma-complete strengthening from the exercise theorem actually formalized. The source retains explicit Choice assumptions and all internal carrier constructions.
 
 ## Remaining scope
 
-- Exercises 7.22, 7.28 and 7.32 with every subpart.
-- Actual first-order provability and Lindenbaum construction, and remaining surrounding applications.
-- Historical notes and final source-qualification review.
+- Explicit counterexample: an abstractly complete Boolean subalgebra need not preserve ambient suprema.
+- Explicit counterexample: an internally maximal antichain need not remain maximal in the ambient Boolean algebra; final source review after the shared example.
 -/

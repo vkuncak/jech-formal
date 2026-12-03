@@ -46,16 +46,35 @@ import Jech.Chapter09.OmegaOnePairs
 import Jech.Chapter09.ArityMonotonicity
 import Jech.Chapter09.LargeForwardNeighbours
 import Jech.Chapter09.RegularPairAvoidance
+import Jech.Chapter09.SingularRegularScales
+import Jech.Chapter09.PairColorTransport
+import Jech.Chapter09.SmallSetRemoval
+import Jech.Chapter09.SingularPairBlocks
+import Jech.Chapter09.SeparatedCofinalIndices
+import Jech.Chapter09.SingularPairGluing
+import Jech.Chapter09.DushnikMiller
+import Jech.Chapter09.TreeProperty
+import Jech.Chapter09.OrdinalSequenceTrees
+import Jech.Chapter09.RegularTreeBounds
+import Jech.Chapter09.ColoringTreeStep
+import Jech.Chapter09.ColoringTrees
+import Jech.Chapter09.ColoringTreeBranches
+import Jech.Chapter09.TreePropertyPartition
+import Jech.Chapter09.OrdinalLexicographic
+import Jech.Chapter09.TreeLexicographic
+import Jech.Chapter09.OrderAgreementColoring
+import Jech.Chapter09.LargeTreeCones
+import Jech.Chapter09.WeakCompactTrees
 
 /-!
-# Chapter 9: Infinite colorings and regular-cardinal partition relations
+# Chapter 9: The weak-compactness and tree-property equivalence
 
-Exercises 9.3–9.4 are now checked with actual clique constructions, exact omega-one and omega-plus-one targets, and a concrete finite-change/parity coloring of infinite subsets. Finite-arity monotonicity has its exact prefix and padding proof. The Dushnik–Miller development proves equation (9.7), the general large-neighborhood case and the full regular-cardinal case; singular gluing remains explicitly pending. Earlier delta, specialization, tree, almost disjoint and Kurepa results remain included.
+Both directions of Lemma 9.26 and the exact equivalence of weak compactness with inaccessibility plus the tree property are now checked. The construction includes actual ordinal sequence trees, coloring trees, lexicographic orders, large cones, cofinal chains and full-size branches, with explicit AC. The full Dushnik–Miller theorem and earlier partition, tree and exercise developments remain included.
 
 ## Remaining scope
 
-- Remaining partition results, including the singular Dushnik–Miller case and Erdos–Rado with all source hypotheses.
-- Suslin-line normalization and tree equivalence, Suslin/Aronszajn existence and weak-compactness/tree-property results.
+- Higher finite-arity consequences following Lemma 9.26 and remaining partition results including Erdos–Rado with all source hypotheses.
+- Suslin-line normalization and tree equivalence, Suslin/Aronszajn existence and all associated constructions.
 - Exercises 9.2 and 9.8 with every subpart.
 - Remaining source constructions and historical exposition.
 -/

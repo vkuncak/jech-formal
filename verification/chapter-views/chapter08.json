@@ -4,9 +4,9 @@
   "chapter": 8,
   "scope": "Manifest-selected view of the passed overall audit; not an independent compilation",
   "parent_audit": "verification/overall-audit-report.json",
-  "parent_audit_sha256": "ad0847e9cdb5c0cf250e7745700e24e2169f374df194f69cc97ea26ef0ffeade",
-  "parent_declaration_count": 6374,
-  "declaration_count": 613,
+  "parent_audit_sha256": "e50f55bcbbf73a3ad3c6cbe924f8755098de8104d453e31a76bea3bebc81009f",
+  "parent_declaration_count": 7002,
+  "declaration_count": 631,
   "declarations": [
     {
       "raw_body_paths": {
@@ -613,6 +613,104 @@
       },
       "name": "Jech.Chapter08.IsClosedIn",
       "kind": "inductive",
+      "kernel_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "documented": true
+    },
+    {
+      "raw_body_paths": {
+        "ConLeche.SetTheory.univChain_tg": [
+          "Jech.Chapter08.IsClosedIn.binUnion",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_tg"
+        ],
+        "ConLeche.SetTheory.univChain_mem": [
+          "Jech.Chapter08.IsClosedIn.binUnion",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_mem"
+        ],
+        "ConLeche.SetTheory.univChain": [
+          "Jech.Chapter08.IsClosedIn.binUnion",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain"
+        ],
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": [
+          "Jech.Chapter08.IsClosedIn.binUnion",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.regularity"
+        ],
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter08.IsClosedIn.binUnion",
+          "Jech.Chapter08.isLimitPoint_iff_above",
+          "Jech.Chapter01.mem_inter",
+          "ConLeche.SetTheory.mem_sep",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter08.IsClosedIn.binUnion",
+          "Jech.Chapter01.inter",
+          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter08.IsClosedIn.binUnion",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter08.IsClosedIn.binUnion",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter08.IsClosedIn.binUnion",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "paths_outside_bootstrap": {
+        "ConLeche.SetTheory.univChain_tg": null,
+        "ConLeche.SetTheory.univChain_mem": null,
+        "ConLeche.SetTheory.univChain": null,
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": null,
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter08.IsClosedIn.binUnion",
+          "Jech.Chapter08.isLimitPoint_iff_above",
+          "Jech.Chapter01.mem_inter",
+          "ConLeche.SetTheory.mem_sep",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter08.IsClosedIn.binUnion",
+          "Jech.Chapter01.inter",
+          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter08.IsClosedIn.binUnion",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter08.IsClosedIn.binUnion",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter08.IsClosedIn.binUnion",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "name": "Jech.Chapter08.IsClosedIn.binUnion",
+      "kind": "theorem",
       "kernel_axioms": [
         "propext",
         "Classical.choice",
@@ -1714,6 +1812,40 @@
       },
       "name": "Jech.Chapter08.IsClosedOnSmallSubsets.inter",
       "kind": "theorem",
+      "kernel_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "documented": true
+    },
+    {
+      "raw_body_paths": {
+        "ConLeche.SetTheory.univChain_tg": null,
+        "ConLeche.SetTheory.univChain_mem": null,
+        "ConLeche.SetTheory.univChain": null,
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": null,
+        "ConLeche.SetTheory.mem_image": null,
+        "ConLeche.SetTheory.image": null,
+        "Classical.propDecidable": null,
+        "Classical.choose": null,
+        "Classical.choice": null
+      },
+      "paths_outside_bootstrap": {
+        "ConLeche.SetTheory.univChain_tg": null,
+        "ConLeche.SetTheory.univChain_mem": null,
+        "ConLeche.SetTheory.univChain": null,
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": null,
+        "ConLeche.SetTheory.mem_image": null,
+        "ConLeche.SetTheory.image": null,
+        "Classical.propDecidable": null,
+        "Classical.choose": null,
+        "Classical.choice": null
+      },
+      "name": "Jech.Chapter08.IsClosedOrdinalBlock",
+      "kind": "inductive",
       "kernel_axioms": [
         "propext",
         "Classical.choice",
@@ -12764,6 +12896,595 @@
     {
       "raw_body_paths": {
         "ConLeche.SetTheory.univChain_tg": [
+          "Jech.Chapter08.closedRange_empty",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_tg"
+        ],
+        "ConLeche.SetTheory.univChain_mem": [
+          "Jech.Chapter08.closedRange_empty",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_mem"
+        ],
+        "ConLeche.SetTheory.univChain": [
+          "Jech.Chapter08.closedRange_empty",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain"
+        ],
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": [
+          "Jech.Chapter08.closedRange_empty",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.regularity"
+        ],
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter08.closedRange_empty",
+          "Jech.Chapter08.isLimitPoint_iff_above",
+          "Jech.Chapter01.mem_inter",
+          "ConLeche.SetTheory.mem_sep",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter08.closedRange_empty",
+          "Jech.Chapter01.inter",
+          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter08.closedRange_empty",
+          "Jech.Chapter01.inter",
+          "ConLeche.SetTheory.sep",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter08.closedRange_empty",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter08.closedRange_empty",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose",
+          "Classical.indefiniteDescription",
+          "Classical.choice"
+        ]
+      },
+      "paths_outside_bootstrap": {
+        "ConLeche.SetTheory.univChain_tg": null,
+        "ConLeche.SetTheory.univChain_mem": null,
+        "ConLeche.SetTheory.univChain": null,
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": null,
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter08.closedRange_empty",
+          "Jech.Chapter08.isLimitPoint_iff_above",
+          "Jech.Chapter01.mem_inter",
+          "ConLeche.SetTheory.mem_sep",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter08.closedRange_empty",
+          "Jech.Chapter01.inter",
+          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter08.closedRange_empty",
+          "Jech.Chapter01.inter",
+          "ConLeche.SetTheory.sep",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter08.closedRange_empty",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter08.closedRange_empty",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose",
+          "Classical.indefiniteDescription",
+          "Classical.choice"
+        ]
+      },
+      "name": "Jech.Chapter08.closedRange_empty",
+      "kind": "theorem",
+      "kernel_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "documented": true
+    },
+    {
+      "raw_body_paths": {
+        "ConLeche.SetTheory.univChain_tg": [
+          "Jech.Chapter08.closedRange_exact_endpoint",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_tg"
+        ],
+        "ConLeche.SetTheory.univChain_mem": [
+          "Jech.Chapter08.closedRange_exact_endpoint",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_mem"
+        ],
+        "ConLeche.SetTheory.univChain": [
+          "Jech.Chapter08.closedRange_exact_endpoint",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain"
+        ],
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": [
+          "Jech.Chapter08.closedRange_exact_endpoint",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.regularity"
+        ],
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter08.closedRange_exact_endpoint",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter08.closedRange_exact_endpoint",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter08.closedRange_exact_endpoint",
+          "Jech.Chapter02.orderType",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter08.closedRange_exact_endpoint",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter08.closedRange_exact_endpoint",
+          "Jech.Chapter02.orderType",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "paths_outside_bootstrap": {
+        "ConLeche.SetTheory.univChain_tg": null,
+        "ConLeche.SetTheory.univChain_mem": null,
+        "ConLeche.SetTheory.univChain": null,
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": null,
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter08.closedRange_exact_endpoint",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter08.closedRange_exact_endpoint",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter08.closedRange_exact_endpoint",
+          "Jech.Chapter02.orderType",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter08.closedRange_exact_endpoint",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter08.closedRange_exact_endpoint",
+          "Jech.Chapter02.orderType",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "name": "Jech.Chapter08.closedRange_exact_endpoint",
+      "kind": "theorem",
+      "kernel_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "documented": true
+    },
+    {
+      "raw_body_paths": {
+        "ConLeche.SetTheory.univChain_tg": [
+          "Jech.Chapter08.closedRange_finite_union",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_tg"
+        ],
+        "ConLeche.SetTheory.univChain_mem": [
+          "Jech.Chapter08.closedRange_finite_union",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_mem"
+        ],
+        "ConLeche.SetTheory.univChain": [
+          "Jech.Chapter08.closedRange_finite_union",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain"
+        ],
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": [
+          "Jech.Chapter08.closedRange_finite_union",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.regularity"
+        ],
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter08.closedRange_finite_union",
+          "Jech.Chapter03.finiteSet_induction",
+          "Jech.Foundations.conLecheFiniteFragment",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter08.closedRange_finite_union",
+          "Jech.Chapter03.finiteSet_induction",
+          "Jech.Foundations.conLecheFiniteFragment",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter08.closedRange_finite_union",
+          "Jech.Chapter08.IsClosedIn.binUnion",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter08.closedRange_finite_union",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter08.closedRange_finite_union",
+          "Jech.Chapter08.IsClosedIn.binUnion",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "paths_outside_bootstrap": {
+        "ConLeche.SetTheory.univChain_tg": null,
+        "ConLeche.SetTheory.univChain_mem": null,
+        "ConLeche.SetTheory.univChain": null,
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": null,
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter08.closedRange_finite_union",
+          "Jech.Chapter03.finiteSet_induction",
+          "Jech.Foundations.conLecheFiniteFragment",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter08.closedRange_finite_union",
+          "Jech.Chapter03.finiteSet_induction",
+          "Jech.Foundations.conLecheFiniteFragment",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter08.closedRange_finite_union",
+          "Jech.Chapter08.IsClosedIn.binUnion",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter08.closedRange_finite_union",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter08.closedRange_finite_union",
+          "Jech.Chapter08.IsClosedIn.binUnion",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "name": "Jech.Chapter08.closedRange_finite_union",
+      "kind": "theorem",
+      "kernel_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "documented": true
+    },
+    {
+      "raw_body_paths": {
+        "ConLeche.SetTheory.univChain_tg": [
+          "Jech.Chapter08.closedRange_initial_length",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_tg"
+        ],
+        "ConLeche.SetTheory.univChain_mem": [
+          "Jech.Chapter08.closedRange_initial_length",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_mem"
+        ],
+        "ConLeche.SetTheory.univChain": [
+          "Jech.Chapter08.closedRange_initial_length",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain"
+        ],
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": [
+          "Jech.Chapter08.closedRange_initial_length",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.regularity"
+        ],
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter08.closedRange_initial_length",
+          "Jech.Chapter02.mem_initialSegment",
+          "ConLeche.SetTheory.mem_sep",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter08.closedRange_initial_length",
+          "Jech.Chapter01.graph",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter08.closedRange_initial_length",
+          "Jech.Chapter02.orderType",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter08.closedRange_initial_length",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter08.closedRange_initial_length",
+          "Jech.Chapter02.orderType",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "paths_outside_bootstrap": {
+        "ConLeche.SetTheory.univChain_tg": null,
+        "ConLeche.SetTheory.univChain_mem": null,
+        "ConLeche.SetTheory.univChain": null,
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": null,
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter08.closedRange_initial_length",
+          "Jech.Chapter02.mem_initialSegment",
+          "ConLeche.SetTheory.mem_sep",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter08.closedRange_initial_length",
+          "Jech.Chapter01.graph",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter08.closedRange_initial_length",
+          "Jech.Chapter02.orderType",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter08.closedRange_initial_length",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter08.closedRange_initial_length",
+          "Jech.Chapter02.orderType",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "name": "Jech.Chapter08.closedRange_initial_length",
+      "kind": "theorem",
+      "kernel_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "documented": true
+    },
+    {
+      "raw_body_paths": {
+        "ConLeche.SetTheory.univChain_tg": [
+          "Jech.Chapter08.closedRange_omega_blocks",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_tg"
+        ],
+        "ConLeche.SetTheory.univChain_mem": [
+          "Jech.Chapter08.closedRange_omega_blocks",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_mem"
+        ],
+        "ConLeche.SetTheory.univChain": [
+          "Jech.Chapter08.closedRange_omega_blocks",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.univChain"
+        ],
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": [
+          "Jech.Chapter08.closedRange_omega_blocks",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.regularity"
+        ],
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter08.closedRange_omega_blocks",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter08.closedRange_omega_blocks",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter08.closedRange_omega_blocks",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter08.closedRange_omega_blocks",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter08.closedRange_omega_blocks",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "paths_outside_bootstrap": {
+        "ConLeche.SetTheory.univChain_tg": null,
+        "ConLeche.SetTheory.univChain_mem": null,
+        "ConLeche.SetTheory.univChain": null,
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": null,
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter08.closedRange_omega_blocks",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter08.closedRange_omega_blocks",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter08.closedRange_omega_blocks",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter08.closedRange_omega_blocks",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter08.closedRange_omega_blocks",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "name": "Jech.Chapter08.closedRange_omega_blocks",
+      "kind": "theorem",
+      "kernel_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "documented": true
+    },
+    {
+      "raw_body_paths": {
+        "ConLeche.SetTheory.univChain_tg": [
+          "Jech.Chapter08.closedRange_singleton",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_tg"
+        ],
+        "ConLeche.SetTheory.univChain_mem": [
+          "Jech.Chapter08.closedRange_singleton",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_mem"
+        ],
+        "ConLeche.SetTheory.univChain": [
+          "Jech.Chapter08.closedRange_singleton",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain"
+        ],
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": [
+          "Jech.Chapter08.closedRange_singleton",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.regularity"
+        ],
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter08.closedRange_singleton",
+          "Jech.Chapter08.isLimitPoint_iff_above",
+          "Jech.Chapter01.mem_inter",
+          "ConLeche.SetTheory.mem_sep",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter08.closedRange_singleton",
+          "Jech.Chapter01.inter",
+          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter08.closedRange_singleton",
+          "Jech.Chapter01.inter",
+          "ConLeche.SetTheory.sep",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter08.closedRange_singleton",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter08.closedRange_singleton",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose",
+          "Classical.indefiniteDescription",
+          "Classical.choice"
+        ]
+      },
+      "paths_outside_bootstrap": {
+        "ConLeche.SetTheory.univChain_tg": null,
+        "ConLeche.SetTheory.univChain_mem": null,
+        "ConLeche.SetTheory.univChain": null,
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": null,
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter08.closedRange_singleton",
+          "Jech.Chapter08.isLimitPoint_iff_above",
+          "Jech.Chapter01.mem_inter",
+          "ConLeche.SetTheory.mem_sep",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter08.closedRange_singleton",
+          "Jech.Chapter01.inter",
+          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter08.closedRange_singleton",
+          "Jech.Chapter01.inter",
+          "ConLeche.SetTheory.sep",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter08.closedRange_singleton",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter08.closedRange_singleton",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose",
+          "Classical.indefiniteDescription",
+          "Classical.choice"
+        ]
+      },
+      "name": "Jech.Chapter08.closedRange_singleton",
+      "kind": "theorem",
+      "kernel_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "documented": true
+    },
+    {
+      "raw_body_paths": {
+        "ConLeche.SetTheory.univChain_tg": [
           "Jech.Chapter08.closurePoints",
           "ConLeche.SetTheory.sep",
           "ConLeche.SetTheory.empty",
@@ -17992,6 +18713,212 @@
     {
       "raw_body_paths": {
         "ConLeche.SetTheory.univChain_tg": [
+          "Jech.Chapter08.countableLimit_cofinal_sequence",
+          "Jech.Chapter03.IsIncreasingCofinalSequence",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_tg"
+        ],
+        "ConLeche.SetTheory.univChain_mem": [
+          "Jech.Chapter08.countableLimit_cofinal_sequence",
+          "Jech.Chapter03.IsIncreasingCofinalSequence",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_mem"
+        ],
+        "ConLeche.SetTheory.univChain": [
+          "Jech.Chapter08.countableLimit_cofinal_sequence",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.univChain"
+        ],
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": [
+          "Jech.Chapter08.countableLimit_cofinal_sequence",
+          "Jech.Chapter03.IsIncreasingCofinalSequence",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.regularity"
+        ],
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter08.countableLimit_cofinal_sequence",
+          "Jech.Chapter03.cofinality_spec",
+          "Jech.Chapter02.ordinal_class_least",
+          "ConLeche.SetTheory.mem_sep",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter08.countableLimit_cofinal_sequence",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter08.countableLimit_cofinal_sequence",
+          "Jech.Chapter03.cofinality",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter08.countableLimit_cofinal_sequence",
+          "Jech.Chapter03.cofinality",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter08.countableLimit_cofinal_sequence",
+          "Jech.Chapter03.cofinality",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "paths_outside_bootstrap": {
+        "ConLeche.SetTheory.univChain_tg": null,
+        "ConLeche.SetTheory.univChain_mem": null,
+        "ConLeche.SetTheory.univChain": null,
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": null,
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter08.countableLimit_cofinal_sequence",
+          "Jech.Chapter03.cofinality_spec",
+          "Jech.Chapter02.ordinal_class_least",
+          "ConLeche.SetTheory.mem_sep",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter08.countableLimit_cofinal_sequence",
+          "Jech.Chapter03.IsIncreasingCofinalSequence",
+          "Jech.Chapter01.value",
+          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter08.countableLimit_cofinal_sequence",
+          "Jech.Chapter03.cofinality",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter08.countableLimit_cofinal_sequence",
+          "Jech.Chapter03.cofinality",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter08.countableLimit_cofinal_sequence",
+          "Jech.Chapter03.cofinality",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "name": "Jech.Chapter08.countableLimit_cofinal_sequence",
+      "kind": "theorem",
+      "kernel_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "documented": true
+    },
+    {
+      "raw_body_paths": {
+        "ConLeche.SetTheory.univChain_tg": [
+          "Jech.Chapter08.countableLimit_cofinality_omega",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_tg"
+        ],
+        "ConLeche.SetTheory.univChain_mem": [
+          "Jech.Chapter08.countableLimit_cofinality_omega",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_mem"
+        ],
+        "ConLeche.SetTheory.univChain": [
+          "Jech.Chapter08.countableLimit_cofinality_omega",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.univChain"
+        ],
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": [
+          "Jech.Chapter08.countableLimit_cofinality_omega",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.regularity"
+        ],
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter08.countableLimit_cofinality_omega",
+          "Jech.Chapter02.ordinal_omega",
+          "Jech.Chapter01.omega_transitive",
+          "ConLeche.SetTheory.mem_sep",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter08.countableLimit_cofinality_omega",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter08.countableLimit_cofinality_omega",
+          "Jech.Chapter03.cofinality",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter08.countableLimit_cofinality_omega",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter08.countableLimit_cofinality_omega",
+          "Jech.Chapter03.cofinality",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "paths_outside_bootstrap": {
+        "ConLeche.SetTheory.univChain_tg": null,
+        "ConLeche.SetTheory.univChain_mem": null,
+        "ConLeche.SetTheory.univChain": null,
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": null,
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter08.countableLimit_cofinality_omega",
+          "Jech.Chapter02.ordinal_omega",
+          "Jech.Chapter01.omega_transitive",
+          "ConLeche.SetTheory.mem_sep",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter08.countableLimit_cofinality_omega",
+          "Jech.Chapter03.cardinalSuccessor",
+          "Jech.Chapter03.hartogs",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter08.countableLimit_cofinality_omega",
+          "Jech.Chapter03.cofinality",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter08.countableLimit_cofinality_omega",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter08.countableLimit_cofinality_omega",
+          "Jech.Chapter03.cofinality",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "name": "Jech.Chapter08.countableLimit_cofinality_omega",
+      "kind": "theorem",
+      "kernel_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "documented": true
+    },
+    {
+      "raw_body_paths": {
+        "ConLeche.SetTheory.univChain_tg": [
           "Jech.Chapter08.countableOperationClosurePoints",
           "ConLeche.SetTheory.sep",
           "ConLeche.SetTheory.empty",
@@ -22211,6 +23138,295 @@
         ]
       },
       "name": "Jech.Chapter08.exercise_8_4",
+      "kind": "theorem",
+      "kernel_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "documented": true
+    },
+    {
+      "raw_body_paths": {
+        "ConLeche.SetTheory.univChain_tg": [
+          "Jech.Chapter08.exercise_8_5",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_tg"
+        ],
+        "ConLeche.SetTheory.univChain_mem": [
+          "Jech.Chapter08.exercise_8_5",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_mem"
+        ],
+        "ConLeche.SetTheory.univChain": [
+          "Jech.Chapter08.exercise_8_5",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.univChain"
+        ],
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": [
+          "Jech.Chapter08.exercise_8_5",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.regularity"
+        ],
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter08.exercise_8_5",
+          "Jech.Chapter08.closedRange_initial_length",
+          "Jech.Chapter02.mem_initialSegment",
+          "ConLeche.SetTheory.mem_sep",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter08.exercise_8_5",
+          "Jech.Chapter01.graph",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter08.exercise_8_5",
+          "Jech.Chapter02.orderType",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter08.exercise_8_5",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter08.exercise_8_5",
+          "Jech.Chapter02.orderType",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "paths_outside_bootstrap": {
+        "ConLeche.SetTheory.univChain_tg": null,
+        "ConLeche.SetTheory.univChain_mem": null,
+        "ConLeche.SetTheory.univChain": null,
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": null,
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter08.exercise_8_5",
+          "Jech.Chapter08.closedRange_initial_length",
+          "Jech.Chapter02.mem_initialSegment",
+          "ConLeche.SetTheory.mem_sep",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter08.exercise_8_5",
+          "Jech.Chapter01.graph",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter08.exercise_8_5",
+          "Jech.Chapter02.orderType",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter08.exercise_8_5",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter08.exercise_8_5",
+          "Jech.Chapter02.orderType",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "name": "Jech.Chapter08.exercise_8_5",
+      "kind": "theorem",
+      "kernel_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "documented": true
+    },
+    {
+      "raw_body_paths": {
+        "ConLeche.SetTheory.univChain_tg": [
+          "Jech.Chapter08.exercise_8_5_endpoint",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_tg"
+        ],
+        "ConLeche.SetTheory.univChain_mem": [
+          "Jech.Chapter08.exercise_8_5_endpoint",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_mem"
+        ],
+        "ConLeche.SetTheory.univChain": [
+          "Jech.Chapter08.exercise_8_5_endpoint",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.univChain"
+        ],
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": [
+          "Jech.Chapter08.exercise_8_5_endpoint",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.regularity"
+        ],
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter08.exercise_8_5_endpoint",
+          "Jech.Chapter08.closedRange_exact_endpoint",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter08.exercise_8_5_endpoint",
+          "Jech.Chapter08.closedRange_exact_endpoint",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter08.exercise_8_5_endpoint",
+          "Jech.Chapter02.orderType",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter08.exercise_8_5_endpoint",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter08.exercise_8_5_endpoint",
+          "Jech.Chapter02.orderType",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "paths_outside_bootstrap": {
+        "ConLeche.SetTheory.univChain_tg": null,
+        "ConLeche.SetTheory.univChain_mem": null,
+        "ConLeche.SetTheory.univChain": null,
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": null,
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter08.exercise_8_5_endpoint",
+          "Jech.Chapter08.closedRange_exact_endpoint",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter08.exercise_8_5_endpoint",
+          "Jech.Chapter08.closedRange_exact_endpoint",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter08.exercise_8_5_endpoint",
+          "Jech.Chapter02.orderType",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter08.exercise_8_5_endpoint",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter08.exercise_8_5_endpoint",
+          "Jech.Chapter02.orderType",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "name": "Jech.Chapter08.exercise_8_5_endpoint",
+      "kind": "theorem",
+      "kernel_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "documented": true
+    },
+    {
+      "raw_body_paths": {
+        "ConLeche.SetTheory.univChain_tg": [
+          "Jech.Chapter08.exercise_8_5_successor",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_tg"
+        ],
+        "ConLeche.SetTheory.univChain_mem": [
+          "Jech.Chapter08.exercise_8_5_successor",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_mem"
+        ],
+        "ConLeche.SetTheory.univChain": [
+          "Jech.Chapter08.exercise_8_5_successor",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.univChain"
+        ],
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": [
+          "Jech.Chapter08.exercise_8_5_successor",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.regularity"
+        ],
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter08.exercise_8_5_successor",
+          "Jech.Chapter08.closedRange_exact_endpoint",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter08.exercise_8_5_successor",
+          "Jech.Chapter08.closedRange_exact_endpoint",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter08.exercise_8_5_successor",
+          "Jech.Chapter02.orderType",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter08.exercise_8_5_successor",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter08.exercise_8_5_successor",
+          "Jech.Chapter02.orderType",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "paths_outside_bootstrap": {
+        "ConLeche.SetTheory.univChain_tg": null,
+        "ConLeche.SetTheory.univChain_mem": null,
+        "ConLeche.SetTheory.univChain": null,
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": null,
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter08.exercise_8_5_successor",
+          "Jech.Chapter08.closedRange_exact_endpoint",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter08.exercise_8_5_successor",
+          "Jech.Chapter08.closedRange_exact_endpoint",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter08.exercise_8_5_successor",
+          "Jech.Chapter02.orderType",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter08.exercise_8_5_successor",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter08.exercise_8_5_successor",
+          "Jech.Chapter02.orderType",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "name": "Jech.Chapter08.exercise_8_5_successor",
       "kind": "theorem",
       "kernel_axioms": [
         "propext",
@@ -40635,6 +41851,106 @@
     {
       "raw_body_paths": {
         "ConLeche.SetTheory.univChain_tg": [
+          "Jech.Chapter08.orderIsomorphism_continuous_of_closed",
+          "Jech.Chapter08.IsClosedIn.sequenceSup_mem",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_tg"
+        ],
+        "ConLeche.SetTheory.univChain_mem": [
+          "Jech.Chapter08.orderIsomorphism_continuous_of_closed",
+          "Jech.Chapter08.IsClosedIn.sequenceSup_mem",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_mem"
+        ],
+        "ConLeche.SetTheory.univChain": [
+          "Jech.Chapter08.orderIsomorphism_continuous_of_closed",
+          "Jech.Chapter08.IsClosedIn.sequenceSup_mem",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain"
+        ],
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": [
+          "Jech.Chapter08.orderIsomorphism_continuous_of_closed",
+          "Jech.Chapter08.IsClosedIn.sequenceSup_mem",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.regularity"
+        ],
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter08.orderIsomorphism_continuous_of_closed",
+          "Jech.Chapter01.mem_dom",
+          "ConLeche.SetTheory.mem_sep",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter08.orderIsomorphism_continuous_of_closed",
+          "Jech.Chapter01.graph",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter08.orderIsomorphism_continuous_of_closed",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter08.orderIsomorphism_continuous_of_closed",
+          "Jech.Chapter01.dom",
+          "ConLeche.SetTheory.sep",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter08.orderIsomorphism_continuous_of_closed",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "paths_outside_bootstrap": {
+        "ConLeche.SetTheory.univChain_tg": null,
+        "ConLeche.SetTheory.univChain_mem": null,
+        "ConLeche.SetTheory.univChain": null,
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": null,
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter08.orderIsomorphism_continuous_of_closed",
+          "Jech.Chapter01.mem_dom",
+          "ConLeche.SetTheory.mem_sep",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter08.orderIsomorphism_continuous_of_closed",
+          "Jech.Chapter01.graph",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter08.orderIsomorphism_continuous_of_closed",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter08.orderIsomorphism_continuous_of_closed",
+          "Jech.Chapter01.dom",
+          "ConLeche.SetTheory.sep",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter08.orderIsomorphism_continuous_of_closed",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "name": "Jech.Chapter08.orderIsomorphism_continuous_of_closed",
+      "kind": "theorem",
+      "kernel_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "documented": true
+    },
+    {
+      "raw_body_paths": {
+        "ConLeche.SetTheory.univChain_tg": [
           "Jech.Chapter08.orderIsomorphism_normal_of_closed",
           "Jech.Chapter08.IsClosedIn.sequenceSup_mem",
           "ConLeche.SetTheory.empty",
@@ -40724,6 +42040,110 @@
         ]
       },
       "name": "Jech.Chapter08.orderIsomorphism_normal_of_closed",
+      "kind": "theorem",
+      "kernel_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "documented": true
+    },
+    {
+      "raw_body_paths": {
+        "ConLeche.SetTheory.univChain_tg": [
+          "Jech.Chapter08.orderType_adjoin_endpoint",
+          "Jech.Chapter02.orderType",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_tg"
+        ],
+        "ConLeche.SetTheory.univChain_mem": [
+          "Jech.Chapter08.orderType_adjoin_endpoint",
+          "Jech.Chapter02.orderType",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_mem"
+        ],
+        "ConLeche.SetTheory.univChain": [
+          "Jech.Chapter08.orderType_adjoin_endpoint",
+          "Jech.Chapter02.orderType",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain"
+        ],
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": [
+          "Jech.Chapter08.orderType_adjoin_endpoint",
+          "Jech.Chapter02.orderType",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.regularity"
+        ],
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter08.orderType_adjoin_endpoint",
+          "Jech.Chapter02.mem_initialSegment",
+          "ConLeche.SetTheory.mem_sep",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter08.orderType_adjoin_endpoint",
+          "Jech.Chapter01.ran",
+          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter08.orderType_adjoin_endpoint",
+          "Jech.Chapter02.orderType",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter08.orderType_adjoin_endpoint",
+          "Jech.Chapter02.orderType",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter08.orderType_adjoin_endpoint",
+          "Jech.Chapter02.orderType",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "paths_outside_bootstrap": {
+        "ConLeche.SetTheory.univChain_tg": null,
+        "ConLeche.SetTheory.univChain_mem": null,
+        "ConLeche.SetTheory.univChain": null,
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": null,
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter08.orderType_adjoin_endpoint",
+          "Jech.Chapter02.mem_initialSegment",
+          "ConLeche.SetTheory.mem_sep",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter08.orderType_adjoin_endpoint",
+          "Jech.Chapter01.ran",
+          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter08.orderType_adjoin_endpoint",
+          "Jech.Chapter02.orderType",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter08.orderType_adjoin_endpoint",
+          "Jech.Chapter02.orderType",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter08.orderType_adjoin_endpoint",
+          "Jech.Chapter02.orderType",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "name": "Jech.Chapter08.orderType_adjoin_endpoint",
       "kind": "theorem",
       "kernel_axioms": [
         "propext",
@@ -41136,6 +42556,112 @@
         ]
       },
       "name": "Jech.Chapter08.ordinalPoints_isClub",
+      "kind": "theorem",
+      "kernel_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "documented": true
+    },
+    {
+      "raw_body_paths": {
+        "ConLeche.SetTheory.univChain_tg": [
+          "Jech.Chapter08.ordinalSubset_orderType_mono",
+          "Jech.Chapter02.orderType",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_tg"
+        ],
+        "ConLeche.SetTheory.univChain_mem": [
+          "Jech.Chapter08.ordinalSubset_orderType_mono",
+          "Jech.Chapter02.orderType",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_mem"
+        ],
+        "ConLeche.SetTheory.univChain": [
+          "Jech.Chapter08.ordinalSubset_orderType_mono",
+          "Jech.Chapter02.orderType",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain"
+        ],
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": [
+          "Jech.Chapter08.ordinalSubset_orderType_mono",
+          "Jech.Chapter02.orderType",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.regularity"
+        ],
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter08.ordinalSubset_orderType_mono",
+          "Jech.Chapter02.orderTypeMap_isomorphism",
+          "Jech.Chapter02.orderTypeMap_isomorphism_of_initialSegments",
+          "Jech.Chapter02.mem_initialSegmentTypes",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter08.ordinalSubset_orderType_mono",
+          "Jech.Chapter01.ran",
+          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter08.ordinalSubset_orderType_mono",
+          "Jech.Chapter02.orderType",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter08.ordinalSubset_orderType_mono",
+          "Jech.Chapter02.orderType",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter08.ordinalSubset_orderType_mono",
+          "Jech.Chapter02.orderType",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "paths_outside_bootstrap": {
+        "ConLeche.SetTheory.univChain_tg": null,
+        "ConLeche.SetTheory.univChain_mem": null,
+        "ConLeche.SetTheory.univChain": null,
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": null,
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter08.ordinalSubset_orderType_mono",
+          "Jech.Chapter02.orderTypeMap_isomorphism",
+          "Jech.Chapter02.orderTypeMap_isomorphism_of_initialSegments",
+          "Jech.Chapter02.mem_initialSegmentTypes",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter08.ordinalSubset_orderType_mono",
+          "Jech.Chapter01.ran",
+          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter08.ordinalSubset_orderType_mono",
+          "Jech.Chapter02.orderType",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter08.ordinalSubset_orderType_mono",
+          "Jech.Chapter02.orderType",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter08.ordinalSubset_orderType_mono",
+          "Jech.Chapter02.orderType",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "name": "Jech.Chapter08.ordinalSubset_orderType_mono",
       "kind": "theorem",
       "kernel_axioms": [
         "propext",
@@ -57204,6 +58730,200 @@
         ]
       },
       "name": "Jech.Chapter08.stationary_bounded_restrictions_cardinalLE",
+      "kind": "theorem",
+      "kernel_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "documented": true
+    },
+    {
+      "raw_body_paths": {
+        "ConLeche.SetTheory.univChain_tg": [
+          "Jech.Chapter08.stationary_closedBlock_limit",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_tg"
+        ],
+        "ConLeche.SetTheory.univChain_mem": [
+          "Jech.Chapter08.stationary_closedBlock_limit",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_mem"
+        ],
+        "ConLeche.SetTheory.univChain": [
+          "Jech.Chapter08.stationary_closedBlock_limit",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.univChain"
+        ],
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": [
+          "Jech.Chapter08.stationary_closedBlock_limit",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.regularity"
+        ],
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter08.stationary_closedBlock_limit",
+          "ConLeche.SetTheory.mem_sep",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter08.stationary_closedBlock_limit",
+          "ConLeche.SetTheory.mem_sep",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter08.stationary_closedBlock_limit",
+          "ConLeche.SetTheory.mem_sep",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter08.stationary_closedBlock_limit",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter08.stationary_closedBlock_limit",
+          "ConLeche.SetTheory.mem_sep",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "paths_outside_bootstrap": {
+        "ConLeche.SetTheory.univChain_tg": null,
+        "ConLeche.SetTheory.univChain_mem": null,
+        "ConLeche.SetTheory.univChain": null,
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": null,
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter08.stationary_closedBlock_limit",
+          "ConLeche.SetTheory.mem_sep",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter08.stationary_closedBlock_limit",
+          "ConLeche.SetTheory.mem_sep",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter08.stationary_closedBlock_limit",
+          "ConLeche.SetTheory.mem_sep",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter08.stationary_closedBlock_limit",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter08.stationary_closedBlock_limit",
+          "ConLeche.SetTheory.mem_sep",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "name": "Jech.Chapter08.stationary_closedBlock_limit",
+      "kind": "theorem",
+      "kernel_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "documented": true
+    },
+    {
+      "raw_body_paths": {
+        "ConLeche.SetTheory.univChain_tg": [
+          "Jech.Chapter08.stationary_closedBlocks",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_tg"
+        ],
+        "ConLeche.SetTheory.univChain_mem": [
+          "Jech.Chapter08.stationary_closedBlocks",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_mem"
+        ],
+        "ConLeche.SetTheory.univChain": [
+          "Jech.Chapter08.stationary_closedBlocks",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.univChain"
+        ],
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": [
+          "Jech.Chapter08.stationary_closedBlocks",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.regularity"
+        ],
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter08.stationary_closedBlocks",
+          "Jech.Chapter08.stationary_closedBlock_limit",
+          "ConLeche.SetTheory.mem_sep",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter08.stationary_closedBlocks",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter08.stationary_closedBlocks",
+          "Jech.Chapter02.orderType",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter08.stationary_closedBlocks",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter08.stationary_closedBlocks",
+          "Jech.Chapter02.orderType",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "paths_outside_bootstrap": {
+        "ConLeche.SetTheory.univChain_tg": null,
+        "ConLeche.SetTheory.univChain_mem": null,
+        "ConLeche.SetTheory.univChain": null,
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": null,
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter08.stationary_closedBlocks",
+          "Jech.Chapter08.stationary_closedBlock_limit",
+          "ConLeche.SetTheory.mem_sep",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter08.stationary_closedBlocks",
+          "Jech.Chapter01.ran",
+          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter08.stationary_closedBlocks",
+          "Jech.Chapter02.orderType",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter08.stationary_closedBlocks",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter08.stationary_closedBlocks",
+          "Jech.Chapter02.orderType",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "name": "Jech.Chapter08.stationary_closedBlocks",
       "kind": "theorem",
       "kernel_axioms": [
         "propext",

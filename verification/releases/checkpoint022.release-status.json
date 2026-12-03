@@ -1,0 +1,19 @@
+{
+  "status": "released",
+  "checkpoint": "boolean-logic-ulam-borel-022",
+  "archive": {
+    "filename": "boolean-logic-ulam-borel-022.zip",
+    "bytes": 25249278,
+    "sha256": "cd820d1152583bfe1f05ae87cb7e9ee2894ec95e72a3dceee3dfd8b84d73fab8",
+    "file_count": 1075
+  },
+  "clean_build_jobs": 1062,
+  "compiled_public_declarations": 7002,
+  "compiled_audit": "passed",
+  "source_audit": "passed",
+  "renderer_tests": 48,
+  "reader_coverage": "all 11 chapters passed",
+  "chapter01_preservation": "passed",
+  "browser": "passed",
+  "scope": "The included development is checked; Chapters 5, 7, 9, 10 and 11 retain explicit unfinished scope."
+}

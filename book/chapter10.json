@@ -1,8 +1,10 @@
 {
   "title": "Measurable Cardinals",
-  "subtitle": "Chapter 10 · Atoms, normalized transport, and least measure carriers · Work in progress",
+  "subtitle": "Chapter 10 · Complete additivity, Ulam matrices, and weak inaccessibility · Work in progress",
   "chapter": "10",
-  "expected_exercises": [],
+  "expected_exercises": [
+    "10.4"
+  ],
   "modules": [
     {
       "path": "Jech/Chapter10/TotalMeasures.lean",
@@ -15,6 +17,26 @@
     {
       "path": "Jech/Chapter10/MeasureNullIdeals.lean",
       "title": "Null sets and sets of full measure"
+    },
+    {
+      "path": "Jech/Chapter10/SigmaSaturatedIdeals.lean",
+      "title": "Sigma-saturated ideals in the measure problem"
+    },
+    {
+      "path": "Jech/Chapter10/FiniteNonnegativeSums.lean",
+      "title": "Finite sums without choosing an order"
+    },
+    {
+      "path": "Jech/Chapter10/FiniteSumEstimates.lean",
+      "title": "A common lower bound controls the number of terms"
+    },
+    {
+      "path": "Jech/Chapter10/FiniteMeasureFamilies.lean",
+      "title": "Finitely many disjoint pieces above each positive threshold"
+    },
+    {
+      "path": "Jech/Chapter10/MeasureSaturation.lean",
+      "title": "Why the null ideal is sigma-saturated"
     },
     {
       "path": "Jech/Chapter10/TwoValuedMeasures.lean",
@@ -57,6 +79,10 @@
       "title": "Moving a measure along a function"
     },
     {
+      "path": "Jech/Chapter10/MeasureTransportCompatibility.lean",
+      "title": "The same pushforward construction in both measure settings"
+    },
+    {
       "path": "Jech/Chapter10/PositiveSeriesScaling.lean",
       "title": "Positive scaling of a finite nonnegative series"
     },
@@ -75,6 +101,78 @@
     {
       "path": "Jech/Chapter10/LeastMeasure.lean",
       "title": "The null ideal on a least measure carrier"
+    },
+    {
+      "path": "Jech/Chapter10/IdealRestrictions.lean",
+      "title": "Restricting a proper ideal to a positive set"
+    },
+    {
+      "path": "Jech/Chapter10/IdealPushforwards.lean",
+      "title": "Transporting a sigma-saturated ideal"
+    },
+    {
+      "path": "Jech/Chapter10/LeastSaturatedIdeal.lean",
+      "title": "The ideal on a least sigma-saturated carrier"
+    },
+    {
+      "path": "Jech/Chapter10/IndexedNonnegativeSums.lean",
+      "title": "Arbitrary sums of nonnegative terms"
+    },
+    {
+      "path": "Jech/Chapter10/IndexedSeriesBridge.lean",
+      "title": "Indexed sums and ordinary series"
+    },
+    {
+      "path": "Jech/Chapter10/FiniteSumTransport.lean",
+      "title": "Reindexing finite sums"
+    },
+    {
+      "path": "Jech/Chapter10/IndexedSumTransport.lean",
+      "title": "Reindexing arbitrary sums and removing zero terms"
+    },
+    {
+      "path": "Jech/Chapter10/IndexedSumSupport.lean",
+      "title": "Why a finite sum has countable positive support"
+    },
+    {
+      "path": "Jech/Chapter10/CountableIndexedSums.lean",
+      "title": "Turning a countable family into a series"
+    },
+    {
+      "path": "Jech/Chapter10/CountableMeasureFamilies.lean",
+      "title": "Adding the measures of a countable disjoint family"
+    },
+    {
+      "path": "Jech/Chapter10/SmallDisjointMeasureFamilies.lean",
+      "title": "Separating the positive and null parts"
+    },
+    {
+      "path": "Jech/Chapter10/DisjointIndexedFamilies.lean",
+      "title": "From a family of sets to an indexed family"
+    },
+    {
+      "path": "Jech/Chapter10/KappaAdditiveMeasures.lean",
+      "title": "Complete null ideals and kappa-additivity"
+    },
+    {
+      "path": "Jech/Chapter10/RealValuedMeasurable.lean",
+      "title": "Real-valued measurable cardinals"
+    },
+    {
+      "path": "Jech/Chapter10/TwoValuedAdditivity.lean",
+      "title": "Exercise 10.4: two-valued measures and complete ultrafilters"
+    },
+    {
+      "path": "Jech/Chapter10/UlamMatrices.lean",
+      "title": "Constructing Ulam matrices"
+    },
+    {
+      "path": "Jech/Chapter10/UlamSaturation.lean",
+      "title": "Why successor cardinals cannot carry a complete saturated ideal"
+    },
+    {
+      "path": "Jech/Chapter10/UlamConsequences.lean",
+      "title": "The first uncountable cardinal and weak inaccessibility"
     }
   ]
 }

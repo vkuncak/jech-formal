@@ -2,6 +2,13 @@
 
 ## Source and verification policy
 
+**Status: all numbered definitions/results, numbered equations, registered
+mathematical obligations, and all nineteen exercises are checked, with the
+source boundary corrections below retained explicitly.** The final
+Exercise 8.5 batch is frozen for the checkpoint following 020. Historical
+attributions and the source's pointers to later consistency results are
+included in the prose-only `HistoricalNotes.lean` reader module.
+
 The supplied Springer PDF is the specification. This chapter occupies **printed
 pages 91–105, one-based PDF pages 95–109**. All fifteen pages were rendered and
 visually inspected, including every displayed formula and exercise. Chapter 9
@@ -78,6 +85,11 @@ them rather than duplicate them.
    increasing enumeration of the requested length, with the range closed
    below its supremum; the endpoint extension is proved separately. This
    interpretation must be explained in the reader.
+   The suggested union of blocks of lengths `alpha_n+1` need not itself
+   have length `alpha`: for instance lengths `omega+n+1` tending to
+   `omega*2` can sum to `omega^2`. The checked repair first constructs
+   a closed set of sufficiently large order type, then takes its canonical
+   initial segment of the requested length.
 9. **Small-subset clubs use nonempty chains.** Definition 8.21's closure
    clause concerns nonempty increasing chains of length below `k`. Allowing
    an empty chain would force every club to contain the empty set and would
@@ -211,7 +223,7 @@ them rather than duplicate them.
 | 8.2 | 103 / 107 | Closure points `{a<k : f``a ⊆ a}` of every actual function `f:k→k` form a club. | Checked: `ClosurePoints.lean` |
 | 8.3 | 103 / 107 | Intersecting a stationary set with a club preserves stationarity. | Checked: `Stationary.lean` |
 | 8.4 | 103 / 107 | For nonstationary `X`, construct an ordinal-valued regressive function on `X` whose every bounded-value inverse image is bounded. Use the supremum of the avoiding club below each argument and treat zero explicitly. | Checked: `ClosurePoints.lean` |
-| 8.5 | 103 / 107 | Every stationary subset of omega one contains continuous increasing ranges of every countable ordinal length, with the closure/endpoint convention stated above; prove the stronger arbitrarily-high placement used in the hint. | Pending |
+| 8.5 | 103 / 107 | Every stationary subset of omega one contains continuous increasing ranges of every countable ordinal length, with the closure/endpoint convention stated above; prove the stronger arbitrarily-high placement used in the hint. | Checked: `ClosedRangeTools.lean` and `StationaryCountableRanges.lean`; exact continuous ranges, globally closed successor lengths, limit supremum in S, and arbitrary starting bound |
 | 8.6 | 103 / 107 | The least inaccessible cardinal which is its own inaccessible index is not Mahlo. Construct the regressive index assignment. | Checked: `MahloIndices.lean` |
 | 8.7 | 104 / 108 | An unbounded class of smaller strong limits upgrades a limit cardinal to strong limit, weakly inaccessible to inaccessible, and weakly Mahlo to Mahlo. All three implications. | Checked: `Mahlo.lean` |
 | 8.8 | 104 / 108 | A `k`-complete ideal on `k` is normal iff every regressive function on a positive set is constant on a positive subset. Both directions and actual witnessing functions. | Checked: `NormalFilterExercises.lean` |
@@ -228,6 +240,16 @@ them rather than duplicate them.
 | 8.19 | 104 / 108 | `{x∈P_k(lambda) : x∩k ∈ k}` is club. The intersection must be an ordinal, not just a small subset of `k`. | Checked: `SmallSubsetOrdinalClubs.lean`, for every ambient set containing k |
 
 ## Dependency-ordered implementation plan
+
+The completed cumulative reader is recorded by the local
+`chapter08-complete-manifest.json` and `chapter08-complete-render-report.json`
+in `tmp/chapter08_inventory`. Its 54 modules contain 631 public declarations;
+strict rendering verifies exact source-byte coverage, all nineteen visible
+exercise statements, folded solutions, declaration metadata, and protected
+mathematical notation. The historical module covers every attribution on
+printed p.105, as well as the earlier explanatory consistency pointers.
+Those pointers remain attributed source context, rather than additional
+formal consistency theorems.
 
 1. **`ClosedUnbounded.lean`**: actual limit-point, closedness, club and
    stationary predicates; basic ordinal and supremum characterizations;

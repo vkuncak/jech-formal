@@ -49,14 +49,12 @@ import Jech.Chapter08.KuekerArity
 import Jech.Chapter08.CountableSubsetClubs
 import Jech.Chapter08.KuekerOperation
 import Jech.Chapter08.KuekerBasis
+import Jech.Chapter08.ClosedRangeTools
+import Jech.Chapter08.StationaryCountableRanges
+import Jech.Chapter08.HistoricalNotes
 
 /-!
-# Chapter 8: Kueker’s single-operation countable club basis
+# Chapter 8: Complete inventoried chapter with all nineteen exercises
 
-All numbered results through Theorem 8.28 are checked. The new six-file batch proves ambient-bijection transport and Kueker’s single-operation basis theorem on the exact countable-subset club carrier. Actual finite padding, arity coding, bounded enumeration selection and the operation graph are constructed. The countable ambient boundary is proved separately, so the final theorem retains the exact source hypotheses. Every exercise except 8.5 is checked.
-
-## Remaining scope
-
-- Exercise 8.5 with its exact local-closure convention and repaired countable order-type induction.
-- Historical narrative and final source-qualification review.
+The complete inventoried Chapter 8 is now included: all numbered results and displays, intervening mathematical claims, all nineteen exercises with visible statements and folded solutions, exact source qualifications, and historical context. The final batch proves Exercise 8.5 with actual closed-range constructions and the corrected induction for arbitrary countable order types. The local closure convention and globally closed successor-length variant are distinguished explicitly.
 -/

@@ -2,17 +2,17 @@
   "status": "passed",
   "renderer_version": "1.1.0",
   "manifest": "book/chapter08.json",
-  "manifest_sha256": "ef1d2fbf9764786d074c6ff551feea22f7da49fc89a8602663aa7a5e569ff10e",
+  "manifest_sha256": "b45f5c94b4fcdc3f003e054fb8d3de1a256251bb3887119db74837e58d076dde",
   "html_generated": true,
-  "module_count": 51,
-  "narrative_word_count": 17930,
-  "visible_narrative_word_count": 9667,
-  "folded_proof_word_count": 8263,
+  "module_count": 54,
+  "narrative_word_count": 19231,
+  "visible_narrative_word_count": 10652,
+  "folded_proof_word_count": 8579,
   "word_count_method": "All narrative Unicode word tokens, excluding mathematical spans, code, and declaration metadata; default-visible text and folded proof text are also counted separately",
-  "narrative_block_count": 94,
-  "formal_group_count": 145,
-  "proof_disclosure_count": 84,
-  "solution_disclosure_count": 18,
+  "narrative_block_count": 97,
+  "formal_group_count": 149,
+  "proof_disclosure_count": 86,
+  "solution_disclosure_count": 19,
   "proof_disclosures": [
     {
       "id": "proof-module-jech-chapter08-closedunbounded-38041a88ce-prose-1-1-24a8060f17",
@@ -871,6 +871,27 @@
       "removed_open_attribute": false,
       "path": "Jech/Chapter08/KuekerBasis.lean",
       "context": "module-jech-chapter08-kuekerbasis-1e005b7aba-prose-1"
+    },
+    {
+      "id": "proof-module-jech-chapter08-closedrangetools-6a46fae2fd-prose-1-1-de01f10882",
+      "summary": "The finite-union and bounded-prefix arguments",
+      "kind": "Proof",
+      "heading": "Closed ordinal blocks and continuous ranges",
+      "closed_by_default": true,
+      "removed_open_attribute": false,
+      "path": "Jech/Chapter08/ClosedRangeTools.lean",
+      "context": "module-jech-chapter08-closedrangetools-6a46fae2fd-prose-1"
+    },
+    {
+      "id": "proof-module-jech-chapter08-stationarycountableranges-909e90f91d-prose-1-1-1793e794a1",
+      "summary": "Solution by induction with a repaired limit step",
+      "kind": "Solution",
+      "heading": "Long closed blocks first",
+      "closed_by_default": true,
+      "removed_open_attribute": false,
+      "path": "Jech/Chapter08/StationaryCountableRanges.lean",
+      "context": "module-jech-chapter08-stationarycountableranges-909e90f91d-prose-1",
+      "exercise": "8.5"
     }
   ],
   "exercise_coverage": {
@@ -880,6 +901,7 @@
       "8.2",
       "8.3",
       "8.4",
+      "8.5",
       "8.6",
       "8.7",
       "8.8",
@@ -913,7 +935,8 @@
       "8.16",
       "8.17",
       "8.18",
-      "8.19"
+      "8.19",
+      "8.5"
     ],
     "missing": [],
     "unexpected": [],
@@ -1118,11 +1141,22 @@
           "proof-module-jech-chapter08-smallsubsetordinalclubs-87404f1a14-prose-1-2-96da29b690"
         ],
         "closed_by_default": true
+      },
+      {
+        "number": "8.5",
+        "heading": "Exercise 8.5: countable closed ranges in stationary sets",
+        "id": "heading-bleranges-909e90f91d-exercise-8-5-countable-closed-ranges-in-stationary-sets-dd43990cdd",
+        "path": "Jech/Chapter08/StationaryCountableRanges.lean",
+        "visible_statement_count": 1,
+        "solutions": [
+          "proof-module-jech-chapter08-stationarycountableranges-909e90f91d-prose-1-1-1793e794a1"
+        ],
+        "closed_by_default": true
       }
     ]
   },
-  "public_declaration_count": 613,
-  "private_declaration_count": 38,
+  "public_declaration_count": 631,
+  "private_declaration_count": 42,
   "public_declarations": [
     "Jech.Chapter08.IsLimitPoint",
     "Jech.Chapter08.IsClosedIn",
@@ -1736,7 +1770,25 @@
     "Jech.Chapter08.kueker_basis_large",
     "Jech.Chapter08.kueker_basis_countable",
     "Jech.Chapter08.IsCountableSubsetClub.ambient_infinite",
-    "Jech.Chapter08.theorem_8_28"
+    "Jech.Chapter08.theorem_8_28",
+    "Jech.Chapter08.closedRange_empty",
+    "Jech.Chapter08.closedRange_singleton",
+    "Jech.Chapter08.IsClosedIn.binUnion",
+    "Jech.Chapter08.closedRange_finite_union",
+    "Jech.Chapter08.ordinalSubset_orderType_mono",
+    "Jech.Chapter08.orderType_adjoin_endpoint",
+    "Jech.Chapter08.closedRange_omega_blocks",
+    "Jech.Chapter08.countableLimit_cofinality_omega",
+    "Jech.Chapter08.countableLimit_cofinal_sequence",
+    "Jech.Chapter08.orderIsomorphism_continuous_of_closed",
+    "Jech.Chapter08.closedRange_initial_length",
+    "Jech.Chapter08.IsClosedOrdinalBlock",
+    "Jech.Chapter08.stationary_closedBlock_limit",
+    "Jech.Chapter08.stationary_closedBlocks",
+    "Jech.Chapter08.exercise_8_5",
+    "Jech.Chapter08.closedRange_exact_endpoint",
+    "Jech.Chapter08.exercise_8_5_endpoint",
+    "Jech.Chapter08.exercise_8_5_successor"
   ],
   "private_declarations": [
     "Jech.Chapter08.ordinal_le_lt_mem",
@@ -1776,23 +1828,27 @@
     "Jech.Chapter08.support_le_lt",
     "Jech.Chapter08.operation_cardinality_of_size",
     "Jech.Chapter08.operation_singleton_size",
-    "Jech.Chapter08.operation_cardinality_one"
+    "Jech.Chapter08.operation_cardinality_one",
+    "Jech.Chapter08.range_le_lt",
+    "Jech.Chapter08.no_limitPoint_bound",
+    "Jech.Chapter08.block_le_lt",
+    "Jech.Chapter08.block_union_endpoint_sup"
   ],
   "missing_attached_metadata": [],
   "source_coverage_exact": true,
-  "source_bytes": 840054,
-  "covered_bytes": 840054,
+  "source_bytes": 889353,
+  "covered_bytes": 889353,
   "source_accounting": "Contiguous, nonoverlapping spans reconstruct every source character exactly; complete original files and exact declaration spans are embedded for copy/download",
   "math_validation": "Complete TeX spans are protected before Markdown/HTML parsing; every source delimiter is accounted for and each exact expression must survive once; browser diagnostics additionally verify KaTeX errors and expected counts",
   "math_coverage": {
     "status": "passed",
     "all_source_math_accounted": true,
     "scope": "Every rendered narrative and attached declaration-metadata Markdown comment; code and escaped/HTML literals are classified separately",
-    "source_expression_count": 1165,
-    "rendered_expression_count": 1165,
+    "source_expression_count": 1199,
+    "rendered_expression_count": 1199,
     "source_dollar_accounting": {
-      "source": 2378,
-      "math": 2378,
+      "source": 2446,
+      "math": 2446,
       "code": 0,
       "html": 0,
       "escaped": 0
@@ -23931,11 +23987,664 @@
         },
         "all_math_accounted": true,
         "expressions": []
+      },
+      {
+        "path": "Jech/Chapter08/ClosedRangeTools.lean",
+        "context": "module-jech-chapter08-closedrangetools-6a46fae2fd-prose-1",
+        "scope": "narrative",
+        "inline": 1,
+        "display": 0,
+        "source_expression_count": 1,
+        "rendered_expression_count": 1,
+        "source_dollar_accounting": {
+          "source": 2,
+          "math": 2,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math-8-closedrangetools-6a46fae2fd-prose-1-jechprotectedmath828fde4fef724defx0end-dc142e8dd7",
+            "start": 121,
+            "end": 131,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\omega_1"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter08/ClosedRangeTools.lean",
+        "context": "decl-Jech.Chapter08.closedRange_empty-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter08/ClosedRangeTools.lean",
+        "context": "decl-Jech.Chapter08.closedRange_singleton-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter08/ClosedRangeTools.lean",
+        "context": "decl-Jech.Chapter08.IsClosedIn.binUnion-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter08/ClosedRangeTools.lean",
+        "context": "decl-Jech.Chapter08.closedRange_finite_union-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter08/ClosedRangeTools.lean",
+        "context": "decl-Jech.Chapter08.ordinalSubset_orderType_mono-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter08/ClosedRangeTools.lean",
+        "context": "decl-Jech.Chapter08.orderType_adjoin_endpoint-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter08/ClosedRangeTools.lean",
+        "context": "decl-Jech.Chapter08.closedRange_omega_blocks-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter08/ClosedRangeTools.lean",
+        "context": "decl-Jech.Chapter08.countableLimit_cofinality_omega-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter08/ClosedRangeTools.lean",
+        "context": "decl-Jech.Chapter08.countableLimit_cofinal_sequence-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter08/ClosedRangeTools.lean",
+        "context": "decl-Jech.Chapter08.orderIsomorphism_continuous_of_closed-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter08/ClosedRangeTools.lean",
+        "context": "decl-Jech.Chapter08.closedRange_initial_length-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter08/StationaryCountableRanges.lean",
+        "context": "module-jech-chapter08-stationarycountableranges-909e90f91d-prose-1",
+        "scope": "narrative",
+        "inline": 25,
+        "display": 0,
+        "source_expression_count": 25,
+        "rendered_expression_count": 25,
+        "source_dollar_accounting": {
+          "source": 50,
+          "math": 50,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math-arycountableranges-909e90f91d-prose-1-jechprotectedmath413d225592439a0ax0end-0185bedb35",
+            "start": 99,
+            "end": 102,
+            "delimiter": "$",
+            "display": false,
+            "tex": "S"
+          },
+          {
+            "id": "math-arycountableranges-909e90f91d-prose-1-jechprotectedmath413d225592439a0ax1end-cae7ac8744",
+            "start": 106,
+            "end": 116,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\omega_1"
+          },
+          {
+            "id": "math-arycountableranges-909e90f91d-prose-1-jechprotectedmath413d225592439a0ax2end-ebbcc84d83",
+            "start": 245,
+            "end": 262,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\gamma<\\omega_1"
+          },
+          {
+            "id": "math-arycountableranges-909e90f91d-prose-1-jechprotectedmath413d225592439a0ax3end-dcc3ee4e61",
+            "start": 503,
+            "end": 513,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\omega_1"
+          },
+          {
+            "id": "math-arycountableranges-909e90f91d-prose-1-jechprotectedmath413d225592439a0ax4end-54c49a299c",
+            "start": 780,
+            "end": 788,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\alpha"
+          },
+          {
+            "id": "math-arycountableranges-909e90f91d-prose-1-jechprotectedmath413d225592439a0ax5end-702d21b680",
+            "start": 855,
+            "end": 858,
+            "delimiter": "$",
+            "display": false,
+            "tex": "S"
+          },
+          {
+            "id": "math-arycountableranges-909e90f91d-prose-1-jechprotectedmath413d225592439a0ax6end-ec3e5a803f",
+            "start": 920,
+            "end": 928,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\alpha"
+          },
+          {
+            "id": "math-arycountableranges-909e90f91d-prose-1-jechprotectedmath413d225592439a0ax7end-9a9181ee92",
+            "start": 981,
+            "end": 989,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\alpha"
+          },
+          {
+            "id": "math-arycountableranges-909e90f91d-prose-1-jechprotectedmath413d225592439a0ax8end-2e31c5ab83",
+            "start": 1263,
+            "end": 1266,
+            "delimiter": "$",
+            "display": false,
+            "tex": "S"
+          },
+          {
+            "id": "math-arycountableranges-909e90f91d-prose-1-jechprotectedmath413d225592439a0ax9end-363365f797",
+            "start": 1330,
+            "end": 1338,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\alpha"
+          },
+          {
+            "id": "math-rycountableranges-909e90f91d-prose-1-jechprotectedmath413d225592439a0ax10end-f75f4f95b4",
+            "start": 1503,
+            "end": 1513,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\omega_1"
+          },
+          {
+            "id": "math-rycountableranges-909e90f91d-prose-1-jechprotectedmath413d225592439a0ax11end-5f02d097ed",
+            "start": 1737,
+            "end": 1745,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\delta"
+          },
+          {
+            "id": "math-rycountableranges-909e90f91d-prose-1-jechprotectedmath413d225592439a0ax12end-9e9231fbfe",
+            "start": 1793,
+            "end": 1801,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\alpha"
+          },
+          {
+            "id": "math-rycountableranges-909e90f91d-prose-1-jechprotectedmath413d225592439a0ax13end-efd76c3565",
+            "start": 1806,
+            "end": 1814,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\delta"
+          },
+          {
+            "id": "math-rycountableranges-909e90f91d-prose-1-jechprotectedmath413d225592439a0ax14end-5942211e8b",
+            "start": 1825,
+            "end": 1828,
+            "delimiter": "$",
+            "display": false,
+            "tex": "n"
+          },
+          {
+            "id": "math-rycountableranges-909e90f91d-prose-1-jechprotectedmath413d225592439a0ax15end-ba06dc7b96",
+            "start": 1862,
+            "end": 1865,
+            "delimiter": "$",
+            "display": false,
+            "tex": "n"
+          },
+          {
+            "id": "math-rycountableranges-909e90f91d-prose-1-jechprotectedmath413d225592439a0ax16end-f2f0a0e419",
+            "start": 1894,
+            "end": 1897,
+            "delimiter": "$",
+            "display": false,
+            "tex": "n"
+          },
+          {
+            "id": "math-rycountableranges-909e90f91d-prose-1-jechprotectedmath413d225592439a0ax17end-c20bdd8b30",
+            "start": 1926,
+            "end": 1934,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\delta"
+          },
+          {
+            "id": "math-rycountableranges-909e90f91d-prose-1-jechprotectedmath413d225592439a0ax18end-820195a15f",
+            "start": 2020,
+            "end": 2028,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\delta"
+          },
+          {
+            "id": "math-rycountableranges-909e90f91d-prose-1-jechprotectedmath413d225592439a0ax19end-0b2310c047",
+            "start": 2107,
+            "end": 2115,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\alpha"
+          },
+          {
+            "id": "math-rycountableranges-909e90f91d-prose-1-jechprotectedmath413d225592439a0ax20end-71f863e7c4",
+            "start": 2165,
+            "end": 2173,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\alpha"
+          },
+          {
+            "id": "math-rycountableranges-909e90f91d-prose-1-jechprotectedmath413d225592439a0ax21end-e125277fed",
+            "start": 2256,
+            "end": 2264,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\alpha"
+          },
+          {
+            "id": "math-rycountableranges-909e90f91d-prose-1-jechprotectedmath413d225592439a0ax22end-9a5fdf90e2",
+            "start": 2345,
+            "end": 2357,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\omega+n+1"
+          },
+          {
+            "id": "math-rycountableranges-909e90f91d-prose-1-jechprotectedmath413d225592439a0ax23end-53fc66e34a",
+            "start": 2366,
+            "end": 2380,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\omega\\cdot2"
+          },
+          {
+            "id": "math-rycountableranges-909e90f91d-prose-1-jechprotectedmath413d225592439a0ax24end-44da5e1968",
+            "start": 2405,
+            "end": 2415,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\omega^2"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter08/StationaryCountableRanges.lean",
+        "context": "decl-Jech.Chapter08.IsClosedOrdinalBlock-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter08/StationaryCountableRanges.lean",
+        "context": "decl-Jech.Chapter08.stationary_closedBlock_limit-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter08/StationaryCountableRanges.lean",
+        "context": "decl-Jech.Chapter08.stationary_closedBlocks-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter08/StationaryCountableRanges.lean",
+        "context": "decl-Jech.Chapter08.exercise_8_5-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter08/StationaryCountableRanges.lean",
+        "context": "decl-Jech.Chapter08.closedRange_exact_endpoint-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter08/StationaryCountableRanges.lean",
+        "context": "decl-Jech.Chapter08.exercise_8_5_endpoint-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter08/StationaryCountableRanges.lean",
+        "context": "decl-Jech.Chapter08.exercise_8_5_successor-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter08/HistoricalNotes.lean",
+        "context": "module-jech-chapter08-historicalnotes-7d52146bf6-prose-1",
+        "scope": "narrative",
+        "inline": 8,
+        "display": 0,
+        "source_expression_count": 8,
+        "rendered_expression_count": 8,
+        "source_dollar_accounting": {
+          "source": 16,
+          "math": 16,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math-08-historicalnotes-7d52146bf6-prose-1-jechprotectedmath2ac36981b6339275x0end-312b62b93f",
+            "start": 2687,
+            "end": 2700,
+            "delimiter": "$",
+            "display": false,
+            "tex": "P_\\kappa(A)"
+          },
+          {
+            "id": "math-08-historicalnotes-7d52146bf6-prose-1-jechprotectedmath2ac36981b6339275x1end-8fd59ad41a",
+            "start": 3277,
+            "end": 3285,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\kappa"
+          },
+          {
+            "id": "math-08-historicalnotes-7d52146bf6-prose-1-jechprotectedmath2ac36981b6339275x2end-0252ce91b9",
+            "start": 3350,
+            "end": 3358,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\kappa"
+          },
+          {
+            "id": "math-08-historicalnotes-7d52146bf6-prose-1-jechprotectedmath2ac36981b6339275x3end-f25e0e2017",
+            "start": 3363,
+            "end": 3373,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\omega_1"
+          },
+          {
+            "id": "math-08-historicalnotes-7d52146bf6-prose-1-jechprotectedmath2ac36981b6339275x4end-562fef05da",
+            "start": 3572,
+            "end": 3580,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\kappa"
+          },
+          {
+            "id": "math-08-historicalnotes-7d52146bf6-prose-1-jechprotectedmath2ac36981b6339275x5end-6e9218581e",
+            "start": 3740,
+            "end": 3750,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\aleph_1"
+          },
+          {
+            "id": "math-08-historicalnotes-7d52146bf6-prose-1-jechprotectedmath2ac36981b6339275x6end-6b2c7e1465",
+            "start": 4119,
+            "end": 4129,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\omega_2"
+          },
+          {
+            "id": "math-08-historicalnotes-7d52146bf6-prose-1-jechprotectedmath2ac36981b6339275x7end-89356dd17a",
+            "start": 4180,
+            "end": 4190,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\omega_1"
+          }
+        ]
       }
     ],
     "whole_source_dollar_accounting": {
-      "source": 2378,
-      "rendered_markdown": 2378,
+      "source": 2446,
+      "rendered_markdown": 2446,
       "lean_source_or_plain_comments": 0,
       "exact": true
     }
@@ -23943,7 +24652,7 @@
   "compiled_audit_comparison": {
     "status": "passed",
     "audit_status": "passed",
-    "audit_declaration_count": 613,
+    "audit_declaration_count": 631,
     "missing_from_reader": [],
     "reader_only": []
   },
@@ -46565,10 +47274,772 @@
           "bytes": 19
         }
       ]
+    },
+    {
+      "path": "Jech/Chapter08/ClosedRangeTools.lean",
+      "title": "Closed blocks and exact countable initial ranges",
+      "kind": "main",
+      "anchor": "module-jech-chapter08-closedrangetools-6a46fae2fd",
+      "source_sha256": "245977eeb6829b215aa4ff9ef023f4a9aa3f2035bf148af4dc21fc06799e3a03",
+      "source_bytes": 18950,
+      "covered_bytes": 18950,
+      "source_characters": 18469,
+      "covered_characters": 18469,
+      "coverage_exact": true,
+      "narrative_blocks": 1,
+      "narrative_word_count": 229,
+      "visible_narrative_word_count": 131,
+      "folded_proof_word_count": 98,
+      "proofs": [
+        {
+          "id": "proof-module-jech-chapter08-closedrangetools-6a46fae2fd-prose-1-1-de01f10882",
+          "summary": "The finite-union and bounded-prefix arguments",
+          "kind": "Proof",
+          "heading": "Closed ordinal blocks and continuous ranges",
+          "closed_by_default": true,
+          "removed_open_attribute": false,
+          "path": "Jech/Chapter08/ClosedRangeTools.lean",
+          "context": "module-jech-chapter08-closedrangetools-6a46fae2fd-prose-1"
+        }
+      ],
+      "exercises": [],
+      "narrative_math": {
+        "inline": 1,
+        "display": 0
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter08.range_le_lt",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter08-closedrangetools-jech-chapter08-range-le-lt-34aa911c96",
+          "private": true,
+          "start": 1718,
+          "end": 1972,
+          "line": 46,
+          "metadata_comments": 0,
+          "exact_code_sha256": "4663f073c0054b68c8c0cb1541defb164600059167a3a07c53641cd342cee4a5"
+        },
+        {
+          "name": "Jech.Chapter08.no_limitPoint_bound",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter08-closedrangetools-jech-chapter08-no-limitpoint-bound-c5069a12de",
+          "private": true,
+          "start": 1972,
+          "end": 2362,
+          "line": 52,
+          "metadata_comments": 0,
+          "exact_code_sha256": "0987d93ee876578175da8d5b840c2e0fa3c885c4ff6e92b5dbd8e43dcad2e82f"
+        },
+        {
+          "name": "Jech.Chapter08.closedRange_empty",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter08.closedRange_empty",
+          "private": false,
+          "start": 2700,
+          "end": 2959,
+          "line": 67,
+          "metadata_comments": 1,
+          "exact_code_sha256": "c7b4c501678622ff4869b0f9e1d2baa63a716cc9e326a4cb0b34517b9bbcc2ef"
+        },
+        {
+          "name": "Jech.Chapter08.closedRange_singleton",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter08.closedRange_singleton",
+          "private": false,
+          "start": 3264,
+          "end": 3720,
+          "line": 78,
+          "metadata_comments": 1,
+          "exact_code_sha256": "a9aa22136f6be482fbd9fe38627d2c004b7d39d2758ae8534fd5e92a5bf11aad"
+        },
+        {
+          "name": "Jech.Chapter08.IsClosedIn.binUnion",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter08.IsClosedIn.binUnion",
+          "private": false,
+          "start": 4117,
+          "end": 5231,
+          "line": 91,
+          "metadata_comments": 1,
+          "exact_code_sha256": "062d779c7cc386631eecc0b9f4990fd865b733cc9c2a36df676454f62208b44b"
+        },
+        {
+          "name": "Jech.Chapter08.closedRange_finite_union",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter08.closedRange_finite_union",
+          "private": false,
+          "start": 5620,
+          "end": 6957,
+          "line": 116,
+          "metadata_comments": 1,
+          "exact_code_sha256": "33d536f2c6b0f727d564f0469b819aaf72848fb3df86ce5ae17cb5276bd5b315"
+        },
+        {
+          "name": "Jech.Chapter08.ordinalSubset_orderType_mono",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter08.ordinalSubset_orderType_mono",
+          "private": false,
+          "start": 7371,
+          "end": 7880,
+          "line": 149,
+          "metadata_comments": 1,
+          "exact_code_sha256": "cbdcef9c6a893df6c3b727e60dc071a52632a4df4bb60c3faee54534f23afec0"
+        },
+        {
+          "name": "Jech.Chapter08.orderType_adjoin_endpoint",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter08.orderType_adjoin_endpoint",
+          "private": false,
+          "start": 8330,
+          "end": 9242,
+          "line": 162,
+          "metadata_comments": 1,
+          "exact_code_sha256": "b6425955c1fe546ac2b4cbbc67aa76e3c219955b006197de80b6294058d72b7e"
+        },
+        {
+          "name": "Jech.Chapter08.closedRange_omega_blocks",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter08.closedRange_omega_blocks",
+          "private": false,
+          "start": 9774,
+          "end": 12443,
+          "line": 188,
+          "metadata_comments": 1,
+          "exact_code_sha256": "a23a742c58d751ef8379e5c1645dbad9827e4eed0bdb1204589c7565c99d46cf"
+        },
+        {
+          "name": "Jech.Chapter08.countableLimit_cofinality_omega",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter08.countableLimit_cofinality_omega",
+          "private": false,
+          "start": 12889,
+          "end": 13524,
+          "line": 246,
+          "metadata_comments": 1,
+          "exact_code_sha256": "856fb600b9b1b85e0da3eb365ff26eca8f3d8705d24a552e17e77adad2a1fdb0"
+        },
+        {
+          "name": "Jech.Chapter08.countableLimit_cofinal_sequence",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter08.countableLimit_cofinal_sequence",
+          "private": false,
+          "start": 13891,
+          "end": 14209,
+          "line": 262,
+          "metadata_comments": 1,
+          "exact_code_sha256": "8e34247fd379b73df70b57fa42d93cca121fc4e66938af95ce9284b6237e5e23"
+        },
+        {
+          "name": "Jech.Chapter08.orderIsomorphism_continuous_of_closed",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter08.orderIsomorphism_continuous_of_closed",
+          "private": false,
+          "start": 14789,
+          "end": 16493,
+          "line": 273,
+          "metadata_comments": 1,
+          "exact_code_sha256": "0c65d4987e49ffdb480bfdc27bc3c2bfd47bf51e731c902eb12f50adff7f9817"
+        },
+        {
+          "name": "Jech.Chapter08.closedRange_initial_length",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter08.closedRange_initial_length",
+          "private": false,
+          "start": 17086,
+          "end": 18450,
+          "line": 311,
+          "metadata_comments": 1,
+          "exact_code_sha256": "1367b502cbe7dd48a5a8db9919dce197e73df69adfcaa5a11ff9d5e286250bb3"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 79,
+          "bytes": 79
+        },
+        {
+          "kind": "narrative",
+          "start": 79,
+          "end": 1563,
+          "bytes": 1484
+        },
+        {
+          "kind": "context",
+          "start": 1563,
+          "end": 1718,
+          "bytes": 155
+        },
+        {
+          "kind": "declaration",
+          "start": 1718,
+          "end": 1972,
+          "bytes": 267
+        },
+        {
+          "kind": "declaration",
+          "start": 1972,
+          "end": 2362,
+          "bytes": 424
+        },
+        {
+          "kind": "metadata",
+          "start": 2362,
+          "end": 2699,
+          "bytes": 337
+        },
+        {
+          "kind": "context",
+          "start": 2699,
+          "end": 2700,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 2700,
+          "end": 2959,
+          "bytes": 267
+        },
+        {
+          "kind": "metadata",
+          "start": 2959,
+          "end": 3263,
+          "bytes": 304
+        },
+        {
+          "kind": "context",
+          "start": 3263,
+          "end": 3264,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3264,
+          "end": 3720,
+          "bytes": 480
+        },
+        {
+          "kind": "metadata",
+          "start": 3720,
+          "end": 4116,
+          "bytes": 396
+        },
+        {
+          "kind": "context",
+          "start": 4116,
+          "end": 4117,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 4117,
+          "end": 5231,
+          "bytes": 1138
+        },
+        {
+          "kind": "metadata",
+          "start": 5231,
+          "end": 5619,
+          "bytes": 388
+        },
+        {
+          "kind": "context",
+          "start": 5619,
+          "end": 5620,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 5620,
+          "end": 6957,
+          "bytes": 1391
+        },
+        {
+          "kind": "metadata",
+          "start": 6957,
+          "end": 7370,
+          "bytes": 413
+        },
+        {
+          "kind": "context",
+          "start": 7370,
+          "end": 7371,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 7371,
+          "end": 7880,
+          "bytes": 518
+        },
+        {
+          "kind": "metadata",
+          "start": 7880,
+          "end": 8329,
+          "bytes": 449
+        },
+        {
+          "kind": "context",
+          "start": 8329,
+          "end": 8330,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 8330,
+          "end": 9242,
+          "bytes": 945
+        },
+        {
+          "kind": "metadata",
+          "start": 9242,
+          "end": 9773,
+          "bytes": 531
+        },
+        {
+          "kind": "context",
+          "start": 9773,
+          "end": 9774,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 9774,
+          "end": 12443,
+          "bytes": 2811
+        },
+        {
+          "kind": "metadata",
+          "start": 12443,
+          "end": 12888,
+          "bytes": 445
+        },
+        {
+          "kind": "context",
+          "start": 12888,
+          "end": 12889,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 12889,
+          "end": 13524,
+          "bytes": 644
+        },
+        {
+          "kind": "metadata",
+          "start": 13524,
+          "end": 13890,
+          "bytes": 366
+        },
+        {
+          "kind": "context",
+          "start": 13890,
+          "end": 13891,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 13891,
+          "end": 14209,
+          "bytes": 333
+        },
+        {
+          "kind": "metadata",
+          "start": 14209,
+          "end": 14788,
+          "bytes": 579
+        },
+        {
+          "kind": "context",
+          "start": 14788,
+          "end": 14789,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 14789,
+          "end": 16493,
+          "bytes": 1765
+        },
+        {
+          "kind": "metadata",
+          "start": 16493,
+          "end": 17085,
+          "bytes": 592
+        },
+        {
+          "kind": "context",
+          "start": 17085,
+          "end": 17086,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 17086,
+          "end": 18450,
+          "bytes": 1419
+        },
+        {
+          "kind": "context",
+          "start": 18450,
+          "end": 18469,
+          "bytes": 19
+        }
+      ]
+    },
+    {
+      "path": "Jech/Chapter08/StationaryCountableRanges.lean",
+      "title": "Exercise 8.5 with endpoints and exact successor lengths",
+      "kind": "main",
+      "anchor": "module-jech-chapter08-stationarycountableranges-909e90f91d",
+      "source_sha256": "f10ff676316e78e810224e74f2a1212bbc99ede4f0083a59be796c351f5652ff",
+      "source_bytes": 25301,
+      "covered_bytes": 25301,
+      "source_characters": 24577,
+      "covered_characters": 24577,
+      "coverage_exact": true,
+      "narrative_blocks": 1,
+      "narrative_word_count": 367,
+      "visible_narrative_word_count": 149,
+      "folded_proof_word_count": 218,
+      "proofs": [
+        {
+          "id": "proof-module-jech-chapter08-stationarycountableranges-909e90f91d-prose-1-1-1793e794a1",
+          "summary": "Solution by induction with a repaired limit step",
+          "kind": "Solution",
+          "heading": "Long closed blocks first",
+          "closed_by_default": true,
+          "removed_open_attribute": false,
+          "path": "Jech/Chapter08/StationaryCountableRanges.lean",
+          "context": "module-jech-chapter08-stationarycountableranges-909e90f91d-prose-1",
+          "exercise": "8.5"
+        }
+      ],
+      "exercises": [
+        {
+          "number": "8.5",
+          "heading": "Exercise 8.5: countable closed ranges in stationary sets",
+          "id": "heading-bleranges-909e90f91d-exercise-8-5-countable-closed-ranges-in-stationary-sets-dd43990cdd",
+          "path": "Jech/Chapter08/StationaryCountableRanges.lean",
+          "visible_statement_count": 1,
+          "solutions": [
+            "proof-module-jech-chapter08-stationarycountableranges-909e90f91d-prose-1-1-1793e794a1"
+          ],
+          "closed_by_default": true
+        }
+      ],
+      "narrative_math": {
+        "inline": 25,
+        "display": 0
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter08.IsClosedOrdinalBlock",
+          "kind": "structure",
+          "anchor": "decl-Jech.Chapter08.IsClosedOrdinalBlock",
+          "private": false,
+          "start": 3310,
+          "end": 3511,
+          "line": 77,
+          "metadata_comments": 1,
+          "exact_code_sha256": "ec3cbdd824e0dbdd92d80320591902ff57657f752c7c05cf0449a6ef2abc2ef9"
+        },
+        {
+          "name": "Jech.Chapter08.block_le_lt",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter08-stationarycountableranges-jech-chapter08-block-le-lt-e0f8c33b3b",
+          "private": true,
+          "start": 3511,
+          "end": 3765,
+          "line": 84,
+          "metadata_comments": 0,
+          "exact_code_sha256": "fac2fbee46f48f5e76303d4ab9586574a8216bfcb5b7dcd381af40dff7909216"
+        },
+        {
+          "name": "Jech.Chapter08.block_union_endpoint_sup",
+          "kind": "theorem",
+          "anchor": "decl--chapter08-stationarycountableranges-jech-chapter08-block-union-endpoint-sup-9ca737cbb1",
+          "private": true,
+          "start": 3765,
+          "end": 4191,
+          "line": 90,
+          "metadata_comments": 0,
+          "exact_code_sha256": "e485530670ac6e472ac1e500cea927278ef6f35237f4e866674377937366b5bd"
+        },
+        {
+          "name": "Jech.Chapter08.stationary_closedBlock_limit",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter08.stationary_closedBlock_limit",
+          "private": false,
+          "start": 4887,
+          "end": 12083,
+          "line": 106,
+          "metadata_comments": 1,
+          "exact_code_sha256": "fbd2a524adda42c56cb370479cc81fae47625c58f8eca8cb71b6a96faf5bd688"
+        },
+        {
+          "name": "Jech.Chapter08.stationary_closedBlocks",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter08.stationary_closedBlocks",
+          "private": false,
+          "start": 12628,
+          "end": 15556,
+          "line": 246,
+          "metadata_comments": 1,
+          "exact_code_sha256": "957aaf3d2c5442af56b5b38469603e88d0433989fc2a9c66797594de51d49416"
+        },
+        {
+          "name": "Jech.Chapter08.exercise_8_5",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter08.exercise_8_5",
+          "private": false,
+          "start": 16293,
+          "end": 17118,
+          "line": 308,
+          "metadata_comments": 1,
+          "exact_code_sha256": "e9364319410079912ae521a9d2e3cc45a88d7717fd3f2d113cc77537789ea439"
+        },
+        {
+          "name": "Jech.Chapter08.closedRange_exact_endpoint",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter08.closedRange_exact_endpoint",
+          "private": false,
+          "start": 17775,
+          "end": 21743,
+          "line": 326,
+          "metadata_comments": 1,
+          "exact_code_sha256": "bc73b666aaabce1ef17e1010c762548ca8b52c6a0bc7c683cc33ade4d318cc2f"
+        },
+        {
+          "name": "Jech.Chapter08.exercise_8_5_endpoint",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter08.exercise_8_5_endpoint",
+          "private": false,
+          "start": 22333,
+          "end": 23223,
+          "line": 418,
+          "metadata_comments": 1,
+          "exact_code_sha256": "0ccdb38d98cef47b9de3edad40e3b89f932b1a6cafeaeedc049a4ce91fe40cb5"
+        },
+        {
+          "name": "Jech.Chapter08.exercise_8_5_successor",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter08.exercise_8_5_successor",
+          "private": false,
+          "start": 23660,
+          "end": 24558,
+          "line": 436,
+          "metadata_comments": 1,
+          "exact_code_sha256": "b8d326027e0f4a68243c2d6e98e454a1f630afba9ea013f0e4669279f17362aa"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 74,
+          "bytes": 74
+        },
+        {
+          "kind": "narrative",
+          "start": 74,
+          "end": 2642,
+          "bytes": 2572
+        },
+        {
+          "kind": "context",
+          "start": 2642,
+          "end": 2817,
+          "bytes": 175
+        },
+        {
+          "kind": "metadata",
+          "start": 2817,
+          "end": 3309,
+          "bytes": 492
+        },
+        {
+          "kind": "context",
+          "start": 3309,
+          "end": 3310,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3310,
+          "end": 3511,
+          "bytes": 220
+        },
+        {
+          "kind": "declaration",
+          "start": 3511,
+          "end": 3765,
+          "bytes": 267
+        },
+        {
+          "kind": "declaration",
+          "start": 3765,
+          "end": 4191,
+          "bytes": 439
+        },
+        {
+          "kind": "metadata",
+          "start": 4191,
+          "end": 4886,
+          "bytes": 695
+        },
+        {
+          "kind": "context",
+          "start": 4886,
+          "end": 4887,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 4887,
+          "end": 12083,
+          "bytes": 7484
+        },
+        {
+          "kind": "metadata",
+          "start": 12083,
+          "end": 12627,
+          "bytes": 544
+        },
+        {
+          "kind": "context",
+          "start": 12627,
+          "end": 12628,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 12628,
+          "end": 15556,
+          "bytes": 3027
+        },
+        {
+          "kind": "metadata",
+          "start": 15556,
+          "end": 16292,
+          "bytes": 736
+        },
+        {
+          "kind": "context",
+          "start": 16292,
+          "end": 16293,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 16293,
+          "end": 17118,
+          "bytes": 886
+        },
+        {
+          "kind": "metadata",
+          "start": 17118,
+          "end": 17774,
+          "bytes": 656
+        },
+        {
+          "kind": "context",
+          "start": 17774,
+          "end": 17775,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 17775,
+          "end": 21743,
+          "bytes": 4098
+        },
+        {
+          "kind": "metadata",
+          "start": 21743,
+          "end": 22332,
+          "bytes": 589
+        },
+        {
+          "kind": "context",
+          "start": 22332,
+          "end": 22333,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 22333,
+          "end": 23223,
+          "bytes": 942
+        },
+        {
+          "kind": "metadata",
+          "start": 23223,
+          "end": 23659,
+          "bytes": 436
+        },
+        {
+          "kind": "context",
+          "start": 23659,
+          "end": 23660,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 23660,
+          "end": 24558,
+          "bytes": 943
+        },
+        {
+          "kind": "context",
+          "start": 24558,
+          "end": 24577,
+          "bytes": 19
+        }
+      ]
+    },
+    {
+      "path": "Jech/Chapter08/HistoricalNotes.lean",
+      "title": "Historical notes and the chapter’s reach",
+      "kind": "main",
+      "anchor": "module-jech-chapter08-historicalnotes-7d52146bf6",
+      "source_sha256": "1758b6d14f34b9e4bb3e17f28ac720ddb011caa78548ddc06a2511558e283a66",
+      "source_bytes": 5048,
+      "covered_bytes": 5048,
+      "source_characters": 5041,
+      "covered_characters": 5041,
+      "coverage_exact": true,
+      "narrative_blocks": 1,
+      "narrative_word_count": 705,
+      "visible_narrative_word_count": 705,
+      "folded_proof_word_count": 0,
+      "proofs": [],
+      "exercises": [],
+      "narrative_math": {
+        "inline": 8,
+        "display": 0
+      },
+      "declarations": [],
+      "spans": [
+        {
+          "kind": "narrative",
+          "start": 0,
+          "end": 5040,
+          "bytes": 5047
+        },
+        {
+          "kind": "context",
+          "start": 5040,
+          "end": 5041,
+          "bytes": 1
+        }
+      ]
     }
   ],
-  "html_bytes": 14954308,
-  "html_sha256": "83cc91590c1e399190222f7c525bb7f6432f84f9398aa2a97e63888d4aa9c022",
-  "chapter_progress_status": "in_progress",
-  "progress_ledger_sha256": "d3b1983818b5c2dcff8149292475f15629723bf892f1d04b27ad5c1a343ea347"
+  "html_bytes": 15880220,
+  "html_sha256": "389c7444e63e92d8601f342b9424d10ef32496ee6ffbddd7803ac95acde8e070",
+  "chapter_progress_status": "completed",
+  "progress_ledger_sha256": "cdd5d35c64051c35da1a211ad38012f915df5a5fefa692ff327bcc06ec3f9c90"
 }

@@ -1,0 +1,194 @@
+{
+  "status": "passed",
+  "checkpoint_label": "atoms-normalization-kueker-020",
+  "archive_sha256": "e021030a7d2ff2046a9c6a6edb5e1d6e9a8117406cd4c93e2b4e638d05872999",
+  "browser_report_sha256": "09d0f5db7454318d686b3484a3a569f6ba7b339aa7212f4708f5e2f1af797687",
+  "root_visual_inspection": [
+    "chapter08-desktop.png",
+    "chapter10-mobile.png"
+  ],
+  "browser": {
+    "status": "passed",
+    "chapters": [
+      {
+        "chapter": 7,
+        "html_sha256": "e542e27f741cb417b01bd5be56243f7a34d0fa1f5fdb53c86dd9fc1ee5964a4b",
+        "entry_mode": "file://, network offline",
+        "diagnostics": {
+          "mathErrors": [],
+          "mathCount": 2018,
+          "expectedMathCount": 2018,
+          "mathCoverageMatches": true,
+          "sourceFiles": 106,
+          "searchItems": 2096,
+          "proofCount": 141,
+          "expectedProofCount": 141,
+          "solutionCount": 30
+        },
+        "proof_panels": 141,
+        "initially_open_proofs": 0,
+        "initially_open_formalizations": 0,
+        "exercise_headings": [
+          "Exercise 7.3: deciding a union",
+          "Exercise 7.1: restrict the carrier to a large set",
+          "Exercise 7.5: transport along a function",
+          "Exercise 7.4: an iterated ultrafilter on a product",
+          "Exercise 7.2: singleton requirements generate every finite requirement",
+          "Exercise 7.16: allowing fewer than kappa requirements",
+          "Exercise 7.13: a singular carrier forces principality",
+          "Exercise 7.14: measure zero as countable smallness",
+          "Exercise 7.15: category as countable smallness",
+          "Exercise 7.6: a unique limit for every bounded real sequence",
+          "Exercise 7.7: the decreasing-sequence characterization",
+          "Exercise 7.8 — Order type omega or its reverse",
+          "Exercise 7.9: constant or one-to-one on a large set",
+          "Exercise 7.10 — The fixed-point lemma",
+          "Exercise 7.11: mutual reducibility",
+          "Exercise 7.12: minimality is the Ramsey property",
+          "Exercise 7.26 — Sums alone characterize completeness",
+          "Exercise 7.27 — Distributive and De Morgan identities",
+          "Exercise 7.23 — A relative algebra as an ideal quotient",
+          "Exercise 7.21 — Representation by the atoms",
+          "Exercise 7.19",
+          "Exercise 7.29",
+          "Exercise 7.30 — Sikorski's extension theorem",
+          "Exercise 7.17",
+          "Exercise 7.18",
+          "Exercise 7.20",
+          "Exercise 7.33 — Small sums suffice under saturation",
+          "Exercise 7.24",
+          "Exercise 7.25",
+          "Exercise 7.31"
+        ],
+        "heading_weights": [
+          "700"
+        ],
+        "missing_anchor_targets": [],
+        "search_opens_lean": true,
+        "mobile_document_width": 390,
+        "javascript_errors": [],
+        "external_requests": [],
+        "status": "passed"
+      },
+      {
+        "chapter": 8,
+        "html_sha256": "83cc91590c1e399190222f7c525bb7f6432f84f9398aa2a97e63888d4aa9c022",
+        "entry_mode": "file://, network offline",
+        "diagnostics": {
+          "mathErrors": [],
+          "mathCount": 1165,
+          "expectedMathCount": 1165,
+          "mathCoverageMatches": true,
+          "sourceFiles": 51,
+          "searchItems": 1183,
+          "proofCount": 84,
+          "expectedProofCount": 84,
+          "solutionCount": 18
+        },
+        "proof_panels": 84,
+        "initially_open_proofs": 0,
+        "initially_open_formalizations": 0,
+        "exercise_headings": [
+          "Exercise 8.1: fixed points of a normal self-map",
+          "Exercise 8.2: closure under a function",
+          "Exercise 8.4: a regressive witness to nonstationarity",
+          "Exercise 8.3: retaining a club part",
+          "Exercise 8.7: unbounded strong limits upgrade weak properties",
+          "Exercise 8.6: the first inaccessible equal to its own index",
+          "Exercise 8.8: normality is a positive-set pressing-down property",
+          "Exercise 8.9: normal filters on omega are principal",
+          "Exercise 8.10: the singular-cardinal obstruction",
+          "Exercise 8.11: the elementary trace laws",
+          "Exercise 8.12",
+          "Exercise 8.13",
+          "Exercise 8.14",
+          "Exercise 8.15: cones are club",
+          "Exercise 8.16: finite-subset-valued pressing down",
+          "Exercise 8.17: every fine normal filter contains the clubs",
+          "Exercise 8.18: a club excluding countable points",
+          "Exercise 8.19: ordinal traces"
+        ],
+        "heading_weights": [
+          "700"
+        ],
+        "missing_anchor_targets": [],
+        "search_opens_lean": true,
+        "mobile_document_width": 390,
+        "javascript_errors": [],
+        "external_requests": [],
+        "status": "passed"
+      },
+      {
+        "chapter": 9,
+        "html_sha256": "e0e0111ae4dee749d36de43dd6e3f060a285a6a5e3816d340996d6c9fb7ea2f7",
+        "entry_mode": "file://, network offline",
+        "diagnostics": {
+          "mathErrors": [],
+          "mathCount": 999,
+          "expectedMathCount": 999,
+          "mathCoverageMatches": true,
+          "sourceFiles": 48,
+          "searchItems": 974,
+          "proofCount": 71,
+          "expectedProofCount": 71,
+          "solutionCount": 12
+        },
+        "proof_panels": 71,
+        "initially_open_proofs": 0,
+        "initially_open_formalizations": 0,
+        "exercise_headings": [
+          "Exercise 9.1(i)",
+          "Exercise 9.1(ii)",
+          "Exercise 9.13: the simultaneous relation fails on omega",
+          "Exercise 9.5 — König's lemma",
+          "Exercise 9.7",
+          "Exercise 9.6",
+          "Exercise 9.11",
+          "Exercise 9.12: the stationary almost-disjoint family",
+          "Exercise 9.10",
+          "Exercise 9.9",
+          "Exercise 9.4",
+          "Exercise 9.3"
+        ],
+        "heading_weights": [
+          "700"
+        ],
+        "missing_anchor_targets": [],
+        "search_opens_lean": true,
+        "mobile_document_width": 390,
+        "javascript_errors": [],
+        "external_requests": [],
+        "status": "passed"
+      },
+      {
+        "chapter": 10,
+        "html_sha256": "20c637eb3cc82e909962670010aa5b23cb86c857c12090b664a8374e790d745c",
+        "entry_mode": "file://, network offline",
+        "diagnostics": {
+          "mathErrors": [],
+          "mathCount": 295,
+          "expectedMathCount": 295,
+          "mathCoverageMatches": true,
+          "sourceFiles": 18,
+          "searchItems": 275,
+          "proofCount": 18,
+          "expectedProofCount": 18,
+          "solutionCount": 0
+        },
+        "proof_panels": 18,
+        "initially_open_proofs": 0,
+        "initially_open_formalizations": 0,
+        "exercise_headings": [],
+        "heading_weights": [
+          "700"
+        ],
+        "missing_anchor_targets": [],
+        "search_opens_lean": true,
+        "mobile_document_width": 390,
+        "javascript_errors": [],
+        "external_requests": [],
+        "status": "passed"
+      }
+    ]
+  }
+}

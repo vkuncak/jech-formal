@@ -1,12 +1,13 @@
 {
   "title": "Stationary Sets",
-  "subtitle": "Chapter 8 · Kueker’s single-operation countable club basis · Work in progress",
+  "subtitle": "Chapter 8 · Complete inventoried chapter with all nineteen exercises",
   "chapter": "8",
   "expected_exercises": [
     "8.1",
     "8.2",
     "8.3",
     "8.4",
+    "8.5",
     "8.6",
     "8.7",
     "8.8",
@@ -226,6 +227,18 @@
     {
       "path": "Jech/Chapter08/KuekerBasis.lean",
       "title": "Theorem 8.28"
+    },
+    {
+      "path": "Jech/Chapter08/ClosedRangeTools.lean",
+      "title": "Closed blocks and exact countable initial ranges"
+    },
+    {
+      "path": "Jech/Chapter08/StationaryCountableRanges.lean",
+      "title": "Exercise 8.5 with endpoints and exact successor lengths"
+    },
+    {
+      "path": "Jech/Chapter08/HistoricalNotes.lean",
+      "title": "Historical notes and the chapter’s reach"
     }
   ]
 }
