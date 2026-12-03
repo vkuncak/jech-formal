@@ -1,6 +1,6 @@
 {
   "title": "The Axiom of Choice and Cardinal Arithmetic",
-  "subtitle": "Chapter 5 · Hamel bases and compact products · Work in progress",
+  "subtitle": "Chapter 5 · Hahn–Banach and the named Choice applications · Work in progress",
   "chapter": "5",
   "expected_exercises": [
     "5.1",
@@ -109,6 +109,34 @@
     {
       "path": "Jech/Chapter05/HamelBases.lean",
       "title": "Every vector space has a basis"
+    },
+    {
+      "path": "Jech/Chapter05/RealVectorSpaces.lean",
+      "title": "Real vector spaces and exact algebraic views"
+    },
+    {
+      "path": "Jech/Chapter05/LinearFunctionals.lean",
+      "title": "Linear functionals and sublinear bounds"
+    },
+    {
+      "path": "Jech/Chapter05/LinearOnePointExtension.lean",
+      "title": "Extending a functional by one vector"
+    },
+    {
+      "path": "Jech/Chapter05/HahnBanachBounds.lean",
+      "title": "Choosing a dominated value"
+    },
+    {
+      "path": "Jech/Chapter05/HahnBanach.lean",
+      "title": "The real Hahn–Banach theorem"
+    },
+    {
+      "path": "Jech/Chapter05/HahnBanachNormBounds.lean",
+      "title": "Preserving a norm bound"
+    },
+    {
+      "path": "Jech/Chapter05/FunctionalNorms.lean",
+      "title": "The operator norm and norm preservation"
     },
     {
       "path": "Jech/Chapter05/SubbasisTopologies.lean",

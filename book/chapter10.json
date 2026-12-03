@@ -1,11 +1,13 @@
 {
   "title": "Measurable Cardinals",
-  "subtitle": "Chapter 10 · Measurable trees and normal measures · Work in progress",
+  "subtitle": "Chapter 10 · Mahlo, Ramsey and normal fine measures · Work in progress",
   "chapter": "10",
   "expected_exercises": [
     "10.4",
     "10.1",
-    "10.5"
+    "10.5",
+    "10.6",
+    "10.7"
   ],
   "modules": [
     {
@@ -259,6 +261,34 @@
     {
       "path": "Jech/Chapter10/DiagonalNormality.lean",
       "title": "Exercise 10.5: the diagonal function characterizes normality"
+    },
+    {
+      "path": "Jech/Chapter10/NormalMeasureCofinality.lean",
+      "title": "Normal measures cannot concentrate on one smaller cofinality"
+    },
+    {
+      "path": "Jech/Chapter10/MeasurableMahlo.lean",
+      "title": "Measurable cardinals are Mahlo"
+    },
+    {
+      "path": "Jech/Chapter10/NormalPartitionTools.lean",
+      "title": "Small color ranges and diagonal homogeneity"
+    },
+    {
+      "path": "Jech/Chapter10/NormalMeasureRamsey.lean",
+      "title": "Ramsey homogeneity inside a normal measure"
+    },
+    {
+      "path": "Jech/Chapter10/RegressiveFiniteColorings.lean",
+      "title": "Exercise 10.6: regressive colorings of finite subsets"
+    },
+    {
+      "path": "Jech/Chapter10/FineMeasures.lean",
+      "title": "Fine measures and generalized normality"
+    },
+    {
+      "path": "Jech/Chapter10/NormalFineMeasures.lean",
+      "title": "Exercise 10.7: a normal fine measure on the small-subset space"
     }
   ]
 }

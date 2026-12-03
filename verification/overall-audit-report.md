@@ -4,13 +4,13 @@ Overall status: **PASSED**.
 
 ## Compiled mathematical declarations
 
-The Lean audit checked 7607 public mathematical definitions and theorems.
+The Lean audit checked 7869 public mathematical definitions and theorems.
 Its kernel axiom union is `propext`, `Classical.choice`, `Quot.sound`.
 No project axiom, placeholder axiom, unsafe dependency, or partial mathematical declaration is permitted.
 
 ## Universe and Regularity dependencies
 
-6847 declarations have raw body paths to the universe chain.
+7099 declarations have raw body paths to the universe chain.
 These inherited dependencies are retained in the JSON report; they have not been eliminated.
 0 such paths survive the explicitly permitted bootstrap boundaries:
 
@@ -117,7 +117,7 @@ Declarations with Regularity paths outside the bootstrap boundary:
 ## Source and coverage checks
 
 Source audit: **PASSED**.
-Checked 590 mathematical/audit-entry source files and 7607 public source declarations.
+Checked 627 mathematical/audit-entry source files and 7869 public source declarations.
 Checks cover documentation structure, prohibited code constructs, direct chapter use of the universe chain, acyclic local imports, and inclusion in the compiled audit.
 
 ## Limits of the evidence
@@ -3277,22 +3277,31 @@ Checks cover documentation structure, prohibited code constructs, direct chapter
 | `Jech.Chapter04.vnat_naturalValue` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.AxiomOfChoice` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.DependentChoice` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.FunctionalDominatedOn` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.FunctionalNormBound` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.GeneralizedContinuumHypothesis` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.HasChainUpperBounds` | definition |  | None in body graph |
 | `Jech.Chapter05.HasFiniteCharacter` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.IsChoiceFunction` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.IsEventuallyConstantContinuum` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.IsFieldOn` | inductive |  | None in body graph |
+| `Jech.Chapter05.IsFunctionalNorm` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.IsHamelBasis` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.IsInaccessibleCardinal` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.IsLinearlyIndependent` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.IsMilnerRadoCover` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.IsNonemptyChain` | definition |  | None in body graph |
+| `Jech.Chapter05.IsRealLinearFunctional` | inductive | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.IsRealNormOn` | inductive | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.IsRealSeminormOn` | inductive | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.IsRealVectorSpaceOn` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.IsStrongLimitCardinal` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.IsSublinearOn` | inductive | propext, Classical.choice, Quot.sound | None in body graph |
 | `Jech.Chapter05.IsTopologicalFamily` | inductive | propext, Classical.choice, Quot.sound | None in body graph |
 | `Jech.Chapter05.IsVectorSpaceOn` | inductive |  | None in body graph |
 | `Jech.Chapter05.IsVectorSubspace` | inductive |  | None in body graph |
 | `Jech.Chapter05.PowerSetLexLT` | definition |  | None in body graph |
+| `Jech.Chapter05.RealVectorPoint` | inductive | propext, Classical.choice, Quot.sound | None in body graph |
 | `Jech.Chapter05.SingularCardinalHypothesis` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.ZornPrinciple` | definition |  | None in body graph |
 | `Jech.Chapter05.adjoin_cardinalLE_of_lt` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
@@ -3474,6 +3483,8 @@ Checks cover documentation structure, prohibited code constructs, direct chapter
 | `Jech.Chapter05.countableChoice_union_sequence` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.disjoint_indexedUnions_equinumerous` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.dom_choiceEnumeration` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.dominatedFunctional_chain_union` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.dominated_onePoint_extension` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.empty_hamelBasis_iff` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.empty_not_mem_iff_members_nonempty` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.exercise_5_1` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
@@ -3508,6 +3519,10 @@ Checks cover documentation structure, prohibited code constructs, direct chapter
 | `Jech.Chapter05.finite_subset_of_chain_union` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.functionGraph_equinumerous_domain` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.functionSet_mono_codomain` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.functionalNormRatios` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.functionalNormRatios_subset` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.functionalNormRatios_upper_iff` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.functionalNorm_exists` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.gch_cardinal_exponentiation` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.gch_continuumBelow` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.gch_iff_aleph` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
@@ -3525,6 +3540,13 @@ Checks cover documentation structure, prohibited code constructs, direct chapter
 | `Jech.Chapter05.gimel_isCardinal` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.gimel_le_continuum` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.graph_mem_indexedProduct` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.hahnBanach_admissible_value` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.hahnBanach_formula_dominated` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.hahnBanach_lower_le_upper` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.hahnBanach_norm_bound` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.hahnBanach_norm_preserving` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.hahnBanach_real` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.hahnBanach_seminorm_bound` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.hausdorff_alephPower` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.hausdorff_cardinalPower` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.image_equinumerous_of_injection` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
@@ -3604,6 +3626,12 @@ Checks cover documentation structure, prohibited code constructs, direct chapter
 | `Jech.Chapter05.limitCardinal_cofinal_cardinals` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.limitCardinal_successor_below` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.limit_cardinalPow_smallerBaseSup` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.linearFunctional_chain_union` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.linearOnePointGraph` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.linearOnePointGraph_extends` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.linearOnePointGraph_function` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.linearOnePointGraph_linear` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.linearOnePointGraph_value` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.linearSpan` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.linearSpan_empty` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.linearSpan_isSubspace` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
@@ -3620,6 +3648,7 @@ Checks cover documentation structure, prohibited code constructs, direct chapter
 | `Jech.Chapter05.mem_indexedProductSubbasis` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.mem_indexedSum` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.mem_indexedUnion` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.mem_linearOnePointGraph` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.mem_linearSpan` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.mem_linearSpan_adjoin` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.mem_linearSpan_iff_finite` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
@@ -3669,11 +3698,17 @@ Checks cover documentation structure, prohibited code constructs, direct chapter
 | `Jech.Chapter05.power_indexedSum_equinumerous` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.power_le_cardinalSubsets` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.product_small_nonempty_left_equinumerous` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.realFieldPoint_le_iff` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.real_isField` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.real_onePoint_coordinates_unique` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.reals_wellOrderable` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.regular_indexedSum_small` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.regular_selfPowerBelow` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.regular_smallUnion_closed` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.scalarActionGraph` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.scalarBoundGraph` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.scalarBoundGraph_sublinear` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.scalarBoundGraph_value` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.sch_cardinal_exponentiation` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.sch_continuum_cases` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.sch_continuum_nonconstant` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
@@ -5347,6 +5382,7 @@ Checks cover documentation structure, prohibited code constructs, direct chapter
 | `Jech.Chapter09.HasLargeForwardPoint` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter09.HasRationalSequenceGap` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter09.HasRationalSpecialization` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter09.HasRationalSupremum` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter09.HasTreeProperty` | inductive | propext, Classical.choice, Quot.sound | None in body graph |
 | `Jech.Chapter09.HasUltrafilterPartitionProperty` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter09.IsAlmostDisjointFamily` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
@@ -5375,6 +5411,7 @@ Checks cover documentation structure, prohibited code constructs, direct chapter
 | `Jech.Chapter09.IsRationalExtensionTree` | inductive | propext, Classical.choice, Quot.sound | None in body graph |
 | `Jech.Chapter09.IsRationalLevelAt` | inductive | propext, Classical.choice, Quot.sound | None in body graph |
 | `Jech.Chapter09.IsRationalSequenceUpper` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter09.IsRationalSupremumChoice` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter09.IsRationalTreeSequence` | inductive | propext, Classical.choice, Quot.sound | None in body graph |
 | `Jech.Chapter09.IsReflectionSet` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter09.IsSequenceHomogeneousOn` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
@@ -5403,12 +5440,14 @@ Checks cover documentation structure, prohibited code constructs, direct chapter
 | `Jech.Chapter09.antichainCoverLabel_ne_of_lt` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter09.antichainCoverLabel_spec` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter09.antichainCover_of_rationalSpecialization` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter09.append_hasRationalSupremum` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter09.aronszajnChoice` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter09.aronszajnChoice_spec` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter09.aronszajnLevel` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter09.aronszajnLevelRule` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter09.aronszajnLevel_equation` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter09.aronszajnLevel_limit` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter09.aronszajnLevel_rationalSupremum` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter09.aronszajnLevel_spec` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter09.aronszajnLevel_succ` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter09.aronszajnLevel_zero` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
@@ -5512,6 +5551,7 @@ Checks cover documentation structure, prohibited code constructs, direct chapter
 | `Jech.Chapter09.configurationProfile_value` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter09.constant_maximal_apex_cliques_zero` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter09.countable_levels_cardinalLE_omegaOne` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter09.countable_node_recursion` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter09.countable_tree_level_injections` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter09.deltaRoot_empty_iff` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter09.deltaRoot_image` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
@@ -5537,10 +5577,12 @@ Checks cover documentation structure, prohibited code constructs, direct chapter
 | `Jech.Chapter09.downwardClosed_nodeHeight` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter09.dushnik_miller_regular` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter09.dushnik_miller_singular` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter09.earlierAronszajnTree_append` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter09.earlierRationalTree` | definition |  | None in body graph |
 | `Jech.Chapter09.earlierRationalTree_countable` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter09.earlierRationalTree_extensionTree` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter09.earlierRationalTree_node` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter09.empty_hasRationalSupremum` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter09.empty_rationalSequenceGap_iff` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter09.empty_rationalTreeSequence` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter09.equation_9_10` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
@@ -5729,6 +5771,8 @@ Checks cover documentation structure, prohibited code constructs, direct chapter
 | `Jech.Chapter09.omegaDifferenceCount_single_change` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter09.omegaDifferenceCount_size` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter09.omegaDisagreement` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter09.omegaNodeSequence_mono` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter09.omegaNodeSequence_range_chain` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter09.omegaOne_pair_partition_iff_above_continuum` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter09.omegaParityColor` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter09.omegaParityColor_mem` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
@@ -5810,6 +5854,7 @@ Checks cover documentation structure, prohibited code constructs, direct chapter
 | `Jech.Chapter09.ramsey_ultrafilter_partition` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter09.rationalLevel_zero` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter09.rationalLimitCandidates` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter09.rationalLimitCandidates_hasRationalSupremum` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter09.rationalLimitCandidates_nonempty` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter09.rationalLimitChoice_spec` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter09.rationalLimitLevel` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
@@ -5821,8 +5866,10 @@ Checks cover documentation structure, prohibited code constructs, direct chapter
 | `Jech.Chapter09.rationalSequenceGap_iff_sup_lt` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter09.rationalSequenceGraphBound` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter09.rationalSequenceSup` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter09.rationalSequenceSup_append` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter09.rationalSequenceSup_empty` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter09.rationalSequenceSup_isSupremum` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter09.rationalSequenceSup_le_upper` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter09.rationalSequenceSup_lt_of_gap` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter09.rationalSequenceSup_strict_extension` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter09.rationalSequenceSup_value_le` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
@@ -5835,13 +5882,19 @@ Checks cover documentation structure, prohibited code constructs, direct chapter
 | `Jech.Chapter09.rationalSpecializingValue_orderPreserving` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter09.rationalSuccessorLevel` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter09.rationalSuccessorLevel_spec` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter09.rationalSupremumChoice_exists` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter09.rationalSupremumValue` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter09.rationalSupremumValue_spec` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter09.rationalTreeSequence_append_below` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter09.rationalTreeSequence_append_mem` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter09.rationalTreeSequence_union` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter09.rationalTreeSequences` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter09.rationalTreeSequences_prefix` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter09.rationalTreeSequences_subset_graphBound` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter09.rational_append_above_below` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter09.rational_limit_exact_supremum` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter09.rational_limit_extension` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter09.rational_limit_rational_supremum` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter09.realizedConfigurationProfiles` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter09.realizedConfigurationProfiles_cardinalLE` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter09.reflectedEndpointSequence` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
@@ -5917,6 +5970,14 @@ Checks cover documentation structure, prohibited code constructs, direct chapter
 | `Jech.Chapter09.spacedSequenceChange_value` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter09.spacedSequence_mem` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter09.spacedSequence_value` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter09.specialAronszajnChoice` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter09.specialAronszajnChoice_spec` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter09.specialAronszajnMap` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter09.specialAronszajnMap_orderPreserving` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter09.specialAronszajnTree` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter09.specialAronszajnTree_isSpecial` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter09.specialAronszajnTree_rationalSupremum` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter09.special_aronszajn_exists` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter09.stationaryConstantValue` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter09.stationaryConstantValue_spec` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter09.stationary_almostDisjoint_of_function_family` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
@@ -6026,10 +6087,12 @@ Checks cover documentation structure, prohibited code constructs, direct chapter
 | `Jech.Chapter09.value_firstDifferenceColoring` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter09.weaklyCompact_iff_inaccessible_treeProperty` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter09.wellOrder_cardinal_embedding` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter10.HasFineMeasurePressingDown` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.HasNonprincipalCountablyCompleteUltrafilter` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.IsAtomlessMeasure` | inductive | propext, Classical.choice, Quot.sound | None in body graph |
 | `Jech.Chapter10.IsCardinalMeasure` | inductive | propext, Classical.choice, Quot.sound | None in body graph |
 | `Jech.Chapter10.IsDisjointSetFamily` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter10.IsFineMeasure` | inductive | propext, Classical.choice, Quot.sound | None in body graph |
 | `Jech.Chapter10.IsKappaAdditiveMeasure` | inductive | propext, Classical.choice, Quot.sound | None in body graph |
 | `Jech.Chapter10.IsLeastCountablyCompleteUltrafilterCardinal` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.IsLeastNontrivialMeasureCardinal` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
@@ -6037,9 +6100,11 @@ Checks cover documentation structure, prohibited code constructs, direct chapter
 | `Jech.Chapter10.IsMeasurableCardinal` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.IsMeasureAtom` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.IsNontrivialMeasure` | inductive | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter10.IsNormalFineMeasure` | inductive | propext, Classical.choice, Quot.sound | None in body graph |
 | `Jech.Chapter10.IsNormalMeasure` | inductive | propext, Classical.choice, Quot.sound | None in body graph |
 | `Jech.Chapter10.IsRationallySeparated` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.IsRealValuedMeasurableCardinal` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter10.IsRegressiveColoring` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.IsSigmaSaturatedSetIdealOn` | inductive | propext, Classical.choice, Quot.sound | None in body graph |
 | `Jech.Chapter10.IsTranslationInvariantOnUnit` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.IsTwoValuedMeasure` | inductive | propext, Classical.choice, Quot.sound | None in body graph |
@@ -6060,6 +6125,9 @@ Checks cover documentation structure, prohibited code constructs, direct chapter
 | `Jech.Chapter10.clippedVitaliFamily` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.clippedVitaliFamily_countable` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.clippedVitaliFamily_union` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter10.cofinalSequenceColumn` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter10.cofinalSequenceColumn_regressive` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter10.completeUltrafilter_small_fibre` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.completeUltrafilter_small_union_member` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.corollary_10_15` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.corollary_10_7` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
@@ -6070,6 +6138,7 @@ Checks cover documentation structure, prohibited code constructs, direct chapter
 | `Jech.Chapter10.countableSetFamilySequence_union` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.countablyCompleteFilter_pushforward` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.countablyCompleteUltrafilter_union_mem` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter10.deleted_point_adjoin_eq` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.diagonal_dominates_constants` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.dominating_pushforward_cardinalMeasure` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.dyadicRadius_mem_shiftParameters` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
@@ -6122,10 +6191,13 @@ Checks cover documentation structure, prohibited code constructs, direct chapter
 | `Jech.Chapter10.exercise_10_1` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.exercise_10_4` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.exercise_10_5` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter10.exercise_10_6` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter10.exercise_10_7` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.exists_least_unbounded_measure_function` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.exists_nonmeasurable_unit_subset` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.exists_ulamMatrix` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.exists_vitaliRepresentative` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter10.fineMeasure_normal_iff_pressingDown` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.finite_ennSum_partial_real` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.finite_ennSum_term_real` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.finite_enumeration_length_of_size` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
@@ -6160,11 +6232,14 @@ Checks cover documentation structure, prohibited code constructs, direct chapter
 | `Jech.Chapter10.lemma_10_18` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.lemma_10_19` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.lemma_10_2` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter10.lemma_10_21` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.lemma_10_4` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.lemma_10_5_i` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.lemma_10_5_ii` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.lemma_10_6` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.measurable_disjoint_threshold_finite` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter10.measurable_ramsey` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter10.measurable_stationary_inaccessibles` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.measureAboveSet` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.measureAtom_nullIdeal_countablyComplete` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.measureAtom_nullIdeal_prime` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
@@ -6248,10 +6323,20 @@ Checks cover documentation structure, prohibited code constructs, direct chapter
 | `Jech.Chapter10.no_translationInvariant_unit_probability` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.nontrivialMeasure_iff_source_axioms` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.nonzeroIndices` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter10.normalMeasure_arity_successor` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter10.normalMeasure_diagonal_homogeneous` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter10.normalMeasure_fixedCofinality_null` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter10.normalMeasure_fixed_arity` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.normalMeasure_iff_diagonal_least` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.normalMeasure_iff_regressive_fibres` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter10.normalMeasure_inaccessibles_mem` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.normalMeasure_of_minimal_dominating` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.normalMeasure_of_regressive_fibres` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter10.normalMeasure_pushforward_fine` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter10.normalMeasure_regressive_arity` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter10.normalMeasure_regressive_successor` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter10.normalMeasure_regulars_mem` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter10.normalMeasure_singulars_null` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.normalizedMeasurePushforward` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.normalizedMeasurePushforward_nontrivial_iff` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.normalizedMeasurePushforward_value` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
@@ -6267,6 +6352,9 @@ Checks cover documentation structure, prohibited code constructs, direct chapter
 | `Jech.Chapter10.not_kappaComplete_ultrafilter_small_map` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.not_kappaComplete_ultrafilter_small_partition` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.nullIdeal_complete_family_add_of_countable_support` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter10.ordinalSmallSubsetMap` | definition |  | None in body graph |
+| `Jech.Chapter10.ordinalSmallSubsetMap_function` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter10.ordinal_successor_subset_minimum` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.preimage_familyInter` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.preimage_sequenceUnion` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.probability_disjoint_positive_countable` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
@@ -6308,10 +6396,14 @@ Checks cover documentation structure, prohibited code constructs, direct chapter
 | `Jech.Chapter10.regressiveMeasurePullback` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.regressiveMeasurePullback_function` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.regressiveMeasurePullback_lt` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter10.regressive_configuration_iff_minimum` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter10.singularCardinalsBelow` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter10.smallSubsetPositive_iff_large` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.small_family_cardinal_enumeration` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.small_family_disjointifying_map` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.theorem_10_20` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.theorem_10_20_pushforward` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter10.theorem_10_22` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.total_measure_isOuterMeasure` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.translatedIntervalCode` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.translatedIntervalCode_cost` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
@@ -6350,13 +6442,17 @@ Checks cover documentation structure, prohibited code constructs, direct chapter
 | `Jech.Chapter10.vitaliTranslateFamily_disjoint` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.vitaliTranslateFamily_infinite` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.vitali_no_invariant_probability` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.HasDisjointSuslinSiblings` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.IsAnalytic` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.IsBorelImage` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.IsBorelProjection` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.IsBorelRankSchedule` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.IsBorelSeparated` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.IsClosedProjection` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.IsNormalizedSuslinScheme` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.IsProjective` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.IsUniversalBorelSigma` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.IsUniversalProjectiveSigma` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.analyticSets` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.analytic_borelImage` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.analytic_borelProjection` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
@@ -6375,6 +6471,8 @@ Checks cover documentation structure, prohibited code constructs, direct chapter
 | `Jech.Chapter11.analytic_of_baire_image` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.analytic_product` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.analytic_projection` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.analytic_sequence_term_separator` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.analytic_subset_projectiveSigma` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.analytic_union` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.baireClosureScheme` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.baireClosureScheme_branch_singleton` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
@@ -6383,14 +6481,19 @@ Checks cover documentation structure, prohibited code constructs, direct chapter
 | `Jech.Chapter11.baireClosureScheme_suslin_range` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.baireCodeRows` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.baireCodeRows_mem` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.baireCylinder_children_union` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.baireCylinder_image_children_union` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.baireImageScheme` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.baireImageScheme_branch_singleton` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.baireImageScheme_children` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.baireImageScheme_function` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.baireImageScheme_normalized` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.baireImageScheme_suslin_range` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.baireInterleave_product_homeomorphism` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.bairePairRowMap` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.bairePairRowMap_continuous` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.bairePairRowMap_function` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.bairePrefix_length_mono` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.baireRow` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.baireRowMap` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.baireRowMap_continuous` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
@@ -6400,6 +6503,7 @@ Checks cover documentation structure, prohibited code constructs, direct chapter
 | `Jech.Chapter11.baireRows_code` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.baireRows_function` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.baireRows_surjective` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.baireSquareTopology_eq_productTopology` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.baireUnionCode` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.baireUnionCode_firstRow` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.baireUnionCode_index` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
@@ -6438,6 +6542,9 @@ Checks cover documentation structure, prohibited code constructs, direct chapter
 | `Jech.Chapter11.borelPi_subspace_iff` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.borelPi_union` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.borelProjection_analytic` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.borelSeparated_countable_unions` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.borelSeparatorRow` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.borelSeparatorRow_borel` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.borelSigma` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.borelSigmaUnion` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.borelSigmaUnion_complement` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
@@ -6463,11 +6570,13 @@ Checks cover documentation structure, prohibited code constructs, direct chapter
 | `Jech.Chapter11.borelSigma_zero` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.borel_analytic` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.borel_closedProjection` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.borel_iff_analytic_complement` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.borel_iff_countable_sigma_rank` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.borel_levels_analytic` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.borel_strict_homeomorphism` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.borel_strict_of_subspace` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.borel_strict_one` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.borel_subset_projectiveDelta_one` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.cantor_borel_strict` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.closedProjectionIntersection` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.closedProjectionIntersection_closed` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
@@ -6491,17 +6600,23 @@ Checks cover documentation structure, prohibited code constructs, direct chapter
 | `Jech.Chapter11.constantBorelRanks_schedule` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.continuous_borelPi_preimage` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.continuous_borelSigma_preimage` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.continuous_disjoint_ranges_separated` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.continuous_fSigma_preimage` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.continuous_gDelta_preimage` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.continuous_graph_closed` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.continuous_identityMap` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.continuous_inverseGraph_closed` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.continuous_product_of_coordinates` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.continuous_projectiveDelta_preimage` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.continuous_projectivePi_preimage` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.continuous_projectiveSigma_preimage` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.continuous_restrict_domain` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.coordinateProductMap` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.coordinateProductMap_continuous` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.coordinateProductMap_function` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.corollary_11_3` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.corollary_11_9` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.countableChoice_select_countable` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.countableIntersection_complement` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.countableIntersections` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.countableIntersections_mono` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
@@ -6514,6 +6629,7 @@ Checks cover documentation structure, prohibited code constructs, direct chapter
 | `Jech.Chapter11.countable_ordinal_sequence_bound` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.countable_polish_subsets_borel` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.countable_t1_isFSigma` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.cylinderImage_in_neighborhood` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.denseMetricBasis` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.denseMetricBasis_atMostCountable` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.denseMetricBasis_isBasis` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
@@ -6522,15 +6638,33 @@ Checks cover documentation structure, prohibited code constructs, direct chapter
 | `Jech.Chapter11.diagonalMap_function` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.diagonalSection` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.diagonalSection_eq_preimage` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.disjointSuslin_level_formula` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.disjointSuslin_same_level` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.disjoint_open_borelSeparated` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.disjointifySequence` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.disjointifySequence_borel` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.disjointifySequence_disjoint` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.empty_borelSeparated` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.exercise_11_1` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.exercise_11_2` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.exercise_11_3` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.exists_analytic_nonanalytic_complement` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.finitePrefixLimit` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.finitePrefixLimit_baire` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.finitePrefixLimit_prefix` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.finiteSequencePrefixes` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.finiteSequencePrefixes_eq_image` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.finiteSequencePrefixes_finite` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.finiteSequence_append_natural` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.finiteSequence_split_last` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.firstProjection` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.firstProjectionSet` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.firstProjectionSet_coordinatePreimage` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.firstProjectionSet_empty` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.firstProjectionSet_eq_image` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.firstProjectionSet_inverseGraph` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.firstProjectionSet_product` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.firstProjectionSet_sequenceUnion` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.firstProjectionSet_subset` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.firstProjection_continuous` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.firstProjection_function` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
@@ -6543,6 +6677,8 @@ Checks cover documentation structure, prohibited code constructs, direct chapter
 | `Jech.Chapter11.horizontalSection_subset` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.increasingCofinal_borelRankSchedule` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.injection_preimage_image` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.inseparable_baire_branches` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.inseparable_child_pair` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.inverse_relation_eq_swap_image` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.kpair_mem_bairePairRow_preimage` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.kpair_mem_closedProjectionIntersection` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
@@ -6554,10 +6690,12 @@ Checks cover documentation structure, prohibited code constructs, direct chapter
 | `Jech.Chapter11.kpair_mem_universalRowUnion` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.kpair_mem_universalSuccessorSet` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.lemma_11_1` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.lemma_11_11` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.lemma_11_1_iff_nonempty` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.lemma_11_2` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.lemma_11_6` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.lemma_11_7` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.lemma_11_8` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.lowerBorelPi` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.lowerBorelPi_intersection` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.lowerBorelPi_subset` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
@@ -6573,24 +6711,37 @@ Checks cover documentation structure, prohibited code constructs, direct chapter
 | `Jech.Chapter11.mem_countableUnions` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.mem_countableUnions_closedSets_iff` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.mem_diagonalSection` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.mem_finitePrefixLimit` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.mem_finiteSequencePrefixes` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.mem_firstProjectionSet` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.mem_horizontalSection` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.mem_lowerBorelPi` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.mem_lowerBorelSigma` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.mem_otherSequenceTerms_union` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.mem_positivePredecessors` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.mem_productTopology` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.mem_projectionFamily` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.mem_projectiveDelta` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.mem_projectiveDelta_one` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.mem_projectivePi` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.mem_projectivePi_one` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.mem_projectiveSets` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.mem_projectiveUniversalStep` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.mem_suslinBranchIntersection` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.mem_suslinLevelUnion` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.mem_suslinNormalize_value` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.mem_suslinOperation` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.metricDistance_pullback` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.metric_open_isFSigma` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.naturalPrefixStage_mono` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.one_mem_countableOrdinals` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.openSetCode` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.openSetCode_mem` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.openSetCode_section` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.open_analytic` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.open_mem_borelSigma` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.otherSequenceTerms` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.otherSequenceTerms_analytic` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.parameterRowMap` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.parameterRowMap_continuous` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.parameterRowMap_function` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
@@ -6620,6 +6771,55 @@ Checks cover documentation structure, prohibited code constructs, direct chapter
 | `Jech.Chapter11.productTopology_isTopology` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.product_rectangle_open` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.product_subset` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.projectionFamily` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.projectionFamily_subset` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.projectiveDelta` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.projectiveDelta_one_eq_borel` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.projectiveDelta_one_iff_borel` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.projectiveDelta_one_isSigmaAlgebra` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.projectiveDelta_subsets` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.projectivePi` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.projectivePi_complement` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.projectivePi_countable_intersection` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.projectivePi_countable_union` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.projectivePi_finite_operations` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.projectivePi_homeomorphism_image` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.projectivePi_horizontalSection` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.projectivePi_intersection` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.projectivePi_subset` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.projectivePi_subset_nextDelta` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.projectivePi_subset_nextPi` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.projectivePi_subset_nextSigma` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.projectivePi_union` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.projectiveSets` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.projectiveSets_eq_sigmaUnion` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.projectiveSigma` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.projectiveSigma_complement` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.projectiveSigma_countable_intersection` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.projectiveSigma_countable_operations` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.projectiveSigma_countable_union` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.projectiveSigma_finite_operations` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.projectiveSigma_homeomorphism_image` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.projectiveSigma_horizontalSection` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.projectiveSigma_intersection` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.projectiveSigma_one` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.projectiveSigma_subset` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.projectiveSigma_subset_nextDelta` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.projectiveSigma_subset_nextPi` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.projectiveSigma_subset_nextSigma` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.projectiveSigma_succ` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.projectiveSigma_union` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.projectiveSigma_zero` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.projectiveUniversalStep` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.projectiveUniversalStep_analytic` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.projectiveUniversalStep_one` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.projectiveUniversalStep_section` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.projectiveUniversalStep_sigma` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.projectiveUniversalStep_successor` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.projectiveWitnessMap` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.projectiveWitnessMap_continuous` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.projectiveWitnessMap_function` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.projective_strict_chains_baire` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.pullbackMetric` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.pullbackMetric_ball` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.pullbackMetric_complete` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
@@ -6636,6 +6836,15 @@ Checks cover documentation structure, prohibited code constructs, direct chapter
 | `Jech.Chapter11.sectionEmbedding_continuous` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.sectionEmbedding_function` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.separable_metric_secondCountable` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.separationNextLeft` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.separationNextPair` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.separationNextPair_spec` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.separationNextRight` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.separationStage` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.separationStage_extends` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.separationStage_spec` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.separationStage_succ` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.separationStage_zero` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.subset_countableIntersections` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.subset_countableUnions` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.subspaceInclusionMap` | definition |  | None in body graph |
@@ -6645,7 +6854,13 @@ Checks cover documentation structure, prohibited code constructs, direct chapter
 | `Jech.Chapter11.subspace_complement_trace` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.suslinBranchIntersection` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.suslinBranchIntersection_normalize` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.suslinIntersectionScheme` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.suslinIntersectionScheme_function` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.suslinIntersectionScheme_operation` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.suslinIntersectionScheme_prefix` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.suslinLevelRectangle` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.suslinLevelUnion` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.suslinLevelUnion_borel` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.suslinNormalize` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.suslinNormalize_borel` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.suslinNormalize_closed` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
@@ -6659,6 +6874,9 @@ Checks cover documentation structure, prohibited code constructs, direct chapter
 | `Jech.Chapter11.suslinTestSet_analytic` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.suslinTestSet_closed` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.suslinTestSet_eq_level_union` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.suslinUnionScheme` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.suslinUnionScheme_function` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.suslinUnionScheme_operation` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.suslinWitnessRelation` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.suslinWitnessRelation_analytic` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.suslinWitnessRelation_closed` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
@@ -6666,6 +6884,7 @@ Checks cover documentation structure, prohibited code constructs, direct chapter
 | `Jech.Chapter11.suslin_analytic` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.suslin_borel_analytic` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.suslin_closed_analytic` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.theorem_11_10` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.twoSetSequence` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.twoSetSequence_function` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.twoSetSequence_range` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
@@ -6676,6 +6895,7 @@ Checks cover documentation structure, prohibited code constructs, direct chapter
 | `Jech.Chapter11.universalBorelSigma_successor` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.universalOpenSet` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.universalOpenSet_open` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.universalProjectiveSigma_diagonal` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.universalRowUnion` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.universalRowUnion_isUniversal` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.universalRowUnion_sigma` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
@@ -6686,9 +6906,12 @@ Checks cover documentation structure, prohibited code constructs, direct chapter
 | `Jech.Chapter11.value_baireRowMap` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.value_borelFiniteParts` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.value_coordinateProductMap` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.value_disjointifySequence` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.value_parameterRowMap` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.value_productSwapMap` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.value_projectiveWitnessMap` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter11.value_suslinNormalize` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.value_suslinUnionScheme` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Foundations.FiniteFragment` | inductive |  | None in body graph |
 | `Jech.Foundations.PartialReplacement` | definition |  | None in body graph |
 | `Jech.Foundations.SingleValued` | definition |  | None in body graph |
@@ -6987,6 +7210,7 @@ Checks cover documentation structure, prohibited code constructs, direct chapter
 | `Jech.Chapter05.IsChoiceFunction.restrict` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.IsFieldOn.inv_mul_cancel` | theorem |  | None in body graph |
 | `Jech.Chapter05.IsFieldOn.operationGraphs` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.IsFunctionalNorm.unique` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.IsHamelBasis.eq_empty_of_zeroSpace` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.IsHamelBasis.maximal` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.IsInaccessibleCardinal.weaklyInaccessible` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
@@ -6994,10 +7218,23 @@ Checks cover documentation structure, prohibited code constructs, direct chapter
 | `Jech.Chapter05.IsLinearlyIndependent.extends_basis` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.IsLinearlyIndependent.mono` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.IsLinearlyIndependent.zero_not_mem` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.IsRealLinearFunctional.point` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.IsRealLinearFunctional.point_add` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.IsRealLinearFunctional.point_neg` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.IsRealLinearFunctional.point_scale` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.IsRealLinearFunctional.point_zero` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.IsRealLinearFunctional.value_zero` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.IsRealSeminormOn.sublinear` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.IsRealSeminormOn.value_neg` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.IsStrongLimitCardinal.continuumBelow` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.IsStrongLimitCardinal.isLimitCardinal` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.IsStrongLimitCardinal.powerSet_closed` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.IsStrongLimitCardinal.power_closed` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.IsSublinearOn.point` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.IsSublinearOn.point_scale` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.IsSublinearOn.point_subadd` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.IsSublinearOn.point_zero` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.IsSublinearOn.value_zero` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.IsVectorSpaceOn.add_interchange` | theorem |  | None in body graph |
 | `Jech.Chapter05.IsVectorSpaceOn.add_left_cancel` | theorem |  | None in body graph |
 | `Jech.Chapter05.IsVectorSpaceOn.inv_smul_smul` | theorem |  | None in body graph |
@@ -7009,6 +7246,21 @@ Checks cover documentation structure, prohibited code constructs, direct chapter
 | `Jech.Chapter05.IsVectorSpaceOn.zero_smul` | theorem |  | None in body graph |
 | `Jech.Chapter05.IsVectorSubspace.neg_mem` | theorem |  | None in body graph |
 | `Jech.Chapter05.IsVectorSubspace.span_eq` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.RealVectorPoint.add_scale` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.RealVectorPoint.ext` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.RealVectorPoint.instAddCommGroup` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.RealVectorPoint.instIntModule` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.RealVectorPoint.inv_scale_scale` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.RealVectorPoint.mul_scale` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.RealVectorPoint.neg_scale` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.RealVectorPoint.one_scale` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.RealVectorPoint.scale` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.RealVectorPoint.scale_add` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.RealVectorPoint.scale_neg` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.RealVectorPoint.scale_zero` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.RealVectorPoint.sub_scale` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.RealVectorPoint.value_surjective` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.RealVectorPoint.zero_scale` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter06.HereditarilyIn.mem` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter06.IsClassIsomorphism.target_eq_image` | theorem | propext, Quot.sound | None in body graph |
 | `Jech.Chapter06.IsLeastOrdinalWith.unique` | theorem |  | None in body graph |
@@ -7601,6 +7853,10 @@ Checks cover documentation structure, prohibited code constructs, direct chapter
 | `Jech.Chapter10.IsCardinalMeasure.toIsKappaCompleteFilterOn` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
 | `Jech.Chapter10.IsCardinalMeasure.uniform` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.IsDisjointSetFamily.range_pairwise` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter10.IsFineMeasure.cone_mem` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter10.IsFineMeasure.nonprincipal` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter10.IsFineMeasure.normal_of_pressingDown` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter10.IsFineMeasure.toIsKappaCompleteFilterOn` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.IsKappaAdditiveMeasure.family_add` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.IsKappaAdditiveMeasure.nullIdeal_kappaComplete` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.IsKappaAdditiveMeasure.positive_equinumerous` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
@@ -7625,6 +7881,7 @@ Checks cover documentation structure, prohibited code constructs, direct chapter
 | `Jech.Chapter10.IsNontrivialMeasure.real_function` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.IsNontrivialMeasure.sigmaSaturatedNullIdeal` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.IsNontrivialMeasure.singleton_mem_nullIdeal` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter10.IsNormalFineMeasure.pressingDown` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.IsNormalMeasure.contains_club` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.IsNormalMeasure.predecessor_diagonal_constant` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.IsNormalMeasure.regressive_fibre` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
@@ -7642,6 +7899,11 @@ Checks cover documentation structure, prohibited code constructs, direct chapter
 | `Jech.Chapter10.IsUlamMatrix.no_complete_saturated_ideal` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.IsUlamMatrix.positiveRows_countable` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter10.IsVitaliRepresentative.rational_cover` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.IsBorelSeparated.mono` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.IsBorelSeparated.symm` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.IsProjective.complement` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.IsProjective.exists_sigma` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter11.IsProjective.subset` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Foundations.FiniteFragment.AssignmentBijection` | definition |  | None in body graph |
 | `Jech.Foundations.FiniteFragment.Enumerates` | definition |  | None in body graph |
 | `Jech.Foundations.FiniteFragment.FiniteSet` | definition |  | None in body graph |

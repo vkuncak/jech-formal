@@ -28,6 +28,11 @@ import Jech.Chapter09.RationalLevelSelections
 import Jech.Chapter09.RationalLimitSelections
 import Jech.Chapter09.Aronszajn
 import Jech.Chapter09.AronszajnRealLabels
+import Jech.Chapter09.CountableNodeRecursion
+import Jech.Chapter09.RationalSupremumLabels
+import Jech.Chapter09.RationalSupremumBranches
+import Jech.Chapter09.RationalSupremumCandidates
+import Jech.Chapter09.SpecialAronszajn
 import Jech.Chapter09.AlmostDisjoint
 import Jech.Chapter09.BinaryPrefixFamilies
 import Jech.Chapter09.AlmostDisjointFunctions
@@ -88,13 +93,12 @@ import Jech.Chapter09.ErdosRadoLifting
 import Jech.Chapter09.ErdosRado
 
 /-!
-# Chapter 9: The actual Aronszajn construction
+# Chapter 9: Rational-valued special Aronszajn trees
 
-The actual rational-sequence recursion constructs an Aronszajn tree and proves full Theorem 9.16, including exact strict-supremum gap and maximal-prefix-branch conditions (9.10)–(9.11). Exercise 9.8 constructs an explicit strictly order-preserving real-valued graph on that same tree. All exercises now have their full statement and checked subparts represented. The earlier Dushnik–Miller, Erdos–Rado and weak-compactness results remain included. The Suslin line/tree equivalence and its source convention normalization, and the separate rational-valued special-Aronszajn refinement, remain explicit obligations.
+The actual Aronszajn tree and the real-valued Exercise 9.8 map are retained. A separate exact-supremum rational-sequence construction now proves the unnumbered special-Aronszajn refinement: an actual Aronszajn tree has a strictly order-preserving rational-valued graph. Countable limit construction schedules both earlier levels and rational bounds. All source exercises and the earlier partition and weak-compactness results remain checked. The Suslin line/tree equivalence and its source convention normalization remain explicit obligations.
 
 ## Remaining scope
 
 - Theorems 9.13–9.14: Suslin-line normalization and the Suslin line/tree equivalence, with the Chapter 4 source convention normalized explicitly.
-- The separately stated rational-valued special-Aronszajn refinement; the actual real-valued Exercise 9.8 map is already proved.
 - Final comparison of all displays and unnumbered assertions, and remaining historical exposition.
 -/

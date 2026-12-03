@@ -1,0 +1,196 @@
+{
+  "status": "passed",
+  "chapters": [
+    {
+      "chapter": 5,
+      "html_sha256": "eae8f14625c731d5812d5d122ec487f7b77f8483b8ef7376ffbbbb0be4163811",
+      "entry_mode": "file://, network offline",
+      "diagnostics": {
+        "mathErrors": [],
+        "mathCount": 1423,
+        "expectedMathCount": 1423,
+        "mathCoverageMatches": true,
+        "sourceFiles": 61,
+        "searchItems": 1262,
+        "proofCount": 116,
+        "expectedProofCount": 116,
+        "solutionCount": 29
+      },
+      "proof_panels": 116,
+      "initially_open_proofs": 0,
+      "initially_open_formalizations": 0,
+      "exercise_headings": [
+        "Exercise 5.2: counting finite subsets of an infinite set",
+        "Exercise 5.1: a continuum-sized set with no perfect subset",
+        "Exercise 5.1: protecting two selections at every stage",
+        "Exercise 5.3: how large can the whole order be?",
+        "Exercise 5.4: a linear order on a power set",
+        "Exercise 5.5: partial choice functions ordered by extension",
+        "Exercise 5.6: making finite witnesses simultaneous",
+        "Exercise 5.7: extending finite selections",
+        "Exercise 5.9: replacing disjoint fibres",
+        "Exercise 5.10: replacing product fibres",
+        "Exercise 5.11: a product of growing finite factors",
+        "Exercise 5.12: the first omega many alephs",
+        "Exercise 5.13: two consecutive countable blocks",
+        "Exercise 5.16: an uncountable block with a countable tail",
+        "Exercise 5.17: the exact indexed sum",
+        "Exercise 5.15: a uniform continuum offset is finite",
+        "Exercise 5.15: a uniform shift must be finite",
+        "Exercise 5.14",
+        "Exercise 5.21",
+        "Exercise 5.22",
+        "Exercise 5.23",
+        "Exercise 5.18",
+        "Exercise 5.19",
+        "Exercise 5.20",
+        "Exercise 5.24",
+        "Exercise 5.25",
+        "Exercise 5.26",
+        "Exercise 5.27",
+        "Exercise 5.28",
+        "Exercise 5.29",
+        "Exercise 5.8: the actual Milner\u2013Rado ordinal cover",
+        "Exercise 5.8: the Milner\u2013Rado paradox"
+      ],
+      "heading_weights": [
+        "700"
+      ],
+      "missing_anchor_targets": [],
+      "search_opens_lean": true,
+      "mobile_document_width": 390,
+      "javascript_errors": [],
+      "external_requests": [],
+      "status": "passed"
+    },
+    {
+      "chapter": 9,
+      "html_sha256": "43677af222ba09a558c375186f7e4e4b11b30cc393635b433688b5a44deb4d22",
+      "entry_mode": "file://, network offline",
+      "diagnostics": {
+        "mathErrors": [],
+        "mathCount": 1713,
+        "expectedMathCount": 1713,
+        "mathCoverageMatches": true,
+        "sourceFiles": 93,
+        "searchItems": 1685,
+        "proofCount": 119,
+        "expectedProofCount": 119,
+        "solutionCount": 14
+      },
+      "proof_panels": 119,
+      "initially_open_proofs": 0,
+      "initially_open_formalizations": 0,
+      "exercise_headings": [
+        "Exercise 9.1(i)",
+        "Exercise 9.1(ii)",
+        "Exercise 9.13: the simultaneous relation fails on omega",
+        "Exercise 9.5 \u2014 K\u00f6nig's lemma",
+        "Exercise 9.7",
+        "Exercise 9.6",
+        "Exercise 9.8",
+        "Exercise 9.11",
+        "Exercise 9.12: the stationary almost-disjoint family",
+        "Exercise 9.10",
+        "Exercise 9.9",
+        "Exercise 9.4",
+        "Exercise 9.3",
+        "Exercise 9.2"
+      ],
+      "heading_weights": [
+        "700"
+      ],
+      "missing_anchor_targets": [],
+      "search_opens_lean": true,
+      "mobile_document_width": 390,
+      "javascript_errors": [],
+      "external_requests": [],
+      "status": "passed"
+    },
+    {
+      "chapter": 10,
+      "html_sha256": "fe655e3e3d6d9ed175d0c80bdd715788737943cc01d434aa1cfd76ff1abcdbe1",
+      "entry_mode": "file://, network offline",
+      "diagnostics": {
+        "mathErrors": [],
+        "mathCount": 1018,
+        "expectedMathCount": 1018,
+        "mathCoverageMatches": true,
+        "sourceFiles": 70,
+        "searchItems": 1006,
+        "proofCount": 70,
+        "expectedProofCount": 70,
+        "solutionCount": 5
+      },
+      "proof_panels": 70,
+      "initially_open_proofs": 0,
+      "initially_open_formalizations": 0,
+      "exercise_headings": [
+        "Exercise 10.4: two-valued measures and complete ultrafilters",
+        "Exercise 10.4 \u2014 The measure and ultrafilter forms agree",
+        "The set in Exercise 10.1",
+        "Assembling the family used in Exercise 10.1",
+        "Exercise 10.1: a Vitali set is not Lebesgue measurable",
+        "Exercise 10.1 \u2014 A Vitali set is not Lebesgue measurable",
+        "Exercise 10.5: the diagonal function characterizes normality",
+        "Exercise 10.5",
+        "Exercise 10.6: regressive colorings of finite subsets",
+        "Exercise 10.6",
+        "Exercise 10.7: a normal fine measure on the small-subset space",
+        "Exercise 10.7"
+      ],
+      "heading_weights": [
+        "700"
+      ],
+      "missing_anchor_targets": [],
+      "search_opens_lean": true,
+      "mobile_document_width": 390,
+      "javascript_errors": [],
+      "external_requests": [],
+      "status": "passed"
+    },
+    {
+      "chapter": 11,
+      "html_sha256": "284f04fdddb3abeb083cd35dc08c6a71223d5c95d3be6d29698c26b1cf24541a",
+      "entry_mode": "file://, network offline",
+      "diagnostics": {
+        "mathErrors": [],
+        "mathCount": 475,
+        "expectedMathCount": 475,
+        "mathCoverageMatches": true,
+        "sourceFiles": 44,
+        "searchItems": 874,
+        "proofCount": 50,
+        "expectedProofCount": 50,
+        "solutionCount": 3
+      },
+      "proof_panels": 50,
+      "initially_open_proofs": 0,
+      "initially_open_formalizations": 0,
+      "exercise_headings": [
+        "Exercise 11.1 \u2014 countable operations as Suslin operations",
+        "Exercise 11.2 \u2014 disjoint siblings keep a Suslin value Borel",
+        "Exercise 11.3 \u2014 disjoint Borel supersets"
+      ],
+      "heading_weights": [
+        "700"
+      ],
+      "missing_anchor_targets": [],
+      "search_opens_lean": true,
+      "mobile_document_width": 390,
+      "javascript_errors": [],
+      "external_requests": [],
+      "status": "passed"
+    }
+  ],
+  "archive_sha256": "3e7be366565fe3d5bc143017cf769cefbb7318ad3a1c59e1c4d3b6489b0533f0",
+  "checkpoint_label": "hahn-banach-special-mahlo-projective-025",
+  "visual_review": {
+    "status": "passed",
+    "screenshots": [
+      "exercise10-7-mobile.png",
+      "chapter11-desktop.png"
+    ],
+    "findings": "The exercise statement is visible with bold headings and correctly rendered formulas at mobile width; desktop prose and navigation are readable, with closed formal layers and no clipping."
+  }
+}

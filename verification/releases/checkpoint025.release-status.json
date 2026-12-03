@@ -1,0 +1,19 @@
+{
+  "status": "ready_for_repository_publication",
+  "checkpoint": 25,
+  "label": "hahn-banach-special-mahlo-projective-025",
+  "archive": {
+    "filename": "hahn-banach-special-mahlo-projective-025.zip",
+    "bytes": 27921207,
+    "sha256": "3e7be366565fe3d5bc143017cf769cefbb7318ad3a1c59e1c4d3b6489b0533f0",
+    "file_count": 1187
+  },
+  "build_jobs": 1278,
+  "public_declarations": 7869,
+  "tooling_tests": 48,
+  "rendered_chapters": 11,
+  "browser_status": "passed",
+  "chapter01_preservation": "passed",
+  "source_of_truth": "immutable checkpoint archive",
+  "persistence": "GitHub publication authorized; a separate checkpoint commit is retained in a PR targeting main"
+}

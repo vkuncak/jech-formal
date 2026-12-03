@@ -222,13 +222,14 @@
         "Singularity characterized by an actual short indexed sum of smaller cardinals, with both implications",
         "Original historical narrative and transition to Regularity, with source attributions distinguished from formal results",
         "Actual arbitrary-field Hamel basis and extension of every independent set, with finite-character maximality, finite span witnesses, and the zero-space boundary",
-        "Full Tychonoff theorem for the actual least product topology, arbitrary compact factors without Hausdorffness, and both empty-factor and empty-index cases"
+        "Full Tychonoff theorem for the actual least product topology, arbitrary compact factors without Hausdorffness, and both empty-factor and empty-index cases",
+        "Real Hahn–Banach dominated extension, seminorm/norm-bound extension, actual operator norm and exact norm-preserving extension, including the zero domain and without completeness"
       ],
       "pending_items": [
-        "Named Zorn applications: algebraic closure and uniqueness up to base-field isomorphism, and the Hahn–Banach theorem with precise hypotheses and actual constructions"
+        "Named Zorn application: algebraic closure and uniqueness up to base-field isomorphism, with actual field-extension constructions"
       ],
       "manifest": "book/chapter05.json",
-      "summary": "All numbered results 5.1–5.22, equations (5.1)–(5.23), and all twenty-nine exercises remain checked. The named vector-space application now constructs a basis over an arbitrary internal field, with every independent set extended to a basis and the zero-space boundary included. Tychonoff is proved for actual arbitrary indexed compact products, using the least topology making all coordinate projections continuous, with no Hausdorff restriction and both empty-factor and empty-index cases handled. The algebraic-closure and Hahn–Banach applications remain explicit obligations."
+      "summary": "Every numbered result 5.1–5.22, equation (5.1)–(5.23), and all twenty-nine exercises remain checked. Actual arbitrary-field vector-space bases and arbitrary compact products are retained. The Hahn–Banach application now proves the real dominated extension theorem and its seminorm/norm corollaries, with an actual operator-norm construction and an exactly norm-preserving extension. The zero-domain boundary is included and completeness of the vector space is unnecessary. This is the real-scalar formulation; a complex-scalar variant is not claimed. Algebraic closure and uniqueness up to base-field isomorphism remain explicit obligations."
     },
     {
       "chapter": 6,
@@ -399,14 +400,14 @@
         "Full Theorem 9.6 and Exercise 9.2 through constructed reflection/lifting and finite binary-power induction",
         "Every higher finite-arity weak-compactness partition relation, exact one-point/cofinality boundaries, and the uncountable pair/continuum threshold",
         "Full Theorem 9.16 through an actual internal rational-sequence Aronszajn tree, including exact equations (9.10)–(9.11)",
-        "Full Exercise 9.8 with its actual strictly order-preserving real-valued map on the constructed Aronszajn tree"
+        "Full Exercise 9.8 with its actual strictly order-preserving real-valued map on the constructed Aronszajn tree",
+        "Full unnumbered special-Aronszajn refinement after 9.16: actual rational-valued strict graph from exact-supremum rational-sequence limits"
       ],
       "pending_items": [
         "Theorems 9.13–9.14: Suslin-line normalization and the Suslin line/tree equivalence, with the Chapter 4 source convention normalized explicitly",
-        "The separately stated rational-valued special-Aronszajn refinement; the actual real-valued Exercise 9.8 map is already proved",
         "Final comparison of all displays and unnumbered assertions, and remaining historical exposition"
       ],
-      "summary": "The actual rational-sequence recursion constructs an Aronszajn tree and proves full Theorem 9.16, including exact strict-supremum gap and maximal-prefix-branch conditions (9.10)–(9.11). Exercise 9.8 constructs an explicit strictly order-preserving real-valued graph on that same tree. All exercises now have their full statement and checked subparts represented. The earlier Dushnik–Miller, Erdos–Rado and weak-compactness results remain included. The Suslin line/tree equivalence and its source convention normalization, and the separate rational-valued special-Aronszajn refinement, remain explicit obligations.",
+      "summary": "The actual Aronszajn tree and the real-valued Exercise 9.8 map are retained. A separate exact-supremum rational-sequence construction now proves the unnumbered special-Aronszajn refinement: an actual Aronszajn tree has a strictly order-preserving rational-valued graph. Countable limit construction schedules both earlier levels and rational bounds. All source exercises and the earlier partition and weak-compactness results remain checked. The Suslin line/tree equivalence and its source convention normalization remain explicit obligations.",
       "manifest": "book/chapter09.json"
     },
     {
@@ -435,18 +436,21 @@
         "Full no-translation-invariant-total-probability theorem for the exact unit-interval carrier, using actual dyadic and clipped translate families",
         "Full measurable tree property and Lemma 10.18 using the actual transported measure and large-cone maximal branch",
         "Full Lemma 10.19 and Theorem 10.20, with actual function quotient well-order, constructed least unbounded graph, complete nonprincipal normal pushforward, and explicit DC",
-        "Full Exercise 10.5: both directions of leastness of the actual diagonal quotient class, without additional Choice"
+        "Full Exercise 10.5: both directions of leastness of the actual diagonal quotient class, without additional Choice",
+        "Full Lemma 10.21, normal-measure concentration on regular and inaccessible cardinals, and measurable implies Mahlo",
+        "Full Theorem 10.22 and measurable implies Ramsey, using actual finite-arity graphs and one countable intersection",
+        "Full Exercise 10.6: regressive finite colorings, exact minimum equivalence, and the empty-configuration boundary",
+        "Actual fine-measure carrier and both generalized normality characterizations; full Exercise 10.7 via the ordinal-point pushforward"
       ],
       "pending_items": [
         "Theorem 10.1, Lemma 10.9 and Corollary 10.10 with actual splitting trees, branch-null partitions and induced atomless measures",
         "Literal-disjoint sigma-saturation versus Boolean quotient antichains",
         "Exact halving trees, Lebesgue extension, the scale matrix and Lemma 10.16/Corollary 10.17",
-        "The Mahlo and Ramsey results 10.21–10.22",
-        "Strong compactness and supercompactness with fine normal measures 10.23–10.24 and stated consequences",
-        "Exercises 10.2–10.3 and 10.6–10.7, remaining displayed constructions, continuity and historical exposition"
+        "Strong compactness and supercompactness 10.23–10.24, the canonical fine cone filter, and their stated consequences",
+        "Exercises 10.2–10.3, remaining displayed constructions, continuity and historical exposition"
       ],
       "manifest": "book/chapter10.json",
-      "summary": "Actual large successor cones construct the maximal cofinal branch of each measurable-cardinal tree, proving full Lemma 10.18. The normal-measure and regressive-fibre characterizations give full Lemma 10.19. Theorem 10.20 constructs an actual normal-measure pushforward through a proved function equivalence relation, internal quotient well-order, minimal unbounded function, and totalized regressive composition. Exercise 10.5 proves literal leastness of the diagonal quotient class exactly when the original measure is normal. Dependent Choice is explicit for minimality; the characterization needs no additional Choice. Earlier additivity, Ulam and Vitali developments remain included."
+      "summary": "Lemma 10.21 now proves that singular cardinals are null for a normal measure, regular and inaccessible cardinals form large sets, and every measurable cardinal is Mahlo. Theorem 10.22 constructs one large set homogeneous at all finite arities and derives the Ramsey property. Exercise 10.6 gives the full regressive-coloring version with the exact minimum equivalence and empty-configuration boundary. Fine measures use the actual small-subset space; small-cone fineness, nonprincipality and both directions of the generalized normality criterion are proved. Exercise 10.7 constructs a normal fine measure by pushing a normal measure along the actual ordinal-point graph. All earlier measure, additivity, Ulam, Vitali, tree-property and normalization developments remain included."
     },
     {
       "chapter": 11,
@@ -461,17 +465,18 @@
         "Full Lemma 11.2 and Corollary 11.3 with actual successor/limit universal Borel constructions (11.6)–(11.7)",
         "Same-rank subspace extension and strict Borel hierarchy in every uncountable Polish space",
         "Full Definitions 11.4–11.5 and Lemma 11.6: actual analytic projections, continuous image/preimage and countable-operation closure, and Borel analyticity",
-        "Full Lemma 11.7, actual closed Suslin representations, formulas (11.9)–(11.11) and (11.16), and analytic/Borel Suslin closure"
+        "Full Lemma 11.7, actual closed Suslin representations, formulas (11.9)–(11.11) and (11.16), and analytic/Borel Suslin closure",
+        "Full analytic separation (11.11), Suslin theorem (11.10), exact scheme (11.17), and Exercises 11.1–11.3",
+        "Actual projective hierarchy and equations (11.12)–(11.14), full 11.8–11.9, all closure and adjacent strictness statements, and literal Delta-one-one=Borel family equality"
       ],
       "pending_items": [
         "Literal closed-ball scheme in (11.1), finite-product iteration, and the parenthetical universal-set statement on arbitrary uncountable Polish squares",
-        "Analytic separation and the remaining projective results 11.8–11.11",
         "Lebesgue envelopes, Fubini, Baire property and category quotient results 11.12–11.17",
         "Analytic regularity and perfect sets in 11.18–11.20 with every subpart",
-        "All eight exercises, remaining numbered displays and unnumbered constructions, and historical exposition"
+        "Exercises 11.4–11.8, remaining numbered displays and unnumbered constructions, and historical exposition"
       ],
       "manifest": "book/chapter11.json",
-      "summary": "Definitions 11.4–11.5 and full Lemmas 11.6–11.7 now include actual analytic projections, continuous images and inverse images, countable unions and intersections, Borel analyticity, and closed Suslin representations. Literal scheme constructions realize formulas (11.9)–(11.11) and (11.16), and analytic/Borel Suslin schemes give analytic sets. Universal Borel sets at every positive countable rank and strictness on every uncountable Polish space remain included. All chapter section labels now use readable words. The later separation, regularity and exercise developments remain explicit obligations."
+      "summary": "Analytic separation now proves Lemma 11.11, the analytic/coanalytic form of Theorem 11.10, the exact child-union scheme (11.17), and Exercises 11.1–11.3. The actual internal-natural-indexed projective hierarchy realizes (11.12)–(11.14), Lemma 11.8 and Corollary 11.9, continuous-preimage and section preservation, countable and finite closure, all four strict adjacent inclusions, and the literal Delta-one-one=Borel equality and sigma algebra. Earlier positive-rank universal Borel sets, analytic projections and Suslin representations remain included. The later regularity, perfect-set and remaining exercise developments stay explicit."
     }
   ]
 }

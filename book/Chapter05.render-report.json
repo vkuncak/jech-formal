@@ -2,16 +2,16 @@
   "status": "passed",
   "renderer_version": "1.1.0",
   "manifest": "book/chapter05.json",
-  "manifest_sha256": "217bfb47accb1e33b3d223adf363ef460057fe0c15d2c35d1355cf27a35cce86",
+  "manifest_sha256": "fc838380fbaa5436397ccdb85d7cd424b5232126980debe3b72dcd65a3dbc5d6",
   "html_generated": true,
-  "module_count": 54,
-  "narrative_word_count": 20767,
-  "visible_narrative_word_count": 12014,
-  "folded_proof_word_count": 8753,
+  "module_count": 61,
+  "narrative_word_count": 22762,
+  "visible_narrative_word_count": 13178,
+  "folded_proof_word_count": 9584,
   "word_count_method": "All narrative Unicode word tokens, excluding mathematical spans, code, and declaration metadata; default-visible text and folded proof text are also counted separately",
-  "narrative_block_count": 117,
-  "formal_group_count": 168,
-  "proof_disclosure_count": 106,
+  "narrative_block_count": 127,
+  "formal_group_count": 185,
+  "proof_disclosure_count": 116,
   "solution_disclosure_count": 29,
   "proof_disclosures": [
     {
@@ -248,6 +248,106 @@
       "removed_open_attribute": false,
       "path": "Jech/Chapter05/HamelBases.lean",
       "context": "module-jech-chapter05-hamelbases-fd54efa9d1-prose-1"
+    },
+    {
+      "id": "proof-module-jech-chapter05-realvectorspaces-97ea3ad69d-prose-1-1-fb540b031b",
+      "summary": "Proof of the real-field and vector-view laws",
+      "kind": "Proof",
+      "heading": "The real scalars are the constructed cuts",
+      "closed_by_default": true,
+      "removed_open_attribute": false,
+      "path": "Jech/Chapter05/RealVectorSpaces.lean",
+      "context": "module-jech-chapter05-realvectorspaces-97ea3ad69d-prose-1"
+    },
+    {
+      "id": "proof-module-jech-chapter05-linearfunctionals-782cbc7cbc-prose-1-1-17fa05667b",
+      "summary": "Proof of the elementary value laws",
+      "kind": "Proof",
+      "heading": "What Hahn–Banach will extend",
+      "closed_by_default": true,
+      "removed_open_attribute": false,
+      "path": "Jech/Chapter05/LinearFunctionals.lean",
+      "context": "module-jech-chapter05-linearfunctionals-782cbc7cbc-prose-1"
+    },
+    {
+      "id": "proof-module-jech-chapter05-linearonepointextension-3f0268d9a9-prose-1-1-0d697e876d",
+      "summary": "Proof of representation uniqueness and linear extension",
+      "kind": "Proof",
+      "heading": "A prescribed new value determines the extension",
+      "closed_by_default": true,
+      "removed_open_attribute": false,
+      "path": "Jech/Chapter05/LinearOnePointExtension.lean",
+      "context": "module-jech-chapter05-linearonepointextension-3f0268d9a9-prose-1"
+    },
+    {
+      "id": "proof-module-jech-chapter05-hahnbanachbounds-c408782c8e-prose-1-1-2969814dbc",
+      "summary": "Proof that an admissible real value exists",
+      "kind": "Proof",
+      "heading": "The lower and upper restrictions agree",
+      "closed_by_default": true,
+      "removed_open_attribute": false,
+      "path": "Jech/Chapter05/HahnBanachBounds.lean",
+      "context": "module-jech-chapter05-hahnbanachbounds-c408782c8e-prose-1"
+    },
+    {
+      "id": "proof-module-jech-chapter05-hahnbanachbounds-c408782c8e-prose-2-1-4f7782bbec",
+      "summary": "Proof of domination on the extended subspace",
+      "kind": "Proof",
+      "heading": "Why these bounds control every coefficient",
+      "closed_by_default": true,
+      "removed_open_attribute": false,
+      "path": "Jech/Chapter05/HahnBanachBounds.lean",
+      "context": "module-jech-chapter05-hahnbanachbounds-c408782c8e-prose-2"
+    },
+    {
+      "id": "proof-module-jech-chapter05-hahnbanach-3b3a13bdad-prose-1-1-f0d1c2f5be",
+      "summary": "Proof that a chain union is a dominated functional",
+      "kind": "Proof",
+      "heading": "Ordering actual partial functional graphs",
+      "closed_by_default": true,
+      "removed_open_attribute": false,
+      "path": "Jech/Chapter05/HahnBanach.lean",
+      "context": "module-jech-chapter05-hahnbanach-3b3a13bdad-prose-1"
+    },
+    {
+      "id": "proof-module-jech-chapter05-hahnbanach-3b3a13bdad-prose-2-1-79ef5fd919",
+      "summary": "Proof of the real Hahn–Banach theorem",
+      "kind": "Proof",
+      "heading": "Maximality forces the full domain",
+      "closed_by_default": true,
+      "removed_open_attribute": false,
+      "path": "Jech/Chapter05/HahnBanach.lean",
+      "context": "module-jech-chapter05-hahnbanach-3b3a13bdad-prose-2"
+    },
+    {
+      "id": "proof-module-jech-chapter05-hahnbanachnormbounds-1eafd262cf-prose-1-1-8db08a5a1b",
+      "summary": "Proof of preservation of a given norm bound",
+      "kind": "Proof",
+      "heading": "From a symmetric bound to an absolute-value estimate",
+      "closed_by_default": true,
+      "removed_open_attribute": false,
+      "path": "Jech/Chapter05/HahnBanachNormBounds.lean",
+      "context": "module-jech-chapter05-hahnbanachnormbounds-1eafd262cf-prose-1"
+    },
+    {
+      "id": "proof-module-jech-chapter05-functionalnorms-ac1aa7afd0-prose-1-1-05ea3cc895",
+      "summary": "Proof of existence and uniqueness of the operator norm",
+      "kind": "Proof",
+      "heading": "Constructing the operator norm",
+      "closed_by_default": true,
+      "removed_open_attribute": false,
+      "path": "Jech/Chapter05/FunctionalNorms.lean",
+      "context": "module-jech-chapter05-functionalnorms-ac1aa7afd0-prose-1"
+    },
+    {
+      "id": "proof-module-jech-chapter05-functionalnorms-ac1aa7afd0-prose-2-1-ac1e22ca35",
+      "summary": "Proof of norm preservation",
+      "kind": "Proof",
+      "heading": "The norm is unchanged by the extension",
+      "closed_by_default": true,
+      "removed_open_attribute": false,
+      "path": "Jech/Chapter05/FunctionalNorms.lean",
+      "context": "module-jech-chapter05-functionalnorms-ac1aa7afd0-prose-2"
     },
     {
       "id": "proof-module-jech-chapter05-subbasistopologies-e57ad883b5-prose-1-1-3e92565d57",
@@ -1495,7 +1595,7 @@
       }
     ]
   },
-  "public_declaration_count": 474,
+  "public_declaration_count": 538,
   "private_declaration_count": 49,
   "public_declarations": [
     "Jech.Chapter05.IsChoiceFunction",
@@ -1641,6 +1741,70 @@
     "Jech.Chapter05.vectorSpace_basis",
     "Jech.Chapter05.empty_hamelBasis_iff",
     "Jech.Chapter05.IsHamelBasis.eq_empty_of_zeroSpace",
+    "Jech.Chapter05.real_isField",
+    "Jech.Chapter05.IsRealVectorSpaceOn",
+    "Jech.Chapter05.RealVectorPoint",
+    "Jech.Chapter05.RealVectorPoint.ext",
+    "Jech.Chapter05.RealVectorPoint.value_surjective",
+    "Jech.Chapter05.RealVectorPoint.instAddCommGroup",
+    "Jech.Chapter05.RealVectorPoint.scale",
+    "Jech.Chapter05.RealVectorPoint.scale_add",
+    "Jech.Chapter05.RealVectorPoint.add_scale",
+    "Jech.Chapter05.RealVectorPoint.mul_scale",
+    "Jech.Chapter05.RealVectorPoint.one_scale",
+    "Jech.Chapter05.RealVectorPoint.zero_scale",
+    "Jech.Chapter05.RealVectorPoint.scale_zero",
+    "Jech.Chapter05.RealVectorPoint.neg_scale",
+    "Jech.Chapter05.RealVectorPoint.scale_neg",
+    "Jech.Chapter05.RealVectorPoint.sub_scale",
+    "Jech.Chapter05.RealVectorPoint.inv_scale_scale",
+    "Jech.Chapter05.RealVectorPoint.instIntModule",
+    "Jech.Chapter05.realFieldPoint_le_iff",
+    "Jech.Chapter05.IsRealLinearFunctional",
+    "Jech.Chapter05.IsSublinearOn",
+    "Jech.Chapter05.FunctionalDominatedOn",
+    "Jech.Chapter05.IsRealLinearFunctional.value_zero",
+    "Jech.Chapter05.IsRealLinearFunctional.point",
+    "Jech.Chapter05.IsRealLinearFunctional.point_add",
+    "Jech.Chapter05.IsRealLinearFunctional.point_scale",
+    "Jech.Chapter05.IsRealLinearFunctional.point_zero",
+    "Jech.Chapter05.IsRealLinearFunctional.point_neg",
+    "Jech.Chapter05.IsSublinearOn.value_zero",
+    "Jech.Chapter05.IsSublinearOn.point",
+    "Jech.Chapter05.IsSublinearOn.point_subadd",
+    "Jech.Chapter05.IsSublinearOn.point_scale",
+    "Jech.Chapter05.IsSublinearOn.point_zero",
+    "Jech.Chapter05.real_onePoint_coordinates_unique",
+    "Jech.Chapter05.linearOnePointGraph",
+    "Jech.Chapter05.mem_linearOnePointGraph",
+    "Jech.Chapter05.linearOnePointGraph_function",
+    "Jech.Chapter05.linearOnePointGraph_value",
+    "Jech.Chapter05.linearOnePointGraph_extends",
+    "Jech.Chapter05.linearOnePointGraph_linear",
+    "Jech.Chapter05.hahnBanach_lower_le_upper",
+    "Jech.Chapter05.hahnBanach_admissible_value",
+    "Jech.Chapter05.hahnBanach_formula_dominated",
+    "Jech.Chapter05.dominated_onePoint_extension",
+    "Jech.Chapter05.linearFunctional_chain_union",
+    "Jech.Chapter05.dominatedFunctional_chain_union",
+    "Jech.Chapter05.hahnBanach_real",
+    "Jech.Chapter05.IsRealSeminormOn",
+    "Jech.Chapter05.IsRealNormOn",
+    "Jech.Chapter05.IsRealSeminormOn.sublinear",
+    "Jech.Chapter05.IsRealSeminormOn.value_neg",
+    "Jech.Chapter05.scalarBoundGraph",
+    "Jech.Chapter05.scalarBoundGraph_value",
+    "Jech.Chapter05.scalarBoundGraph_sublinear",
+    "Jech.Chapter05.FunctionalNormBound",
+    "Jech.Chapter05.hahnBanach_seminorm_bound",
+    "Jech.Chapter05.hahnBanach_norm_bound",
+    "Jech.Chapter05.functionalNormRatios",
+    "Jech.Chapter05.functionalNormRatios_subset",
+    "Jech.Chapter05.functionalNormRatios_upper_iff",
+    "Jech.Chapter05.IsFunctionalNorm",
+    "Jech.Chapter05.functionalNorm_exists",
+    "Jech.Chapter05.IsFunctionalNorm.unique",
+    "Jech.Chapter05.hahnBanach_norm_preserving",
     "Jech.Chapter05.finiteIntersectionBasis",
     "Jech.Chapter05.mem_finiteIntersectionBasis",
     "Jech.Chapter05.finiteIntersectionBasis_family",
@@ -2026,19 +2190,19 @@
   ],
   "missing_attached_metadata": [],
   "source_coverage_exact": true,
-  "source_bytes": 682258,
-  "covered_bytes": 682258,
+  "source_bytes": 762035,
+  "covered_bytes": 762035,
   "source_accounting": "Contiguous, nonoverlapping spans reconstruct every source character exactly; complete original files and exact declaration spans are embedded for copy/download",
   "math_validation": "Complete TeX spans are protected before Markdown/HTML parsing; every source delimiter is accounted for and each exact expression must survive once; browser diagnostics additionally verify KaTeX errors and expected counts",
   "math_coverage": {
     "status": "passed",
     "all_source_math_accounted": true,
     "scope": "Every rendered narrative and attached declaration-metadata Markdown comment; code and escaped/HTML literals are classified separately",
-    "source_expression_count": 1332,
-    "rendered_expression_count": 1332,
+    "source_expression_count": 1423,
+    "rendered_expression_count": 1423,
     "source_dollar_accounting": {
-      "source": 2782,
-      "math": 2782,
+      "source": 2978,
+      "math": 2978,
       "code": 0,
       "html": 0,
       "escaped": 0
@@ -8193,6 +8357,2075 @@
       {
         "path": "Jech/Chapter05/HamelBases.lean",
         "context": "decl-Jech.Chapter05.IsHamelBasis.eq_empty_of_zeroSpace-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/RealVectorSpaces.lean",
+        "context": "module-jech-chapter05-realvectorspaces-97ea3ad69d-prose-1",
+        "scope": "narrative",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/RealVectorSpaces.lean",
+        "context": "decl-Jech.Chapter05.real_isField-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/RealVectorSpaces.lean",
+        "context": "decl-Jech.Chapter05.IsRealVectorSpaceOn-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/RealVectorSpaces.lean",
+        "context": "decl-Jech.Chapter05.RealVectorPoint-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/RealVectorSpaces.lean",
+        "context": "decl-Jech.Chapter05.RealVectorPoint.ext-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/RealVectorSpaces.lean",
+        "context": "decl-Jech.Chapter05.RealVectorPoint.value_surjective-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/RealVectorSpaces.lean",
+        "context": "decl-Jech.Chapter05.RealVectorPoint.instAddCommGroup-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/RealVectorSpaces.lean",
+        "context": "decl-Jech.Chapter05.RealVectorPoint.scale-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/RealVectorSpaces.lean",
+        "context": "decl-Jech.Chapter05.RealVectorPoint.scale_add-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/RealVectorSpaces.lean",
+        "context": "decl-Jech.Chapter05.RealVectorPoint.add_scale-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/RealVectorSpaces.lean",
+        "context": "decl-Jech.Chapter05.RealVectorPoint.mul_scale-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/RealVectorSpaces.lean",
+        "context": "decl-Jech.Chapter05.RealVectorPoint.one_scale-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/RealVectorSpaces.lean",
+        "context": "decl-Jech.Chapter05.RealVectorPoint.zero_scale-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/RealVectorSpaces.lean",
+        "context": "decl-Jech.Chapter05.RealVectorPoint.scale_zero-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/RealVectorSpaces.lean",
+        "context": "decl-Jech.Chapter05.RealVectorPoint.neg_scale-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/RealVectorSpaces.lean",
+        "context": "decl-Jech.Chapter05.RealVectorPoint.scale_neg-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/RealVectorSpaces.lean",
+        "context": "decl-Jech.Chapter05.RealVectorPoint.sub_scale-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/RealVectorSpaces.lean",
+        "context": "decl-Jech.Chapter05.RealVectorPoint.inv_scale_scale-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/RealVectorSpaces.lean",
+        "context": "decl-Jech.Chapter05.RealVectorPoint.instIntModule-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/LinearFunctionals.lean",
+        "context": "module-jech-chapter05-linearfunctionals-782cbc7cbc-prose-1",
+        "scope": "narrative",
+        "inline": 8,
+        "display": 1,
+        "source_expression_count": 9,
+        "rendered_expression_count": 9,
+        "source_dollar_accounting": {
+          "source": 20,
+          "math": 20,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math--linearfunctionals-782cbc7cbc-prose-1-jechprotectedmath3ea059a6c48abe2fx0end-a2511f098c",
+            "start": 335,
+            "end": 352,
+            "delimiter": "$",
+            "display": false,
+            "tex": "p:E\\to\\mathbb R"
+          },
+          {
+            "id": "math--linearfunctionals-782cbc7cbc-prose-1-jechprotectedmath3ea059a6c48abe2fx1end-edfb49e88e",
+            "start": 364,
+            "end": 423,
+            "delimiter": "$$",
+            "display": true,
+            "tex": "p(x+y)\\leq p(x)+p(y),\\qquad p(a x)=a p(x)\\quad(a\\geq0)."
+          },
+          {
+            "id": "math--linearfunctionals-782cbc7cbc-prose-1-jechprotectedmath3ea059a6c48abe2fx2end-38cb154e3b",
+            "start": 551,
+            "end": 554,
+            "delimiter": "$",
+            "display": false,
+            "tex": "f"
+          },
+          {
+            "id": "math--linearfunctionals-782cbc7cbc-prose-1-jechprotectedmath3ea059a6c48abe2fx3end-1438aa6864",
+            "start": 575,
+            "end": 578,
+            "delimiter": "$",
+            "display": false,
+            "tex": "p"
+          },
+          {
+            "id": "math--linearfunctionals-782cbc7cbc-prose-1-jechprotectedmath3ea059a6c48abe2fx4end-7a8d6b4834",
+            "start": 584,
+            "end": 599,
+            "delimiter": "$",
+            "display": false,
+            "tex": "f(x)\\leq p(x)"
+          },
+          {
+            "id": "math--linearfunctionals-782cbc7cbc-prose-1-jechprotectedmath3ea059a6c48abe2fx5end-e5aa9844bc",
+            "start": 1097,
+            "end": 1105,
+            "delimiter": "$",
+            "display": false,
+            "tex": "f(0)=0"
+          },
+          {
+            "id": "math--linearfunctionals-782cbc7cbc-prose-1-jechprotectedmath3ea059a6c48abe2fx6end-12803a5846",
+            "start": 1127,
+            "end": 1135,
+            "delimiter": "$",
+            "display": false,
+            "tex": "-x+x=0"
+          },
+          {
+            "id": "math--linearfunctionals-782cbc7cbc-prose-1-jechprotectedmath3ea059a6c48abe2fx7end-dccc7e660f",
+            "start": 1146,
+            "end": 1159,
+            "delimiter": "$",
+            "display": false,
+            "tex": "f(-x)=-f(x)"
+          },
+          {
+            "id": "math--linearfunctionals-782cbc7cbc-prose-1-jechprotectedmath3ea059a6c48abe2fx8end-602c30c919",
+            "start": 1244,
+            "end": 1252,
+            "delimiter": "$",
+            "display": false,
+            "tex": "p(0)=0"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter05/LinearFunctionals.lean",
+        "context": "decl-Jech.Chapter05.realFieldPoint_le_iff-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/LinearFunctionals.lean",
+        "context": "decl-Jech.Chapter05.IsRealLinearFunctional-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/LinearFunctionals.lean",
+        "context": "decl-Jech.Chapter05.IsSublinearOn-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/LinearFunctionals.lean",
+        "context": "decl-Jech.Chapter05.FunctionalDominatedOn-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/LinearFunctionals.lean",
+        "context": "decl-Jech.Chapter05.IsRealLinearFunctional.value_zero-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/LinearFunctionals.lean",
+        "context": "decl-Jech.Chapter05.IsRealLinearFunctional.point-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/LinearFunctionals.lean",
+        "context": "decl-Jech.Chapter05.IsRealLinearFunctional.point_add-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/LinearFunctionals.lean",
+        "context": "decl-Jech.Chapter05.IsRealLinearFunctional.point_scale-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/LinearFunctionals.lean",
+        "context": "decl-Jech.Chapter05.IsRealLinearFunctional.point_zero-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/LinearFunctionals.lean",
+        "context": "decl-Jech.Chapter05.IsRealLinearFunctional.point_neg-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/LinearFunctionals.lean",
+        "context": "decl-Jech.Chapter05.IsSublinearOn.value_zero-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/LinearFunctionals.lean",
+        "context": "decl-Jech.Chapter05.IsSublinearOn.point-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/LinearFunctionals.lean",
+        "context": "decl-Jech.Chapter05.IsSublinearOn.point_subadd-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/LinearFunctionals.lean",
+        "context": "decl-Jech.Chapter05.IsSublinearOn.point_scale-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/LinearFunctionals.lean",
+        "context": "decl-Jech.Chapter05.IsSublinearOn.point_zero-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/LinearOnePointExtension.lean",
+        "context": "module-jech-chapter05-linearonepointextension-3f0268d9a9-prose-1",
+        "scope": "narrative",
+        "inline": 19,
+        "display": 1,
+        "source_expression_count": 20,
+        "rendered_expression_count": 20,
+        "source_dollar_accounting": {
+          "source": 42,
+          "math": 42,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math-ronepointextension-3f0268d9a9-prose-1-jechprotectedmathdad91d28a37a69fbx0end-1c8756223d",
+            "start": 96,
+            "end": 99,
+            "delimiter": "$",
+            "display": false,
+            "tex": "W"
+          },
+          {
+            "id": "math-ronepointextension-3f0268d9a9-prose-1-jechprotectedmathdad91d28a37a69fbx1end-9481d24c30",
+            "start": 122,
+            "end": 133,
+            "delimiter": "$",
+            "display": false,
+            "tex": "v\\notin W"
+          },
+          {
+            "id": "math-ronepointextension-3f0268d9a9-prose-1-jechprotectedmathdad91d28a37a69fbx2end-f031637fa6",
+            "start": 151,
+            "end": 165,
+            "delimiter": "$",
+            "display": false,
+            "tex": "W+\\mathbb Rv"
+          },
+          {
+            "id": "math-ronepointextension-3f0268d9a9-prose-1-jechprotectedmathdad91d28a37a69fbx3end-4572594491",
+            "start": 194,
+            "end": 201,
+            "delimiter": "$",
+            "display": false,
+            "tex": "w+a v"
+          },
+          {
+            "id": "math-ronepointextension-3f0268d9a9-prose-1-jechprotectedmathdad91d28a37a69fbx4end-460e13a915",
+            "start": 207,
+            "end": 215,
+            "delimiter": "$",
+            "display": false,
+            "tex": "w\\in W"
+          },
+          {
+            "id": "math-ronepointextension-3f0268d9a9-prose-1-jechprotectedmathdad91d28a37a69fbx5end-483fd0ba0c",
+            "start": 258,
+            "end": 261,
+            "delimiter": "$",
+            "display": false,
+            "tex": "c"
+          },
+          {
+            "id": "math-ronepointextension-3f0268d9a9-prose-1-jechprotectedmathdad91d28a37a69fbx6end-0eb4e283d5",
+            "start": 265,
+            "end": 268,
+            "delimiter": "$",
+            "display": false,
+            "tex": "v"
+          },
+          {
+            "id": "math-ronepointextension-3f0268d9a9-prose-1-jechprotectedmathdad91d28a37a69fbx7end-ca96d45edf",
+            "start": 311,
+            "end": 333,
+            "delimiter": "$$",
+            "display": true,
+            "tex": "g(w+a v)=f(w)+a c."
+          },
+          {
+            "id": "math-ronepointextension-3f0268d9a9-prose-1-jechprotectedmathdad91d28a37a69fbx8end-d35f2235a9",
+            "start": 389,
+            "end": 407,
+            "delimiter": "$",
+            "display": false,
+            "tex": "W\\times\\mathbb R"
+          },
+          {
+            "id": "math-ronepointextension-3f0268d9a9-prose-1-jechprotectedmathdad91d28a37a69fbx9end-7f19b28d1f",
+            "start": 762,
+            "end": 765,
+            "delimiter": "$",
+            "display": false,
+            "tex": "c"
+          },
+          {
+            "id": "math-onepointextension-3f0268d9a9-prose-1-jechprotectedmathdad91d28a37a69fbx10end-7208af82bf",
+            "start": 820,
+            "end": 823,
+            "delimiter": "$",
+            "display": false,
+            "tex": "c"
+          },
+          {
+            "id": "math-onepointextension-3f0268d9a9-prose-1-jechprotectedmathdad91d28a37a69fbx11end-6720011d1c",
+            "start": 971,
+            "end": 984,
+            "delimiter": "$",
+            "display": false,
+            "tex": "w+a v=u+b v"
+          },
+          {
+            "id": "math-onepointextension-3f0268d9a9-prose-1-jechprotectedmathdad91d28a37a69fbx12end-764c0356c7",
+            "start": 991,
+            "end": 1003,
+            "delimiter": "$",
+            "display": false,
+            "tex": "(a-b)v=u-w"
+          },
+          {
+            "id": "math-onepointextension-3f0268d9a9-prose-1-jechprotectedmathdad91d28a37a69fbx13end-5ff6323ed8",
+            "start": 1015,
+            "end": 1018,
+            "delimiter": "$",
+            "display": false,
+            "tex": "W"
+          },
+          {
+            "id": "math-onepointextension-3f0268d9a9-prose-1-jechprotectedmathdad91d28a37a69fbx14end-51759d00e3",
+            "start": 1023,
+            "end": 1032,
+            "delimiter": "$",
+            "display": false,
+            "tex": "a-b\\ne0"
+          },
+          {
+            "id": "math-onepointextension-3f0268d9a9-prose-1-jechprotectedmathdad91d28a37a69fbx15end-2d9a04e647",
+            "start": 1071,
+            "end": 1074,
+            "delimiter": "$",
+            "display": false,
+            "tex": "v"
+          },
+          {
+            "id": "math-onepointextension-3f0268d9a9-prose-1-jechprotectedmathdad91d28a37a69fbx16end-0341b733ae",
+            "start": 1078,
+            "end": 1081,
+            "delimiter": "$",
+            "display": false,
+            "tex": "W"
+          },
+          {
+            "id": "math-onepointextension-3f0268d9a9-prose-1-jechprotectedmathdad91d28a37a69fbx17end-eed3a9ff3e",
+            "start": 1106,
+            "end": 1111,
+            "delimiter": "$",
+            "display": false,
+            "tex": "a=b"
+          },
+          {
+            "id": "math-onepointextension-3f0268d9a9-prose-1-jechprotectedmathdad91d28a37a69fbx18end-667c06ab3b",
+            "start": 1135,
+            "end": 1140,
+            "delimiter": "$",
+            "display": false,
+            "tex": "w=u"
+          },
+          {
+            "id": "math-onepointextension-3f0268d9a9-prose-1-jechprotectedmathdad91d28a37a69fbx19end-125b21ab88",
+            "start": 1322,
+            "end": 1325,
+            "delimiter": "$",
+            "display": false,
+            "tex": "f"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter05/LinearOnePointExtension.lean",
+        "context": "decl-Jech.Chapter05.real_onePoint_coordinates_unique-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/LinearOnePointExtension.lean",
+        "context": "decl-Jech.Chapter05.linearOnePointGraph-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/LinearOnePointExtension.lean",
+        "context": "decl-Jech.Chapter05.mem_linearOnePointGraph-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/LinearOnePointExtension.lean",
+        "context": "decl-Jech.Chapter05.linearOnePointGraph_function-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/LinearOnePointExtension.lean",
+        "context": "decl-Jech.Chapter05.linearOnePointGraph_value-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/LinearOnePointExtension.lean",
+        "context": "decl-Jech.Chapter05.linearOnePointGraph_extends-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/LinearOnePointExtension.lean",
+        "context": "decl-Jech.Chapter05.linearOnePointGraph_linear-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/HahnBanachBounds.lean",
+        "context": "module-jech-chapter05-hahnbanachbounds-c408782c8e-prose-1",
+        "scope": "narrative",
+        "inline": 11,
+        "display": 1,
+        "source_expression_count": 12,
+        "rendered_expression_count": 12,
+        "source_dollar_accounting": {
+          "source": 26,
+          "math": 26,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math-5-hahnbanachbounds-c408782c8e-prose-1-jechprotectedmathd2758ef3744f22ecx0end-d14880d169",
+            "start": 95,
+            "end": 98,
+            "delimiter": "$",
+            "display": false,
+            "tex": "f"
+          },
+          {
+            "id": "math-5-hahnbanachbounds-c408782c8e-prose-1-jechprotectedmathd2758ef3744f22ecx1end-c09b16a7c6",
+            "start": 112,
+            "end": 115,
+            "delimiter": "$",
+            "display": false,
+            "tex": "W"
+          },
+          {
+            "id": "math-5-hahnbanachbounds-c408782c8e-prose-1-jechprotectedmathd2758ef3744f22ecx2end-17eba1944c",
+            "start": 160,
+            "end": 163,
+            "delimiter": "$",
+            "display": false,
+            "tex": "p"
+          },
+          {
+            "id": "math-5-hahnbanachbounds-c408782c8e-prose-1-jechprotectedmathd2758ef3744f22ecx3end-fb8946d205",
+            "start": 167,
+            "end": 170,
+            "delimiter": "$",
+            "display": false,
+            "tex": "E"
+          },
+          {
+            "id": "math-5-hahnbanachbounds-c408782c8e-prose-1-jechprotectedmathd2758ef3744f22ecx4end-8f784c2b06",
+            "start": 194,
+            "end": 197,
+            "delimiter": "$",
+            "display": false,
+            "tex": "v"
+          },
+          {
+            "id": "math-5-hahnbanachbounds-c408782c8e-prose-1-jechprotectedmathd2758ef3744f22ecx5end-faa605ef7f",
+            "start": 216,
+            "end": 219,
+            "delimiter": "$",
+            "display": false,
+            "tex": "c"
+          },
+          {
+            "id": "math-5-hahnbanachbounds-c408782c8e-prose-1-jechprotectedmathd2758ef3744f22ecx6end-25b63d7ee0",
+            "start": 234,
+            "end": 293,
+            "delimiter": "$$",
+            "display": true,
+            "tex": " f(w)-p(w-v)\\leq c\\leq p(z+v)-f(z)\n   \\qquad(w,z\\in W)."
+          },
+          {
+            "id": "math-5-hahnbanachbounds-c408782c8e-prose-1-jechprotectedmathd2758ef3744f22ecx7end-0234adbada",
+            "start": 393,
+            "end": 422,
+            "delimiter": "$",
+            "display": false,
+            "tex": "f(w)+f(z)=f(w+z)\\leq p(w+z)"
+          },
+          {
+            "id": "math-5-hahnbanachbounds-c408782c8e-prose-1-jechprotectedmathd2758ef3744f22ecx8end-333f436c0b",
+            "start": 453,
+            "end": 466,
+            "delimiter": "$",
+            "display": false,
+            "tex": "(w-v)+(z+v)"
+          },
+          {
+            "id": "math-5-hahnbanachbounds-c408782c8e-prose-1-jechprotectedmathd2758ef3744f22ecx9end-db19fa805f",
+            "start": 482,
+            "end": 497,
+            "delimiter": "$",
+            "display": false,
+            "tex": "p(w-v)+p(z+v)"
+          },
+          {
+            "id": "math--hahnbanachbounds-c408782c8e-prose-1-jechprotectedmathd2758ef3744f22ecx10end-9192b43d17",
+            "start": 638,
+            "end": 641,
+            "delimiter": "$",
+            "display": false,
+            "tex": "W"
+          },
+          {
+            "id": "math--hahnbanachbounds-c408782c8e-prose-1-jechprotectedmathd2758ef3744f22ecx11end-f705b76add",
+            "start": 666,
+            "end": 674,
+            "delimiter": "$",
+            "display": false,
+            "tex": "0\\in W"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter05/HahnBanachBounds.lean",
+        "context": "decl-Jech.Chapter05.hahnBanach_lower_le_upper-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/HahnBanachBounds.lean",
+        "context": "decl-Jech.Chapter05.hahnBanach_admissible_value-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/HahnBanachBounds.lean",
+        "context": "module-jech-chapter05-hahnbanachbounds-c408782c8e-prose-2",
+        "scope": "narrative",
+        "inline": 18,
+        "display": 1,
+        "source_expression_count": 19,
+        "rendered_expression_count": 19,
+        "source_dollar_accounting": {
+          "source": 40,
+          "math": 40,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math-5-hahnbanachbounds-c408782c8e-prose-2-jechprotectedmath295b6c83d72fe600x0end-a24189ec04",
+            "start": 94,
+            "end": 101,
+            "delimiter": "$",
+            "display": false,
+            "tex": "w+a v"
+          },
+          {
+            "id": "math-5-hahnbanachbounds-c408782c8e-prose-2-jechprotectedmath295b6c83d72fe600x1end-21b49ea45e",
+            "start": 115,
+            "end": 118,
+            "delimiter": "$",
+            "display": false,
+            "tex": "v"
+          },
+          {
+            "id": "math-5-hahnbanachbounds-c408782c8e-prose-2-jechprotectedmath295b6c83d72fe600x2end-e6ead064c5",
+            "start": 131,
+            "end": 136,
+            "delimiter": "$",
+            "display": false,
+            "tex": "a>0"
+          },
+          {
+            "id": "math-5-hahnbanachbounds-c408782c8e-prose-2-jechprotectedmath295b6c83d72fe600x3end-a752f67ce8",
+            "start": 142,
+            "end": 149,
+            "delimiter": "$",
+            "display": false,
+            "tex": "t=w/a"
+          },
+          {
+            "id": "math-5-hahnbanachbounds-c408782c8e-prose-2-jechprotectedmath295b6c83d72fe600x4end-4d2e8db514",
+            "start": 183,
+            "end": 186,
+            "delimiter": "$",
+            "display": false,
+            "tex": "t"
+          },
+          {
+            "id": "math-5-hahnbanachbounds-c408782c8e-prose-2-jechprotectedmath295b6c83d72fe600x5end-81b35bf790",
+            "start": 203,
+            "end": 206,
+            "delimiter": "$",
+            "display": false,
+            "tex": "a"
+          },
+          {
+            "id": "math-5-hahnbanachbounds-c408782c8e-prose-2-jechprotectedmath295b6c83d72fe600x6end-406af35742",
+            "start": 214,
+            "end": 241,
+            "delimiter": "$$",
+            "display": true,
+            "tex": " f(w)+a c\\leq p(w+a v)."
+          },
+          {
+            "id": "math-5-hahnbanachbounds-c408782c8e-prose-2-jechprotectedmath295b6c83d72fe600x7end-c020eb18cb",
+            "start": 247,
+            "end": 252,
+            "delimiter": "$",
+            "display": false,
+            "tex": "a<0"
+          },
+          {
+            "id": "math-5-hahnbanachbounds-c408782c8e-prose-2-jechprotectedmath295b6c83d72fe600x8end-b6b7aab32a",
+            "start": 258,
+            "end": 266,
+            "delimiter": "$",
+            "display": false,
+            "tex": "b=-a>0"
+          },
+          {
+            "id": "math-5-hahnbanachbounds-c408782c8e-prose-2-jechprotectedmath295b6c83d72fe600x9end-30e539254a",
+            "start": 271,
+            "end": 278,
+            "delimiter": "$",
+            "display": false,
+            "tex": "t=w/b"
+          },
+          {
+            "id": "math--hahnbanachbounds-c408782c8e-prose-2-jechprotectedmath295b6c83d72fe600x10end-006b9efcbd",
+            "start": 305,
+            "end": 308,
+            "delimiter": "$",
+            "display": false,
+            "tex": "t"
+          },
+          {
+            "id": "math--hahnbanachbounds-c408782c8e-prose-2-jechprotectedmath295b6c83d72fe600x11end-40d1849fa1",
+            "start": 324,
+            "end": 327,
+            "delimiter": "$",
+            "display": false,
+            "tex": "b"
+          },
+          {
+            "id": "math--hahnbanachbounds-c408782c8e-prose-2-jechprotectedmath295b6c83d72fe600x12end-892d82d8f1",
+            "start": 418,
+            "end": 421,
+            "delimiter": "$",
+            "display": false,
+            "tex": "W"
+          },
+          {
+            "id": "math--hahnbanachbounds-c408782c8e-prose-2-jechprotectedmath295b6c83d72fe600x13end-026e899594",
+            "start": 636,
+            "end": 639,
+            "delimiter": "$",
+            "display": false,
+            "tex": "p"
+          },
+          {
+            "id": "math--hahnbanachbounds-c408782c8e-prose-2-jechprotectedmath295b6c83d72fe600x14end-367e25df9d",
+            "start": 710,
+            "end": 713,
+            "delimiter": "$",
+            "display": false,
+            "tex": "f"
+          },
+          {
+            "id": "math--hahnbanachbounds-c408782c8e-prose-2-jechprotectedmath295b6c83d72fe600x15end-f89a5c9bf4",
+            "start": 797,
+            "end": 807,
+            "delimiter": "$",
+            "display": false,
+            "tex": "a(w/a)=w"
+          },
+          {
+            "id": "math--hahnbanachbounds-c408782c8e-prose-2-jechprotectedmath295b6c83d72fe600x16end-1f394dd9f5",
+            "start": 812,
+            "end": 822,
+            "delimiter": "$",
+            "display": false,
+            "tex": "b(w/b)=w"
+          },
+          {
+            "id": "math--hahnbanachbounds-c408782c8e-prose-2-jechprotectedmath295b6c83d72fe600x17end-2b5fca25fe",
+            "start": 903,
+            "end": 908,
+            "delimiter": "$",
+            "display": false,
+            "tex": "t+v"
+          },
+          {
+            "id": "math--hahnbanachbounds-c408782c8e-prose-2-jechprotectedmath295b6c83d72fe600x18end-5c26b6bb77",
+            "start": 912,
+            "end": 917,
+            "delimiter": "$",
+            "display": false,
+            "tex": "t-v"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter05/HahnBanachBounds.lean",
+        "context": "decl-Jech.Chapter05.hahnBanach_formula_dominated-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/HahnBanachBounds.lean",
+        "context": "decl-Jech.Chapter05.dominated_onePoint_extension-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/HahnBanach.lean",
+        "context": "module-jech-chapter05-hahnbanach-3b3a13bdad-prose-1",
+        "scope": "narrative",
+        "inline": 11,
+        "display": 0,
+        "source_expression_count": 11,
+        "rendered_expression_count": 11,
+        "source_dollar_accounting": {
+          "source": 22,
+          "math": 22,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math-apter05-hahnbanach-3b3a13bdad-prose-1-jechprotectedmath0940f9a361e25cdax0end-62e6b792d0",
+            "start": 140,
+            "end": 143,
+            "delimiter": "$",
+            "display": false,
+            "tex": "E"
+          },
+          {
+            "id": "math-apter05-hahnbanach-3b3a13bdad-prose-1-jechprotectedmath0940f9a361e25cdax1end-c7462fd081",
+            "start": 172,
+            "end": 189,
+            "delimiter": "$",
+            "display": false,
+            "tex": "p:E\\to\\mathbb R"
+          },
+          {
+            "id": "math-apter05-hahnbanach-3b3a13bdad-prose-1-jechprotectedmath0940f9a361e25cdax2end-930c743f5c",
+            "start": 212,
+            "end": 229,
+            "delimiter": "$",
+            "display": false,
+            "tex": "f:W\\to\\mathbb R"
+          },
+          {
+            "id": "math-apter05-hahnbanach-3b3a13bdad-prose-1-jechprotectedmath0940f9a361e25cdax3end-51e54c7463",
+            "start": 254,
+            "end": 257,
+            "delimiter": "$",
+            "display": false,
+            "tex": "W"
+          },
+          {
+            "id": "math-apter05-hahnbanach-3b3a13bdad-prose-1-jechprotectedmath0940f9a361e25cdax4end-31f97135f9",
+            "start": 263,
+            "end": 278,
+            "delimiter": "$",
+            "display": false,
+            "tex": "f(x)\\leq p(x)"
+          },
+          {
+            "id": "math-apter05-hahnbanach-3b3a13bdad-prose-1-jechprotectedmath0940f9a361e25cdax5end-f1866d48dd",
+            "start": 345,
+            "end": 362,
+            "delimiter": "$",
+            "display": false,
+            "tex": "g:E\\to\\mathbb R"
+          },
+          {
+            "id": "math-apter05-hahnbanach-3b3a13bdad-prose-1-jechprotectedmath0940f9a361e25cdax6end-2ad5bdb16f",
+            "start": 373,
+            "end": 376,
+            "delimiter": "$",
+            "display": false,
+            "tex": "f"
+          },
+          {
+            "id": "math-apter05-hahnbanach-3b3a13bdad-prose-1-jechprotectedmath0940f9a361e25cdax7end-620b834de8",
+            "start": 392,
+            "end": 407,
+            "delimiter": "$",
+            "display": false,
+            "tex": "g(x)\\leq p(x)"
+          },
+          {
+            "id": "math-apter05-hahnbanach-3b3a13bdad-prose-1-jechprotectedmath0940f9a361e25cdax8end-3d2ec56a26",
+            "start": 418,
+            "end": 421,
+            "delimiter": "$",
+            "display": false,
+            "tex": "E"
+          },
+          {
+            "id": "math-apter05-hahnbanach-3b3a13bdad-prose-1-jechprotectedmath0940f9a361e25cdax9end-b209e405c8",
+            "start": 517,
+            "end": 520,
+            "delimiter": "$",
+            "display": false,
+            "tex": "E"
+          },
+          {
+            "id": "math-pter05-hahnbanach-3b3a13bdad-prose-1-jechprotectedmath0940f9a361e25cdax10end-8b13de2818",
+            "start": 578,
+            "end": 596,
+            "delimiter": "$",
+            "display": false,
+            "tex": "E\\times\\mathbb R"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter05/HahnBanach.lean",
+        "context": "decl-Jech.Chapter05.linearFunctional_chain_union-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/HahnBanach.lean",
+        "context": "decl-Jech.Chapter05.dominatedFunctional_chain_union-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/HahnBanach.lean",
+        "context": "module-jech-chapter05-hahnbanach-3b3a13bdad-prose-2",
+        "scope": "narrative",
+        "inline": 1,
+        "display": 0,
+        "source_expression_count": 1,
+        "rendered_expression_count": 1,
+        "source_dollar_accounting": {
+          "source": 2,
+          "math": 2,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math-apter05-hahnbanach-3b3a13bdad-prose-2-jechprotectedmath14763cfe73cf2bdbx0end-637dfc7c46",
+            "start": 347,
+            "end": 350,
+            "delimiter": "$",
+            "display": false,
+            "tex": "E"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter05/HahnBanach.lean",
+        "context": "decl-Jech.Chapter05.hahnBanach_real-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/HahnBanachNormBounds.lean",
+        "context": "module-jech-chapter05-hahnbanachnormbounds-1eafd262cf-prose-1",
+        "scope": "narrative",
+        "inline": 10,
+        "display": 2,
+        "source_expression_count": 12,
+        "rendered_expression_count": 12,
+        "source_dollar_accounting": {
+          "source": 28,
+          "math": 28,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math-hnbanachnormbounds-1eafd262cf-prose-1-jechprotectedmath64ccea5ca6d92325x0end-e04b61fa30",
+            "start": 199,
+            "end": 246,
+            "delimiter": "$$",
+            "display": true,
+            "tex": "N(x+y)\\leq N(x)+N(y),\\qquad N(a x)=|a|N(x)."
+          },
+          {
+            "id": "math-hnbanachnormbounds-1eafd262cf-prose-1-jechprotectedmath64ccea5ca6d92325x1end-c3ecaf5840",
+            "start": 282,
+            "end": 290,
+            "delimiter": "$",
+            "display": false,
+            "tex": "N(x)=0"
+          },
+          {
+            "id": "math-hnbanachnormbounds-1eafd262cf-prose-1-jechprotectedmath64ccea5ca6d92325x2end-f70616143c",
+            "start": 391,
+            "end": 394,
+            "delimiter": "$",
+            "display": false,
+            "tex": "C"
+          },
+          {
+            "id": "math-hnbanachnormbounds-1eafd262cf-prose-1-jechprotectedmath64ccea5ca6d92325x3end-286a4eae77",
+            "start": 405,
+            "end": 441,
+            "delimiter": "$$",
+            "display": true,
+            "tex": "|f(x)|\\leq C N(x)\\qquad(x\\in W)."
+          },
+          {
+            "id": "math-hnbanachnormbounds-1eafd262cf-prose-1-jechprotectedmath64ccea5ca6d92325x4end-28607ba82d",
+            "start": 456,
+            "end": 469,
+            "delimiter": "$",
+            "display": false,
+            "tex": "p(x)=C N(x)"
+          },
+          {
+            "id": "math-hnbanachnormbounds-1eafd262cf-prose-1-jechprotectedmath64ccea5ca6d92325x5end-ab949c66ba",
+            "start": 567,
+            "end": 584,
+            "delimiter": "$",
+            "display": false,
+            "tex": "g(x)\\leq C N(x)"
+          },
+          {
+            "id": "math-hnbanachnormbounds-1eafd262cf-prose-1-jechprotectedmath64ccea5ca6d92325x6end-6a8daeb109",
+            "start": 618,
+            "end": 622,
+            "delimiter": "$",
+            "display": false,
+            "tex": "-x"
+          },
+          {
+            "id": "math-hnbanachnormbounds-1eafd262cf-prose-1-jechprotectedmath64ccea5ca6d92325x7end-dc6da9a0b7",
+            "start": 634,
+            "end": 647,
+            "delimiter": "$",
+            "display": false,
+            "tex": "g(-x)=-g(x)"
+          },
+          {
+            "id": "math-hnbanachnormbounds-1eafd262cf-prose-1-jechprotectedmath64ccea5ca6d92325x8end-ae628a74dc",
+            "start": 652,
+            "end": 664,
+            "delimiter": "$",
+            "display": false,
+            "tex": "N(-x)=N(x)"
+          },
+          {
+            "id": "math-hnbanachnormbounds-1eafd262cf-prose-1-jechprotectedmath64ccea5ca6d92325x9end-72cb3dec9c",
+            "start": 715,
+            "end": 734,
+            "delimiter": "$",
+            "display": false,
+            "tex": "|g(x)|\\leq C N(x)"
+          },
+          {
+            "id": "math-nbanachnormbounds-1eafd262cf-prose-1-jechprotectedmath64ccea5ca6d92325x10end-e7becaafd9",
+            "start": 1041,
+            "end": 1044,
+            "delimiter": "$",
+            "display": false,
+            "tex": "C"
+          },
+          {
+            "id": "math-nbanachnormbounds-1eafd262cf-prose-1-jechprotectedmath64ccea5ca6d92325x11end-2c6eb86068",
+            "start": 1157,
+            "end": 1174,
+            "delimiter": "$",
+            "display": false,
+            "tex": "x\\mapsto C N(x)"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter05/HahnBanachNormBounds.lean",
+        "context": "decl-Jech.Chapter05.IsRealSeminormOn-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/HahnBanachNormBounds.lean",
+        "context": "decl-Jech.Chapter05.IsRealNormOn-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/HahnBanachNormBounds.lean",
+        "context": "decl-Jech.Chapter05.IsRealSeminormOn.sublinear-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/HahnBanachNormBounds.lean",
+        "context": "decl-Jech.Chapter05.IsRealSeminormOn.value_neg-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/HahnBanachNormBounds.lean",
+        "context": "decl-Jech.Chapter05.scalarBoundGraph-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/HahnBanachNormBounds.lean",
+        "context": "decl-Jech.Chapter05.scalarBoundGraph_value-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/HahnBanachNormBounds.lean",
+        "context": "decl-Jech.Chapter05.scalarBoundGraph_sublinear-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/HahnBanachNormBounds.lean",
+        "context": "decl-Jech.Chapter05.FunctionalNormBound-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/HahnBanachNormBounds.lean",
+        "context": "decl-Jech.Chapter05.hahnBanach_seminorm_bound-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/HahnBanachNormBounds.lean",
+        "context": "decl-Jech.Chapter05.hahnBanach_norm_bound-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/FunctionalNorms.lean",
+        "context": "module-jech-chapter05-functionalnorms-ac1aa7afd0-prose-1",
+        "scope": "narrative",
+        "inline": 5,
+        "display": 1,
+        "source_expression_count": 6,
+        "rendered_expression_count": 6,
+        "source_dollar_accounting": {
+          "source": 14,
+          "math": 14,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math-05-functionalnorms-ac1aa7afd0-prose-1-jechprotectedmath12dd49dba87ff23fx0end-4c51d391bc",
+            "start": 237,
+            "end": 307,
+            "delimiter": "$$",
+            "display": true,
+            "tex": "\\{0\\}\\ \\cup\\\n  \\left\\{\\frac{|f(x)|}{N(x)}:x\\in W,\\ N(x)>0\\right\\}."
+          },
+          {
+            "id": "math-05-functionalnorms-ac1aa7afd0-prose-1-jechprotectedmath12dd49dba87ff23fx1end-294f2ab7a3",
+            "start": 328,
+            "end": 331,
+            "delimiter": "$",
+            "display": false,
+            "tex": "C"
+          },
+          {
+            "id": "math-05-functionalnorms-ac1aa7afd0-prose-1-jechprotectedmath12dd49dba87ff23fx2end-7680986dfc",
+            "start": 361,
+            "end": 380,
+            "delimiter": "$",
+            "display": false,
+            "tex": "|f(x)|\\leq C N(x)"
+          },
+          {
+            "id": "math-05-functionalnorms-ac1aa7afd0-prose-1-jechprotectedmath12dd49dba87ff23fx3end-c0e7f7f838",
+            "start": 392,
+            "end": 395,
+            "delimiter": "$",
+            "display": false,
+            "tex": "W"
+          },
+          {
+            "id": "math-05-functionalnorms-ac1aa7afd0-prose-1-jechprotectedmath12dd49dba87ff23fx4end-abb023a9a1",
+            "start": 526,
+            "end": 531,
+            "delimiter": "$",
+            "display": false,
+            "tex": "x=0"
+          },
+          {
+            "id": "math-05-functionalnorms-ac1aa7afd0-prose-1-jechprotectedmath12dd49dba87ff23fx5end-75dc81c563",
+            "start": 552,
+            "end": 560,
+            "delimiter": "$",
+            "display": false,
+            "tex": "f(x)=0"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter05/FunctionalNorms.lean",
+        "context": "decl-Jech.Chapter05.functionalNormRatios-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/FunctionalNorms.lean",
+        "context": "decl-Jech.Chapter05.functionalNormRatios_subset-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/FunctionalNorms.lean",
+        "context": "decl-Jech.Chapter05.functionalNormRatios_upper_iff-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/FunctionalNorms.lean",
+        "context": "decl-Jech.Chapter05.IsFunctionalNorm-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/FunctionalNorms.lean",
+        "context": "decl-Jech.Chapter05.functionalNorm_exists-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/FunctionalNorms.lean",
+        "context": "decl-Jech.Chapter05.IsFunctionalNorm.unique-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/FunctionalNorms.lean",
+        "context": "module-jech-chapter05-functionalnorms-ac1aa7afd0-prose-2",
+        "scope": "narrative",
+        "inline": 1,
+        "display": 0,
+        "source_expression_count": 1,
+        "rendered_expression_count": 1,
+        "source_dollar_accounting": {
+          "source": 2,
+          "math": 2,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math-05-functionalnorms-ac1aa7afd0-prose-2-jechprotectedmathfc4d000e6052b93ax0end-36b89ce918",
+            "start": 111,
+            "end": 114,
+            "delimiter": "$",
+            "display": false,
+            "tex": "f"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter05/FunctionalNorms.lean",
+        "context": "decl-Jech.Chapter05.hahnBanach_norm_preserving-notes",
         "scope": "declaration metadata",
         "inline": 0,
         "display": 0,
@@ -23447,8 +25680,8 @@
       }
     ],
     "whole_source_dollar_accounting": {
-      "source": 2782,
-      "rendered_markdown": 2782,
+      "source": 2978,
+      "rendered_markdown": 2978,
       "lean_source_or_plain_comments": 0,
       "exact": true
     }
@@ -23456,7 +25689,7 @@
   "compiled_audit_comparison": {
     "status": "passed",
     "audit_status": "passed",
-    "audit_declaration_count": 474,
+    "audit_declaration_count": 538,
     "missing_from_reader": [],
     "reader_only": []
   },
@@ -29312,6 +31545,2385 @@
           "kind": "context",
           "start": 7755,
           "end": 7774,
+          "bytes": 19
+        }
+      ]
+    },
+    {
+      "path": "Jech/Chapter05/RealVectorSpaces.lean",
+      "title": "Real vector spaces and exact algebraic views",
+      "kind": "main",
+      "anchor": "module-jech-chapter05-realvectorspaces-97ea3ad69d",
+      "source_sha256": "6393010e228990efa6b7a8cf8b0792625355a5c25d32853904389097334e7927",
+      "source_bytes": 12765,
+      "covered_bytes": 12765,
+      "source_characters": 12680,
+      "covered_characters": 12680,
+      "coverage_exact": true,
+      "narrative_blocks": 1,
+      "narrative_word_count": 245,
+      "visible_narrative_word_count": 172,
+      "folded_proof_word_count": 73,
+      "proofs": [
+        {
+          "id": "proof-module-jech-chapter05-realvectorspaces-97ea3ad69d-prose-1-1-fb540b031b",
+          "summary": "Proof of the real-field and vector-view laws",
+          "kind": "Proof",
+          "heading": "The real scalars are the constructed cuts",
+          "closed_by_default": true,
+          "removed_open_attribute": false,
+          "path": "Jech/Chapter05/RealVectorSpaces.lean",
+          "context": "module-jech-chapter05-realvectorspaces-97ea3ad69d-prose-1"
+        }
+      ],
+      "exercises": [],
+      "narrative_math": {
+        "inline": 0,
+        "display": 0
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter05.real_isField",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter05.real_isField",
+          "private": false,
+          "start": 2393,
+          "end": 3392,
+          "line": 58,
+          "metadata_comments": 1,
+          "exact_code_sha256": "08458f5ac5297fe9372737d9cb41148c0bbd418ea40153631eeb4d01277916d7"
+        },
+        {
+          "name": "Jech.Chapter05.IsRealVectorSpaceOn",
+          "kind": "abbrev",
+          "anchor": "decl-Jech.Chapter05.IsRealVectorSpaceOn",
+          "private": false,
+          "start": 3751,
+          "end": 3908,
+          "line": 88,
+          "metadata_comments": 1,
+          "exact_code_sha256": "53225e3d0a691c72878a28f64bf37b5ea8081a3853b07fc6dc84ce8c2c290da2"
+        },
+        {
+          "name": "Jech.Chapter05.RealVectorPoint",
+          "kind": "structure",
+          "anchor": "decl-Jech.Chapter05.RealVectorPoint",
+          "private": false,
+          "start": 4357,
+          "end": 4540,
+          "line": 98,
+          "metadata_comments": 1,
+          "exact_code_sha256": "4badc15b06ed79c02cd105302b7333e5876a23b48662c91a551b64cb10dc5f5e"
+        },
+        {
+          "name": "Jech.Chapter05.RealVectorPoint.ext",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter05.RealVectorPoint.ext",
+          "private": false,
+          "start": 4893,
+          "end": 5005,
+          "line": 112,
+          "metadata_comments": 1,
+          "exact_code_sha256": "8c0f8089fe8925e29c01b8dfa5727783c5df50bbf0a2ae7900c6c6ac5f8020ea"
+        },
+        {
+          "name": "Jech.Chapter05.RealVectorPoint.value_surjective",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter05.RealVectorPoint.value_surjective",
+          "private": false,
+          "start": 5267,
+          "end": 5375,
+          "line": 122,
+          "metadata_comments": 1,
+          "exact_code_sha256": "142571c6e54498662089d1b752739ca3f8e68c8597ff40a36bd8fae8afeb1dde"
+        },
+        {
+          "name": "Jech.Chapter05.RealVectorPoint.instAddCommGroup",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter05.RealVectorPoint.instAddCommGroup",
+          "private": false,
+          "start": 5727,
+          "end": 6287,
+          "line": 129,
+          "metadata_comments": 1,
+          "exact_code_sha256": "6fe478275fde8f91c2aedca7ab94c52107579f96b38e604d7bf778b5a8176dc3"
+        },
+        {
+          "name": "Jech.Chapter05.RealVectorPoint.scale",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter05.RealVectorPoint.scale",
+          "private": false,
+          "start": 6648,
+          "end": 6798,
+          "line": 147,
+          "metadata_comments": 1,
+          "exact_code_sha256": "fe8c62e5dab11ecb00037833b6f31cdaaf3b9707eaa36fa81dda4af6137bdaec"
+        },
+        {
+          "name": "Jech.Chapter05.RealVectorPoint.scale_add",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter05.RealVectorPoint.scale_add",
+          "private": false,
+          "start": 7081,
+          "end": 7249,
+          "line": 155,
+          "metadata_comments": 1,
+          "exact_code_sha256": "12cf0d32295529495344f3cbf58cbf359e1681eb0eab771e00778630e00b41d2"
+        },
+        {
+          "name": "Jech.Chapter05.RealVectorPoint.add_scale",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter05.RealVectorPoint.add_scale",
+          "private": false,
+          "start": 7515,
+          "end": 7683,
+          "line": 163,
+          "metadata_comments": 1,
+          "exact_code_sha256": "d49d4d484467ceaecf3fc3e6997c4810d6e3ab4698206fda7149bbc28f11f3e9"
+        },
+        {
+          "name": "Jech.Chapter05.RealVectorPoint.mul_scale",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter05.RealVectorPoint.mul_scale",
+          "private": false,
+          "start": 7992,
+          "end": 8158,
+          "line": 171,
+          "metadata_comments": 1,
+          "exact_code_sha256": "ef422397fce24d74cc38f7ffda55bc3a99e7bc7ee2fca23d95bb294b1dd67759"
+        },
+        {
+          "name": "Jech.Chapter05.RealVectorPoint.one_scale",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter05.RealVectorPoint.one_scale",
+          "private": false,
+          "start": 8383,
+          "end": 8574,
+          "line": 179,
+          "metadata_comments": 1,
+          "exact_code_sha256": "54fbff3c86d09a4af68e453e53773aa3ac6682255465464b3aba2af36318f398"
+        },
+        {
+          "name": "Jech.Chapter05.RealVectorPoint.zero_scale",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter05.RealVectorPoint.zero_scale",
+          "private": false,
+          "start": 8826,
+          "end": 8923,
+          "line": 188,
+          "metadata_comments": 1,
+          "exact_code_sha256": "f4f681655b6d1d9968a526ba1ef89e067578a6d308824eaef2487e148ad39d6c"
+        },
+        {
+          "name": "Jech.Chapter05.RealVectorPoint.scale_zero",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter05.RealVectorPoint.scale_zero",
+          "private": false,
+          "start": 9181,
+          "end": 9276,
+          "line": 195,
+          "metadata_comments": 1,
+          "exact_code_sha256": "effdff4d3844b99786f97e6912ce2ba192f126e07134ee9f5fd643472680d67a"
+        },
+        {
+          "name": "Jech.Chapter05.RealVectorPoint.neg_scale",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter05.RealVectorPoint.neg_scale",
+          "private": false,
+          "start": 9574,
+          "end": 9719,
+          "line": 202,
+          "metadata_comments": 1,
+          "exact_code_sha256": "c424aad3a1dac756aee6ea25bb7aa0a2d770d32aaabddbbddaefab00f3928e70"
+        },
+        {
+          "name": "Jech.Chapter05.RealVectorPoint.scale_neg",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter05.RealVectorPoint.scale_neg",
+          "private": false,
+          "start": 10003,
+          "end": 10342,
+          "line": 210,
+          "metadata_comments": 1,
+          "exact_code_sha256": "d1e3338a0e0bb9ead58105db64492be557fe0ab644ae967a094b7785a0afafe1"
+        },
+        {
+          "name": "Jech.Chapter05.RealVectorPoint.sub_scale",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter05.RealVectorPoint.sub_scale",
+          "private": false,
+          "start": 10691,
+          "end": 10890,
+          "line": 222,
+          "metadata_comments": 1,
+          "exact_code_sha256": "464db0a91b1fcde5c8ba2433fcf0dfa8c68388537fd34523974d5301583c3534"
+        },
+        {
+          "name": "Jech.Chapter05.RealVectorPoint.inv_scale_scale",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter05.RealVectorPoint.inv_scale_scale",
+          "private": false,
+          "start": 11200,
+          "end": 11396,
+          "line": 232,
+          "metadata_comments": 1,
+          "exact_code_sha256": "cd6f80a66ec2234382e13175b7bded6802dac87648b171c539cf7868a2b3cd4f"
+        },
+        {
+          "name": "Jech.Chapter05.RealVectorPoint.instIntModule",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter05.RealVectorPoint.instIntModule",
+          "private": false,
+          "start": 11804,
+          "end": 12604,
+          "line": 240,
+          "metadata_comments": 1,
+          "exact_code_sha256": "500579cddbb5a91346a4bb78c1c40e36697d8b0546d52410df3bd2b0d8275372"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 88,
+          "bytes": 88
+        },
+        {
+          "kind": "narrative",
+          "start": 88,
+          "end": 1733,
+          "bytes": 1649
+        },
+        {
+          "kind": "context",
+          "start": 1733,
+          "end": 2003,
+          "bytes": 270
+        },
+        {
+          "kind": "metadata",
+          "start": 2003,
+          "end": 2392,
+          "bytes": 391
+        },
+        {
+          "kind": "context",
+          "start": 2392,
+          "end": 2393,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 2393,
+          "end": 3392,
+          "bytes": 1001
+        },
+        {
+          "kind": "metadata",
+          "start": 3392,
+          "end": 3750,
+          "bytes": 360
+        },
+        {
+          "kind": "context",
+          "start": 3750,
+          "end": 3751,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3751,
+          "end": 3908,
+          "bytes": 167
+        },
+        {
+          "kind": "context",
+          "start": 3908,
+          "end": 3968,
+          "bytes": 66
+        },
+        {
+          "kind": "metadata",
+          "start": 3968,
+          "end": 4356,
+          "bytes": 390
+        },
+        {
+          "kind": "context",
+          "start": 4356,
+          "end": 4357,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 4357,
+          "end": 4540,
+          "bytes": 186
+        },
+        {
+          "kind": "context",
+          "start": 4540,
+          "end": 4624,
+          "bytes": 84
+        },
+        {
+          "kind": "metadata",
+          "start": 4624,
+          "end": 4892,
+          "bytes": 268
+        },
+        {
+          "kind": "context",
+          "start": 4892,
+          "end": 4893,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 4893,
+          "end": 5005,
+          "bytes": 112
+        },
+        {
+          "kind": "metadata",
+          "start": 5005,
+          "end": 5266,
+          "bytes": 261
+        },
+        {
+          "kind": "context",
+          "start": 5266,
+          "end": 5267,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 5267,
+          "end": 5375,
+          "bytes": 121
+        },
+        {
+          "kind": "metadata",
+          "start": 5375,
+          "end": 5726,
+          "bytes": 353
+        },
+        {
+          "kind": "context",
+          "start": 5726,
+          "end": 5727,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 5727,
+          "end": 6287,
+          "bytes": 576
+        },
+        {
+          "kind": "context",
+          "start": 6287,
+          "end": 6326,
+          "bytes": 39
+        },
+        {
+          "kind": "metadata",
+          "start": 6326,
+          "end": 6647,
+          "bytes": 321
+        },
+        {
+          "kind": "context",
+          "start": 6647,
+          "end": 6648,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 6648,
+          "end": 6798,
+          "bytes": 154
+        },
+        {
+          "kind": "metadata",
+          "start": 6798,
+          "end": 7080,
+          "bytes": 282
+        },
+        {
+          "kind": "context",
+          "start": 7080,
+          "end": 7081,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 7081,
+          "end": 7249,
+          "bytes": 168
+        },
+        {
+          "kind": "metadata",
+          "start": 7249,
+          "end": 7514,
+          "bytes": 265
+        },
+        {
+          "kind": "context",
+          "start": 7514,
+          "end": 7515,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 7515,
+          "end": 7683,
+          "bytes": 168
+        },
+        {
+          "kind": "metadata",
+          "start": 7683,
+          "end": 7991,
+          "bytes": 308
+        },
+        {
+          "kind": "context",
+          "start": 7991,
+          "end": 7992,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 7992,
+          "end": 8158,
+          "bytes": 166
+        },
+        {
+          "kind": "metadata",
+          "start": 8158,
+          "end": 8382,
+          "bytes": 224
+        },
+        {
+          "kind": "context",
+          "start": 8382,
+          "end": 8383,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 8383,
+          "end": 8574,
+          "bytes": 191
+        },
+        {
+          "kind": "metadata",
+          "start": 8574,
+          "end": 8825,
+          "bytes": 251
+        },
+        {
+          "kind": "context",
+          "start": 8825,
+          "end": 8826,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 8826,
+          "end": 8923,
+          "bytes": 97
+        },
+        {
+          "kind": "metadata",
+          "start": 8923,
+          "end": 9180,
+          "bytes": 257
+        },
+        {
+          "kind": "context",
+          "start": 9180,
+          "end": 9181,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 9181,
+          "end": 9276,
+          "bytes": 95
+        },
+        {
+          "kind": "metadata",
+          "start": 9276,
+          "end": 9573,
+          "bytes": 297
+        },
+        {
+          "kind": "context",
+          "start": 9573,
+          "end": 9574,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 9574,
+          "end": 9719,
+          "bytes": 145
+        },
+        {
+          "kind": "metadata",
+          "start": 9719,
+          "end": 10002,
+          "bytes": 283
+        },
+        {
+          "kind": "context",
+          "start": 10002,
+          "end": 10003,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 10003,
+          "end": 10342,
+          "bytes": 339
+        },
+        {
+          "kind": "metadata",
+          "start": 10342,
+          "end": 10690,
+          "bytes": 348
+        },
+        {
+          "kind": "context",
+          "start": 10690,
+          "end": 10691,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 10691,
+          "end": 10890,
+          "bytes": 199
+        },
+        {
+          "kind": "metadata",
+          "start": 10890,
+          "end": 11199,
+          "bytes": 311
+        },
+        {
+          "kind": "context",
+          "start": 11199,
+          "end": 11200,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 11200,
+          "end": 11396,
+          "bytes": 203
+        },
+        {
+          "kind": "metadata",
+          "start": 11396,
+          "end": 11803,
+          "bytes": 409
+        },
+        {
+          "kind": "context",
+          "start": 11803,
+          "end": 11804,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 11804,
+          "end": 12604,
+          "bytes": 808
+        },
+        {
+          "kind": "context",
+          "start": 12604,
+          "end": 12680,
+          "bytes": 76
+        }
+      ]
+    },
+    {
+      "path": "Jech/Chapter05/LinearFunctionals.lean",
+      "title": "Linear functionals and sublinear bounds",
+      "kind": "main",
+      "anchor": "module-jech-chapter05-linearfunctionals-782cbc7cbc",
+      "source_sha256": "712397788f924970ca96b2313d1d18fc0167c2adaddea453a89983ac40246f90",
+      "source_bytes": 10314,
+      "covered_bytes": 10314,
+      "source_characters": 10190,
+      "covered_characters": 10190,
+      "coverage_exact": true,
+      "narrative_blocks": 1,
+      "narrative_word_count": 189,
+      "visible_narrative_word_count": 128,
+      "folded_proof_word_count": 61,
+      "proofs": [
+        {
+          "id": "proof-module-jech-chapter05-linearfunctionals-782cbc7cbc-prose-1-1-17fa05667b",
+          "summary": "Proof of the elementary value laws",
+          "kind": "Proof",
+          "heading": "What Hahn–Banach will extend",
+          "closed_by_default": true,
+          "removed_open_attribute": false,
+          "path": "Jech/Chapter05/LinearFunctionals.lean",
+          "context": "module-jech-chapter05-linearfunctionals-782cbc7cbc-prose-1"
+        }
+      ],
+      "exercises": [],
+      "narrative_math": {
+        "inline": 8,
+        "display": 1
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter05.realFieldPoint_le_iff",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter05.realFieldPoint_le_iff",
+          "private": false,
+          "start": 2177,
+          "end": 2337,
+          "line": 57,
+          "metadata_comments": 1,
+          "exact_code_sha256": "a9b7206f01cacd57ced87d7da881a98574ccfdf7f5bc399c0542cbb01a5c4651"
+        },
+        {
+          "name": "Jech.Chapter05.IsRealLinearFunctional",
+          "kind": "structure",
+          "anchor": "decl-Jech.Chapter05.IsRealLinearFunctional",
+          "private": false,
+          "start": 2764,
+          "end": 3136,
+          "line": 65,
+          "metadata_comments": 1,
+          "exact_code_sha256": "98d2a904d44447a6f1bf7167d1d9da5f583342843dc24f8d8c7c4ae48e111bcb"
+        },
+        {
+          "name": "Jech.Chapter05.IsSublinearOn",
+          "kind": "structure",
+          "anchor": "decl-Jech.Chapter05.IsSublinearOn",
+          "private": false,
+          "start": 3556,
+          "end": 3901,
+          "line": 78,
+          "metadata_comments": 1,
+          "exact_code_sha256": "fd51f23ba3cad45ab9af32d6b22f17056affd0a8e69c1b6d7c08494b4ddc8665"
+        },
+        {
+          "name": "Jech.Chapter05.FunctionalDominatedOn",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter05.FunctionalDominatedOn",
+          "private": false,
+          "start": 4236,
+          "end": 4324,
+          "line": 90,
+          "metadata_comments": 1,
+          "exact_code_sha256": "537781a41cdec8ba94bcfec3404ffbd832c4c9d0f3c06f9fe32d97946b43d7f6"
+        },
+        {
+          "name": "Jech.Chapter05.IsRealLinearFunctional.value_zero",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter05.IsRealLinearFunctional.value_zero",
+          "private": false,
+          "start": 4699,
+          "end": 4936,
+          "line": 102,
+          "metadata_comments": 1,
+          "exact_code_sha256": "67c4df6b30cc6679f066b8f7ed0fc7e098352a67e82fc8202fafd31e03ee5152"
+        },
+        {
+          "name": "Jech.Chapter05.IsRealLinearFunctional.point",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter05.IsRealLinearFunctional.point",
+          "private": false,
+          "start": 5281,
+          "end": 5424,
+          "line": 112,
+          "metadata_comments": 1,
+          "exact_code_sha256": "70397d463e32fc3db9ccf50b9373fb3d6a1d76fc0b91e6114c2f8e8c48011c25"
+        },
+        {
+          "name": "Jech.Chapter05.IsRealLinearFunctional.point_add",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter05.IsRealLinearFunctional.point_add",
+          "private": false,
+          "start": 5705,
+          "end": 5934,
+          "line": 119,
+          "metadata_comments": 1,
+          "exact_code_sha256": "64736345a80198c96b1908a350aaa642a6b808a92eae743638e7348b9f238a09"
+        },
+        {
+          "name": "Jech.Chapter05.IsRealLinearFunctional.point_scale",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter05.IsRealLinearFunctional.point_scale",
+          "private": false,
+          "start": 6243,
+          "end": 6502,
+          "line": 127,
+          "metadata_comments": 1,
+          "exact_code_sha256": "5087502ca063209b0def76454c8ea1b3e2f86e4f8393bb71ea9a9ba09888dbfa"
+        },
+        {
+          "name": "Jech.Chapter05.IsRealLinearFunctional.point_zero",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter05.IsRealLinearFunctional.point_zero",
+          "private": false,
+          "start": 6772,
+          "end": 6889,
+          "line": 136,
+          "metadata_comments": 1,
+          "exact_code_sha256": "607d1ec4971c63c3d24d4b4cdf19f0556b46cbb4bc74411a265bad115a61df7b"
+        },
+        {
+          "name": "Jech.Chapter05.IsRealLinearFunctional.point_neg",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter05.IsRealLinearFunctional.point_neg",
+          "private": false,
+          "start": 7201,
+          "end": 7706,
+          "line": 143,
+          "metadata_comments": 1,
+          "exact_code_sha256": "1a91466c75c71443fd1b1af4598040dbc92670b0ac43952805b20609d64e2d62"
+        },
+        {
+          "name": "Jech.Chapter05.IsSublinearOn.value_zero",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter05.IsSublinearOn.value_zero",
+          "private": false,
+          "start": 8080,
+          "end": 8325,
+          "line": 166,
+          "metadata_comments": 1,
+          "exact_code_sha256": "9c23466fe75d288a473777a6bba0675e5247de301a32beaa82bc5276496efce6"
+        },
+        {
+          "name": "Jech.Chapter05.IsSublinearOn.point",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter05.IsSublinearOn.point",
+          "private": false,
+          "start": 8657,
+          "end": 8785,
+          "line": 176,
+          "metadata_comments": 1,
+          "exact_code_sha256": "37e6589fc80f2f25bc50435b9c0136f806b9b9ead8b0473c9948dc4b09ddb7c1"
+        },
+        {
+          "name": "Jech.Chapter05.IsSublinearOn.point_subadd",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter05.IsSublinearOn.point_subadd",
+          "private": false,
+          "start": 9087,
+          "end": 9246,
+          "line": 183,
+          "metadata_comments": 1,
+          "exact_code_sha256": "77fb9de08d1c1ff1c0a45b171e31a624cecc6ff61391f617e78bb629007d0847"
+        },
+        {
+          "name": "Jech.Chapter05.IsSublinearOn.point_scale",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter05.IsSublinearOn.point_scale",
+          "private": false,
+          "start": 9546,
+          "end": 9805,
+          "line": 191,
+          "metadata_comments": 1,
+          "exact_code_sha256": "6164b42d534c7059a405209189b578b3b1f41b6739e614a243542999379ad84d"
+        },
+        {
+          "name": "Jech.Chapter05.IsSublinearOn.point_zero",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter05.IsSublinearOn.point_zero",
+          "private": false,
+          "start": 10056,
+          "end": 10152,
+          "line": 200,
+          "metadata_comments": 1,
+          "exact_code_sha256": "ce250dbdc504d97e931bdbb86d17ff7c1657ee1ba6202608aa8687bae3019347"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 40,
+          "bytes": 40
+        },
+        {
+          "kind": "narrative",
+          "start": 40,
+          "end": 1522,
+          "bytes": 1486
+        },
+        {
+          "kind": "context",
+          "start": 1522,
+          "end": 1812,
+          "bytes": 296
+        },
+        {
+          "kind": "metadata",
+          "start": 1812,
+          "end": 2176,
+          "bytes": 366
+        },
+        {
+          "kind": "context",
+          "start": 2176,
+          "end": 2177,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 2177,
+          "end": 2337,
+          "bytes": 167
+        },
+        {
+          "kind": "metadata",
+          "start": 2337,
+          "end": 2763,
+          "bytes": 428
+        },
+        {
+          "kind": "context",
+          "start": 2763,
+          "end": 2764,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 2764,
+          "end": 3136,
+          "bytes": 396
+        },
+        {
+          "kind": "metadata",
+          "start": 3136,
+          "end": 3555,
+          "bytes": 421
+        },
+        {
+          "kind": "context",
+          "start": 3555,
+          "end": 3556,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3556,
+          "end": 3901,
+          "bytes": 377
+        },
+        {
+          "kind": "metadata",
+          "start": 3901,
+          "end": 4235,
+          "bytes": 336
+        },
+        {
+          "kind": "context",
+          "start": 4235,
+          "end": 4236,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 4236,
+          "end": 4324,
+          "bytes": 98
+        },
+        {
+          "kind": "context",
+          "start": 4324,
+          "end": 4426,
+          "bytes": 102
+        },
+        {
+          "kind": "metadata",
+          "start": 4426,
+          "end": 4698,
+          "bytes": 272
+        },
+        {
+          "kind": "context",
+          "start": 4698,
+          "end": 4699,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 4699,
+          "end": 4936,
+          "bytes": 237
+        },
+        {
+          "kind": "metadata",
+          "start": 4936,
+          "end": 5280,
+          "bytes": 344
+        },
+        {
+          "kind": "context",
+          "start": 5280,
+          "end": 5281,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 5281,
+          "end": 5424,
+          "bytes": 150
+        },
+        {
+          "kind": "metadata",
+          "start": 5424,
+          "end": 5704,
+          "bytes": 282
+        },
+        {
+          "kind": "context",
+          "start": 5704,
+          "end": 5705,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 5705,
+          "end": 5934,
+          "bytes": 235
+        },
+        {
+          "kind": "metadata",
+          "start": 5934,
+          "end": 6242,
+          "bytes": 310
+        },
+        {
+          "kind": "context",
+          "start": 6242,
+          "end": 6243,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 6243,
+          "end": 6502,
+          "bytes": 262
+        },
+        {
+          "kind": "metadata",
+          "start": 6502,
+          "end": 6771,
+          "bytes": 269
+        },
+        {
+          "kind": "context",
+          "start": 6771,
+          "end": 6772,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 6772,
+          "end": 6889,
+          "bytes": 117
+        },
+        {
+          "kind": "metadata",
+          "start": 6889,
+          "end": 7200,
+          "bytes": 311
+        },
+        {
+          "kind": "context",
+          "start": 7200,
+          "end": 7201,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 7201,
+          "end": 7706,
+          "bytes": 508
+        },
+        {
+          "kind": "context",
+          "start": 7706,
+          "end": 7814,
+          "bytes": 108
+        },
+        {
+          "kind": "metadata",
+          "start": 7814,
+          "end": 8079,
+          "bytes": 265
+        },
+        {
+          "kind": "context",
+          "start": 8079,
+          "end": 8080,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 8080,
+          "end": 8325,
+          "bytes": 245
+        },
+        {
+          "kind": "metadata",
+          "start": 8325,
+          "end": 8656,
+          "bytes": 331
+        },
+        {
+          "kind": "context",
+          "start": 8656,
+          "end": 8657,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 8657,
+          "end": 8785,
+          "bytes": 132
+        },
+        {
+          "kind": "metadata",
+          "start": 8785,
+          "end": 9086,
+          "bytes": 303
+        },
+        {
+          "kind": "context",
+          "start": 9086,
+          "end": 9087,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 9087,
+          "end": 9246,
+          "bytes": 161
+        },
+        {
+          "kind": "metadata",
+          "start": 9246,
+          "end": 9545,
+          "bytes": 299
+        },
+        {
+          "kind": "context",
+          "start": 9545,
+          "end": 9546,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 9546,
+          "end": 9805,
+          "bytes": 261
+        },
+        {
+          "kind": "metadata",
+          "start": 9805,
+          "end": 10055,
+          "bytes": 250
+        },
+        {
+          "kind": "context",
+          "start": 10055,
+          "end": 10056,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 10056,
+          "end": 10152,
+          "bytes": 96
+        },
+        {
+          "kind": "context",
+          "start": 10152,
+          "end": 10190,
+          "bytes": 38
+        }
+      ]
+    },
+    {
+      "path": "Jech/Chapter05/LinearOnePointExtension.lean",
+      "title": "Extending a functional by one vector",
+      "kind": "main",
+      "anchor": "module-jech-chapter05-linearonepointextension-3f0268d9a9",
+      "source_sha256": "301454bbc5396c9df1438dc2dd8b6d75369a79b447cdf73356647292abf9a5b3",
+      "source_bytes": 11586,
+      "covered_bytes": 11586,
+      "source_characters": 11294,
+      "covered_characters": 11294,
+      "coverage_exact": true,
+      "narrative_blocks": 1,
+      "narrative_word_count": 207,
+      "visible_narrative_word_count": 116,
+      "folded_proof_word_count": 91,
+      "proofs": [
+        {
+          "id": "proof-module-jech-chapter05-linearonepointextension-3f0268d9a9-prose-1-1-0d697e876d",
+          "summary": "Proof of representation uniqueness and linear extension",
+          "kind": "Proof",
+          "heading": "A prescribed new value determines the extension",
+          "closed_by_default": true,
+          "removed_open_attribute": false,
+          "path": "Jech/Chapter05/LinearOnePointExtension.lean",
+          "context": "module-jech-chapter05-linearonepointextension-3f0268d9a9-prose-1"
+        }
+      ],
+      "exercises": [],
+      "narrative_math": {
+        "inline": 19,
+        "display": 1
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter05.real_onePoint_coordinates_unique",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter05.real_onePoint_coordinates_unique",
+          "private": false,
+          "start": 2407,
+          "end": 3763,
+          "line": 61,
+          "metadata_comments": 1,
+          "exact_code_sha256": "281707cd46f34f8a9b3f83f1c642af40aea1884fa1b1193c319ec760c2ef87a4"
+        },
+        {
+          "name": "Jech.Chapter05.linearOnePointGraph",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter05.linearOnePointGraph",
+          "private": false,
+          "start": 4173,
+          "end": 4437,
+          "line": 96,
+          "metadata_comments": 1,
+          "exact_code_sha256": "a00f130ffde3480fa60f4bda5b09bbc9b0694d47f6d45c14e5e9564e7eaeae2f"
+        },
+        {
+          "name": "Jech.Chapter05.mem_linearOnePointGraph",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter05.mem_linearOnePointGraph",
+          "private": false,
+          "start": 4797,
+          "end": 5377,
+          "line": 105,
+          "metadata_comments": 1,
+          "exact_code_sha256": "bffb32b7e81e31330c520641f124e662db36eb3491305eb0ea0b006d2fea2cea"
+        },
+        {
+          "name": "Jech.Chapter05.linearOnePointGraph_function",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter05.linearOnePointGraph_function",
+          "private": false,
+          "start": 5841,
+          "end": 7103,
+          "line": 124,
+          "metadata_comments": 1,
+          "exact_code_sha256": "a59e26b08f6fae89077bb2e558cc70943d41c7cf9128e88bb76119c2d03e712e"
+        },
+        {
+          "name": "Jech.Chapter05.linearOnePointGraph_value",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter05.linearOnePointGraph_value",
+          "private": false,
+          "start": 7428,
+          "end": 7876,
+          "line": 157,
+          "metadata_comments": 1,
+          "exact_code_sha256": "af06ac42c4586df519e7abe2bb6162217e27299ff481bd2659a571ede539b900"
+        },
+        {
+          "name": "Jech.Chapter05.linearOnePointGraph_extends",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter05.linearOnePointGraph_extends",
+          "private": false,
+          "start": 8186,
+          "end": 8888,
+          "line": 170,
+          "metadata_comments": 1,
+          "exact_code_sha256": "447d3d145221951f721b53f428674352c1f1040f18e10b81c65df5a5983e3c04"
+        },
+        {
+          "name": "Jech.Chapter05.linearOnePointGraph_linear",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter05.linearOnePointGraph_linear",
+          "private": false,
+          "start": 9362,
+          "end": 11275,
+          "line": 190,
+          "metadata_comments": 1,
+          "exact_code_sha256": "152958f2d05dd272364893f024333977e487896cababa2e3747c9c264d86cb7d"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 41,
+          "bytes": 41
+        },
+        {
+          "kind": "narrative",
+          "start": 41,
+          "end": 1643,
+          "bytes": 1604
+        },
+        {
+          "kind": "context",
+          "start": 1643,
+          "end": 1933,
+          "bytes": 296
+        },
+        {
+          "kind": "metadata",
+          "start": 1933,
+          "end": 2406,
+          "bytes": 475
+        },
+        {
+          "kind": "context",
+          "start": 2406,
+          "end": 2407,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 2407,
+          "end": 3763,
+          "bytes": 1418
+        },
+        {
+          "kind": "metadata",
+          "start": 3763,
+          "end": 4172,
+          "bytes": 411
+        },
+        {
+          "kind": "context",
+          "start": 4172,
+          "end": 4173,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 4173,
+          "end": 4437,
+          "bytes": 264
+        },
+        {
+          "kind": "metadata",
+          "start": 4437,
+          "end": 4796,
+          "bytes": 359
+        },
+        {
+          "kind": "context",
+          "start": 4796,
+          "end": 4797,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 4797,
+          "end": 5377,
+          "bytes": 627
+        },
+        {
+          "kind": "metadata",
+          "start": 5377,
+          "end": 5840,
+          "bytes": 463
+        },
+        {
+          "kind": "context",
+          "start": 5840,
+          "end": 5841,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 5841,
+          "end": 7103,
+          "bytes": 1338
+        },
+        {
+          "kind": "metadata",
+          "start": 7103,
+          "end": 7427,
+          "bytes": 324
+        },
+        {
+          "kind": "context",
+          "start": 7427,
+          "end": 7428,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 7428,
+          "end": 7876,
+          "bytes": 468
+        },
+        {
+          "kind": "metadata",
+          "start": 7876,
+          "end": 8185,
+          "bytes": 309
+        },
+        {
+          "kind": "context",
+          "start": 8185,
+          "end": 8186,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 8186,
+          "end": 8888,
+          "bytes": 723
+        },
+        {
+          "kind": "metadata",
+          "start": 8888,
+          "end": 9361,
+          "bytes": 475
+        },
+        {
+          "kind": "context",
+          "start": 9361,
+          "end": 9362,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 9362,
+          "end": 11275,
+          "bytes": 1965
+        },
+        {
+          "kind": "context",
+          "start": 11275,
+          "end": 11294,
+          "bytes": 19
+        }
+      ]
+    },
+    {
+      "path": "Jech/Chapter05/HahnBanachBounds.lean",
+      "title": "Choosing a dominated value",
+      "kind": "main",
+      "anchor": "module-jech-chapter05-hahnbanachbounds-c408782c8e",
+      "source_sha256": "eb2b082bdd59784f42d71fa548241d450f03e1ef1559451d523a3eba7dce68f3",
+      "source_bytes": 11264,
+      "covered_bytes": 11264,
+      "source_characters": 11020,
+      "covered_characters": 11020,
+      "coverage_exact": true,
+      "narrative_blocks": 2,
+      "narrative_word_count": 323,
+      "visible_narrative_word_count": 182,
+      "folded_proof_word_count": 141,
+      "proofs": [
+        {
+          "id": "proof-module-jech-chapter05-hahnbanachbounds-c408782c8e-prose-1-1-2969814dbc",
+          "summary": "Proof that an admissible real value exists",
+          "kind": "Proof",
+          "heading": "The lower and upper restrictions agree",
+          "closed_by_default": true,
+          "removed_open_attribute": false,
+          "path": "Jech/Chapter05/HahnBanachBounds.lean",
+          "context": "module-jech-chapter05-hahnbanachbounds-c408782c8e-prose-1"
+        },
+        {
+          "id": "proof-module-jech-chapter05-hahnbanachbounds-c408782c8e-prose-2-1-4f7782bbec",
+          "summary": "Proof of domination on the extended subspace",
+          "kind": "Proof",
+          "heading": "Why these bounds control every coefficient",
+          "closed_by_default": true,
+          "removed_open_attribute": false,
+          "path": "Jech/Chapter05/HahnBanachBounds.lean",
+          "context": "module-jech-chapter05-hahnbanachbounds-c408782c8e-prose-2"
+        }
+      ],
+      "exercises": [],
+      "narrative_math": {
+        "inline": 29,
+        "display": 2
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter05.hahnBanach_lower_le_upper",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter05.hahnBanach_lower_le_upper",
+          "private": false,
+          "start": 2142,
+          "end": 2753,
+          "line": 56,
+          "metadata_comments": 1,
+          "exact_code_sha256": "59a36a8b46b996c9c2f5f732c5de519092c4a49b34b9881c93b410bfa4dbefea"
+        },
+        {
+          "name": "Jech.Chapter05.hahnBanach_admissible_value",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter05.hahnBanach_admissible_value",
+          "private": false,
+          "start": 3233,
+          "end": 4820,
+          "line": 74,
+          "metadata_comments": 1,
+          "exact_code_sha256": "96e93583af9a10090798a2b213ba9bb5e6c59d8e91aa8c79d03a3d40aeccd701"
+        },
+        {
+          "name": "Jech.Chapter05.hahnBanach_formula_dominated",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter05.hahnBanach_formula_dominated",
+          "private": false,
+          "start": 6400,
+          "end": 9121,
+          "line": 140,
+          "metadata_comments": 1,
+          "exact_code_sha256": "e392fba885ee70efe93273ba5d236045e07b2ff91bde8f19e55ab8fe84afd4c7"
+        },
+        {
+          "name": "Jech.Chapter05.dominated_onePoint_extension",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter05.dominated_onePoint_extension",
+          "private": false,
+          "start": 9701,
+          "end": 11001,
+          "line": 202,
+          "metadata_comments": 1,
+          "exact_code_sha256": "4cb8476db840bcd09066754297a9e7b47862246761a42b8d71a14da013390906"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 47,
+          "bytes": 47
+        },
+        {
+          "kind": "narrative",
+          "start": 47,
+          "end": 1458,
+          "bytes": 1411
+        },
+        {
+          "kind": "context",
+          "start": 1458,
+          "end": 1748,
+          "bytes": 296
+        },
+        {
+          "kind": "metadata",
+          "start": 1748,
+          "end": 2141,
+          "bytes": 395
+        },
+        {
+          "kind": "context",
+          "start": 2141,
+          "end": 2142,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 2142,
+          "end": 2753,
+          "bytes": 621
+        },
+        {
+          "kind": "metadata",
+          "start": 2753,
+          "end": 3232,
+          "bytes": 481
+        },
+        {
+          "kind": "context",
+          "start": 3232,
+          "end": 3233,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3233,
+          "end": 4820,
+          "bytes": 1681
+        },
+        {
+          "kind": "narrative",
+          "start": 4820,
+          "end": 5927,
+          "bytes": 1107
+        },
+        {
+          "kind": "context",
+          "start": 5927,
+          "end": 5929,
+          "bytes": 2
+        },
+        {
+          "kind": "metadata",
+          "start": 5929,
+          "end": 6399,
+          "bytes": 472
+        },
+        {
+          "kind": "context",
+          "start": 6399,
+          "end": 6400,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 6400,
+          "end": 9121,
+          "bytes": 2770
+        },
+        {
+          "kind": "metadata",
+          "start": 9121,
+          "end": 9700,
+          "bytes": 581
+        },
+        {
+          "kind": "context",
+          "start": 9700,
+          "end": 9701,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 9701,
+          "end": 11001,
+          "bytes": 1377
+        },
+        {
+          "kind": "context",
+          "start": 11001,
+          "end": 11020,
+          "bytes": 19
+        }
+      ]
+    },
+    {
+      "path": "Jech/Chapter05/HahnBanach.lean",
+      "title": "The real Hahn–Banach theorem",
+      "kind": "main",
+      "anchor": "module-jech-chapter05-hahnbanach-3b3a13bdad",
+      "source_sha256": "0a884ef76e06c139811aaa597b2f78b46b55abd192d27870818f0df1c618462a",
+      "source_bytes": 12166,
+      "covered_bytes": 12166,
+      "source_characters": 11681,
+      "covered_characters": 11681,
+      "coverage_exact": true,
+      "narrative_blocks": 2,
+      "narrative_word_count": 476,
+      "visible_narrative_word_count": 263,
+      "folded_proof_word_count": 213,
+      "proofs": [
+        {
+          "id": "proof-module-jech-chapter05-hahnbanach-3b3a13bdad-prose-1-1-f0d1c2f5be",
+          "summary": "Proof that a chain union is a dominated functional",
+          "kind": "Proof",
+          "heading": "Ordering actual partial functional graphs",
+          "closed_by_default": true,
+          "removed_open_attribute": false,
+          "path": "Jech/Chapter05/HahnBanach.lean",
+          "context": "module-jech-chapter05-hahnbanach-3b3a13bdad-prose-1"
+        },
+        {
+          "id": "proof-module-jech-chapter05-hahnbanach-3b3a13bdad-prose-2-1-79ef5fd919",
+          "summary": "Proof of the real Hahn–Banach theorem",
+          "kind": "Proof",
+          "heading": "Maximality forces the full domain",
+          "closed_by_default": true,
+          "removed_open_attribute": false,
+          "path": "Jech/Chapter05/HahnBanach.lean",
+          "context": "module-jech-chapter05-hahnbanach-3b3a13bdad-prose-2"
+        }
+      ],
+      "exercises": [],
+      "narrative_math": {
+        "inline": 12,
+        "display": 0
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter05.linearFunctional_chain_union",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter05.linearFunctional_chain_union",
+          "private": false,
+          "start": 2825,
+          "end": 5617,
+          "line": 65,
+          "metadata_comments": 1,
+          "exact_code_sha256": "e73af1adc81d068ffff6f6004d45fcd3e84bf04ac80892143b01887b5f6fb819"
+        },
+        {
+          "name": "Jech.Chapter05.dominatedFunctional_chain_union",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter05.dominatedFunctional_chain_union",
+          "private": false,
+          "start": 5986,
+          "end": 6686,
+          "line": 134,
+          "metadata_comments": 1,
+          "exact_code_sha256": "e636582e8bf6b9f1b62ec35abd2b2e878fae9b0b373f6f7beb75584a8272103e"
+        },
+        {
+          "name": "Jech.Chapter05.hahnBanach_real",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter05.hahnBanach_real",
+          "private": false,
+          "start": 8593,
+          "end": 11662,
+          "line": 186,
+          "metadata_comments": 1,
+          "exact_code_sha256": "3b9c0185afbc0dde9803e4e044c54493a07eac43953f4ca7d1c3469f16b081a0"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 67,
+          "bytes": 67
+        },
+        {
+          "kind": "narrative",
+          "start": 67,
+          "end": 2048,
+          "bytes": 1985
+        },
+        {
+          "kind": "context",
+          "start": 2048,
+          "end": 2338,
+          "bytes": 296
+        },
+        {
+          "kind": "metadata",
+          "start": 2338,
+          "end": 2824,
+          "bytes": 488
+        },
+        {
+          "kind": "context",
+          "start": 2824,
+          "end": 2825,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 2825,
+          "end": 5617,
+          "bytes": 3025
+        },
+        {
+          "kind": "metadata",
+          "start": 5617,
+          "end": 5985,
+          "bytes": 370
+        },
+        {
+          "kind": "context",
+          "start": 5985,
+          "end": 5986,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 5986,
+          "end": 6686,
+          "bytes": 762
+        },
+        {
+          "kind": "narrative",
+          "start": 6686,
+          "end": 7902,
+          "bytes": 1218
+        },
+        {
+          "kind": "context",
+          "start": 7902,
+          "end": 7904,
+          "bytes": 2
+        },
+        {
+          "kind": "metadata",
+          "start": 7904,
+          "end": 8592,
+          "bytes": 690
+        },
+        {
+          "kind": "context",
+          "start": 8592,
+          "end": 8593,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 8593,
+          "end": 11662,
+          "bytes": 3241
+        },
+        {
+          "kind": "context",
+          "start": 11662,
+          "end": 11681,
+          "bytes": 19
+        }
+      ]
+    },
+    {
+      "path": "Jech/Chapter05/HahnBanachNormBounds.lean",
+      "title": "Preserving a norm bound",
+      "kind": "main",
+      "anchor": "module-jech-chapter05-hahnbanachnormbounds-1eafd262cf",
+      "source_sha256": "39bb40641333ce0e88a6e2b68bc35be03c4cac471e63157beb26534df865ddf9",
+      "source_bytes": 10165,
+      "covered_bytes": 10165,
+      "source_characters": 9993,
+      "covered_characters": 9993,
+      "coverage_exact": true,
+      "narrative_blocks": 1,
+      "narrative_word_count": 175,
+      "visible_narrative_word_count": 83,
+      "folded_proof_word_count": 92,
+      "proofs": [
+        {
+          "id": "proof-module-jech-chapter05-hahnbanachnormbounds-1eafd262cf-prose-1-1-8db08a5a1b",
+          "summary": "Proof of preservation of a given norm bound",
+          "kind": "Proof",
+          "heading": "From a symmetric bound to an absolute-value estimate",
+          "closed_by_default": true,
+          "removed_open_attribute": false,
+          "path": "Jech/Chapter05/HahnBanachNormBounds.lean",
+          "context": "module-jech-chapter05-hahnbanachnormbounds-1eafd262cf-prose-1"
+        }
+      ],
+      "exercises": [],
+      "narrative_math": {
+        "inline": 10,
+        "display": 2
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter05.IsRealSeminormOn",
+          "kind": "structure",
+          "anchor": "decl-Jech.Chapter05.IsRealSeminormOn",
+          "private": false,
+          "start": 2241,
+          "end": 2639,
+          "line": 59,
+          "metadata_comments": 1,
+          "exact_code_sha256": "65582f3350057a6e3176968adca3df9111d280a8958c23d878ad8a5b174b4ab8"
+        },
+        {
+          "name": "Jech.Chapter05.IsRealNormOn",
+          "kind": "structure",
+          "anchor": "decl-Jech.Chapter05.IsRealNormOn",
+          "private": false,
+          "start": 2996,
+          "end": 3187,
+          "line": 72,
+          "metadata_comments": 1,
+          "exact_code_sha256": "029474cb0f5ea61aa17e0701ca80736bf5b1d44dec89d16dc14aab156331a424"
+        },
+        {
+          "name": "Jech.Chapter05.IsRealSeminormOn.sublinear",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter05.IsRealSeminormOn.sublinear",
+          "private": false,
+          "start": 3490,
+          "end": 3707,
+          "line": 81,
+          "metadata_comments": 1,
+          "exact_code_sha256": "d08a34bf62ff79a99b01b677e7e2881525548745f1da87a26a1d9f10c1a22971"
+        },
+        {
+          "name": "Jech.Chapter05.IsRealSeminormOn.value_neg",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter05.IsRealSeminormOn.value_neg",
+          "private": false,
+          "start": 3979,
+          "end": 4393,
+          "line": 91,
+          "metadata_comments": 1,
+          "exact_code_sha256": "30c8132eeec7b2062990f5bdc8842d23be4a7c35874ffe5d76299630a268436b"
+        },
+        {
+          "name": "Jech.Chapter05.scalarBoundGraph",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter05.scalarBoundGraph",
+          "private": false,
+          "start": 4719,
+          "end": 4817,
+          "line": 103,
+          "metadata_comments": 1,
+          "exact_code_sha256": "614f23ebb7c4bb1b221cc37774c677576ecc3d4d63788188a615d91318dbbdcc"
+        },
+        {
+          "name": "Jech.Chapter05.scalarBoundGraph_value",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter05.scalarBoundGraph_value",
+          "private": false,
+          "start": 5090,
+          "end": 5238,
+          "line": 110,
+          "metadata_comments": 1,
+          "exact_code_sha256": "8c6993250b427fc2f7d9628d75f98b2ae83445a942915e65b27aa58e76e8b764"
+        },
+        {
+          "name": "Jech.Chapter05.scalarBoundGraph_sublinear",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter05.scalarBoundGraph_sublinear",
+          "private": false,
+          "start": 5579,
+          "end": 6910,
+          "line": 118,
+          "metadata_comments": 1,
+          "exact_code_sha256": "ef35f0bb3363784ebae9b2ede1d0e080122f640f1acb31b89b64364ddea1bde2"
+        },
+        {
+          "name": "Jech.Chapter05.FunctionalNormBound",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter05.FunctionalNormBound",
+          "private": false,
+          "start": 7334,
+          "end": 7444,
+          "line": 145,
+          "metadata_comments": 1,
+          "exact_code_sha256": "79614f63f3dcc40e50453105fb2eb67565b25ba283424c47dc6141883e89f77c"
+        },
+        {
+          "name": "Jech.Chapter05.hahnBanach_seminorm_bound",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter05.hahnBanach_seminorm_bound",
+          "private": false,
+          "start": 8046,
+          "end": 9198,
+          "line": 153,
+          "metadata_comments": 1,
+          "exact_code_sha256": "60a77acbbdb8fb481ec224b81c5a907014cc04d4d9a241ace993549604045ded"
+        },
+        {
+          "name": "Jech.Chapter05.hahnBanach_norm_bound",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter05.hahnBanach_norm_bound",
+          "private": false,
+          "start": 9596,
+          "end": 9974,
+          "line": 181,
+          "metadata_comments": 1,
+          "exact_code_sha256": "a71abb69bb2001db555e46c629d3c42751b5a2d22d60cd1b10cd078502f18668"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 67,
+          "bytes": 67
+        },
+        {
+          "kind": "narrative",
+          "start": 67,
+          "end": 1548,
+          "bytes": 1485
+        },
+        {
+          "kind": "context",
+          "start": 1548,
+          "end": 1838,
+          "bytes": 296
+        },
+        {
+          "kind": "metadata",
+          "start": 1838,
+          "end": 2240,
+          "bytes": 404
+        },
+        {
+          "kind": "context",
+          "start": 2240,
+          "end": 2241,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 2241,
+          "end": 2639,
+          "bytes": 435
+        },
+        {
+          "kind": "metadata",
+          "start": 2639,
+          "end": 2995,
+          "bytes": 358
+        },
+        {
+          "kind": "context",
+          "start": 2995,
+          "end": 2996,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 2996,
+          "end": 3187,
+          "bytes": 200
+        },
+        {
+          "kind": "metadata",
+          "start": 3187,
+          "end": 3489,
+          "bytes": 302
+        },
+        {
+          "kind": "context",
+          "start": 3489,
+          "end": 3490,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3490,
+          "end": 3707,
+          "bytes": 221
+        },
+        {
+          "kind": "metadata",
+          "start": 3707,
+          "end": 3978,
+          "bytes": 271
+        },
+        {
+          "kind": "context",
+          "start": 3978,
+          "end": 3979,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3979,
+          "end": 4393,
+          "bytes": 417
+        },
+        {
+          "kind": "metadata",
+          "start": 4393,
+          "end": 4718,
+          "bytes": 327
+        },
+        {
+          "kind": "context",
+          "start": 4718,
+          "end": 4719,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 4719,
+          "end": 4817,
+          "bytes": 98
+        },
+        {
+          "kind": "metadata",
+          "start": 4817,
+          "end": 5089,
+          "bytes": 272
+        },
+        {
+          "kind": "context",
+          "start": 5089,
+          "end": 5090,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 5090,
+          "end": 5238,
+          "bytes": 151
+        },
+        {
+          "kind": "metadata",
+          "start": 5238,
+          "end": 5578,
+          "bytes": 340
+        },
+        {
+          "kind": "context",
+          "start": 5578,
+          "end": 5579,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 5579,
+          "end": 6910,
+          "bytes": 1367
+        },
+        {
+          "kind": "metadata",
+          "start": 6910,
+          "end": 7333,
+          "bytes": 425
+        },
+        {
+          "kind": "context",
+          "start": 7333,
+          "end": 7334,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 7334,
+          "end": 7444,
+          "bytes": 120
+        },
+        {
+          "kind": "metadata",
+          "start": 7444,
+          "end": 8045,
+          "bytes": 605
+        },
+        {
+          "kind": "context",
+          "start": 8045,
+          "end": 8046,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 8046,
+          "end": 9198,
+          "bytes": 1183
+        },
+        {
+          "kind": "metadata",
+          "start": 9198,
+          "end": 9595,
+          "bytes": 399
+        },
+        {
+          "kind": "context",
+          "start": 9595,
+          "end": 9596,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 9596,
+          "end": 9974,
+          "bytes": 393
+        },
+        {
+          "kind": "context",
+          "start": 9974,
+          "end": 9993,
+          "bytes": 19
+        }
+      ]
+    },
+    {
+      "path": "Jech/Chapter05/FunctionalNorms.lean",
+      "title": "The operator norm and norm preservation",
+      "kind": "main",
+      "anchor": "module-jech-chapter05-functionalnorms-ac1aa7afd0",
+      "source_sha256": "a20a077169ee31febd19c9d36f1c6fb93ea04780f8c2738f68083437d2abc44e",
+      "source_bytes": 11517,
+      "covered_bytes": 11517,
+      "source_characters": 11302,
+      "covered_characters": 11302,
+      "coverage_exact": true,
+      "narrative_blocks": 2,
+      "narrative_word_count": 380,
+      "visible_narrative_word_count": 220,
+      "folded_proof_word_count": 160,
+      "proofs": [
+        {
+          "id": "proof-module-jech-chapter05-functionalnorms-ac1aa7afd0-prose-1-1-05ea3cc895",
+          "summary": "Proof of existence and uniqueness of the operator norm",
+          "kind": "Proof",
+          "heading": "Constructing the operator norm",
+          "closed_by_default": true,
+          "removed_open_attribute": false,
+          "path": "Jech/Chapter05/FunctionalNorms.lean",
+          "context": "module-jech-chapter05-functionalnorms-ac1aa7afd0-prose-1"
+        },
+        {
+          "id": "proof-module-jech-chapter05-functionalnorms-ac1aa7afd0-prose-2-1-ac1e22ca35",
+          "summary": "Proof of norm preservation",
+          "kind": "Proof",
+          "heading": "The norm is unchanged by the extension",
+          "closed_by_default": true,
+          "removed_open_attribute": false,
+          "path": "Jech/Chapter05/FunctionalNorms.lean",
+          "context": "module-jech-chapter05-functionalnorms-ac1aa7afd0-prose-2"
+        }
+      ],
+      "exercises": [],
+      "narrative_math": {
+        "inline": 6,
+        "display": 1
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter05.functionalNormRatios",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter05.functionalNormRatios",
+          "private": false,
+          "start": 2352,
+          "end": 2556,
+          "line": 60,
+          "metadata_comments": 1,
+          "exact_code_sha256": "8418ce0a9e4db44c00188dd06f4cc2e40456de2bee23476aea236635ade47c02"
+        },
+        {
+          "name": "Jech.Chapter05.functionalNormRatios_subset",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter05.functionalNormRatios_subset",
+          "private": false,
+          "start": 2894,
+          "end": 3399,
+          "line": 69,
+          "metadata_comments": 1,
+          "exact_code_sha256": "fa3909c851c3af0815dfa54ccf3198896df244a2b896a8865f3d20eebbf48705"
+        },
+        {
+          "name": "Jech.Chapter05.functionalNormRatios_upper_iff",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter05.functionalNormRatios_upper_iff",
+          "private": false,
+          "start": 3854,
+          "end": 6583,
+          "line": 84,
+          "metadata_comments": 1,
+          "exact_code_sha256": "74affc971a7194e884666dd34a0fe74dc63eecbcd80e3dbfa9982d66c44a7613"
+        },
+        {
+          "name": "Jech.Chapter05.IsFunctionalNorm",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter05.IsFunctionalNorm",
+          "private": false,
+          "start": 6974,
+          "end": 7160,
+          "line": 144,
+          "metadata_comments": 1,
+          "exact_code_sha256": "277260ddea0f75effc72e7a1c5f027bd674810bbeaf27cf45bea559a9bbaa18b"
+        },
+        {
+          "name": "Jech.Chapter05.functionalNorm_exists",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter05.functionalNorm_exists",
+          "private": false,
+          "start": 7640,
+          "end": 8328,
+          "line": 153,
+          "metadata_comments": 1,
+          "exact_code_sha256": "c0964a139cf487357b17410c5683eff82e9039acddfc9ddde4cba7f389da1260"
+        },
+        {
+          "name": "Jech.Chapter05.IsFunctionalNorm.unique",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter05.IsFunctionalNorm.unique",
+          "private": false,
+          "start": 8627,
+          "end": 8845,
+          "line": 169,
+          "metadata_comments": 1,
+          "exact_code_sha256": "f589565a265795f1e047c2d8d4bac5bb3ab006aae9d6e5ae9942b7a96eb86326"
+        },
+        {
+          "name": "Jech.Chapter05.hahnBanach_norm_preserving",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter05.hahnBanach_norm_preserving",
+          "private": false,
+          "start": 10493,
+          "end": 11283,
+          "line": 208,
+          "metadata_comments": 1,
+          "exact_code_sha256": "0c447e5fafb7f1868d984e94bf10293fee506d9976770b807c72de6b1d166e09"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 44,
+          "bytes": 44
+        },
+        {
+          "kind": "narrative",
+          "start": 44,
+          "end": 1643,
+          "bytes": 1599
+        },
+        {
+          "kind": "context",
+          "start": 1643,
+          "end": 1933,
+          "bytes": 296
+        },
+        {
+          "kind": "metadata",
+          "start": 1933,
+          "end": 2351,
+          "bytes": 420
+        },
+        {
+          "kind": "context",
+          "start": 2351,
+          "end": 2352,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 2352,
+          "end": 2556,
+          "bytes": 204
+        },
+        {
+          "kind": "metadata",
+          "start": 2556,
+          "end": 2893,
+          "bytes": 337
+        },
+        {
+          "kind": "context",
+          "start": 2893,
+          "end": 2894,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 2894,
+          "end": 3399,
+          "bytes": 516
+        },
+        {
+          "kind": "metadata",
+          "start": 3399,
+          "end": 3853,
+          "bytes": 454
+        },
+        {
+          "kind": "context",
+          "start": 3853,
+          "end": 3854,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3854,
+          "end": 6583,
+          "bytes": 2817
+        },
+        {
+          "kind": "metadata",
+          "start": 6583,
+          "end": 6973,
+          "bytes": 392
+        },
+        {
+          "kind": "context",
+          "start": 6973,
+          "end": 6974,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 6974,
+          "end": 7160,
+          "bytes": 215
+        },
+        {
+          "kind": "metadata",
+          "start": 7160,
+          "end": 7639,
+          "bytes": 479
+        },
+        {
+          "kind": "context",
+          "start": 7639,
+          "end": 7640,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 7640,
+          "end": 8328,
+          "bytes": 720
+        },
+        {
+          "kind": "metadata",
+          "start": 8328,
+          "end": 8626,
+          "bytes": 298
+        },
+        {
+          "kind": "context",
+          "start": 8626,
+          "end": 8627,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 8627,
+          "end": 8845,
+          "bytes": 218
+        },
+        {
+          "kind": "narrative",
+          "start": 8845,
+          "end": 9912,
+          "bytes": 1069
+        },
+        {
+          "kind": "context",
+          "start": 9912,
+          "end": 9914,
+          "bytes": 2
+        },
+        {
+          "kind": "metadata",
+          "start": 9914,
+          "end": 10492,
+          "bytes": 580
+        },
+        {
+          "kind": "context",
+          "start": 10492,
+          "end": 10493,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 10493,
+          "end": 11283,
+          "bytes": 831
+        },
+        {
+          "kind": "context",
+          "start": 11283,
+          "end": 11302,
           "bytes": 19
         }
       ]
@@ -42973,8 +47585,8 @@
       ]
     }
   ],
-  "html_bytes": 11939867,
-  "html_sha256": "b43d7e9dd9ce53ef3110fc71303cb206d51d058dfb8d07ddf258098c3b668cfb",
+  "html_bytes": 13313381,
+  "html_sha256": "eae8f14625c731d5812d5d122ec487f7b77f8483b8ef7376ffbbbb0be4163811",
   "chapter_progress_status": "in_progress",
-  "progress_ledger_sha256": "68dc028d693f147c34bde70350ad3695f6b30187031dde56324f64a2c05c43da"
+  "progress_ledger_sha256": "654661fd87557045f5d2af75f55690214a4eb607b05cd4d47ba57ee0c3608388"
 }

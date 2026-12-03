@@ -2,16 +2,16 @@
   "status": "passed",
   "renderer_version": "1.1.0",
   "manifest": "book/chapter09.json",
-  "manifest_sha256": "c1a889d247370d38933b4879a8b3778151f2a81ab67c94ddb83d35feae12a1cb",
+  "manifest_sha256": "7b3ffe92e2214f812c508e42223b468e71b1e32a6c274f584920b6c55c585d10",
   "html_generated": true,
-  "module_count": 88,
-  "narrative_word_count": 27873,
-  "visible_narrative_word_count": 14277,
-  "folded_proof_word_count": 13596,
+  "module_count": 93,
+  "narrative_word_count": 29113,
+  "visible_narrative_word_count": 14933,
+  "folded_proof_word_count": 14180,
   "word_count_method": "All narrative Unicode word tokens, excluding mathematical spans, code, and declaration metadata; default-visible text and folded proof text are also counted separately",
-  "narrative_block_count": 109,
-  "formal_group_count": 197,
-  "proof_disclosure_count": 114,
+  "narrative_block_count": 114,
+  "formal_group_count": 207,
+  "proof_disclosure_count": 119,
   "solution_disclosure_count": 14,
   "proof_disclosures": [
     {
@@ -430,6 +430,56 @@
       "path": "Jech/Chapter09/AronszajnRealLabels.lean",
       "context": "module-jech-chapter09-aronszajnreallabels-1c0d65f441-prose-1",
       "exercise": "9.8"
+    },
+    {
+      "id": "proof-module-jech-chapter09-countablenoderecursion-f4e25d4487-prose-1-1-aa8bebc73d",
+      "summary": "Why every recursive choice is represented by an internal graph",
+      "kind": "Proof",
+      "heading": "Countable node recursion with a prescribed first node",
+      "closed_by_default": true,
+      "removed_open_attribute": false,
+      "path": "Jech/Chapter09/CountableNodeRecursion.lean",
+      "context": "module-jech-chapter09-countablenoderecursion-f4e25d4487-prose-1"
+    },
+    {
+      "id": "proof-module-jech-chapter09-rationalsupremumlabels-afdf2862ad-prose-1-1-693eb3f779",
+      "summary": "The successor and finite-step facts",
+      "kind": "Proof",
+      "heading": "Refining node labels to rational suprema",
+      "closed_by_default": true,
+      "removed_open_attribute": false,
+      "path": "Jech/Chapter09/RationalSupremumLabels.lean",
+      "context": "module-jech-chapter09-rationalsupremumlabels-afdf2862ad-prose-1"
+    },
+    {
+      "id": "proof-module-jech-chapter09-rationalsupremumbranches-66774af7b0-prose-1-1-c39d736a2f",
+      "summary": "The two requirements and their union",
+      "kind": "Proof",
+      "heading": "Choosing a limit branch with an exact rational supremum",
+      "closed_by_default": true,
+      "removed_open_attribute": false,
+      "path": "Jech/Chapter09/RationalSupremumBranches.lean",
+      "context": "module-jech-chapter09-rationalsupremumbranches-66774af7b0-prose-1"
+    },
+    {
+      "id": "proof-module-jech-chapter09-rationalsupremumcandidates-128906681f-prose-1-1-2487406da9",
+      "summary": "Connecting the refined branches to the actual recursion",
+      "kind": "Proof",
+      "heading": "Rational-supremum candidates for the existing level recursion",
+      "closed_by_default": true,
+      "removed_open_attribute": false,
+      "path": "Jech/Chapter09/RationalSupremumCandidates.lean",
+      "context": "module-jech-chapter09-rationalsupremumcandidates-128906681f-prose-1"
+    },
+    {
+      "id": "proof-module-jech-chapter09-specialaronszajn-aefb1f6cae-prose-1-1-cd04046209",
+      "summary": "The preferred selector and its verified specialization",
+      "kind": "Proof",
+      "heading": "Constructing a special Aronszajn tree",
+      "closed_by_default": true,
+      "removed_open_attribute": false,
+      "path": "Jech/Chapter09/SpecialAronszajn.lean",
+      "context": "module-jech-chapter09-specialaronszajn-aefb1f6cae-prose-1"
     },
     {
       "id": "proof-module-jech-chapter09-almostdisjoint-c126c92cb2-prose-1-1-dcb1f86b71",
@@ -1365,8 +1415,8 @@
       }
     ]
   },
-  "public_declaration_count": 751,
-  "private_declaration_count": 108,
+  "public_declaration_count": 777,
+  "private_declaration_count": 109,
   "public_declarations": [
     "Jech.Chapter09.subsetsOfSize",
     "Jech.Chapter09.mem_subsetsOfSize",
@@ -1690,6 +1740,32 @@
     "Jech.Chapter09.aronszajnRealMap_orderPreserving",
     "Jech.Chapter09.exercise_9_8",
     "Jech.Chapter09.aronszajnRealMap_root",
+    "Jech.Chapter09.countable_node_recursion",
+    "Jech.Chapter09.omegaNodeSequence_mono",
+    "Jech.Chapter09.omegaNodeSequence_range_chain",
+    "Jech.Chapter09.HasRationalSupremum",
+    "Jech.Chapter09.rationalSequenceSup_le_upper",
+    "Jech.Chapter09.rationalSequenceSup_append",
+    "Jech.Chapter09.empty_hasRationalSupremum",
+    "Jech.Chapter09.append_hasRationalSupremum",
+    "Jech.Chapter09.rational_append_above_below",
+    "Jech.Chapter09.rationalSupremumValue",
+    "Jech.Chapter09.rationalSupremumValue_spec",
+    "Jech.Chapter09.rational_limit_exact_supremum",
+    "Jech.Chapter09.rational_limit_rational_supremum",
+    "Jech.Chapter09.earlierAronszajnTree_append",
+    "Jech.Chapter09.rationalLimitCandidates_hasRationalSupremum",
+    "Jech.Chapter09.IsRationalSupremumChoice",
+    "Jech.Chapter09.rationalSupremumChoice_exists",
+    "Jech.Chapter09.specialAronszajnChoice",
+    "Jech.Chapter09.specialAronszajnChoice_spec",
+    "Jech.Chapter09.aronszajnLevel_rationalSupremum",
+    "Jech.Chapter09.specialAronszajnTree",
+    "Jech.Chapter09.specialAronszajnTree_rationalSupremum",
+    "Jech.Chapter09.specialAronszajnMap",
+    "Jech.Chapter09.specialAronszajnMap_orderPreserving",
+    "Jech.Chapter09.specialAronszajnTree_isSpecial",
+    "Jech.Chapter09.special_aronszajn_exists",
     "Jech.Chapter09.IsAlmostDisjointFamily",
     "Jech.Chapter09.IsAlmostDisjointFamilyOn",
     "Jech.Chapter09.cardinalLT_omega_iff_finiteSet",
@@ -2168,6 +2244,7 @@
     "Jech.Chapter09.rational_tree_cut_le_lt",
     "Jech.Chapter09.rational_tree_cut_lt_le",
     "Jech.Chapter09.rational_limit_above_two",
+    "Jech.Chapter09.rational_refinement_above_two",
     "Jech.Chapter09.prefix_domain",
     "Jech.Chapter09.ordinal_image_cardinalLE",
     "Jech.Chapter09.small_ordinal_image_omits",
@@ -2232,19 +2309,19 @@
   ],
   "missing_attached_metadata": [],
   "source_coverage_exact": true,
-  "source_bytes": 1094035,
-  "covered_bytes": 1094035,
+  "source_bytes": 1139842,
+  "covered_bytes": 1139842,
   "source_accounting": "Contiguous, nonoverlapping spans reconstruct every source character exactly; complete original files and exact declaration spans are embedded for copy/download",
   "math_validation": "Complete TeX spans are protected before Markdown/HTML parsing; every source delimiter is accounted for and each exact expression must survive once; browser diagnostics additionally verify KaTeX errors and expected counts",
   "math_coverage": {
     "status": "passed",
     "all_source_math_accounted": true,
     "scope": "Every rendered narrative and attached declaration-metadata Markdown comment; code and escaped/HTML literals are classified separately",
-    "source_expression_count": 1681,
-    "rendered_expression_count": 1681,
+    "source_expression_count": 1713,
+    "rendered_expression_count": 1713,
     "source_dollar_accounting": {
-      "source": 3500,
-      "math": 3500,
+      "source": 3566,
+      "math": 3566,
       "code": 0,
       "html": 0,
       "escaped": 0
@@ -12771,6 +12848,823 @@
       {
         "path": "Jech/Chapter09/AronszajnRealLabels.lean",
         "context": "decl-Jech.Chapter09.aronszajnRealMap_root-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter09/CountableNodeRecursion.lean",
+        "context": "module-jech-chapter09-countablenoderecursion-f4e25d4487-prose-1",
+        "scope": "narrative",
+        "inline": 6,
+        "display": 1,
+        "source_expression_count": 7,
+        "rendered_expression_count": 7,
+        "source_dollar_accounting": {
+          "source": 16,
+          "math": 16,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math-tablenoderecursion-f4e25d4487-prose-1-jechprotectedmath79aa32574fc1f081x0end-3d37522d7a",
+            "start": 337,
+            "end": 340,
+            "delimiter": "$",
+            "display": false,
+            "tex": "n"
+          },
+          {
+            "id": "math-tablenoderecursion-f4e25d4487-prose-1-jechprotectedmath79aa32574fc1f081x1end-2ef4178cfe",
+            "start": 356,
+            "end": 359,
+            "delimiter": "$",
+            "display": false,
+            "tex": "s"
+          },
+          {
+            "id": "math-tablenoderecursion-f4e25d4487-prose-1-jechprotectedmath79aa32574fc1f081x2end-52867412c4",
+            "start": 383,
+            "end": 386,
+            "delimiter": "$",
+            "display": false,
+            "tex": "S"
+          },
+          {
+            "id": "math-tablenoderecursion-f4e25d4487-prose-1-jechprotectedmath79aa32574fc1f081x3end-bbebd46a35",
+            "start": 413,
+            "end": 421,
+            "delimiter": "$",
+            "display": false,
+            "tex": "t\\in S"
+          },
+          {
+            "id": "math-tablenoderecursion-f4e25d4487-prose-1-jechprotectedmath79aa32574fc1f081x4end-f3fff5a818",
+            "start": 486,
+            "end": 502,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\omega\\times S"
+          },
+          {
+            "id": "math-tablenoderecursion-f4e25d4487-prose-1-jechprotectedmath79aa32574fc1f081x5end-28a50fda2f",
+            "start": 530,
+            "end": 582,
+            "delimiter": "$$",
+            "display": true,
+            "tex": " (n,s)\\longmapsto(n+1,\\operatorname{next}(n,s)) "
+          },
+          {
+            "id": "math-tablenoderecursion-f4e25d4487-prose-1-jechprotectedmath79aa32574fc1f081x6end-0de717ff9c",
+            "start": 589,
+            "end": 598,
+            "delimiter": "$",
+            "display": false,
+            "tex": "(0,s_0)"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter09/CountableNodeRecursion.lean",
+        "context": "decl-Jech.Chapter09.countable_node_recursion-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter09/CountableNodeRecursion.lean",
+        "context": "decl-Jech.Chapter09.omegaNodeSequence_mono-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter09/CountableNodeRecursion.lean",
+        "context": "decl-Jech.Chapter09.omegaNodeSequence_range_chain-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter09/RationalSupremumLabels.lean",
+        "context": "module-jech-chapter09-rationalsupremumlabels-afdf2862ad-prose-1",
+        "scope": "narrative",
+        "inline": 16,
+        "display": 0,
+        "source_expression_count": 16,
+        "rendered_expression_count": 16,
+        "source_dollar_accounting": {
+          "source": 32,
+          "math": 32,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math-onalsupremumlabels-afdf2862ad-prose-1-jechprotectedmathcc0889efe51af849x0end-099e6132f2",
+            "start": 836,
+            "end": 839,
+            "delimiter": "$",
+            "display": false,
+            "tex": "q"
+          },
+          {
+            "id": "math-onalsupremumlabels-afdf2862ad-prose-1-jechprotectedmathcc0889efe51af849x1end-d608b70a08",
+            "start": 876,
+            "end": 879,
+            "delimiter": "$",
+            "display": false,
+            "tex": "q"
+          },
+          {
+            "id": "math-onalsupremumlabels-afdf2862ad-prose-1-jechprotectedmathcc0889efe51af849x2end-1a2445681f",
+            "start": 913,
+            "end": 916,
+            "delimiter": "$",
+            "display": false,
+            "tex": "q"
+          },
+          {
+            "id": "math-onalsupremumlabels-afdf2862ad-prose-1-jechprotectedmathcc0889efe51af849x3end-a17ef34345",
+            "start": 988,
+            "end": 991,
+            "delimiter": "$",
+            "display": false,
+            "tex": "q"
+          },
+          {
+            "id": "math-onalsupremumlabels-afdf2862ad-prose-1-jechprotectedmathcc0889efe51af849x4end-90266e296c",
+            "start": 1030,
+            "end": 1037,
+            "delimiter": "$",
+            "display": false,
+            "tex": "r_0<q"
+          },
+          {
+            "id": "math-onalsupremumlabels-afdf2862ad-prose-1-jechprotectedmathcc0889efe51af849x5end-55622dd37b",
+            "start": 1063,
+            "end": 1066,
+            "delimiter": "$",
+            "display": false,
+            "tex": "p"
+          },
+          {
+            "id": "math-onalsupremumlabels-afdf2862ad-prose-1-jechprotectedmathcc0889efe51af849x6end-0f118e5e91",
+            "start": 1083,
+            "end": 1086,
+            "delimiter": "$",
+            "display": false,
+            "tex": "q"
+          },
+          {
+            "id": "math-onalsupremumlabels-afdf2862ad-prose-1-jechprotectedmathcc0889efe51af849x7end-0d4a370369",
+            "start": 1095,
+            "end": 1098,
+            "delimiter": "$",
+            "display": false,
+            "tex": "v"
+          },
+          {
+            "id": "math-onalsupremumlabels-afdf2862ad-prose-1-jechprotectedmathcc0889efe51af849x8end-73b7e89dce",
+            "start": 1121,
+            "end": 1128,
+            "delimiter": "$",
+            "display": false,
+            "tex": "p,r_0"
+          },
+          {
+            "id": "math-onalsupremumlabels-afdf2862ad-prose-1-jechprotectedmathcc0889efe51af849x9end-2d71e06519",
+            "start": 1133,
+            "end": 1136,
+            "delimiter": "$",
+            "display": false,
+            "tex": "q"
+          },
+          {
+            "id": "math-nalsupremumlabels-afdf2862ad-prose-1-jechprotectedmathcc0889efe51af849x10end-f92ad4a0dc",
+            "start": 1154,
+            "end": 1157,
+            "delimiter": "$",
+            "display": false,
+            "tex": "w"
+          },
+          {
+            "id": "math-nalsupremumlabels-afdf2862ad-prose-1-jechprotectedmathcc0889efe51af849x11end-4989575832",
+            "start": 1163,
+            "end": 1170,
+            "delimiter": "$",
+            "display": false,
+            "tex": "v<w<q"
+          },
+          {
+            "id": "math-nalsupremumlabels-afdf2862ad-prose-1-jechprotectedmathcc0889efe51af849x12end-ebf2623edd",
+            "start": 1182,
+            "end": 1185,
+            "delimiter": "$",
+            "display": false,
+            "tex": "v"
+          },
+          {
+            "id": "math-nalsupremumlabels-afdf2862ad-prose-1-jechprotectedmathcc0889efe51af849x13end-146801c5dd",
+            "start": 1193,
+            "end": 1196,
+            "delimiter": "$",
+            "display": false,
+            "tex": "p"
+          },
+          {
+            "id": "math-nalsupremumlabels-afdf2862ad-prose-1-jechprotectedmathcc0889efe51af849x14end-8ec3cf3bd9",
+            "start": 1236,
+            "end": 1239,
+            "delimiter": "$",
+            "display": false,
+            "tex": "w"
+          },
+          {
+            "id": "math-nalsupremumlabels-afdf2862ad-prose-1-jechprotectedmathcc0889efe51af849x15end-cbf481ea34",
+            "start": 1256,
+            "end": 1259,
+            "delimiter": "$",
+            "display": false,
+            "tex": "q"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter09/RationalSupremumLabels.lean",
+        "context": "decl-Jech.Chapter09.HasRationalSupremum-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter09/RationalSupremumLabels.lean",
+        "context": "decl-Jech.Chapter09.rationalSequenceSup_le_upper-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter09/RationalSupremumLabels.lean",
+        "context": "decl-Jech.Chapter09.rationalSequenceSup_append-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter09/RationalSupremumLabels.lean",
+        "context": "decl-Jech.Chapter09.empty_hasRationalSupremum-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter09/RationalSupremumLabels.lean",
+        "context": "decl-Jech.Chapter09.append_hasRationalSupremum-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter09/RationalSupremumLabels.lean",
+        "context": "decl-Jech.Chapter09.rational_append_above_below-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter09/RationalSupremumLabels.lean",
+        "context": "decl-Jech.Chapter09.rationalSupremumValue-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter09/RationalSupremumLabels.lean",
+        "context": "decl-Jech.Chapter09.rationalSupremumValue_spec-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter09/RationalSupremumBranches.lean",
+        "context": "module-jech-chapter09-rationalsupremumbranches-66774af7b0-prose-1",
+        "scope": "narrative",
+        "inline": 9,
+        "display": 0,
+        "source_expression_count": 9,
+        "rendered_expression_count": 9,
+        "source_dollar_accounting": {
+          "source": 18,
+          "math": 18,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math-alsupremumbranches-66774af7b0-prose-1-jechprotectedmatha10ea10f2df5ad51x0end-6cefc8607b",
+            "start": 236,
+            "end": 239,
+            "delimiter": "$",
+            "display": false,
+            "tex": "r"
+          },
+          {
+            "id": "math-alsupremumbranches-66774af7b0-prose-1-jechprotectedmatha10ea10f2df5ad51x1end-dac063ad6a",
+            "start": 288,
+            "end": 291,
+            "delimiter": "$",
+            "display": false,
+            "tex": "r"
+          },
+          {
+            "id": "math-alsupremumbranches-66774af7b0-prose-1-jechprotectedmatha10ea10f2df5ad51x2end-21740c9c45",
+            "start": 523,
+            "end": 526,
+            "delimiter": "$",
+            "display": false,
+            "tex": "r"
+          },
+          {
+            "id": "math-alsupremumbranches-66774af7b0-prose-1-jechprotectedmatha10ea10f2df5ad51x3end-1d0c33005c",
+            "start": 662,
+            "end": 665,
+            "delimiter": "$",
+            "display": false,
+            "tex": "r"
+          },
+          {
+            "id": "math-alsupremumbranches-66774af7b0-prose-1-jechprotectedmatha10ea10f2df5ad51x4end-ab568cd8fd",
+            "start": 687,
+            "end": 690,
+            "delimiter": "$",
+            "display": false,
+            "tex": "r"
+          },
+          {
+            "id": "math-alsupremumbranches-66774af7b0-prose-1-jechprotectedmatha10ea10f2df5ad51x5end-705d0ac34d",
+            "start": 1433,
+            "end": 1436,
+            "delimiter": "$",
+            "display": false,
+            "tex": "r"
+          },
+          {
+            "id": "math-alsupremumbranches-66774af7b0-prose-1-jechprotectedmatha10ea10f2df5ad51x6end-f10276ceb9",
+            "start": 1816,
+            "end": 1819,
+            "delimiter": "$",
+            "display": false,
+            "tex": "q"
+          },
+          {
+            "id": "math-alsupremumbranches-66774af7b0-prose-1-jechprotectedmatha10ea10f2df5ad51x7end-c6f0637826",
+            "start": 1833,
+            "end": 1836,
+            "delimiter": "$",
+            "display": false,
+            "tex": "r"
+          },
+          {
+            "id": "math-alsupremumbranches-66774af7b0-prose-1-jechprotectedmatha10ea10f2df5ad51x8end-c8f21e9e37",
+            "start": 1875,
+            "end": 1878,
+            "delimiter": "$",
+            "display": false,
+            "tex": "q"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter09/RationalSupremumBranches.lean",
+        "context": "decl-Jech.Chapter09.rational_limit_exact_supremum-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter09/RationalSupremumBranches.lean",
+        "context": "decl-Jech.Chapter09.rational_limit_rational_supremum-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter09/RationalSupremumCandidates.lean",
+        "context": "module-jech-chapter09-rationalsupremumcandidates-128906681f-prose-1",
+        "scope": "narrative",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter09/RationalSupremumCandidates.lean",
+        "context": "decl-Jech.Chapter09.earlierAronszajnTree_append-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter09/RationalSupremumCandidates.lean",
+        "context": "decl-Jech.Chapter09.rationalLimitCandidates_hasRationalSupremum-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter09/SpecialAronszajn.lean",
+        "context": "module-jech-chapter09-specialaronszajn-aefb1f6cae-prose-1",
+        "scope": "narrative",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter09/SpecialAronszajn.lean",
+        "context": "decl-Jech.Chapter09.IsRationalSupremumChoice-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter09/SpecialAronszajn.lean",
+        "context": "decl-Jech.Chapter09.rationalSupremumChoice_exists-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter09/SpecialAronszajn.lean",
+        "context": "decl-Jech.Chapter09.specialAronszajnChoice-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter09/SpecialAronszajn.lean",
+        "context": "decl-Jech.Chapter09.specialAronszajnChoice_spec-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter09/SpecialAronszajn.lean",
+        "context": "decl-Jech.Chapter09.aronszajnLevel_rationalSupremum-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter09/SpecialAronszajn.lean",
+        "context": "decl-Jech.Chapter09.specialAronszajnTree-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter09/SpecialAronszajn.lean",
+        "context": "decl-Jech.Chapter09.specialAronszajnTree_rationalSupremum-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter09/SpecialAronszajn.lean",
+        "context": "decl-Jech.Chapter09.specialAronszajnMap-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter09/SpecialAronszajn.lean",
+        "context": "decl-Jech.Chapter09.specialAronszajnMap_orderPreserving-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter09/SpecialAronszajn.lean",
+        "context": "decl-Jech.Chapter09.specialAronszajnTree_isSpecial-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter09/SpecialAronszajn.lean",
+        "context": "decl-Jech.Chapter09.special_aronszajn_exists-notes",
         "scope": "declaration metadata",
         "inline": 0,
         "display": 0,
@@ -31287,8 +32181,8 @@
       }
     ],
     "whole_source_dollar_accounting": {
-      "source": 3500,
-      "rendered_markdown": 3500,
+      "source": 3566,
+      "rendered_markdown": 3566,
       "lean_source_or_plain_comments": 0,
       "exact": true
     }
@@ -31296,7 +32190,7 @@
   "compiled_audit_comparison": {
     "status": "passed",
     "audit_status": "passed",
-    "audit_declaration_count": 751,
+    "audit_declaration_count": 777,
     "missing_from_reader": [],
     "reader_only": []
   },
@@ -43580,6 +44474,1082 @@
           "kind": "context",
           "start": 5805,
           "end": 5824,
+          "bytes": 19
+        }
+      ]
+    },
+    {
+      "path": "Jech/Chapter09/CountableNodeRecursion.lean",
+      "title": "Countable node recursion with a prescribed first node",
+      "kind": "main",
+      "anchor": "module-jech-chapter09-countablenoderecursion-f4e25d4487",
+      "source_sha256": "a82f8998992d854119d5e9df931757a93291c49e3224dba0b8775af644379fcc",
+      "source_bytes": 7222,
+      "covered_bytes": 7222,
+      "source_characters": 7011,
+      "covered_characters": 7011,
+      "coverage_exact": true,
+      "narrative_blocks": 1,
+      "narrative_word_count": 199,
+      "visible_narrative_word_count": 114,
+      "folded_proof_word_count": 85,
+      "proofs": [
+        {
+          "id": "proof-module-jech-chapter09-countablenoderecursion-f4e25d4487-prose-1-1-aa8bebc73d",
+          "summary": "Why every recursive choice is represented by an internal graph",
+          "kind": "Proof",
+          "heading": "Countable node recursion with a prescribed first node",
+          "closed_by_default": true,
+          "removed_open_attribute": false,
+          "path": "Jech/Chapter09/CountableNodeRecursion.lean",
+          "context": "module-jech-chapter09-countablenoderecursion-f4e25d4487-prose-1"
+        }
+      ],
+      "exercises": [],
+      "narrative_math": {
+        "inline": 6,
+        "display": 1
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter09.countable_node_recursion",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter09.countable_node_recursion",
+          "private": false,
+          "start": 2325,
+          "end": 4945,
+          "line": 50,
+          "metadata_comments": 1,
+          "exact_code_sha256": "8efa84ac06f73d1c33a9039ec428fbf42b1643517c9a6956e53983df51a8cd02"
+        },
+        {
+          "name": "Jech.Chapter09.omegaNodeSequence_mono",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter09.omegaNodeSequence_mono",
+          "private": false,
+          "start": 5390,
+          "end": 5843,
+          "line": 105,
+          "metadata_comments": 1,
+          "exact_code_sha256": "b9d5bb3fd4fffb7d74af384deb0c96005169fb8c2af630fe8c8ec65fc3219fd8"
+        },
+        {
+          "name": "Jech.Chapter09.omegaNodeSequence_range_chain",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter09.omegaNodeSequence_range_chain",
+          "private": false,
+          "start": 6295,
+          "end": 6992,
+          "line": 122,
+          "metadata_comments": 1,
+          "exact_code_sha256": "248cf2629f039d0bed69a14bc966bf2b5ac30a6db522882511529cd23ac16a5a"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 45,
+          "bytes": 45
+        },
+        {
+          "kind": "narrative",
+          "start": 45,
+          "end": 1494,
+          "bytes": 1449
+        },
+        {
+          "kind": "context",
+          "start": 1494,
+          "end": 1681,
+          "bytes": 187
+        },
+        {
+          "kind": "metadata",
+          "start": 1681,
+          "end": 2324,
+          "bytes": 643
+        },
+        {
+          "kind": "context",
+          "start": 2324,
+          "end": 2325,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 2325,
+          "end": 4945,
+          "bytes": 2738
+        },
+        {
+          "kind": "metadata",
+          "start": 4945,
+          "end": 5389,
+          "bytes": 444
+        },
+        {
+          "kind": "context",
+          "start": 5389,
+          "end": 5390,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 5390,
+          "end": 5843,
+          "bytes": 470
+        },
+        {
+          "kind": "metadata",
+          "start": 5843,
+          "end": 6294,
+          "bytes": 451
+        },
+        {
+          "kind": "context",
+          "start": 6294,
+          "end": 6295,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 6295,
+          "end": 6992,
+          "bytes": 773
+        },
+        {
+          "kind": "context",
+          "start": 6992,
+          "end": 7011,
+          "bytes": 19
+        }
+      ]
+    },
+    {
+      "path": "Jech/Chapter09/RationalSupremumLabels.lean",
+      "title": "Refining node labels to rational suprema",
+      "kind": "main",
+      "anchor": "module-jech-chapter09-rationalsupremumlabels-afdf2862ad",
+      "source_sha256": "ab0f6e43e528bdca306e61bf71ce4f8be9a3618a2e3b75793bdd3a8c50dd9e57",
+      "source_bytes": 9779,
+      "covered_bytes": 9779,
+      "source_characters": 9618,
+      "covered_characters": 9618,
+      "coverage_exact": true,
+      "narrative_blocks": 1,
+      "narrative_word_count": 212,
+      "visible_narrative_word_count": 113,
+      "folded_proof_word_count": 99,
+      "proofs": [
+        {
+          "id": "proof-module-jech-chapter09-rationalsupremumlabels-afdf2862ad-prose-1-1-693eb3f779",
+          "summary": "The successor and finite-step facts",
+          "kind": "Proof",
+          "heading": "Refining node labels to rational suprema",
+          "closed_by_default": true,
+          "removed_open_attribute": false,
+          "path": "Jech/Chapter09/RationalSupremumLabels.lean",
+          "context": "module-jech-chapter09-rationalsupremumlabels-afdf2862ad-prose-1"
+        }
+      ],
+      "exercises": [],
+      "narrative_math": {
+        "inline": 16,
+        "display": 0
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter09.HasRationalSupremum",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter09.HasRationalSupremum",
+          "private": false,
+          "start": 2168,
+          "end": 2276,
+          "line": 48,
+          "metadata_comments": 1,
+          "exact_code_sha256": "e17e95981aff513fa26557445bf72f0c7912f0f6a5e6a6f341ca0eeba472a6f8"
+        },
+        {
+          "name": "Jech.Chapter09.rationalSequenceSup_le_upper",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter09.rationalSequenceSup_le_upper",
+          "private": false,
+          "start": 2670,
+          "end": 3242,
+          "line": 55,
+          "metadata_comments": 1,
+          "exact_code_sha256": "49d257a37331817cbc5dc6d71d3d30d4f019895c57199de8e4027cadd1631f1e"
+        },
+        {
+          "name": "Jech.Chapter09.rationalSequenceSup_append",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter09.rationalSequenceSup_append",
+          "private": false,
+          "start": 3688,
+          "end": 4786,
+          "line": 72,
+          "metadata_comments": 1,
+          "exact_code_sha256": "7b19273d81e280e1de7f2d5cf0713f241a2b4d8a89b3944637db2c0fe665a6cf"
+        },
+        {
+          "name": "Jech.Chapter09.empty_hasRationalSupremum",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter09.empty_hasRationalSupremum",
+          "private": false,
+          "start": 5048,
+          "end": 5196,
+          "line": 98,
+          "metadata_comments": 1,
+          "exact_code_sha256": "85f5029e06ed84280bb62a459be1be4de1c2cd5dca575ef34c23f0cfea658f7c"
+        },
+        {
+          "name": "Jech.Chapter09.append_hasRationalSupremum",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter09.append_hasRationalSupremum",
+          "private": false,
+          "start": 5562,
+          "end": 5780,
+          "line": 105,
+          "metadata_comments": 1,
+          "exact_code_sha256": "0130f4cd910ce1499b64344d65579b131f5ba45be9ed4f3d5d90236a377dc8bc"
+        },
+        {
+          "name": "Jech.Chapter09.rational_append_above_below",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter09.rational_append_above_below",
+          "private": false,
+          "start": 6340,
+          "end": 7916,
+          "line": 114,
+          "metadata_comments": 1,
+          "exact_code_sha256": "7dca5cf83ecf9de846128462b551f34bf9d4ce66c584052d6f3f5fb57bf696d3"
+        },
+        {
+          "name": "Jech.Chapter09.rationalSupremumValue",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter09.rationalSupremumValue",
+          "private": false,
+          "start": 8349,
+          "end": 8482,
+          "line": 148,
+          "metadata_comments": 1,
+          "exact_code_sha256": "50b975c7edbb0da2a572b8e716ca534ef44f00744b4687bb3126139a1f987685"
+        },
+        {
+          "name": "Jech.Chapter09.rationalSupremumValue_spec",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter09.rationalSupremumValue_spec",
+          "private": false,
+          "start": 8927,
+          "end": 9599,
+          "line": 155,
+          "metadata_comments": 1,
+          "exact_code_sha256": "a331627c6e4201e384ebb4dc5414bc1f3d774a8cc5db245c4104fa3e5d6fcf00"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 45,
+          "bytes": 45
+        },
+        {
+          "kind": "narrative",
+          "start": 45,
+          "end": 1511,
+          "bytes": 1466
+        },
+        {
+          "kind": "context",
+          "start": 1511,
+          "end": 1698,
+          "bytes": 187
+        },
+        {
+          "kind": "metadata",
+          "start": 1698,
+          "end": 2167,
+          "bytes": 469
+        },
+        {
+          "kind": "context",
+          "start": 2167,
+          "end": 2168,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 2168,
+          "end": 2276,
+          "bytes": 115
+        },
+        {
+          "kind": "metadata",
+          "start": 2276,
+          "end": 2669,
+          "bytes": 393
+        },
+        {
+          "kind": "context",
+          "start": 2669,
+          "end": 2670,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 2670,
+          "end": 3242,
+          "bytes": 587
+        },
+        {
+          "kind": "metadata",
+          "start": 3242,
+          "end": 3687,
+          "bytes": 445
+        },
+        {
+          "kind": "context",
+          "start": 3687,
+          "end": 3688,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3688,
+          "end": 4786,
+          "bytes": 1124
+        },
+        {
+          "kind": "metadata",
+          "start": 4786,
+          "end": 5047,
+          "bytes": 261
+        },
+        {
+          "kind": "context",
+          "start": 5047,
+          "end": 5048,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 5048,
+          "end": 5196,
+          "bytes": 152
+        },
+        {
+          "kind": "metadata",
+          "start": 5196,
+          "end": 5561,
+          "bytes": 365
+        },
+        {
+          "kind": "context",
+          "start": 5561,
+          "end": 5562,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 5562,
+          "end": 5780,
+          "bytes": 222
+        },
+        {
+          "kind": "metadata",
+          "start": 5780,
+          "end": 6339,
+          "bytes": 559
+        },
+        {
+          "kind": "context",
+          "start": 6339,
+          "end": 6340,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 6340,
+          "end": 7916,
+          "bytes": 1662
+        },
+        {
+          "kind": "metadata",
+          "start": 7916,
+          "end": 8348,
+          "bytes": 432
+        },
+        {
+          "kind": "context",
+          "start": 8348,
+          "end": 8349,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 8349,
+          "end": 8482,
+          "bytes": 133
+        },
+        {
+          "kind": "metadata",
+          "start": 8482,
+          "end": 8926,
+          "bytes": 444
+        },
+        {
+          "kind": "context",
+          "start": 8926,
+          "end": 8927,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 8927,
+          "end": 9599,
+          "bytes": 691
+        },
+        {
+          "kind": "context",
+          "start": 9599,
+          "end": 9618,
+          "bytes": 19
+        }
+      ]
+    },
+    {
+      "path": "Jech/Chapter09/RationalSupremumBranches.lean",
+      "title": "Limit branches with exact rational suprema",
+      "kind": "main",
+      "anchor": "module-jech-chapter09-rationalsupremumbranches-66774af7b0",
+      "source_sha256": "bf87e91fc4ce7022a2af841fc2b8a9c6e0f9f89bc8e936c11e71b33d09b8fa50",
+      "source_bytes": 10694,
+      "covered_bytes": 10694,
+      "source_characters": 10228,
+      "covered_characters": 10228,
+      "coverage_exact": true,
+      "narrative_blocks": 1,
+      "narrative_word_count": 295,
+      "visible_narrative_word_count": 150,
+      "folded_proof_word_count": 145,
+      "proofs": [
+        {
+          "id": "proof-module-jech-chapter09-rationalsupremumbranches-66774af7b0-prose-1-1-c39d736a2f",
+          "summary": "The two requirements and their union",
+          "kind": "Proof",
+          "heading": "Choosing a limit branch with an exact rational supremum",
+          "closed_by_default": true,
+          "removed_open_attribute": false,
+          "path": "Jech/Chapter09/RationalSupremumBranches.lean",
+          "context": "module-jech-chapter09-rationalsupremumbranches-66774af7b0-prose-1"
+        }
+      ],
+      "exercises": [],
+      "narrative_math": {
+        "inline": 9,
+        "display": 0
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter09.rational_refinement_above_two",
+          "kind": "theorem",
+          "anchor": "decl-pter09-rationalsupremumbranches-jech-chapter09-rational-refinement-above-two-f3a8feb9f9",
+          "private": true,
+          "start": 2235,
+          "end": 2697,
+          "line": 55,
+          "metadata_comments": 0,
+          "exact_code_sha256": "90d97d1e28bbd8c4501cb5218d79d1963c477a8e8c3f902ac8d76b46872fed6b"
+        },
+        {
+          "name": "Jech.Chapter09.rational_limit_exact_supremum",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter09.rational_limit_exact_supremum",
+          "private": false,
+          "start": 3413,
+          "end": 8628,
+          "line": 67,
+          "metadata_comments": 1,
+          "exact_code_sha256": "c1a246058532f6ed24ad8db04543812de751c0cad1d96a7896e177994854c61f"
+        },
+        {
+          "name": "Jech.Chapter09.rational_limit_rational_supremum",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter09.rational_limit_rational_supremum",
+          "private": false,
+          "start": 9289,
+          "end": 10209,
+          "line": 173,
+          "metadata_comments": 1,
+          "exact_code_sha256": "1af93897b80932ba9dd30ebee1ce3b61ed7a1cf8c49f1e5637c4992309500b8f"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 91,
+          "bytes": 91
+        },
+        {
+          "kind": "narrative",
+          "start": 91,
+          "end": 2048,
+          "bytes": 1957
+        },
+        {
+          "kind": "context",
+          "start": 2048,
+          "end": 2235,
+          "bytes": 187
+        },
+        {
+          "kind": "declaration",
+          "start": 2235,
+          "end": 2697,
+          "bytes": 500
+        },
+        {
+          "kind": "metadata",
+          "start": 2697,
+          "end": 3412,
+          "bytes": 715
+        },
+        {
+          "kind": "context",
+          "start": 3412,
+          "end": 3413,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3413,
+          "end": 8628,
+          "bytes": 5549
+        },
+        {
+          "kind": "metadata",
+          "start": 8628,
+          "end": 9288,
+          "bytes": 660
+        },
+        {
+          "kind": "context",
+          "start": 9288,
+          "end": 9289,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 9289,
+          "end": 10209,
+          "bytes": 1014
+        },
+        {
+          "kind": "context",
+          "start": 10209,
+          "end": 10228,
+          "bytes": 19
+        }
+      ]
+    },
+    {
+      "path": "Jech/Chapter09/RationalSupremumCandidates.lean",
+      "title": "Rational-supremum candidates for the level recursion",
+      "kind": "main",
+      "anchor": "module-jech-chapter09-rationalsupremumcandidates-128906681f",
+      "source_sha256": "d4068cf2fee0e2d42a2835af07210d3b939fef3e173f081ab1299624528d5f61",
+      "source_bytes": 5290,
+      "covered_bytes": 5290,
+      "source_characters": 5232,
+      "covered_characters": 5232,
+      "coverage_exact": true,
+      "narrative_blocks": 1,
+      "narrative_word_count": 210,
+      "visible_narrative_word_count": 111,
+      "folded_proof_word_count": 99,
+      "proofs": [
+        {
+          "id": "proof-module-jech-chapter09-rationalsupremumcandidates-128906681f-prose-1-1-2487406da9",
+          "summary": "Connecting the refined branches to the actual recursion",
+          "kind": "Proof",
+          "heading": "Rational-supremum candidates for the existing level recursion",
+          "closed_by_default": true,
+          "removed_open_attribute": false,
+          "path": "Jech/Chapter09/RationalSupremumCandidates.lean",
+          "context": "module-jech-chapter09-rationalsupremumcandidates-128906681f-prose-1"
+        }
+      ],
+      "exercises": [],
+      "narrative_math": {
+        "inline": 0,
+        "display": 0
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter09.earlierAronszajnTree_append",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter09.earlierAronszajnTree_append",
+          "private": false,
+          "start": 2381,
+          "end": 3276,
+          "line": 50,
+          "metadata_comments": 1,
+          "exact_code_sha256": "739e790a3c1c69b557ed369c12ba6791bca542aa2a49662e8971c200e7e36485"
+        },
+        {
+          "name": "Jech.Chapter09.rationalLimitCandidates_hasRationalSupremum",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter09.rationalLimitCandidates_hasRationalSupremum",
+          "private": false,
+          "start": 3940,
+          "end": 5213,
+          "line": 70,
+          "metadata_comments": 1,
+          "exact_code_sha256": "5bce6c419bb4615c6b1167966a6aa662edbb1a556d6f2decbbd3a2a26ecaae71"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 80,
+          "bytes": 80
+        },
+        {
+          "kind": "narrative",
+          "start": 80,
+          "end": 1536,
+          "bytes": 1456
+        },
+        {
+          "kind": "context",
+          "start": 1536,
+          "end": 1723,
+          "bytes": 187
+        },
+        {
+          "kind": "metadata",
+          "start": 1723,
+          "end": 2380,
+          "bytes": 657
+        },
+        {
+          "kind": "context",
+          "start": 2380,
+          "end": 2381,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 2381,
+          "end": 3276,
+          "bytes": 922
+        },
+        {
+          "kind": "metadata",
+          "start": 3276,
+          "end": 3939,
+          "bytes": 663
+        },
+        {
+          "kind": "context",
+          "start": 3939,
+          "end": 3940,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3940,
+          "end": 5213,
+          "bytes": 1304
+        },
+        {
+          "kind": "context",
+          "start": 5213,
+          "end": 5232,
+          "bytes": 19
+        }
+      ]
+    },
+    {
+      "path": "Jech/Chapter09/SpecialAronszajn.lean",
+      "title": "Constructing a special Aronszajn tree",
+      "kind": "main",
+      "anchor": "module-jech-chapter09-specialaronszajn-aefb1f6cae",
+      "source_sha256": "e9e2887f7a9c5164887d15506e5062be7d0fb7959544f6765271b67d1a11b478",
+      "source_bytes": 12822,
+      "covered_bytes": 12822,
+      "source_characters": 12676,
+      "covered_characters": 12676,
+      "coverage_exact": true,
+      "narrative_blocks": 1,
+      "narrative_word_count": 324,
+      "visible_narrative_word_count": 168,
+      "folded_proof_word_count": 156,
+      "proofs": [
+        {
+          "id": "proof-module-jech-chapter09-specialaronszajn-aefb1f6cae-prose-1-1-cd04046209",
+          "summary": "The preferred selector and its verified specialization",
+          "kind": "Proof",
+          "heading": "Constructing a special Aronszajn tree",
+          "closed_by_default": true,
+          "removed_open_attribute": false,
+          "path": "Jech/Chapter09/SpecialAronszajn.lean",
+          "context": "module-jech-chapter09-specialaronszajn-aefb1f6cae-prose-1"
+        }
+      ],
+      "exercises": [],
+      "narrative_math": {
+        "inline": 0,
+        "display": 0
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter09.IsRationalSupremumChoice",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter09.IsRationalSupremumChoice",
+          "private": false,
+          "start": 2987,
+          "end": 3210,
+          "line": 63,
+          "metadata_comments": 1,
+          "exact_code_sha256": "0c0e2b7a094ddd9660ff472ecda610a32555bbd7874db885ce3d26de6d0bcbaf"
+        },
+        {
+          "name": "Jech.Chapter09.rationalSupremumChoice_exists",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter09.rationalSupremumChoice_exists",
+          "private": false,
+          "start": 3740,
+          "end": 4562,
+          "line": 73,
+          "metadata_comments": 1,
+          "exact_code_sha256": "800676595fbe1b595c479558d4876c77b4190d5bec23dd15ec48082aca3f6ad8"
+        },
+        {
+          "name": "Jech.Chapter09.specialAronszajnChoice",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter09.specialAronszajnChoice",
+          "private": false,
+          "start": 4976,
+          "end": 5104,
+          "line": 95,
+          "metadata_comments": 1,
+          "exact_code_sha256": "ecc5a3dd6bd3cf7012d307ff68db0eae6147f5f74c4e1c8cfff9c0e77ba5077d"
+        },
+        {
+          "name": "Jech.Chapter09.specialAronszajnChoice_spec",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter09.specialAronszajnChoice_spec",
+          "private": false,
+          "start": 5448,
+          "end": 5632,
+          "line": 102,
+          "metadata_comments": 1,
+          "exact_code_sha256": "3af06899904f1a0cbccdbc1110793bfbb052ff62c4b6a6b2462f7807c5ccf1ef"
+        },
+        {
+          "name": "Jech.Chapter09.aronszajnLevel_rationalSupremum",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter09.aronszajnLevel_rationalSupremum",
+          "private": false,
+          "start": 6268,
+          "end": 7849,
+          "line": 111,
+          "metadata_comments": 1,
+          "exact_code_sha256": "dcc881eb7be6c1abcf59618494fb1cd1223ebdca50bb84fbd9f44e41ca90e6d3"
+        },
+        {
+          "name": "Jech.Chapter09.specialAronszajnTree",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter09.specialAronszajnTree",
+          "private": false,
+          "start": 8272,
+          "end": 8398,
+          "line": 148,
+          "metadata_comments": 1,
+          "exact_code_sha256": "d9f8b4820363d7936bbfed3ee44de56cd3b8c35ef5b0d5d9f158b962562381c2"
+        },
+        {
+          "name": "Jech.Chapter09.specialAronszajnTree_rationalSupremum",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter09.specialAronszajnTree_rationalSupremum",
+          "private": false,
+          "start": 8777,
+          "end": 9103,
+          "line": 155,
+          "metadata_comments": 1,
+          "exact_code_sha256": "94f97b194dc16f31fdbe7dc134840db6d0f0ab32d56fbda56fa11bf455a9fd2c"
+        },
+        {
+          "name": "Jech.Chapter09.specialAronszajnMap",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter09.specialAronszajnMap",
+          "private": false,
+          "start": 9514,
+          "end": 9641,
+          "line": 165,
+          "metadata_comments": 1,
+          "exact_code_sha256": "6982dd2e7b52a9895ab268d3dee7260cffe28c7eb18750691cc2b719ebd0555e"
+        },
+        {
+          "name": "Jech.Chapter09.specialAronszajnMap_orderPreserving",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter09.specialAronszajnMap_orderPreserving",
+          "private": false,
+          "start": 10146,
+          "end": 11102,
+          "line": 172,
+          "metadata_comments": 1,
+          "exact_code_sha256": "7440a6a0749f89c12b21220e611c8c869333651f0513743c4d96c4dc8099c451"
+        },
+        {
+          "name": "Jech.Chapter09.specialAronszajnTree_isSpecial",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter09.specialAronszajnTree_isSpecial",
+          "private": false,
+          "start": 11642,
+          "end": 11932,
+          "line": 192,
+          "metadata_comments": 1,
+          "exact_code_sha256": "610466ebd5fc3248e05d6bd8156418529f942f18b5b30bef41cba275c26f1331"
+        },
+        {
+          "name": "Jech.Chapter09.special_aronszajn_exists",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter09.special_aronszajn_exists",
+          "private": false,
+          "start": 12474,
+          "end": 12657,
+          "line": 202,
+          "metadata_comments": 1,
+          "exact_code_sha256": "6ef32d4bf18445ab5b50fb91bac91639793449db1f26354b61954859f73bde9c"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 90,
+          "bytes": 90
+        },
+        {
+          "kind": "narrative",
+          "start": 90,
+          "end": 2267,
+          "bytes": 2177
+        },
+        {
+          "kind": "context",
+          "start": 2267,
+          "end": 2454,
+          "bytes": 187
+        },
+        {
+          "kind": "metadata",
+          "start": 2454,
+          "end": 2986,
+          "bytes": 532
+        },
+        {
+          "kind": "context",
+          "start": 2986,
+          "end": 2987,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 2987,
+          "end": 3210,
+          "bytes": 241
+        },
+        {
+          "kind": "metadata",
+          "start": 3210,
+          "end": 3739,
+          "bytes": 529
+        },
+        {
+          "kind": "context",
+          "start": 3739,
+          "end": 3740,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3740,
+          "end": 4562,
+          "bytes": 889
+        },
+        {
+          "kind": "metadata",
+          "start": 4562,
+          "end": 4975,
+          "bytes": 413
+        },
+        {
+          "kind": "context",
+          "start": 4975,
+          "end": 4976,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 4976,
+          "end": 5104,
+          "bytes": 128
+        },
+        {
+          "kind": "metadata",
+          "start": 5104,
+          "end": 5447,
+          "bytes": 343
+        },
+        {
+          "kind": "context",
+          "start": 5447,
+          "end": 5448,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 5448,
+          "end": 5632,
+          "bytes": 184
+        },
+        {
+          "kind": "metadata",
+          "start": 5632,
+          "end": 6267,
+          "bytes": 635
+        },
+        {
+          "kind": "context",
+          "start": 6267,
+          "end": 6268,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 6268,
+          "end": 7849,
+          "bytes": 1625
+        },
+        {
+          "kind": "metadata",
+          "start": 7849,
+          "end": 8271,
+          "bytes": 422
+        },
+        {
+          "kind": "context",
+          "start": 8271,
+          "end": 8272,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 8272,
+          "end": 8398,
+          "bytes": 126
+        },
+        {
+          "kind": "metadata",
+          "start": 8398,
+          "end": 8776,
+          "bytes": 378
+        },
+        {
+          "kind": "context",
+          "start": 8776,
+          "end": 8777,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 8777,
+          "end": 9103,
+          "bytes": 329
+        },
+        {
+          "kind": "metadata",
+          "start": 9103,
+          "end": 9513,
+          "bytes": 410
+        },
+        {
+          "kind": "context",
+          "start": 9513,
+          "end": 9514,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 9514,
+          "end": 9641,
+          "bytes": 127
+        },
+        {
+          "kind": "metadata",
+          "start": 9641,
+          "end": 10145,
+          "bytes": 504
+        },
+        {
+          "kind": "context",
+          "start": 10145,
+          "end": 10146,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 10146,
+          "end": 11102,
+          "bytes": 960
+        },
+        {
+          "kind": "metadata",
+          "start": 11102,
+          "end": 11641,
+          "bytes": 539
+        },
+        {
+          "kind": "context",
+          "start": 11641,
+          "end": 11642,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 11642,
+          "end": 11932,
+          "bytes": 294
+        },
+        {
+          "kind": "metadata",
+          "start": 11932,
+          "end": 12473,
+          "bytes": 541
+        },
+        {
+          "kind": "context",
+          "start": 12473,
+          "end": 12474,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 12474,
+          "end": 12657,
+          "bytes": 189
+        },
+        {
+          "kind": "context",
+          "start": 12657,
+          "end": 12676,
           "bytes": 19
         }
       ]
@@ -60986,8 +62956,8 @@
       ]
     }
   ],
-  "html_bytes": 19049404,
-  "html_sha256": "e899595e43cdc429ce52ac05efe59e002a6c4b5968788bff377be3c0e08b81ad",
+  "html_bytes": 19800715,
+  "html_sha256": "43677af222ba09a558c375186f7e4e4b11b30cc393635b433688b5a44deb4d22",
   "chapter_progress_status": "in_progress",
-  "progress_ledger_sha256": "68dc028d693f147c34bde70350ad3695f6b30187031dde56324f64a2c05c43da"
+  "progress_ledger_sha256": "654661fd87557045f5d2af75f55690214a4eb607b05cd4d47ba57ee0c3608388"
 }

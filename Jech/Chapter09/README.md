@@ -329,6 +329,25 @@ mathematical work is Suslin-tree normalization and the Suslin line/tree
 equivalence (9.13–9.14), the Chapter 4 completion/endpoint convention
 normalization, and the further unnumbered refinement constructing a
 rational-valued special Aronszajn example.
+A twenty-eighth frozen batch adds `CountableNodeRecursion.lean`,
+`RationalSupremumLabels.lean`, `RationalSupremumBranches.lean`,
+`RationalSupremumCandidates.lean`, and `SpecialAronszajn.lean`, completing
+the **unnumbered special-Aronszajn construction after Theorem 9.16**.
+The actual countable branch recursion schedules both all earlier ordinal
+levels and all rational values below a prescribed rational. Its union
+has that rational as its exact real supremum. Every original limit
+candidate family therefore contains a rational-supremum node, and a
+single bounded preferred selector reuses the already verified level
+recursion. The resulting named tree has an actual strictly increasing
+rational-valued graph, not only the real map of Exercise 9.8. The
+ninety-three-module strict reader passes with **777 public declarations**
+and **1713 mathematical expressions**; the compiled audit of **3523**
+loaded roots has zero forbidden universe paths. The final leaf builds
+in **272 jobs**. Exact source/compiled/reader coverage, exercise structure,
+and qualified-name uniqueness all pass. Remaining mathematical work is
+Suslin-tree normalization and the Suslin line/tree equivalence
+(9.13–9.14), together with the Chapter 4 completion/endpoint convention
+normalization. New Suslin preparation drafts are excluded from this batch.
 All other items remain pending until their corresponding checked modules
 are handed off.
 No existence of a weakly compact, Ramsey, Suslin, or Kurepa object is assumed
@@ -413,7 +432,7 @@ simultaneous selection or arbitrary well-ordering is used.
 | Tree predecessors form initial segments; levels are antichains; chains are well-ordered; maximal-chain branches and their lengths are actual bounded sets. | Checked in `Trees.lean`; maximal extension and further branch structure being developed separately |
 | The general complete-line and dense-line formulations of Suslin's problem agree, preserving the corrected endpoint conventions from Chapter 4. | Pending |
 | The source Aronszajn tree admits a strictly increasing real-valued map, and special means such a map into the rationals. | The actual real-map graph and root value are checked in `AronszajnRealLabels.lean`; rational specialness and its countable-antichain-cover equivalence are checked in `SpecializingTrees.lean` |
-| The further unnumbered refinement constructs a special Aronszajn tree with a strictly increasing rational-valued map. | Pending; the verified real-valued map alone is not counted as this stronger construction |
+| The further unnumbered refinement constructs a special Aronszajn tree with a strictly increasing rational-valued map. | Checked in `RationalSupremumBranches.lean`, `RationalSupremumCandidates.lean`, and `SpecialAronszajn.lean`: exact rational-supremum limit branches, one bounded preferred selector, the actual recursively constructed tree, and its strict rational-valued graph |
 | Almost disjoint function graphs give an almost disjoint family of kappa-successor many kappa-sized subsets of kappa, using the proved infinite cardinal square bijection. | Checked in `AlmostDisjointFunctions.lean` and `DiagonalFamilies.lean`, with exact cardinality and actual transported families |
 | Kurepa branches give aleph_2 almost disjoint functions from omega_1 into omega through chosen level enumerations. | Checked in `KurepaFunctions.lean`, with actual bounded level injections, canonical branch nodes, permanent separation, and exact cardinality |
 | Tree property on regular uncountable cardinals; the stated finite-arity strengthening for inaccessible cardinals with the tree property. | Tree-property definition and full pair characterization are checked in `TreeProperty.lean`, `TreePropertyPartition.lean`, and `WeakCompactTrees.lean`; the higher-finite-arity strengthening is checked in `FiniteArityWeakCompact.lean`, with actual locally small coloring trees and finite-profile reduction for every fixed finite arity |

@@ -24,17 +24,34 @@ import Jech.Chapter11.SuslinClosed
 import Jech.Chapter11.ContinuousImageSchemes
 import Jech.Chapter11.SuslinRepresentation
 import Jech.Chapter11.SuslinAnalytic
+import Jech.Chapter11.SuslinBasicExercises
+import Jech.Chapter11.DisjointSuslinSchemes
+import Jech.Chapter11.CylinderImageChildren
+import Jech.Chapter11.BorelSeparation
+import Jech.Chapter11.BairePrefixLimits
+import Jech.Chapter11.SeparationBranches
+import Jech.Chapter11.AnalyticSeparation
+import Jech.Chapter11.DisjointAnalyticSupersets
+import Jech.Chapter11.ProjectiveHierarchy
+import Jech.Chapter11.ProjectivePreimages
+import Jech.Chapter11.BaireProductBridge
+import Jech.Chapter11.ProjectiveUniversalMaps
+import Jech.Chapter11.UniversalProjective
+import Jech.Chapter11.ProjectiveInclusions
+import Jech.Chapter11.ProjectiveClosure
+import Jech.Chapter11.ProjectiveFiniteOperations
+import Jech.Chapter11.ProjectiveBorel
+import Jech.Chapter11.ProjectiveStrictness
 
 /-!
-# Chapter 11: Analytic sets and the Suslin operation
+# Chapter 11: Analytic separation and the projective hierarchy
 
-Definitions 11.4–11.5 and full Lemmas 11.6–11.7 now include actual analytic projections, continuous images and inverse images, countable unions and intersections, Borel analyticity, and closed Suslin representations. Literal scheme constructions realize formulas (11.9)–(11.11) and (11.16), and analytic/Borel Suslin schemes give analytic sets. Universal Borel sets at every positive countable rank and strictness on every uncountable Polish space remain included. All chapter section labels now use readable words. The later separation, regularity and exercise developments remain explicit obligations.
+Analytic separation now proves Lemma 11.11, the analytic/coanalytic form of Theorem 11.10, the exact child-union scheme (11.17), and Exercises 11.1–11.3. The actual internal-natural-indexed projective hierarchy realizes (11.12)–(11.14), Lemma 11.8 and Corollary 11.9, continuous-preimage and section preservation, countable and finite closure, all four strict adjacent inclusions, and the literal Delta-one-one=Borel equality and sigma algebra. Earlier positive-rank universal Borel sets, analytic projections and Suslin representations remain included. The later regularity, perfect-set and remaining exercise developments stay explicit.
 
 ## Remaining scope
 
 - Literal closed-ball scheme in (11.1), finite-product iteration, and the parenthetical universal-set statement on arbitrary uncountable Polish squares.
-- Analytic separation and the remaining projective results 11.8–11.11.
 - Lebesgue envelopes, Fubini, Baire property and category quotient results 11.12–11.17.
 - Analytic regularity and perfect sets in 11.18–11.20 with every subpart.
-- All eight exercises, remaining numbered displays and unnumbered constructions, and historical exposition.
+- Exercises 11.4–11.8, remaining numbered displays and unnumbered constructions, and historical exposition.
 -/

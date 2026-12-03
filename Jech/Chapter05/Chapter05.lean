@@ -17,6 +17,13 @@ import Jech.Chapter05.LinearSpans
 import Jech.Chapter05.OneVectorExtensions
 import Jech.Chapter05.LinearIndependence
 import Jech.Chapter05.HamelBases
+import Jech.Chapter05.RealVectorSpaces
+import Jech.Chapter05.LinearFunctionals
+import Jech.Chapter05.LinearOnePointExtension
+import Jech.Chapter05.HahnBanachBounds
+import Jech.Chapter05.HahnBanach
+import Jech.Chapter05.HahnBanachNormBounds
+import Jech.Chapter05.FunctionalNorms
 import Jech.Chapter05.SubbasisTopologies
 import Jech.Chapter05.IndexedProductTopologies
 import Jech.Chapter05.UltrafilterCompactness
@@ -54,11 +61,11 @@ import Jech.Chapter05.MilnerRado
 import Jech.Chapter05.HistoricalNotes
 
 /-!
-# Chapter 5: Hamel bases and compact products
+# Chapter 5: Hahn–Banach and the named Choice applications
 
-All numbered results 5.1–5.22, equations (5.1)–(5.23), and all twenty-nine exercises remain checked. The named vector-space application now constructs a basis over an arbitrary internal field, with every independent set extended to a basis and the zero-space boundary included. Tychonoff is proved for actual arbitrary indexed compact products, using the least topology making all coordinate projections continuous, with no Hausdorff restriction and both empty-factor and empty-index cases handled. The algebraic-closure and Hahn–Banach applications remain explicit obligations.
+Every numbered result 5.1–5.22, equation (5.1)–(5.23), and all twenty-nine exercises remain checked. Actual arbitrary-field vector-space bases and arbitrary compact products are retained. The Hahn–Banach application now proves the real dominated extension theorem and its seminorm/norm corollaries, with an actual operator-norm construction and an exactly norm-preserving extension. The zero-domain boundary is included and completeness of the vector space is unnecessary. This is the real-scalar formulation; a complex-scalar variant is not claimed. Algebraic closure and uniqueness up to base-field isomorphism remain explicit obligations.
 
 ## Remaining scope
 
-- Named Zorn applications: algebraic closure and uniqueness up to base-field isomorphism, and the Hahn–Banach theorem with precise hypotheses and actual constructions.
+- Named Zorn application: algebraic closure and uniqueness up to base-field isomorphism, with actual field-extension constructions.
 -/

@@ -1,6 +1,6 @@
 {
   "title": "Combinatorial Set Theory",
-  "subtitle": "Chapter 9 · The actual Aronszajn construction · Work in progress",
+  "subtitle": "Chapter 9 · Rational-valued special Aronszajn trees · Work in progress",
   "chapter": "9",
   "expected_exercises": [
     "9.1(i)",
@@ -138,6 +138,26 @@
     {
       "path": "Jech/Chapter09/AronszajnRealLabels.lean",
       "title": "A real-valued increasing map on the constructed tree"
+    },
+    {
+      "path": "Jech/Chapter09/CountableNodeRecursion.lean",
+      "title": "Countable node recursion with a prescribed first node"
+    },
+    {
+      "path": "Jech/Chapter09/RationalSupremumLabels.lean",
+      "title": "Refining node labels to rational suprema"
+    },
+    {
+      "path": "Jech/Chapter09/RationalSupremumBranches.lean",
+      "title": "Limit branches with exact rational suprema"
+    },
+    {
+      "path": "Jech/Chapter09/RationalSupremumCandidates.lean",
+      "title": "Rational-supremum candidates for the level recursion"
+    },
+    {
+      "path": "Jech/Chapter09/SpecialAronszajn.lean",
+      "title": "Constructing a special Aronszajn tree"
     },
     {
       "path": "Jech/Chapter09/AlmostDisjoint.lean",

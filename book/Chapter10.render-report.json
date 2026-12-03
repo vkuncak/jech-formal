@@ -2,17 +2,17 @@
   "status": "passed",
   "renderer_version": "1.1.0",
   "manifest": "book/chapter10.json",
-  "manifest_sha256": "2fb2e9b2ee54d9babbad663b738873025768bea129c17d9764706c2743e775a0",
+  "manifest_sha256": "00f93e8109a4d7c6ce82834b2dd7108a41d5502cfa3ee89e88ecacd2b57e844b",
   "html_generated": true,
-  "module_count": 63,
-  "narrative_word_count": 19449,
-  "visible_narrative_word_count": 11354,
-  "folded_proof_word_count": 8095,
+  "module_count": 70,
+  "narrative_word_count": 21565,
+  "visible_narrative_word_count": 12423,
+  "folded_proof_word_count": 9142,
   "word_count_method": "All narrative Unicode word tokens, excluding mathematical spans, code, and declaration metadata; default-visible text and folded proof text are also counted separately",
-  "narrative_block_count": 63,
-  "formal_group_count": 126,
-  "proof_disclosure_count": 63,
-  "solution_disclosure_count": 3,
+  "narrative_block_count": 70,
+  "formal_group_count": 140,
+  "proof_disclosure_count": 70,
+  "solution_disclosure_count": 5,
   "proof_disclosures": [
     {
       "id": "proof-module-jech-chapter10-totalmeasures-1ab2cf0b7d-prose-1-1-3ddcb860f3",
@@ -646,6 +646,78 @@
       "path": "Jech/Chapter10/DiagonalNormality.lean",
       "context": "module-jech-chapter10-diagonalnormality-93e5929ee7-prose-1",
       "exercise": "10.5"
+    },
+    {
+      "id": "proof-module-jech-chapter10-normalmeasurecofinality-85d3cd03c3-prose-1-1-ab0e24f879",
+      "summary": "Proof of the fixed-cofinality obstruction",
+      "kind": "Proof",
+      "heading": "The key argument for Lemma 10.21",
+      "closed_by_default": true,
+      "removed_open_attribute": false,
+      "path": "Jech/Chapter10/NormalMeasureCofinality.lean",
+      "context": "module-jech-chapter10-normalmeasurecofinality-85d3cd03c3-prose-1"
+    },
+    {
+      "id": "proof-module-jech-chapter10-measurablemahlo-700d611b9d-prose-1-1-09cb526ce1",
+      "summary": "Proof of Lemma 10.21 and the stronger measure assertions",
+      "kind": "Proof",
+      "heading": "Lemma 10.21",
+      "closed_by_default": true,
+      "removed_open_attribute": false,
+      "path": "Jech/Chapter10/MeasurableMahlo.lean",
+      "context": "module-jech-chapter10-measurablemahlo-700d611b9d-prose-1"
+    },
+    {
+      "id": "proof-module-jech-chapter10-normalpartitiontools-b2c35112ea-prose-1-1-704ff307a7",
+      "summary": "Proof of the fibre and diagonal gluing lemmas",
+      "kind": "Proof",
+      "heading": "The two selection mechanisms in Theorem 10.22",
+      "closed_by_default": true,
+      "removed_open_attribute": false,
+      "path": "Jech/Chapter10/NormalPartitionTools.lean",
+      "context": "module-jech-chapter10-normalpartitiontools-b2c35112ea-prose-1"
+    },
+    {
+      "id": "proof-module-jech-chapter10-normalmeasureramsey-f89c59d020-prose-1-1-a49901b06e",
+      "summary": "Proof of the finite-arity induction and Theorem 10.22",
+      "kind": "Proof",
+      "heading": "Theorem 10.22",
+      "closed_by_default": true,
+      "removed_open_attribute": false,
+      "path": "Jech/Chapter10/NormalMeasureRamsey.lean",
+      "context": "module-jech-chapter10-normalmeasureramsey-f89c59d020-prose-1"
+    },
+    {
+      "id": "proof-module-jech-chapter10-regressivefinitecolorings-7e5f259f5a-prose-1-1-a72d2ce62d",
+      "summary": "Solution of Exercise 10.6",
+      "kind": "Solution",
+      "heading": "Exercise 10.6",
+      "closed_by_default": true,
+      "removed_open_attribute": false,
+      "path": "Jech/Chapter10/RegressiveFiniteColorings.lean",
+      "context": "module-jech-chapter10-regressivefinitecolorings-7e5f259f5a-prose-1",
+      "exercise": "10.6"
+    },
+    {
+      "id": "proof-module-jech-chapter10-finemeasures-29599ee473-prose-1-1-d03502bc6f",
+      "summary": "Proof of the fineness and normality criteria",
+      "kind": "Proof",
+      "heading": "Normality and element-selecting functions",
+      "closed_by_default": true,
+      "removed_open_attribute": false,
+      "path": "Jech/Chapter10/FineMeasures.lean",
+      "context": "module-jech-chapter10-finemeasures-29599ee473-prose-1"
+    },
+    {
+      "id": "proof-module-jech-chapter10-normalfinemeasures-30448f1775-prose-1-1-7146c56d7b",
+      "summary": "Solution of Exercise 10.7",
+      "kind": "Solution",
+      "heading": "Exercise 10.7",
+      "closed_by_default": true,
+      "removed_open_attribute": false,
+      "path": "Jech/Chapter10/NormalFineMeasures.lean",
+      "context": "module-jech-chapter10-normalfinemeasures-30448f1775-prose-1",
+      "exercise": "10.7"
     }
   ],
   "exercise_coverage": {
@@ -653,12 +725,16 @@
     "expected": [
       "10.4",
       "10.1",
-      "10.5"
+      "10.5",
+      "10.6",
+      "10.7"
     ],
     "observed": [
       "10.4",
       "10.1",
-      "10.5"
+      "10.5",
+      "10.6",
+      "10.7"
     ],
     "missing": [],
     "unexpected": [],
@@ -698,10 +774,32 @@
           "proof-module-jech-chapter10-diagonalnormality-93e5929ee7-prose-1-1-41359d727c"
         ],
         "closed_by_default": true
+      },
+      {
+        "number": "10.6",
+        "heading": "Exercise 10.6",
+        "id": "heading-module-jech-chapter10-regressivefinitecolorings-7e5f259f5a-exercise-10-6-01aba77bfc",
+        "path": "Jech/Chapter10/RegressiveFiniteColorings.lean",
+        "visible_statement_count": 1,
+        "solutions": [
+          "proof-module-jech-chapter10-regressivefinitecolorings-7e5f259f5a-prose-1-1-a72d2ce62d"
+        ],
+        "closed_by_default": true
+      },
+      {
+        "number": "10.7",
+        "heading": "Exercise 10.7",
+        "id": "heading-module-jech-chapter10-normalfinemeasures-30448f1775-exercise-10-7-3e75d00957",
+        "path": "Jech/Chapter10/NormalFineMeasures.lean",
+        "visible_statement_count": 1,
+        "solutions": [
+          "proof-module-jech-chapter10-normalfinemeasures-30448f1775-prose-1-1-7146c56d7b"
+        ],
+        "closed_by_default": true
       }
     ]
   },
-  "public_declaration_count": 379,
+  "public_declaration_count": 415,
   "private_declaration_count": 23,
   "public_declarations": [
     "Jech.Chapter10.total_measure_isOuterMeasure",
@@ -1082,7 +1180,43 @@
     "Jech.Chapter10.pushforward_identity_filter",
     "Jech.Chapter10.normalMeasure_iff_diagonal_least",
     "Jech.Chapter10.unboundedMeasureClasses",
-    "Jech.Chapter10.exercise_10_5"
+    "Jech.Chapter10.exercise_10_5",
+    "Jech.Chapter10.cofinalSequenceColumn",
+    "Jech.Chapter10.cofinalSequenceColumn_regressive",
+    "Jech.Chapter10.normalMeasure_fixedCofinality_null",
+    "Jech.Chapter10.singularCardinalsBelow",
+    "Jech.Chapter10.normalMeasure_singulars_null",
+    "Jech.Chapter10.normalMeasure_regulars_mem",
+    "Jech.Chapter10.normalMeasure_inaccessibles_mem",
+    "Jech.Chapter10.lemma_10_21",
+    "Jech.Chapter10.measurable_stationary_inaccessibles",
+    "Jech.Chapter10.completeUltrafilter_small_fibre",
+    "Jech.Chapter10.ordinal_successor_subset_minimum",
+    "Jech.Chapter10.deleted_point_adjoin_eq",
+    "Jech.Chapter10.normalMeasure_diagonal_homogeneous",
+    "Jech.Chapter10.normalMeasure_arity_successor",
+    "Jech.Chapter10.normalMeasure_fixed_arity",
+    "Jech.Chapter10.theorem_10_22",
+    "Jech.Chapter10.measurable_ramsey",
+    "Jech.Chapter10.IsRegressiveColoring",
+    "Jech.Chapter10.regressive_configuration_iff_minimum",
+    "Jech.Chapter10.normalMeasure_regressive_successor",
+    "Jech.Chapter10.normalMeasure_regressive_arity",
+    "Jech.Chapter10.exercise_10_6",
+    "Jech.Chapter10.IsFineMeasure",
+    "Jech.Chapter10.IsFineMeasure.toIsKappaCompleteFilterOn",
+    "Jech.Chapter10.IsFineMeasure.cone_mem",
+    "Jech.Chapter10.IsFineMeasure.nonprincipal",
+    "Jech.Chapter10.IsNormalFineMeasure",
+    "Jech.Chapter10.HasFineMeasurePressingDown",
+    "Jech.Chapter10.smallSubsetPositive_iff_large",
+    "Jech.Chapter10.IsNormalFineMeasure.pressingDown",
+    "Jech.Chapter10.IsFineMeasure.normal_of_pressingDown",
+    "Jech.Chapter10.fineMeasure_normal_iff_pressingDown",
+    "Jech.Chapter10.ordinalSmallSubsetMap",
+    "Jech.Chapter10.ordinalSmallSubsetMap_function",
+    "Jech.Chapter10.normalMeasure_pushforward_fine",
+    "Jech.Chapter10.exercise_10_7"
   ],
   "private_declarations": [
     "Jech.Chapter10.ennListSum",
@@ -1111,19 +1245,19 @@
   ],
   "missing_attached_metadata": [],
   "source_coverage_exact": true,
-  "source_bytes": 542197,
-  "covered_bytes": 542197,
+  "source_bytes": 611441,
+  "covered_bytes": 611441,
   "source_accounting": "Contiguous, nonoverlapping spans reconstruct every source character exactly; complete original files and exact declaration spans are embedded for copy/download",
   "math_validation": "Complete TeX spans are protected before Markdown/HTML parsing; every source delimiter is accounted for and each exact expression must survive once; browser diagnostics additionally verify KaTeX errors and expected counts",
   "math_coverage": {
     "status": "passed",
     "all_source_math_accounted": true,
     "scope": "Every rendered narrative and attached declaration-metadata Markdown comment; code and escaped/HTML literals are classified separately",
-    "source_expression_count": 900,
-    "rendered_expression_count": 900,
+    "source_expression_count": 1018,
+    "rendered_expression_count": 1018,
     "source_dollar_accounting": {
-      "source": 1900,
-      "math": 1900,
+      "source": 2146,
+      "math": 2146,
       "code": 0,
       "html": 0,
       "escaped": 0
@@ -16344,11 +16478,1736 @@
         },
         "all_math_accounted": true,
         "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/NormalMeasureCofinality.lean",
+        "context": "module-jech-chapter10-normalmeasurecofinality-85d3cd03c3-prose-1",
+        "scope": "narrative",
+        "inline": 16,
+        "display": 0,
+        "source_expression_count": 16,
+        "rendered_expression_count": 16,
+        "source_dollar_accounting": {
+          "source": 32,
+          "math": 32,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math-lmeasurecofinality-85d3cd03c3-prose-1-jechprotectedmath252d4380b0d5c30ax0end-24df184ca1",
+            "start": 93,
+            "end": 96,
+            "delimiter": "$",
+            "display": false,
+            "tex": "U"
+          },
+          {
+            "id": "math-lmeasurecofinality-85d3cd03c3-prose-1-jechprotectedmath252d4380b0d5c30ax1end-2a917b0d14",
+            "start": 120,
+            "end": 128,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\kappa"
+          },
+          {
+            "id": "math-lmeasurecofinality-85d3cd03c3-prose-1-jechprotectedmath252d4380b0d5c30ax2end-3b28f0a2f7",
+            "start": 138,
+            "end": 154,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\lambda<\\kappa"
+          },
+          {
+            "id": "math-lmeasurecofinality-85d3cd03c3-prose-1-jechprotectedmath252d4380b0d5c30ax3end-1cdc0ebd9d",
+            "start": 233,
+            "end": 242,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\lambda"
+          },
+          {
+            "id": "math-lmeasurecofinality-85d3cd03c3-prose-1-jechprotectedmath252d4380b0d5c30ax4end-25143a1318",
+            "start": 267,
+            "end": 275,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\alpha"
+          },
+          {
+            "id": "math-lmeasurecofinality-85d3cd03c3-prose-1-jechprotectedmath252d4380b0d5c30ax5end-8ee83a5c32",
+            "start": 325,
+            "end": 334,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\lambda"
+          },
+          {
+            "id": "math-lmeasurecofinality-85d3cd03c3-prose-1-jechprotectedmath252d4380b0d5c30ax6end-d22a017181",
+            "start": 380,
+            "end": 388,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\alpha"
+          },
+          {
+            "id": "math-lmeasurecofinality-85d3cd03c3-prose-1-jechprotectedmath252d4380b0d5c30ax7end-af498b1e7d",
+            "start": 495,
+            "end": 504,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\lambda"
+          },
+          {
+            "id": "math-lmeasurecofinality-85d3cd03c3-prose-1-jechprotectedmath252d4380b0d5c30ax8end-9f964ccb2d",
+            "start": 1012,
+            "end": 1020,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\kappa"
+          },
+          {
+            "id": "math-lmeasurecofinality-85d3cd03c3-prose-1-jechprotectedmath252d4380b0d5c30ax9end-2fd49a86b5",
+            "start": 1058,
+            "end": 1074,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\lambda<\\kappa"
+          },
+          {
+            "id": "math-measurecofinality-85d3cd03c3-prose-1-jechprotectedmath252d4380b0d5c30ax10end-06749adf8b",
+            "start": 1225,
+            "end": 1233,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\kappa"
+          },
+          {
+            "id": "math-measurecofinality-85d3cd03c3-prose-1-jechprotectedmath252d4380b0d5c30ax11end-d73b0c4d0b",
+            "start": 1264,
+            "end": 1280,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\kappa^\\lambda"
+          },
+          {
+            "id": "math-measurecofinality-85d3cd03c3-prose-1-jechprotectedmath252d4380b0d5c30ax12end-51c2c29069",
+            "start": 1333,
+            "end": 1346,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\xi<\\lambda"
+          },
+          {
+            "id": "math-measurecofinality-85d3cd03c3-prose-1-jechprotectedmath252d4380b0d5c30ax13end-357ec6b382",
+            "start": 1565,
+            "end": 1573,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\kappa"
+          },
+          {
+            "id": "math-measurecofinality-85d3cd03c3-prose-1-jechprotectedmath252d4380b0d5c30ax14end-0d657ac9ef",
+            "start": 1589,
+            "end": 1598,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\lambda"
+          },
+          {
+            "id": "math-measurecofinality-85d3cd03c3-prose-1-jechprotectedmath252d4380b0d5c30ax15end-ae8bcb1b4b",
+            "start": 1652,
+            "end": 1660,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\kappa"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter10/NormalMeasureCofinality.lean",
+        "context": "decl-Jech.Chapter10.cofinalSequenceColumn-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/NormalMeasureCofinality.lean",
+        "context": "decl-Jech.Chapter10.cofinalSequenceColumn_regressive-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/NormalMeasureCofinality.lean",
+        "context": "decl-Jech.Chapter10.normalMeasure_fixedCofinality_null-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/MeasurableMahlo.lean",
+        "context": "module-jech-chapter10-measurablemahlo-700d611b9d-prose-1",
+        "scope": "narrative",
+        "inline": 9,
+        "display": 0,
+        "source_expression_count": 9,
+        "rendered_expression_count": 9,
+        "source_dollar_accounting": {
+          "source": 18,
+          "math": 18,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math-10-measurablemahlo-700d611b9d-prose-1-jechprotectedmathdd19e531cadf612cx0end-532c243258",
+            "start": 332,
+            "end": 340,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\kappa"
+          },
+          {
+            "id": "math-10-measurablemahlo-700d611b9d-prose-1-jechprotectedmathdd19e531cadf612cx1end-2c92b4062b",
+            "start": 429,
+            "end": 437,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\kappa"
+          },
+          {
+            "id": "math-10-measurablemahlo-700d611b9d-prose-1-jechprotectedmathdd19e531cadf612cx2end-1d79848d4e",
+            "start": 869,
+            "end": 877,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\kappa"
+          },
+          {
+            "id": "math-10-measurablemahlo-700d611b9d-prose-1-jechprotectedmathdd19e531cadf612cx3end-21d4d33dd1",
+            "start": 906,
+            "end": 914,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\omega"
+          },
+          {
+            "id": "math-10-measurablemahlo-700d611b9d-prose-1-jechprotectedmathdd19e531cadf612cx4end-dbe1423db5",
+            "start": 1246,
+            "end": 1249,
+            "delimiter": "$",
+            "display": false,
+            "tex": "U"
+          },
+          {
+            "id": "math-10-measurablemahlo-700d611b9d-prose-1-jechprotectedmathdd19e531cadf612cx5end-6eb8f8b25a",
+            "start": 1377,
+            "end": 1411,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\operatorname{cf}(\\alpha)<\\alpha"
+          },
+          {
+            "id": "math-10-measurablemahlo-700d611b9d-prose-1-jechprotectedmathdd19e531cadf612cx6end-96e7dacee8",
+            "start": 1437,
+            "end": 1440,
+            "delimiter": "$",
+            "display": false,
+            "tex": "U"
+          },
+          {
+            "id": "math-10-measurablemahlo-700d611b9d-prose-1-jechprotectedmathdd19e531cadf612cx7end-3ddaee968d",
+            "start": 1538,
+            "end": 1554,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\lambda<\\kappa"
+          },
+          {
+            "id": "math-10-measurablemahlo-700d611b9d-prose-1-jechprotectedmathdd19e531cadf612cx8end-e3de243aa6",
+            "start": 1736,
+            "end": 1744,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\omega"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter10/MeasurableMahlo.lean",
+        "context": "decl-Jech.Chapter10.singularCardinalsBelow-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/MeasurableMahlo.lean",
+        "context": "decl-Jech.Chapter10.normalMeasure_singulars_null-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/MeasurableMahlo.lean",
+        "context": "decl-Jech.Chapter10.normalMeasure_regulars_mem-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/MeasurableMahlo.lean",
+        "context": "decl-Jech.Chapter10.normalMeasure_inaccessibles_mem-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/MeasurableMahlo.lean",
+        "context": "decl-Jech.Chapter10.lemma_10_21-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/MeasurableMahlo.lean",
+        "context": "decl-Jech.Chapter10.measurable_stationary_inaccessibles-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/NormalPartitionTools.lean",
+        "context": "module-jech-chapter10-normalpartitiontools-b2c35112ea-prose-1",
+        "scope": "narrative",
+        "inline": 19,
+        "display": 0,
+        "source_expression_count": 19,
+        "rendered_expression_count": 19,
+        "source_dollar_accounting": {
+          "source": 38,
+          "math": 38,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math-rmalpartitiontools-b2c35112ea-prose-1-jechprotectedmath58864f1399a62c71x0end-5efb83982d",
+            "start": 280,
+            "end": 288,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\kappa"
+          },
+          {
+            "id": "math-rmalpartitiontools-b2c35112ea-prose-1-jechprotectedmath58864f1399a62c71x1end-78e000ccc0",
+            "start": 309,
+            "end": 317,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\kappa"
+          },
+          {
+            "id": "math-rmalpartitiontools-b2c35112ea-prose-1-jechprotectedmath58864f1399a62c71x2end-f9c1f59bc4",
+            "start": 400,
+            "end": 415,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\alpha<\\kappa"
+          },
+          {
+            "id": "math-rmalpartitiontools-b2c35112ea-prose-1-jechprotectedmath58864f1399a62c71x3end-127675f752",
+            "start": 445,
+            "end": 455,
+            "delimiter": "$",
+            "display": false,
+            "tex": "X_\\alpha"
+          },
+          {
+            "id": "math-rmalpartitiontools-b2c35112ea-prose-1-jechprotectedmath58864f1399a62c71x4end-b2c90d97ce",
+            "start": 465,
+            "end": 468,
+            "delimiter": "$",
+            "display": false,
+            "tex": "n"
+          },
+          {
+            "id": "math-rmalpartitiontools-b2c35112ea-prose-1-jechprotectedmath58864f1399a62c71x5end-67d842698f",
+            "start": 515,
+            "end": 523,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\alpha"
+          },
+          {
+            "id": "math-rmalpartitiontools-b2c35112ea-prose-1-jechprotectedmath58864f1399a62c71x6end-c34066d5a1",
+            "start": 541,
+            "end": 551,
+            "delimiter": "$",
+            "display": false,
+            "tex": "c_\\alpha"
+          },
+          {
+            "id": "math-rmalpartitiontools-b2c35112ea-prose-1-jechprotectedmath58864f1399a62c71x7end-a3abc0abc1",
+            "start": 599,
+            "end": 630,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\alpha<\\beta_1<\\cdots<\\beta_n"
+          },
+          {
+            "id": "math-rmalpartitiontools-b2c35112ea-prose-1-jechprotectedmath58864f1399a62c71x8end-0311d47786",
+            "start": 660,
+            "end": 669,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\beta_j"
+          },
+          {
+            "id": "math-rmalpartitiontools-b2c35112ea-prose-1-jechprotectedmath58864f1399a62c71x9end-aa58f160b7",
+            "start": 677,
+            "end": 687,
+            "delimiter": "$",
+            "display": false,
+            "tex": "X_\\alpha"
+          },
+          {
+            "id": "math-malpartitiontools-b2c35112ea-prose-1-jechprotectedmath58864f1399a62c71x10end-2b5f254ac2",
+            "start": 730,
+            "end": 740,
+            "delimiter": "$",
+            "display": false,
+            "tex": "c_\\alpha"
+          },
+          {
+            "id": "math-malpartitiontools-b2c35112ea-prose-1-jechprotectedmath58864f1399a62c71x11end-ca32baa262",
+            "start": 791,
+            "end": 798,
+            "delimiter": "$",
+            "display": false,
+            "tex": "(n+1)"
+          },
+          {
+            "id": "math-malpartitiontools-b2c35112ea-prose-1-jechprotectedmath58864f1399a62c71x12end-0db55446e6",
+            "start": 1124,
+            "end": 1132,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\kappa"
+          },
+          {
+            "id": "math-malpartitiontools-b2c35112ea-prose-1-jechprotectedmath58864f1399a62c71x13end-d1cf24e4ce",
+            "start": 1427,
+            "end": 1435,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\kappa"
+          },
+          {
+            "id": "math-malpartitiontools-b2c35112ea-prose-1-jechprotectedmath58864f1399a62c71x14end-888ae7d747",
+            "start": 1682,
+            "end": 1690,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\alpha"
+          },
+          {
+            "id": "math-malpartitiontools-b2c35112ea-prose-1-jechprotectedmath58864f1399a62c71x15end-f0c0730f8f",
+            "start": 1731,
+            "end": 1734,
+            "delimiter": "$",
+            "display": false,
+            "tex": "n"
+          },
+          {
+            "id": "math-malpartitiontools-b2c35112ea-prose-1-jechprotectedmath58864f1399a62c71x16end-876cf4dcb6",
+            "start": 1776,
+            "end": 1784,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\alpha"
+          },
+          {
+            "id": "math-malpartitiontools-b2c35112ea-prose-1-jechprotectedmath58864f1399a62c71x17end-126255d859",
+            "start": 1822,
+            "end": 1832,
+            "delimiter": "$",
+            "display": false,
+            "tex": "X_\\alpha"
+          },
+          {
+            "id": "math-malpartitiontools-b2c35112ea-prose-1-jechprotectedmath58864f1399a62c71x18end-9e51230d87",
+            "start": 1964,
+            "end": 1972,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\alpha"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter10/NormalPartitionTools.lean",
+        "context": "decl-Jech.Chapter10.completeUltrafilter_small_fibre-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/NormalPartitionTools.lean",
+        "context": "decl-Jech.Chapter10.ordinal_successor_subset_minimum-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/NormalPartitionTools.lean",
+        "context": "decl-Jech.Chapter10.deleted_point_adjoin_eq-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/NormalPartitionTools.lean",
+        "context": "decl-Jech.Chapter10.normalMeasure_diagonal_homogeneous-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/NormalMeasureRamsey.lean",
+        "context": "module-jech-chapter10-normalmeasureramsey-f89c59d020-prose-1",
+        "scope": "narrative",
+        "inline": 14,
+        "display": 0,
+        "source_expression_count": 14,
+        "rendered_expression_count": 14,
+        "source_dollar_accounting": {
+          "source": 28,
+          "math": 28,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math-ormalmeasureramsey-f89c59d020-prose-1-jechprotectedmatha80a0f493584f70dx0end-6b93d85975",
+            "start": 87,
+            "end": 90,
+            "delimiter": "$",
+            "display": false,
+            "tex": "U"
+          },
+          {
+            "id": "math-ormalmeasureramsey-f89c59d020-prose-1-jechprotectedmatha80a0f493584f70dx1end-d9669023b4",
+            "start": 138,
+            "end": 146,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\kappa"
+          },
+          {
+            "id": "math-ormalmeasureramsey-f89c59d020-prose-1-jechprotectedmatha80a0f493584f70dx2end-119d4b6d10",
+            "start": 173,
+            "end": 181,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\kappa"
+          },
+          {
+            "id": "math-ormalmeasureramsey-f89c59d020-prose-1-jechprotectedmatha80a0f493584f70dx3end-4749215d2b",
+            "start": 210,
+            "end": 218,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\kappa"
+          },
+          {
+            "id": "math-ormalmeasureramsey-f89c59d020-prose-1-jechprotectedmatha80a0f493584f70dx4end-b3f8012092",
+            "start": 245,
+            "end": 248,
+            "delimiter": "$",
+            "display": false,
+            "tex": "H"
+          },
+          {
+            "id": "math-ormalmeasureramsey-f89c59d020-prose-1-jechprotectedmatha80a0f493584f70dx5end-f9c7456c48",
+            "start": 252,
+            "end": 255,
+            "delimiter": "$",
+            "display": false,
+            "tex": "U"
+          },
+          {
+            "id": "math-ormalmeasureramsey-f89c59d020-prose-1-jechprotectedmatha80a0f493584f70dx6end-d5da708674",
+            "start": 638,
+            "end": 641,
+            "delimiter": "$",
+            "display": false,
+            "tex": "H"
+          },
+          {
+            "id": "math-ormalmeasureramsey-f89c59d020-prose-1-jechprotectedmatha80a0f493584f70dx7end-379eca6e9d",
+            "start": 1249,
+            "end": 1264,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\alpha<\\kappa"
+          },
+          {
+            "id": "math-ormalmeasureramsey-f89c59d020-prose-1-jechprotectedmatha80a0f493584f70dx8end-516631f9a2",
+            "start": 1278,
+            "end": 1281,
+            "delimiter": "$",
+            "display": false,
+            "tex": "n"
+          },
+          {
+            "id": "math-ormalmeasureramsey-f89c59d020-prose-1-jechprotectedmatha80a0f493584f70dx9end-9f87fa89b2",
+            "start": 1329,
+            "end": 1337,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\alpha"
+          },
+          {
+            "id": "math-rmalmeasureramsey-f89c59d020-prose-1-jechprotectedmatha80a0f493584f70dx10end-22ebd153ab",
+            "start": 1398,
+            "end": 1406,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\alpha"
+          },
+          {
+            "id": "math-rmalmeasureramsey-f89c59d020-prose-1-jechprotectedmatha80a0f493584f70dx11end-f394f6d71c",
+            "start": 1630,
+            "end": 1638,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\alpha"
+          },
+          {
+            "id": "math-rmalmeasureramsey-f89c59d020-prose-1-jechprotectedmatha80a0f493584f70dx12end-4705cf079d",
+            "start": 1724,
+            "end": 1732,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\alpha"
+          },
+          {
+            "id": "math-rmalmeasureramsey-f89c59d020-prose-1-jechprotectedmatha80a0f493584f70dx13end-53b50c05bb",
+            "start": 1906,
+            "end": 1911,
+            "delimiter": "$",
+            "display": false,
+            "tex": "n+1"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter10/NormalMeasureRamsey.lean",
+        "context": "decl-Jech.Chapter10.normalMeasure_arity_successor-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/NormalMeasureRamsey.lean",
+        "context": "decl-Jech.Chapter10.normalMeasure_fixed_arity-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/NormalMeasureRamsey.lean",
+        "context": "decl-Jech.Chapter10.theorem_10_22-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/NormalMeasureRamsey.lean",
+        "context": "decl-Jech.Chapter10.measurable_ramsey-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/RegressiveFiniteColorings.lean",
+        "context": "module-jech-chapter10-regressivefinitecolorings-7e5f259f5a-prose-1",
+        "scope": "narrative",
+        "inline": 16,
+        "display": 1,
+        "source_expression_count": 17,
+        "rendered_expression_count": 17,
+        "source_dollar_accounting": {
+          "source": 36,
+          "math": 36,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math-ivefinitecolorings-7e5f259f5a-prose-1-jechprotectedmath2af0c58ee5d1b164x0end-ac17ac4d7c",
+            "start": 79,
+            "end": 82,
+            "delimiter": "$",
+            "display": false,
+            "tex": "U"
+          },
+          {
+            "id": "math-ivefinitecolorings-7e5f259f5a-prose-1-jechprotectedmath2af0c58ee5d1b164x1end-ec42a833a9",
+            "start": 130,
+            "end": 138,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\kappa"
+          },
+          {
+            "id": "math-ivefinitecolorings-7e5f259f5a-prose-1-jechprotectedmath2af0c58ee5d1b164x2end-ee0a6d3035",
+            "start": 148,
+            "end": 179,
+            "delimiter": "$",
+            "display": false,
+            "tex": "f:[\\kappa]^{<\\omega}\\to\\kappa"
+          },
+          {
+            "id": "math-ivefinitecolorings-7e5f259f5a-prose-1-jechprotectedmath2af0c58ee5d1b164x3end-46f15af3d8",
+            "start": 234,
+            "end": 237,
+            "delimiter": "$",
+            "display": false,
+            "tex": "s"
+          },
+          {
+            "id": "math-ivefinitecolorings-7e5f259f5a-prose-1-jechprotectedmath2af0c58ee5d1b164x4end-58b2e92405",
+            "start": 240,
+            "end": 282,
+            "delimiter": "$$",
+            "display": true,
+            "tex": "f(s)=0\\quad\\text{or}\\quad f(s)<\\min s."
+          },
+          {
+            "id": "math-ivefinitecolorings-7e5f259f5a-prose-1-jechprotectedmath2af0c58ee5d1b164x5end-d0fb7d802c",
+            "start": 300,
+            "end": 308,
+            "delimiter": "$",
+            "display": false,
+            "tex": "H\\in U"
+          },
+          {
+            "id": "math-ivefinitecolorings-7e5f259f5a-prose-1-jechprotectedmath2af0c58ee5d1b164x6end-58a16b201d",
+            "start": 315,
+            "end": 318,
+            "delimiter": "$",
+            "display": false,
+            "tex": "f"
+          },
+          {
+            "id": "math-ivefinitecolorings-7e5f259f5a-prose-1-jechprotectedmath2af0c58ee5d1b164x7end-8761fefec0",
+            "start": 331,
+            "end": 338,
+            "delimiter": "$",
+            "display": false,
+            "tex": "[H]^n"
+          },
+          {
+            "id": "math-ivefinitecolorings-7e5f259f5a-prose-1-jechprotectedmath2af0c58ee5d1b164x8end-2ccb415e8b",
+            "start": 363,
+            "end": 366,
+            "delimiter": "$",
+            "display": false,
+            "tex": "n"
+          },
+          {
+            "id": "math-ivefinitecolorings-7e5f259f5a-prose-1-jechprotectedmath2af0c58ee5d1b164x9end-59469c6bef",
+            "start": 1078,
+            "end": 1086,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\alpha"
+          },
+          {
+            "id": "math-vefinitecolorings-7e5f259f5a-prose-1-jechprotectedmath2af0c58ee5d1b164x10end-a96495d87e",
+            "start": 1097,
+            "end": 1100,
+            "delimiter": "$",
+            "display": false,
+            "tex": "n"
+          },
+          {
+            "id": "math-vefinitecolorings-7e5f259f5a-prose-1-jechprotectedmath2af0c58ee5d1b164x11end-c06ee664a5",
+            "start": 1131,
+            "end": 1134,
+            "delimiter": "$",
+            "display": false,
+            "tex": "f"
+          },
+          {
+            "id": "math-vefinitecolorings-7e5f259f5a-prose-1-jechprotectedmath2af0c58ee5d1b164x12end-c5020e432c",
+            "start": 1151,
+            "end": 1159,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\alpha"
+          },
+          {
+            "id": "math-vefinitecolorings-7e5f259f5a-prose-1-jechprotectedmath2af0c58ee5d1b164x13end-cfacbe41c4",
+            "start": 1209,
+            "end": 1217,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\alpha"
+          },
+          {
+            "id": "math-vefinitecolorings-7e5f259f5a-prose-1-jechprotectedmath2af0c58ee5d1b164x14end-9c9aba57f0",
+            "start": 1419,
+            "end": 1427,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\alpha"
+          },
+          {
+            "id": "math-vefinitecolorings-7e5f259f5a-prose-1-jechprotectedmath2af0c58ee5d1b164x15end-f62c5eeee2",
+            "start": 1476,
+            "end": 1484,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\alpha"
+          },
+          {
+            "id": "math-vefinitecolorings-7e5f259f5a-prose-1-jechprotectedmath2af0c58ee5d1b164x16end-fdd644062c",
+            "start": 1622,
+            "end": 1630,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\alpha"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter10/RegressiveFiniteColorings.lean",
+        "context": "decl-Jech.Chapter10.IsRegressiveColoring-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/RegressiveFiniteColorings.lean",
+        "context": "decl-Jech.Chapter10.regressive_configuration_iff_minimum-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/RegressiveFiniteColorings.lean",
+        "context": "decl-Jech.Chapter10.normalMeasure_regressive_successor-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/RegressiveFiniteColorings.lean",
+        "context": "decl-Jech.Chapter10.normalMeasure_regressive_arity-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/RegressiveFiniteColorings.lean",
+        "context": "decl-Jech.Chapter10.exercise_10_6-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/FineMeasures.lean",
+        "context": "module-jech-chapter10-finemeasures-29599ee473-prose-1",
+        "scope": "narrative",
+        "inline": 20,
+        "display": 3,
+        "source_expression_count": 23,
+        "rendered_expression_count": 23,
+        "source_dollar_accounting": {
+          "source": 52,
+          "math": 52,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math-ter10-finemeasures-29599ee473-prose-1-jechprotectedmath07e82c5b006f3e1cx0end-ba34394767",
+            "start": 279,
+            "end": 282,
+            "delimiter": "$",
+            "display": false,
+            "tex": "A"
+          },
+          {
+            "id": "math-ter10-finemeasures-29599ee473-prose-1-jechprotectedmath07e82c5b006f3e1cx1end-9a2c9f9ce1",
+            "start": 309,
+            "end": 353,
+            "delimiter": "$$",
+            "display": true,
+            "tex": "P_\\kappa(A)=\\{x\\subseteq A:|x|<\\kappa\\}."
+          },
+          {
+            "id": "math-ter10-finemeasures-29599ee473-prose-1-jechprotectedmath07e82c5b006f3e1cx2end-52c5d1011d",
+            "start": 382,
+            "end": 385,
+            "delimiter": "$",
+            "display": false,
+            "tex": "b"
+          },
+          {
+            "id": "math-ter10-finemeasures-29599ee473-prose-1-jechprotectedmath07e82c5b006f3e1cx3end-0b5dc3ac85",
+            "start": 400,
+            "end": 449,
+            "delimiter": "$$",
+            "display": true,
+            "tex": "\\widehat b=\\{x\\in P_\\kappa(A):b\\subseteq x\\}."
+          },
+          {
+            "id": "math-ter10-finemeasures-29599ee473-prose-1-jechprotectedmath07e82c5b006f3e1cx4end-7fb7dbb40e",
+            "start": 475,
+            "end": 483,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\kappa"
+          },
+          {
+            "id": "math-ter10-finemeasures-29599ee473-prose-1-jechprotectedmath07e82c5b006f3e1cx5end-dbdd7bf50e",
+            "start": 633,
+            "end": 641,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\kappa"
+          },
+          {
+            "id": "math-ter10-finemeasures-29599ee473-prose-1-jechprotectedmath07e82c5b006f3e1cx6end-b02bffb8b2",
+            "start": 676,
+            "end": 679,
+            "delimiter": "$",
+            "display": false,
+            "tex": "b"
+          },
+          {
+            "id": "math-ter10-finemeasures-29599ee473-prose-1-jechprotectedmath07e82c5b006f3e1cx7end-a85b118572",
+            "start": 721,
+            "end": 724,
+            "delimiter": "$",
+            "display": false,
+            "tex": "A"
+          },
+          {
+            "id": "math-ter10-finemeasures-29599ee473-prose-1-jechprotectedmath07e82c5b006f3e1cx8end-f42d9d24fd",
+            "start": 816,
+            "end": 831,
+            "delimiter": "$",
+            "display": false,
+            "tex": "|A|\\geq\\kappa"
+          },
+          {
+            "id": "math-ter10-finemeasures-29599ee473-prose-1-jechprotectedmath07e82c5b006f3e1cx9end-eaade7788b",
+            "start": 887,
+            "end": 890,
+            "delimiter": "$",
+            "display": false,
+            "tex": "x"
+          },
+          {
+            "id": "math-er10-finemeasures-29599ee473-prose-1-jechprotectedmath07e82c5b006f3e1cx10end-baa5375c7c",
+            "start": 965,
+            "end": 968,
+            "delimiter": "$",
+            "display": false,
+            "tex": "A"
+          },
+          {
+            "id": "math-er10-finemeasures-29599ee473-prose-1-jechprotectedmath07e82c5b006f3e1cx11end-cbcb6e2709",
+            "start": 982,
+            "end": 985,
+            "delimiter": "$",
+            "display": false,
+            "tex": "x"
+          },
+          {
+            "id": "math-er10-finemeasures-29599ee473-prose-1-jechprotectedmath07e82c5b006f3e1cx12end-861b26605c",
+            "start": 1019,
+            "end": 1022,
+            "delimiter": "$",
+            "display": false,
+            "tex": "x"
+          },
+          {
+            "id": "math-er10-finemeasures-29599ee473-prose-1-jechprotectedmath07e82c5b006f3e1cx13end-33f4c00c14",
+            "start": 1101,
+            "end": 1104,
+            "delimiter": "$",
+            "display": false,
+            "tex": "A"
+          },
+          {
+            "id": "math-er10-finemeasures-29599ee473-prose-1-jechprotectedmath07e82c5b006f3e1cx14end-f8f226ffeb",
+            "start": 1247,
+            "end": 1274,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\langle X_a:a\\in A\\rangle"
+          },
+          {
+            "id": "math-er10-finemeasures-29599ee473-prose-1-jechprotectedmath07e82c5b006f3e1cx15end-e51fb1410e",
+            "start": 1307,
+            "end": 1397,
+            "delimiter": "$$",
+            "display": true,
+            "tex": "\\mathop{\\triangle}_{a\\in A}X_a\n=\\{x\\in P_\\kappa(A):x\\in X_a\\text{ for every }a\\in x\\}."
+          },
+          {
+            "id": "math-er10-finemeasures-29599ee473-prose-1-jechprotectedmath07e82c5b006f3e1cx16end-e37ae39e23",
+            "start": 1410,
+            "end": 1413,
+            "delimiter": "$",
+            "display": false,
+            "tex": "x"
+          },
+          {
+            "id": "math-er10-finemeasures-29599ee473-prose-1-jechprotectedmath07e82c5b006f3e1cx17end-bf08321c26",
+            "start": 1526,
+            "end": 1546,
+            "delimiter": "$",
+            "display": false,
+            "tex": "f:P_\\kappa(A)\\to A"
+          },
+          {
+            "id": "math-er10-finemeasures-29599ee473-prose-1-jechprotectedmath07e82c5b006f3e1cx18end-aa1463128c",
+            "start": 1569,
+            "end": 1572,
+            "delimiter": "$",
+            "display": false,
+            "tex": "x"
+          },
+          {
+            "id": "math-er10-finemeasures-29599ee473-prose-1-jechprotectedmath07e82c5b006f3e1cx19end-bfe4656852",
+            "start": 1860,
+            "end": 1863,
+            "delimiter": "$",
+            "display": false,
+            "tex": "b"
+          },
+          {
+            "id": "math-er10-finemeasures-29599ee473-prose-1-jechprotectedmath07e82c5b006f3e1cx20end-cea7748496",
+            "start": 1960,
+            "end": 1965,
+            "delimiter": "$",
+            "display": false,
+            "tex": "|b|"
+          },
+          {
+            "id": "math-er10-finemeasures-29599ee473-prose-1-jechprotectedmath07e82c5b006f3e1cx21end-cccc41cc38",
+            "start": 2015,
+            "end": 2018,
+            "delimiter": "$",
+            "display": false,
+            "tex": "b"
+          },
+          {
+            "id": "math-er10-finemeasures-29599ee473-prose-1-jechprotectedmath07e82c5b006f3e1cx22end-3f4d7e69af",
+            "start": 2565,
+            "end": 2568,
+            "delimiter": "$",
+            "display": false,
+            "tex": "A"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter10/FineMeasures.lean",
+        "context": "decl-Jech.Chapter10.IsFineMeasure-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/FineMeasures.lean",
+        "context": "decl-Jech.Chapter10.IsFineMeasure.toIsKappaCompleteFilterOn-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/FineMeasures.lean",
+        "context": "decl-Jech.Chapter10.IsFineMeasure.cone_mem-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/FineMeasures.lean",
+        "context": "decl-Jech.Chapter10.IsFineMeasure.nonprincipal-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/FineMeasures.lean",
+        "context": "decl-Jech.Chapter10.IsNormalFineMeasure-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/FineMeasures.lean",
+        "context": "decl-Jech.Chapter10.HasFineMeasurePressingDown-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/FineMeasures.lean",
+        "context": "decl-Jech.Chapter10.smallSubsetPositive_iff_large-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/FineMeasures.lean",
+        "context": "decl-Jech.Chapter10.IsNormalFineMeasure.pressingDown-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/FineMeasures.lean",
+        "context": "decl-Jech.Chapter10.IsFineMeasure.normal_of_pressingDown-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/FineMeasures.lean",
+        "context": "decl-Jech.Chapter10.fineMeasure_normal_iff_pressingDown-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/NormalFineMeasures.lean",
+        "context": "module-jech-chapter10-normalfinemeasures-30448f1775-prose-1",
+        "scope": "narrative",
+        "inline": 19,
+        "display": 1,
+        "source_expression_count": 20,
+        "rendered_expression_count": 20,
+        "source_dollar_accounting": {
+          "source": 42,
+          "math": 42,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math-normalfinemeasures-30448f1775-prose-1-jechprotectedmath52e348949acf6c68x0end-c9f2426a29",
+            "start": 88,
+            "end": 96,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\kappa"
+          },
+          {
+            "id": "math-normalfinemeasures-30448f1775-prose-1-jechprotectedmath52e348949acf6c68x1end-5839f67237",
+            "start": 146,
+            "end": 164,
+            "delimiter": "$",
+            "display": false,
+            "tex": "P_\\kappa(\\kappa)"
+          },
+          {
+            "id": "math-normalfinemeasures-30448f1775-prose-1-jechprotectedmath52e348949acf6c68x2end-b945609a20",
+            "start": 178,
+            "end": 193,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\alpha<\\kappa"
+          },
+          {
+            "id": "math-normalfinemeasures-30448f1775-prose-1-jechprotectedmath52e348949acf6c68x3end-8ab7493402",
+            "start": 222,
+            "end": 230,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\kappa"
+          },
+          {
+            "id": "math-normalfinemeasures-30448f1775-prose-1-jechprotectedmath52e348949acf6c68x4end-0fb55f4bf0",
+            "start": 315,
+            "end": 323,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\kappa"
+          },
+          {
+            "id": "math-normalfinemeasures-30448f1775-prose-1-jechprotectedmath52e348949acf6c68x5end-a5ec1165da",
+            "start": 338,
+            "end": 356,
+            "delimiter": "$",
+            "display": false,
+            "tex": "j(\\alpha)=\\alpha"
+          },
+          {
+            "id": "math-normalfinemeasures-30448f1775-prose-1-jechprotectedmath52e348949acf6c68x6end-ac09100437",
+            "start": 380,
+            "end": 425,
+            "delimiter": "$$",
+            "display": true,
+            "tex": "j:\\kappa\\longrightarrow P_\\kappa(\\kappa)."
+          },
+          {
+            "id": "math-normalfinemeasures-30448f1775-prose-1-jechprotectedmath52e348949acf6c68x7end-eae41cb6ab",
+            "start": 460,
+            "end": 468,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\kappa"
+          },
+          {
+            "id": "math-normalfinemeasures-30448f1775-prose-1-jechprotectedmath52e348949acf6c68x8end-c371de009c",
+            "start": 696,
+            "end": 708,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\xi<\\kappa"
+          },
+          {
+            "id": "math-normalfinemeasures-30448f1775-prose-1-jechprotectedmath52e348949acf6c68x9end-ec8b5af2cc",
+            "start": 865,
+            "end": 873,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\kappa"
+          },
+          {
+            "id": "math-ormalfinemeasures-30448f1775-prose-1-jechprotectedmath52e348949acf6c68x10end-9245068acc",
+            "start": 944,
+            "end": 956,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\xi<\\kappa"
+          },
+          {
+            "id": "math-ormalfinemeasures-30448f1775-prose-1-jechprotectedmath52e348949acf6c68x11end-2da898bb7e",
+            "start": 1038,
+            "end": 1043,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\xi"
+          },
+          {
+            "id": "math-ormalfinemeasures-30448f1775-prose-1-jechprotectedmath52e348949acf6c68x12end-a0645bf428",
+            "start": 1141,
+            "end": 1149,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\kappa"
+          },
+          {
+            "id": "math-ormalfinemeasures-30448f1775-prose-1-jechprotectedmath52e348949acf6c68x13end-a40b9b6756",
+            "start": 1207,
+            "end": 1210,
+            "delimiter": "$",
+            "display": false,
+            "tex": "j"
+          },
+          {
+            "id": "math-ormalfinemeasures-30448f1775-prose-1-jechprotectedmath52e348949acf6c68x14end-af00e978b9",
+            "start": 1252,
+            "end": 1260,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\kappa"
+          },
+          {
+            "id": "math-ormalfinemeasures-30448f1775-prose-1-jechprotectedmath52e348949acf6c68x15end-cd1f3fd252",
+            "start": 1297,
+            "end": 1305,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\alpha"
+          },
+          {
+            "id": "math-ormalfinemeasures-30448f1775-prose-1-jechprotectedmath52e348949acf6c68x16end-568924a26a",
+            "start": 1347,
+            "end": 1361,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\xi\\in\\alpha"
+          },
+          {
+            "id": "math-ormalfinemeasures-30448f1775-prose-1-jechprotectedmath52e348949acf6c68x17end-7d69e432d2",
+            "start": 1372,
+            "end": 1390,
+            "delimiter": "$",
+            "display": false,
+            "tex": "j(\\alpha)=\\alpha"
+          },
+          {
+            "id": "math-ormalfinemeasures-30448f1775-prose-1-jechprotectedmath52e348949acf6c68x18end-ef0aad8fe8",
+            "start": 1436,
+            "end": 1441,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\xi"
+          },
+          {
+            "id": "math-ormalfinemeasures-30448f1775-prose-1-jechprotectedmath52e348949acf6c68x19end-0c5a046c04",
+            "start": 1499,
+            "end": 1517,
+            "delimiter": "$",
+            "display": false,
+            "tex": "P_\\kappa(\\kappa)"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter10/NormalFineMeasures.lean",
+        "context": "decl-Jech.Chapter10.ordinalSmallSubsetMap-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/NormalFineMeasures.lean",
+        "context": "decl-Jech.Chapter10.ordinalSmallSubsetMap_function-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/NormalFineMeasures.lean",
+        "context": "decl-Jech.Chapter10.normalMeasure_pushforward_fine-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/NormalFineMeasures.lean",
+        "context": "decl-Jech.Chapter10.exercise_10_7-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
       }
     ],
     "whole_source_dollar_accounting": {
-      "source": 1900,
-      "rendered_markdown": 1900,
+      "source": 2146,
+      "rendered_markdown": 2146,
       "lean_source_or_plain_comments": 0,
       "exact": true
     }
@@ -16356,7 +18215,7 @@
   "compiled_audit_comparison": {
     "status": "passed",
     "audit_status": "passed",
-    "audit_declaration_count": 379,
+    "audit_declaration_count": 415,
     "missing_from_reader": [],
     "reader_only": []
   },
@@ -31632,10 +33491,1507 @@
           "bytes": 20
         }
       ]
+    },
+    {
+      "path": "Jech/Chapter10/NormalMeasureCofinality.lean",
+      "title": "Normal measures cannot concentrate on one smaller cofinality",
+      "kind": "main",
+      "anchor": "module-jech-chapter10-normalmeasurecofinality-85d3cd03c3",
+      "source_sha256": "7a2b46f2541cc7c55426213dccda60965113251530f908a0be9b9ef9214dfb5f",
+      "source_bytes": 7683,
+      "covered_bytes": 7683,
+      "source_characters": 7523,
+      "covered_characters": 7523,
+      "coverage_exact": true,
+      "narrative_blocks": 1,
+      "narrative_word_count": 297,
+      "visible_narrative_word_count": 153,
+      "folded_proof_word_count": 144,
+      "proofs": [
+        {
+          "id": "proof-module-jech-chapter10-normalmeasurecofinality-85d3cd03c3-prose-1-1-ab0e24f879",
+          "summary": "Proof of the fixed-cofinality obstruction",
+          "kind": "Proof",
+          "heading": "The key argument for Lemma 10.21",
+          "closed_by_default": true,
+          "removed_open_attribute": false,
+          "path": "Jech/Chapter10/NormalMeasureCofinality.lean",
+          "context": "module-jech-chapter10-normalmeasurecofinality-85d3cd03c3-prose-1"
+        }
+      ],
+      "exercises": [],
+      "narrative_math": {
+        "inline": 16,
+        "display": 0
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter10.cofinalSequenceColumn",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter10.cofinalSequenceColumn",
+          "private": false,
+          "start": 2790,
+          "end": 2891,
+          "line": 65,
+          "metadata_comments": 1,
+          "exact_code_sha256": "fb0da7d0c4b236fa35c044b098fdf7b87daeb2f461b7113ac3951af34cac65b9"
+        },
+        {
+          "name": "Jech.Chapter10.cofinalSequenceColumn_regressive",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.cofinalSequenceColumn_regressive",
+          "private": false,
+          "start": 3310,
+          "end": 3855,
+          "line": 72,
+          "metadata_comments": 1,
+          "exact_code_sha256": "9b6b8df2be0631209fd240bb07ff00228f12fd82ef45296bd90a5064b7dba662"
+        },
+        {
+          "name": "Jech.Chapter10.normalMeasure_fixedCofinality_null",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.normalMeasure_fixedCofinality_null",
+          "private": false,
+          "start": 4480,
+          "end": 7503,
+          "line": 88,
+          "metadata_comments": 1,
+          "exact_code_sha256": "837ad151e32980300b4552982a88cbea9d81daca9703b721ee8ed9b591502a4b"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 49,
+          "bytes": 49
+        },
+        {
+          "kind": "narrative",
+          "start": 49,
+          "end": 2187,
+          "bytes": 2138
+        },
+        {
+          "kind": "context",
+          "start": 2187,
+          "end": 2407,
+          "bytes": 220
+        },
+        {
+          "kind": "metadata",
+          "start": 2407,
+          "end": 2789,
+          "bytes": 382
+        },
+        {
+          "kind": "context",
+          "start": 2789,
+          "end": 2790,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 2790,
+          "end": 2891,
+          "bytes": 101
+        },
+        {
+          "kind": "metadata",
+          "start": 2891,
+          "end": 3309,
+          "bytes": 418
+        },
+        {
+          "kind": "context",
+          "start": 3309,
+          "end": 3310,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3310,
+          "end": 3855,
+          "bytes": 564
+        },
+        {
+          "kind": "metadata",
+          "start": 3855,
+          "end": 4479,
+          "bytes": 624
+        },
+        {
+          "kind": "context",
+          "start": 4479,
+          "end": 4480,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 4480,
+          "end": 7503,
+          "bytes": 3164
+        },
+        {
+          "kind": "context",
+          "start": 7503,
+          "end": 7523,
+          "bytes": 20
+        }
+      ]
+    },
+    {
+      "path": "Jech/Chapter10/MeasurableMahlo.lean",
+      "title": "Measurable cardinals are Mahlo",
+      "kind": "main",
+      "anchor": "module-jech-chapter10-measurablemahlo-700d611b9d",
+      "source_sha256": "57ba511f4b4b6ab8aac0459600c7cc39d8df1d820cc9050932763716fdded8ee",
+      "source_bytes": 9381,
+      "covered_bytes": 9381,
+      "source_characters": 9304,
+      "covered_characters": 9304,
+      "coverage_exact": true,
+      "narrative_blocks": 1,
+      "narrative_word_count": 305,
+      "visible_narrative_word_count": 156,
+      "folded_proof_word_count": 149,
+      "proofs": [
+        {
+          "id": "proof-module-jech-chapter10-measurablemahlo-700d611b9d-prose-1-1-09cb526ce1",
+          "summary": "Proof of Lemma 10.21 and the stronger measure assertions",
+          "kind": "Proof",
+          "heading": "Lemma 10.21",
+          "closed_by_default": true,
+          "removed_open_attribute": false,
+          "path": "Jech/Chapter10/MeasurableMahlo.lean",
+          "context": "module-jech-chapter10-measurablemahlo-700d611b9d-prose-1"
+        }
+      ],
+      "exercises": [],
+      "narrative_math": {
+        "inline": 9,
+        "display": 0
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter10.singularCardinalsBelow",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter10.singularCardinalsBelow",
+          "private": false,
+          "start": 2946,
+          "end": 3028,
+          "line": 73,
+          "metadata_comments": 1,
+          "exact_code_sha256": "1164c410e678d8e6e61e7a5d6a7e01ba344fee3ad0f83ba4c81b8506d54661c3"
+        },
+        {
+          "name": "Jech.Chapter10.normalMeasure_singulars_null",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.normalMeasure_singulars_null",
+          "private": false,
+          "start": 3598,
+          "end": 5099,
+          "line": 80,
+          "metadata_comments": 1,
+          "exact_code_sha256": "0655bc4ab0b4cf2f7743bd5e8a537e6433be679b63836f44f453f514867d1617"
+        },
+        {
+          "name": "Jech.Chapter10.normalMeasure_regulars_mem",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.normalMeasure_regulars_mem",
+          "private": false,
+          "start": 5662,
+          "end": 6691,
+          "line": 117,
+          "metadata_comments": 1,
+          "exact_code_sha256": "c2f7646537102a733fb75f841ea950f14fb6a3440aae55110bfef301f48f5c00"
+        },
+        {
+          "name": "Jech.Chapter10.normalMeasure_inaccessibles_mem",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.normalMeasure_inaccessibles_mem",
+          "private": false,
+          "start": 7140,
+          "end": 7937,
+          "line": 140,
+          "metadata_comments": 1,
+          "exact_code_sha256": "29e79e06fec749560b58b02ce51b3241c376ac0da5ad1af7ce27193c6332f63e"
+        },
+        {
+          "name": "Jech.Chapter10.lemma_10_21",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.lemma_10_21",
+          "private": false,
+          "start": 8441,
+          "end": 8698,
+          "line": 160,
+          "metadata_comments": 1,
+          "exact_code_sha256": "63849bfb04913e0cc597c58834d94b25cf6fda7b9a97baabbe2ff40ec00daf2d"
+        },
+        {
+          "name": "Jech.Chapter10.measurable_stationary_inaccessibles",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.measurable_stationary_inaccessibles",
+          "private": false,
+          "start": 9074,
+          "end": 9284,
+          "line": 170,
+          "metadata_comments": 1,
+          "exact_code_sha256": "911dd3328c88255b571de7315d022aca46bdce4c842214248355670fc85eca2e"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 120,
+          "bytes": 120
+        },
+        {
+          "kind": "narrative",
+          "start": 120,
+          "end": 2359,
+          "bytes": 2239
+        },
+        {
+          "kind": "context",
+          "start": 2359,
+          "end": 2579,
+          "bytes": 220
+        },
+        {
+          "kind": "metadata",
+          "start": 2579,
+          "end": 2945,
+          "bytes": 366
+        },
+        {
+          "kind": "context",
+          "start": 2945,
+          "end": 2946,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 2946,
+          "end": 3028,
+          "bytes": 82
+        },
+        {
+          "kind": "metadata",
+          "start": 3028,
+          "end": 3597,
+          "bytes": 569
+        },
+        {
+          "kind": "context",
+          "start": 3597,
+          "end": 3598,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3598,
+          "end": 5099,
+          "bytes": 1544
+        },
+        {
+          "kind": "metadata",
+          "start": 5099,
+          "end": 5661,
+          "bytes": 562
+        },
+        {
+          "kind": "context",
+          "start": 5661,
+          "end": 5662,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 5662,
+          "end": 6691,
+          "bytes": 1045
+        },
+        {
+          "kind": "metadata",
+          "start": 6691,
+          "end": 7139,
+          "bytes": 448
+        },
+        {
+          "kind": "context",
+          "start": 7139,
+          "end": 7140,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 7140,
+          "end": 7937,
+          "bytes": 807
+        },
+        {
+          "kind": "metadata",
+          "start": 7937,
+          "end": 8440,
+          "bytes": 503
+        },
+        {
+          "kind": "context",
+          "start": 8440,
+          "end": 8441,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 8441,
+          "end": 8698,
+          "bytes": 265
+        },
+        {
+          "kind": "metadata",
+          "start": 8698,
+          "end": 9073,
+          "bytes": 375
+        },
+        {
+          "kind": "context",
+          "start": 9073,
+          "end": 9074,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 9074,
+          "end": 9284,
+          "bytes": 210
+        },
+        {
+          "kind": "context",
+          "start": 9284,
+          "end": 9304,
+          "bytes": 20
+        }
+      ]
+    },
+    {
+      "path": "Jech/Chapter10/NormalPartitionTools.lean",
+      "title": "Small color ranges and diagonal homogeneity",
+      "kind": "main",
+      "anchor": "module-jech-chapter10-normalpartitiontools-b2c35112ea",
+      "source_sha256": "0d7040a5813d568af65d625b7467869c928b4a86f8469b5dacc21acd51fa7c08",
+      "source_bytes": 7812,
+      "covered_bytes": 7812,
+      "source_characters": 7638,
+      "covered_characters": 7638,
+      "coverage_exact": true,
+      "narrative_blocks": 1,
+      "narrative_word_count": 279,
+      "visible_narrative_word_count": 158,
+      "folded_proof_word_count": 121,
+      "proofs": [
+        {
+          "id": "proof-module-jech-chapter10-normalpartitiontools-b2c35112ea-prose-1-1-704ff307a7",
+          "summary": "Proof of the fibre and diagonal gluing lemmas",
+          "kind": "Proof",
+          "heading": "The two selection mechanisms in Theorem 10.22",
+          "closed_by_default": true,
+          "removed_open_attribute": false,
+          "path": "Jech/Chapter10/NormalPartitionTools.lean",
+          "context": "module-jech-chapter10-normalpartitiontools-b2c35112ea-prose-1"
+        }
+      ],
+      "exercises": [],
+      "narrative_math": {
+        "inline": 19,
+        "display": 0
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter10.completeUltrafilter_small_fibre",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.completeUltrafilter_small_fibre",
+          "private": false,
+          "start": 2855,
+          "end": 3964,
+          "line": 66,
+          "metadata_comments": 1,
+          "exact_code_sha256": "75c4ca4ad9cf5788e33b9914ee91ae176a260aa8931cde6d45f12af609048cdb"
+        },
+        {
+          "name": "Jech.Chapter10.ordinal_successor_subset_minimum",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.ordinal_successor_subset_minimum",
+          "private": false,
+          "start": 4453,
+          "end": 5100,
+          "line": 97,
+          "metadata_comments": 1,
+          "exact_code_sha256": "f9c0c107aabb09da4e74c19a690be6e115ddd38df5c36e449f3a137e4555ed07"
+        },
+        {
+          "name": "Jech.Chapter10.deleted_point_adjoin_eq",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.deleted_point_adjoin_eq",
+          "private": false,
+          "start": 5442,
+          "end": 5889,
+          "line": 116,
+          "metadata_comments": 1,
+          "exact_code_sha256": "adc8524c27617a0af98c05885039a43f9e274fe967781b3860c951cb6e65ddac"
+        },
+        {
+          "name": "Jech.Chapter10.normalMeasure_diagonal_homogeneous",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.normalMeasure_diagonal_homogeneous",
+          "private": false,
+          "start": 6501,
+          "end": 7618,
+          "line": 134,
+          "metadata_comments": 1,
+          "exact_code_sha256": "32f711aed78517fa22b669d0ca054d381d7064815fc4bb1518c770e142d21806"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 127,
+          "bytes": 127
+        },
+        {
+          "kind": "narrative",
+          "start": 127,
+          "end": 2153,
+          "bytes": 2026
+        },
+        {
+          "kind": "context",
+          "start": 2153,
+          "end": 2388,
+          "bytes": 235
+        },
+        {
+          "kind": "metadata",
+          "start": 2388,
+          "end": 2854,
+          "bytes": 466
+        },
+        {
+          "kind": "context",
+          "start": 2854,
+          "end": 2855,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 2855,
+          "end": 3964,
+          "bytes": 1166
+        },
+        {
+          "kind": "metadata",
+          "start": 3964,
+          "end": 4452,
+          "bytes": 488
+        },
+        {
+          "kind": "context",
+          "start": 4452,
+          "end": 4453,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 4453,
+          "end": 5100,
+          "bytes": 702
+        },
+        {
+          "kind": "metadata",
+          "start": 5100,
+          "end": 5441,
+          "bytes": 341
+        },
+        {
+          "kind": "context",
+          "start": 5441,
+          "end": 5442,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 5442,
+          "end": 5889,
+          "bytes": 462
+        },
+        {
+          "kind": "metadata",
+          "start": 5889,
+          "end": 6500,
+          "bytes": 613
+        },
+        {
+          "kind": "context",
+          "start": 6500,
+          "end": 6501,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 6501,
+          "end": 7618,
+          "bytes": 1162
+        },
+        {
+          "kind": "context",
+          "start": 7618,
+          "end": 7638,
+          "bytes": 20
+        }
+      ]
+    },
+    {
+      "path": "Jech/Chapter10/NormalMeasureRamsey.lean",
+      "title": "Ramsey homogeneity inside a normal measure",
+      "kind": "main",
+      "anchor": "module-jech-chapter10-normalmeasureramsey-f89c59d020",
+      "source_sha256": "9981a6ccb7b41e56705bb627f98510c506dc073ca8eaa7be239012392b7b084c",
+      "source_bytes": 11565,
+      "covered_bytes": 11565,
+      "source_characters": 11266,
+      "covered_characters": 11266,
+      "coverage_exact": true,
+      "narrative_blocks": 1,
+      "narrative_word_count": 375,
+      "visible_narrative_word_count": 156,
+      "folded_proof_word_count": 219,
+      "proofs": [
+        {
+          "id": "proof-module-jech-chapter10-normalmeasureramsey-f89c59d020-prose-1-1-a49901b06e",
+          "summary": "Proof of the finite-arity induction and Theorem 10.22",
+          "kind": "Proof",
+          "heading": "Theorem 10.22",
+          "closed_by_default": true,
+          "removed_open_attribute": false,
+          "path": "Jech/Chapter10/NormalMeasureRamsey.lean",
+          "context": "module-jech-chapter10-normalmeasureramsey-f89c59d020-prose-1"
+        }
+      ],
+      "exercises": [],
+      "narrative_math": {
+        "inline": 14,
+        "display": 0
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter10.normalMeasure_arity_successor",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.normalMeasure_arity_successor",
+          "private": false,
+          "start": 3631,
+          "end": 6854,
+          "line": 80,
+          "metadata_comments": 1,
+          "exact_code_sha256": "8a631824eca925d78ab2bdd98b11ec8883babc4cfe1be15f4f047fdf803428ac"
+        },
+        {
+          "name": "Jech.Chapter10.normalMeasure_fixed_arity",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.normalMeasure_fixed_arity",
+          "private": false,
+          "start": 7365,
+          "end": 7893,
+          "line": 150,
+          "metadata_comments": 1,
+          "exact_code_sha256": "3f51dded6dab5da39237611ac7f2ab0307a961e5c4105af543be838625d74cf5"
+        },
+        {
+          "name": "Jech.Chapter10.theorem_10_22",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.theorem_10_22",
+          "private": false,
+          "start": 8532,
+          "end": 10035,
+          "line": 166,
+          "metadata_comments": 1,
+          "exact_code_sha256": "6accd96a1dfb006075d5860c44ebb1171f7895a3d5c26ce39594db2c86e18770"
+        },
+        {
+          "name": "Jech.Chapter10.measurable_ramsey",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.measurable_ramsey",
+          "private": false,
+          "start": 10570,
+          "end": 11246,
+          "line": 203,
+          "metadata_comments": 1,
+          "exact_code_sha256": "e2a8bf753a02cb0f379113fda99871444953404950f55147c3a36a24e53b50fd"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 174,
+          "bytes": 174
+        },
+        {
+          "kind": "narrative",
+          "start": 174,
+          "end": 2743,
+          "bytes": 2573
+        },
+        {
+          "kind": "context",
+          "start": 2743,
+          "end": 2978,
+          "bytes": 235
+        },
+        {
+          "kind": "metadata",
+          "start": 2978,
+          "end": 3630,
+          "bytes": 652
+        },
+        {
+          "kind": "context",
+          "start": 3630,
+          "end": 3631,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3631,
+          "end": 6854,
+          "bytes": 3388
+        },
+        {
+          "kind": "metadata",
+          "start": 6854,
+          "end": 7364,
+          "bytes": 510
+        },
+        {
+          "kind": "context",
+          "start": 7364,
+          "end": 7365,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 7365,
+          "end": 7893,
+          "bytes": 564
+        },
+        {
+          "kind": "metadata",
+          "start": 7893,
+          "end": 8531,
+          "bytes": 638
+        },
+        {
+          "kind": "context",
+          "start": 8531,
+          "end": 8532,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 8532,
+          "end": 10035,
+          "bytes": 1571
+        },
+        {
+          "kind": "metadata",
+          "start": 10035,
+          "end": 10569,
+          "bytes": 534
+        },
+        {
+          "kind": "context",
+          "start": 10569,
+          "end": 10570,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 10570,
+          "end": 11246,
+          "bytes": 702
+        },
+        {
+          "kind": "context",
+          "start": 11246,
+          "end": 11266,
+          "bytes": 20
+        }
+      ]
+    },
+    {
+      "path": "Jech/Chapter10/RegressiveFiniteColorings.lean",
+      "title": "Exercise 10.6: regressive colorings of finite subsets",
+      "kind": "main",
+      "anchor": "module-jech-chapter10-regressivefinitecolorings-7e5f259f5a",
+      "source_sha256": "172a7939b175ff2be697f0238b9397330c3945620688dfa7bad69f97ef225e1c",
+      "source_bytes": 12900,
+      "covered_bytes": 12900,
+      "source_characters": 12490,
+      "covered_characters": 12490,
+      "coverage_exact": true,
+      "narrative_blocks": 1,
+      "narrative_word_count": 267,
+      "visible_narrative_word_count": 124,
+      "folded_proof_word_count": 143,
+      "proofs": [
+        {
+          "id": "proof-module-jech-chapter10-regressivefinitecolorings-7e5f259f5a-prose-1-1-a72d2ce62d",
+          "summary": "Solution of Exercise 10.6",
+          "kind": "Solution",
+          "heading": "Exercise 10.6",
+          "closed_by_default": true,
+          "removed_open_attribute": false,
+          "path": "Jech/Chapter10/RegressiveFiniteColorings.lean",
+          "context": "module-jech-chapter10-regressivefinitecolorings-7e5f259f5a-prose-1",
+          "exercise": "10.6"
+        }
+      ],
+      "exercises": [
+        {
+          "number": "10.6",
+          "heading": "Exercise 10.6",
+          "id": "heading-module-jech-chapter10-regressivefinitecolorings-7e5f259f5a-exercise-10-6-01aba77bfc",
+          "path": "Jech/Chapter10/RegressiveFiniteColorings.lean",
+          "visible_statement_count": 1,
+          "solutions": [
+            "proof-module-jech-chapter10-regressivefinitecolorings-7e5f259f5a-prose-1-1-a72d2ce62d"
+          ],
+          "closed_by_default": true
+        }
+      ],
+      "narrative_math": {
+        "inline": 16,
+        "display": 1
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter10.IsRegressiveColoring",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter10.IsRegressiveColoring",
+          "private": false,
+          "start": 2787,
+          "end": 2956,
+          "line": 70,
+          "metadata_comments": 1,
+          "exact_code_sha256": "c0e1903b9fc6285435803bc767aebc81331f81917a16457690eab6bca370293e"
+        },
+        {
+          "name": "Jech.Chapter10.regressive_configuration_iff_minimum",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.regressive_configuration_iff_minimum",
+          "private": false,
+          "start": 3431,
+          "end": 4003,
+          "line": 78,
+          "metadata_comments": 1,
+          "exact_code_sha256": "8090525695b3a61e01438ff04966424eafe017f2440a03c3380c63485d5a0ac8"
+        },
+        {
+          "name": "Jech.Chapter10.normalMeasure_regressive_successor",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.normalMeasure_regressive_successor",
+          "private": false,
+          "start": 4648,
+          "end": 9028,
+          "line": 100,
+          "metadata_comments": 1,
+          "exact_code_sha256": "f1641a250bbff71a80238870a676d50e349ae9e68650a16a773a12631c4478f2"
+        },
+        {
+          "name": "Jech.Chapter10.normalMeasure_regressive_arity",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.normalMeasure_regressive_arity",
+          "private": false,
+          "start": 9460,
+          "end": 9987,
+          "line": 192,
+          "metadata_comments": 1,
+          "exact_code_sha256": "bd56a275748be0a71a775b95b0d7a5bcfd44474e114e78ec004716ac1c03e039"
+        },
+        {
+          "name": "Jech.Chapter10.exercise_10_6",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.exercise_10_6",
+          "private": false,
+          "start": 10649,
+          "end": 12470,
+          "line": 208,
+          "metadata_comments": 1,
+          "exact_code_sha256": "828e99cab6b29cfd1f55d6c0d6c0dd0e827a9921305dae1c6c2dd29a38111b21"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 43,
+          "bytes": 43
+        },
+        {
+          "kind": "narrative",
+          "start": 43,
+          "end": 2088,
+          "bytes": 2045
+        },
+        {
+          "kind": "context",
+          "start": 2088,
+          "end": 2323,
+          "bytes": 235
+        },
+        {
+          "kind": "metadata",
+          "start": 2323,
+          "end": 2786,
+          "bytes": 463
+        },
+        {
+          "kind": "context",
+          "start": 2786,
+          "end": 2787,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 2787,
+          "end": 2956,
+          "bytes": 190
+        },
+        {
+          "kind": "metadata",
+          "start": 2956,
+          "end": 3430,
+          "bytes": 474
+        },
+        {
+          "kind": "context",
+          "start": 3430,
+          "end": 3431,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3431,
+          "end": 4003,
+          "bytes": 621
+        },
+        {
+          "kind": "metadata",
+          "start": 4003,
+          "end": 4647,
+          "bytes": 644
+        },
+        {
+          "kind": "context",
+          "start": 4647,
+          "end": 4648,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 4648,
+          "end": 9028,
+          "bytes": 4583
+        },
+        {
+          "kind": "metadata",
+          "start": 9028,
+          "end": 9459,
+          "bytes": 431
+        },
+        {
+          "kind": "context",
+          "start": 9459,
+          "end": 9460,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 9460,
+          "end": 9987,
+          "bytes": 563
+        },
+        {
+          "kind": "metadata",
+          "start": 9987,
+          "end": 10648,
+          "bytes": 661
+        },
+        {
+          "kind": "context",
+          "start": 10648,
+          "end": 10649,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 10649,
+          "end": 12470,
+          "bytes": 1922
+        },
+        {
+          "kind": "context",
+          "start": 12470,
+          "end": 12490,
+          "bytes": 20
+        }
+      ]
+    },
+    {
+      "path": "Jech/Chapter10/FineMeasures.lean",
+      "title": "Fine measures and generalized normality",
+      "kind": "main",
+      "anchor": "module-jech-chapter10-finemeasures-29599ee473",
+      "source_sha256": "81f0a93a8662ed38738883011ba7302d81922735a1c0238bbc77bca40ccb0015",
+      "source_bytes": 13408,
+      "covered_bytes": 13408,
+      "source_characters": 13170,
+      "covered_characters": 13170,
+      "coverage_exact": true,
+      "narrative_blocks": 1,
+      "narrative_word_count": 372,
+      "visible_narrative_word_count": 225,
+      "folded_proof_word_count": 147,
+      "proofs": [
+        {
+          "id": "proof-module-jech-chapter10-finemeasures-29599ee473-prose-1-1-d03502bc6f",
+          "summary": "Proof of the fineness and normality criteria",
+          "kind": "Proof",
+          "heading": "Normality and element-selecting functions",
+          "closed_by_default": true,
+          "removed_open_attribute": false,
+          "path": "Jech/Chapter10/FineMeasures.lean",
+          "context": "module-jech-chapter10-finemeasures-29599ee473-prose-1"
+        }
+      ],
+      "exercises": [],
+      "narrative_math": {
+        "inline": 20,
+        "display": 3
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter10.IsFineMeasure",
+          "kind": "structure",
+          "anchor": "decl-Jech.Chapter10.IsFineMeasure",
+          "private": false,
+          "start": 3555,
+          "end": 3844,
+          "line": 86,
+          "metadata_comments": 1,
+          "exact_code_sha256": "a719883324af8e63dc017b641406cce1f4cf8c8fb90f24eb0b1116ffad518d79"
+        },
+        {
+          "name": "Jech.Chapter10.IsFineMeasure.toIsKappaCompleteFilterOn",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.IsFineMeasure.toIsKappaCompleteFilterOn",
+          "private": false,
+          "start": 4162,
+          "end": 4390,
+          "line": 96,
+          "metadata_comments": 1,
+          "exact_code_sha256": "fa86ab716f8dab59342f44f54da60ee4271dfea73149989424da840bf664a9af"
+        },
+        {
+          "name": "Jech.Chapter10.IsFineMeasure.cone_mem",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.IsFineMeasure.cone_mem",
+          "private": false,
+          "start": 4727,
+          "end": 5639,
+          "line": 105,
+          "metadata_comments": 1,
+          "exact_code_sha256": "5a731f10aa2708ebd5c2f4fe278836f1f6a5c371df8a39e7e1da6a3b7a735142"
+        },
+        {
+          "name": "Jech.Chapter10.IsFineMeasure.nonprincipal",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.IsFineMeasure.nonprincipal",
+          "private": false,
+          "start": 6032,
+          "end": 6793,
+          "line": 132,
+          "metadata_comments": 1,
+          "exact_code_sha256": "4e83ec04f1aae7bb53aaf39d06b4f32c47e76717695ee2c89f1e66b3066fa426"
+        },
+        {
+          "name": "Jech.Chapter10.IsNormalFineMeasure",
+          "kind": "structure",
+          "anchor": "decl-Jech.Chapter10.IsNormalFineMeasure",
+          "private": false,
+          "start": 7155,
+          "end": 7320,
+          "line": 153,
+          "metadata_comments": 1,
+          "exact_code_sha256": "f38138f2e2fa2d173f903411b95e579381b88878a6cafb5570b3d89d509e6470"
+        },
+        {
+          "name": "Jech.Chapter10.HasFineMeasurePressingDown",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter10.HasFineMeasurePressingDown",
+          "private": false,
+          "start": 7745,
+          "end": 7980,
+          "line": 161,
+          "metadata_comments": 1,
+          "exact_code_sha256": "4c1dabcc1ed2e2f003dd1cf769fee518d456fe92fb7dc5264d4bbd5d108229c7"
+        },
+        {
+          "name": "Jech.Chapter10.smallSubsetPositive_iff_large",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.smallSubsetPositive_iff_large",
+          "private": false,
+          "start": 8337,
+          "end": 8706,
+          "line": 170,
+          "metadata_comments": 1,
+          "exact_code_sha256": "713583367e0e0ba9d244961671200b9b7ab0eec336cfba5c5c07f4169dcf2dae"
+        },
+        {
+          "name": "Jech.Chapter10.IsNormalFineMeasure.pressingDown",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.IsNormalFineMeasure.pressingDown",
+          "private": false,
+          "start": 9082,
+          "end": 10029,
+          "line": 185,
+          "metadata_comments": 1,
+          "exact_code_sha256": "81492dc9ac68c4c28f9ff33ead7a9d5c183a0b28eb3cb5edd7785311038ee7a5"
+        },
+        {
+          "name": "Jech.Chapter10.IsFineMeasure.normal_of_pressingDown",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.IsFineMeasure.normal_of_pressingDown",
+          "private": false,
+          "start": 10611,
+          "end": 12513,
+          "line": 210,
+          "metadata_comments": 1,
+          "exact_code_sha256": "4b5576abf60c575609fa299dd32621cc1d974c4faeb14ea13ca9d7c983c37796"
+        },
+        {
+          "name": "Jech.Chapter10.fineMeasure_normal_iff_pressingDown",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.fineMeasure_normal_iff_pressingDown",
+          "private": false,
+          "start": 12877,
+          "end": 13151,
+          "line": 262,
+          "metadata_comments": 1,
+          "exact_code_sha256": "1bf2f9992d5b215d29f8cef36f85af8c59d6d00dd25dea9156d2befedce837ed"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 136,
+          "bytes": 136
+        },
+        {
+          "kind": "narrative",
+          "start": 136,
+          "end": 2877,
+          "bytes": 2741
+        },
+        {
+          "kind": "context",
+          "start": 2877,
+          "end": 3097,
+          "bytes": 220
+        },
+        {
+          "kind": "metadata",
+          "start": 3097,
+          "end": 3554,
+          "bytes": 457
+        },
+        {
+          "kind": "context",
+          "start": 3554,
+          "end": 3555,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3555,
+          "end": 3844,
+          "bytes": 301
+        },
+        {
+          "kind": "metadata",
+          "start": 3844,
+          "end": 4161,
+          "bytes": 317
+        },
+        {
+          "kind": "context",
+          "start": 4161,
+          "end": 4162,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 4162,
+          "end": 4390,
+          "bytes": 232
+        },
+        {
+          "kind": "metadata",
+          "start": 4390,
+          "end": 4726,
+          "bytes": 336
+        },
+        {
+          "kind": "context",
+          "start": 4726,
+          "end": 4727,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 4727,
+          "end": 5639,
+          "bytes": 933
+        },
+        {
+          "kind": "metadata",
+          "start": 5639,
+          "end": 6031,
+          "bytes": 392
+        },
+        {
+          "kind": "context",
+          "start": 6031,
+          "end": 6032,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 6032,
+          "end": 6793,
+          "bytes": 769
+        },
+        {
+          "kind": "metadata",
+          "start": 6793,
+          "end": 7154,
+          "bytes": 361
+        },
+        {
+          "kind": "context",
+          "start": 7154,
+          "end": 7155,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 7155,
+          "end": 7320,
+          "bytes": 165
+        },
+        {
+          "kind": "metadata",
+          "start": 7320,
+          "end": 7744,
+          "bytes": 424
+        },
+        {
+          "kind": "context",
+          "start": 7744,
+          "end": 7745,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 7745,
+          "end": 7980,
+          "bytes": 268
+        },
+        {
+          "kind": "metadata",
+          "start": 7980,
+          "end": 8336,
+          "bytes": 356
+        },
+        {
+          "kind": "context",
+          "start": 8336,
+          "end": 8337,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 8337,
+          "end": 8706,
+          "bytes": 382
+        },
+        {
+          "kind": "metadata",
+          "start": 8706,
+          "end": 9081,
+          "bytes": 375
+        },
+        {
+          "kind": "context",
+          "start": 9081,
+          "end": 9082,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 9082,
+          "end": 10029,
+          "bytes": 976
+        },
+        {
+          "kind": "metadata",
+          "start": 10029,
+          "end": 10610,
+          "bytes": 581
+        },
+        {
+          "kind": "context",
+          "start": 10610,
+          "end": 10611,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 10611,
+          "end": 12513,
+          "bytes": 2009
+        },
+        {
+          "kind": "metadata",
+          "start": 12513,
+          "end": 12876,
+          "bytes": 363
+        },
+        {
+          "kind": "context",
+          "start": 12876,
+          "end": 12877,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 12877,
+          "end": 13151,
+          "bytes": 285
+        },
+        {
+          "kind": "context",
+          "start": 13151,
+          "end": 13170,
+          "bytes": 19
+        }
+      ]
+    },
+    {
+      "path": "Jech/Chapter10/NormalFineMeasures.lean",
+      "title": "Exercise 10.7: a normal fine measure on the small-subset space",
+      "kind": "main",
+      "anchor": "module-jech-chapter10-normalfinemeasures-30448f1775",
+      "source_sha256": "dc066a1fa838bdccedf9e1e432fc6de67be5f82b96a3f005e7e6f5afdc63e86b",
+      "source_bytes": 6495,
+      "covered_bytes": 6495,
+      "source_characters": 6432,
+      "covered_characters": 6432,
+      "coverage_exact": true,
+      "narrative_blocks": 1,
+      "narrative_word_count": 221,
+      "visible_narrative_word_count": 97,
+      "folded_proof_word_count": 124,
+      "proofs": [
+        {
+          "id": "proof-module-jech-chapter10-normalfinemeasures-30448f1775-prose-1-1-7146c56d7b",
+          "summary": "Solution of Exercise 10.7",
+          "kind": "Solution",
+          "heading": "Exercise 10.7",
+          "closed_by_default": true,
+          "removed_open_attribute": false,
+          "path": "Jech/Chapter10/NormalFineMeasures.lean",
+          "context": "module-jech-chapter10-normalfinemeasures-30448f1775-prose-1",
+          "exercise": "10.7"
+        }
+      ],
+      "exercises": [
+        {
+          "number": "10.7",
+          "heading": "Exercise 10.7",
+          "id": "heading-module-jech-chapter10-normalfinemeasures-30448f1775-exercise-10-7-3e75d00957",
+          "path": "Jech/Chapter10/NormalFineMeasures.lean",
+          "visible_statement_count": 1,
+          "solutions": [
+            "proof-module-jech-chapter10-normalfinemeasures-30448f1775-prose-1-1-7146c56d7b"
+          ],
+          "closed_by_default": true
+        }
+      ],
+      "narrative_math": {
+        "inline": 19,
+        "display": 1
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter10.ordinalSmallSubsetMap",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter10.ordinalSmallSubsetMap",
+          "private": false,
+          "start": 2345,
+          "end": 2422,
+          "line": 62,
+          "metadata_comments": 1,
+          "exact_code_sha256": "66305683e3f231ff8841aeab1160bddf744dfce30118437b8aa897d228ffecbf"
+        },
+        {
+          "name": "Jech.Chapter10.ordinalSmallSubsetMap_function",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.ordinalSmallSubsetMap_function",
+          "private": false,
+          "start": 2752,
+          "end": 3008,
+          "line": 68,
+          "metadata_comments": 1,
+          "exact_code_sha256": "059940368af6142397effeaba832d0973412d9e2b8abd7b3649cee23c9bd6d0f"
+        },
+        {
+          "name": "Jech.Chapter10.normalMeasure_pushforward_fine",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.normalMeasure_pushforward_fine",
+          "private": false,
+          "start": 3512,
+          "end": 5647,
+          "line": 77,
+          "metadata_comments": 1,
+          "exact_code_sha256": "87860a46b45c35cfa9f8b5b7e6ab536334e588e38b949db34adb9c0a560b863a"
+        },
+        {
+          "name": "Jech.Chapter10.exercise_10_7",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.exercise_10_7",
+          "private": false,
+          "start": 6148,
+          "end": 6413,
+          "line": 128,
+          "metadata_comments": 1,
+          "exact_code_sha256": "8238c00dc7c1ad811f50b377ab768df57cca6842b5d8dea91e1a0ee0901ad92e"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 36,
+          "bytes": 36
+        },
+        {
+          "kind": "narrative",
+          "start": 36,
+          "end": 1780,
+          "bytes": 1744
+        },
+        {
+          "kind": "context",
+          "start": 1780,
+          "end": 2000,
+          "bytes": 220
+        },
+        {
+          "kind": "metadata",
+          "start": 2000,
+          "end": 2344,
+          "bytes": 344
+        },
+        {
+          "kind": "context",
+          "start": 2344,
+          "end": 2345,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 2345,
+          "end": 2422,
+          "bytes": 77
+        },
+        {
+          "kind": "metadata",
+          "start": 2422,
+          "end": 2751,
+          "bytes": 329
+        },
+        {
+          "kind": "context",
+          "start": 2751,
+          "end": 2752,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 2752,
+          "end": 3008,
+          "bytes": 256
+        },
+        {
+          "kind": "metadata",
+          "start": 3008,
+          "end": 3511,
+          "bytes": 503
+        },
+        {
+          "kind": "context",
+          "start": 3511,
+          "end": 3512,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3512,
+          "end": 5647,
+          "bytes": 2188
+        },
+        {
+          "kind": "metadata",
+          "start": 5647,
+          "end": 6147,
+          "bytes": 500
+        },
+        {
+          "kind": "context",
+          "start": 6147,
+          "end": 6148,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 6148,
+          "end": 6413,
+          "bytes": 275
+        },
+        {
+          "kind": "context",
+          "start": 6413,
+          "end": 6432,
+          "bytes": 19
+        }
+      ]
     }
   ],
-  "html_bytes": 8992974,
-  "html_sha256": "e7da5e66cb564d32cfd5cc235890e4f3db272f45d0d6815cdb3c9437680aaaf7",
+  "html_bytes": 10168044,
+  "html_sha256": "fe655e3e3d6d9ed175d0c80bdd715788737943cc01d434aa1cfd76ff1abcdbe1",
   "chapter_progress_status": "in_progress",
-  "progress_ledger_sha256": "68dc028d693f147c34bde70350ad3695f6b30187031dde56324f64a2c05c43da"
+  "progress_ledger_sha256": "654661fd87557045f5d2af75f55690214a4eb607b05cd4d47ba57ee0c3608388"
 }

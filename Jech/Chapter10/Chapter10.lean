@@ -61,18 +61,24 @@ import Jech.Chapter10.MeasureFunctionQuotient
 import Jech.Chapter10.UnboundedMeasureFunctions
 import Jech.Chapter10.NormalMeasureConstruction
 import Jech.Chapter10.DiagonalNormality
+import Jech.Chapter10.NormalMeasureCofinality
+import Jech.Chapter10.MeasurableMahlo
+import Jech.Chapter10.NormalPartitionTools
+import Jech.Chapter10.NormalMeasureRamsey
+import Jech.Chapter10.RegressiveFiniteColorings
+import Jech.Chapter10.FineMeasures
+import Jech.Chapter10.NormalFineMeasures
 
 /-!
-# Chapter 10: Measurable trees and normal measures
+# Chapter 10: Mahlo, Ramsey and normal fine measures
 
-Actual large successor cones construct the maximal cofinal branch of each measurable-cardinal tree, proving full Lemma 10.18. The normal-measure and regressive-fibre characterizations give full Lemma 10.19. Theorem 10.20 constructs an actual normal-measure pushforward through a proved function equivalence relation, internal quotient well-order, minimal unbounded function, and totalized regressive composition. Exercise 10.5 proves literal leastness of the diagonal quotient class exactly when the original measure is normal. Dependent Choice is explicit for minimality; the characterization needs no additional Choice. Earlier additivity, Ulam and Vitali developments remain included.
+Lemma 10.21 now proves that singular cardinals are null for a normal measure, regular and inaccessible cardinals form large sets, and every measurable cardinal is Mahlo. Theorem 10.22 constructs one large set homogeneous at all finite arities and derives the Ramsey property. Exercise 10.6 gives the full regressive-coloring version with the exact minimum equivalence and empty-configuration boundary. Fine measures use the actual small-subset space; small-cone fineness, nonprincipality and both directions of the generalized normality criterion are proved. Exercise 10.7 constructs a normal fine measure by pushing a normal measure along the actual ordinal-point graph. All earlier measure, additivity, Ulam, Vitali, tree-property and normalization developments remain included.
 
 ## Remaining scope
 
 - Theorem 10.1, Lemma 10.9 and Corollary 10.10 with actual splitting trees, branch-null partitions and induced atomless measures.
 - Literal-disjoint sigma-saturation versus Boolean quotient antichains.
 - Exact halving trees, Lebesgue extension, the scale matrix and Lemma 10.16/Corollary 10.17.
-- The Mahlo and Ramsey results 10.21–10.22.
-- Strong compactness and supercompactness with fine normal measures 10.23–10.24 and stated consequences.
-- Exercises 10.2–10.3 and 10.6–10.7, remaining displayed constructions, continuity and historical exposition.
+- Strong compactness and supercompactness 10.23–10.24, the canonical fine cone filter, and their stated consequences.
+- Exercises 10.2–10.3, remaining displayed constructions, continuity and historical exposition.
 -/
