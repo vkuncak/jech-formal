@@ -51,18 +51,28 @@ import Jech.Chapter10.LocalTranslations
 import Jech.Chapter10.DyadicTranslateFamilies
 import Jech.Chapter10.InvariantNullSets
 import Jech.Chapter10.TranslationObstruction
+import Jech.Chapter10.CompleteUltrafilterUnions
+import Jech.Chapter10.MeasuredTreeCones
+import Jech.Chapter10.MeasurableTreeProperty
+import Jech.Chapter10.NormalMeasures
+import Jech.Chapter10.MeasureFunctionOrder
+import Jech.Chapter10.MeasureFunctionWellFounded
+import Jech.Chapter10.MeasureFunctionQuotient
+import Jech.Chapter10.UnboundedMeasureFunctions
+import Jech.Chapter10.NormalMeasureConstruction
+import Jech.Chapter10.DiagonalNormality
 
 /-!
-# Chapter 10: Vitali sets and the translation-invariance obstruction
+# Chapter 10: Measurable trees and normal measures
 
-The actual interval-cover construction proves translation invariance of Lebesgue outer measure and the measurable-set/measure graph. Zorn constructs maximal rationally separated unit subsets; bounded rational translates prove full Exercise 10.1 and existence of a non-Lebesgue-measurable unit subset. A separate local argument proves that no total probability on the unit interval can satisfy translation invariance: actual dyadic translates force separated sets to be null, and clipped rational translates form a countable null cover of the interval. This argument never evaluates a hypothetical unit measure outside its carrier and does not assume agreement with Lebesgue measure. Earlier additivity, Ulam matrix and weak-inaccessibility results remain included.
+Actual large successor cones construct the maximal cofinal branch of each measurable-cardinal tree, proving full Lemma 10.18. The normal-measure and regressive-fibre characterizations give full Lemma 10.19. Theorem 10.20 constructs an actual normal-measure pushforward through a proved function equivalence relation, internal quotient well-order, minimal unbounded function, and totalized regressive composition. Exercise 10.5 proves literal leastness of the diagonal quotient class exactly when the original measure is normal. Dependent Choice is explicit for minimality; the characterization needs no additional Choice. Earlier additivity, Ulam and Vitali developments remain included.
 
 ## Remaining scope
 
 - Theorem 10.1, Lemma 10.9 and Corollary 10.10 with actual splitting trees, branch-null partitions and induced atomless measures.
 - Literal-disjoint sigma-saturation versus Boolean quotient antichains.
-- Exact halving trees, Lebesgue extension, scale matrix and Lemma 10.16/Corollary 10.17.
-- Measurable-tree, normal quotient, Mahlo and Ramsey results 10.18–10.22.
+- Exact halving trees, Lebesgue extension, the scale matrix and Lemma 10.16/Corollary 10.17.
+- The Mahlo and Ramsey results 10.21–10.22.
 - Strong compactness and supercompactness with fine normal measures 10.23–10.24 and stated consequences.
-- Exercises 10.2–10.3 and 10.5–10.7, remaining displayed constructions, continuity and historical exposition.
+- Exercises 10.2–10.3 and 10.6–10.7, remaining displayed constructions, continuity and historical exposition.
 -/

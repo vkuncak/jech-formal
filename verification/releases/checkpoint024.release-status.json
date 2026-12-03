@@ -1,0 +1,19 @@
+{
+  "status": "ready_for_repository_publication",
+  "checkpoint": 24,
+  "label": "bases-products-aronszajn-normal-suslin-024",
+  "archive": {
+    "filename": "bases-products-aronszajn-normal-suslin-024.zip",
+    "bytes": 27059905,
+    "sha256": "019fe15a6df2a3d871695f211193b30fd3030df004c35e737bd6ebe428f762b4",
+    "file_count": 1149
+  },
+  "build_jobs": 1204,
+  "public_declarations": 7607,
+  "tooling_tests": 48,
+  "rendered_chapters": 11,
+  "browser_status": "passed",
+  "chapter01_preservation": "passed",
+  "source_of_truth": "immutable checkpoint archive",
+  "persistence": "GitHub publication authorized; repository-backed sources do not require a duplicate Library upload"
+}

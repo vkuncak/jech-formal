@@ -8,8 +8,10 @@ level closure, continuous inverse images, sections, and the actual universal
 open set (11.5) are frozen and checked. The full universal-set induction,
 Lemma 11.2, Corollary 11.3, and strictness on every uncountable Polish space
 are frozen after warning-as-error checks, narrow builds, a compiled dependency
-audit, and strict reader validation. A separate analytic batch now compiles
-through all four representations of Lemma 11.6; its release gates are pending.
+audit, and strict reader validation. The twelve-module analytic/Suslin batch is also frozen through Lemmas
+11.6–11.7 and analytic Suslin closure after all build, compiled dependency,
+source, and strict reader gates passed. Exercises 11.1–11.2 also compile
+in a separate subsequent batch whose release gates are pending.
 Later obligations remain Pending.** Existing results from Chapter 4 are prerequisites,
 not automatic completion of a Chapter 11 row.
 
@@ -122,10 +124,10 @@ premise. Countable Choice must not silently be replaced by Dependent Choice.
 | Lemma 11.1 | 139 / 141 | Every nonempty Polish space is the range of an actual continuous function from Baire space, with the empty-space boundary explicit. The literal proof scheme is tracked separately as (11.1). | Checked: `PolishPreliminaries.lean` |
 | Lemma 11.2 | 140–141 / 142–143 | For every positive countable ordinal alpha, construct a Sigma-zero-alpha subset of Baire square whose sections enumerate every Sigma-zero-alpha subset of Baire space. | Checked and frozen in `UniversalBorel.lean`, using the coordinate, padding, and schedule modules |
 | Corollary 11.3 | 141 / 143 | For each positive countable alpha there is a Sigma-zero-alpha set of Baire space outside Pi-zero-alpha, using the universal-set diagonal. | Checked and frozen: full positive-countable-rank existence in `UniversalBorel.lean` |
-| Definition 11.4 | 142 / 144 | Analytic subsets of a Polish space, including the empty-set convention and the exact nonempty continuous-image characterization. | Compiled in `AnalyticSets.lean`; separate analytic batch gates pending |
-| Definition 11.5 | 142 / 144 | Projection of an actual subset of a product onto its first factor, with exact element and subset laws. | Compiled in `AnalyticSets.lean`; separate analytic batch gates pending |
-| Lemma 11.6(i–iv) | 142–143 / 144–145 | Equivalence of analytic, continuous image of a Borel subset of a Polish space, projection of a Borel subset of a Polish product, and projection of a closed subset of X times Baire space. Include both directions and all empty cases. | Compiled in `BorelAnalytic.lean` with the actual closed-projection construction; separate analytic batch gates pending |
-| Lemma 11.7 | 144 / 146 | Analytic subsets of a Polish space are exactly Suslin operations applied to actual closed-set schemes. | Pending |
+| Definition 11.4 | 142 / 144 | Analytic subsets of a Polish space, including the empty-set convention and the exact nonempty continuous-image characterization. | Checked and frozen in `AnalyticSets.lean` |
+| Definition 11.5 | 142 / 144 | Projection of an actual subset of a product onto its first factor, with exact element and subset laws. | Checked and frozen in `AnalyticSets.lean` |
+| Lemma 11.6(i–iv) | 142–143 / 144–145 | Equivalence of analytic, continuous image of a Borel subset of a Polish space, projection of a Borel subset of a Polish product, and projection of a closed subset of X times Baire space. Include both directions and all empty cases. | Checked and frozen in `BorelAnalytic.lean`, with the actual closed-projection construction |
+| Lemma 11.7 | 144 / 146 | Analytic subsets of a Polish space are exactly Suslin operations applied to actual closed-set schemes. | Checked and frozen in `SuslinRepresentation.lean`, including normalization, the literal continuous image/closure schemes, and the empty case |
 | Lemma 11.8 | 145 / 147 | For every positive natural level n construct a universal Sigma-one-n subset of Baire square. | Pending |
 | Corollary 11.9 | 145 / 147 | For every positive natural n construct a Sigma-one-n set outside Pi-one-n by diagonalization. | Pending |
 | Theorem 11.10 (Suslin) | 145 / 147 | An analytic set with analytic complement is Borel; consequently Delta-one-one is exactly the Borel sigma algebra. | Pending |
@@ -157,9 +159,9 @@ numbered-item count remains twenty.
 | (11.6) | 141 / 143 | Successor universal set obtained by taking the countable union of complements of coordinate sections, with actual Gamma-based coordinate decoding. | Checked and frozen: `universalSuccessorSet`, its exact membership formula, and `universalBorelSigma_successor` |
 | (11.7) | 141 / 143 | Limit universal set using a fixed positive increasing cofinal sequence and a proved schedule for lower-rank pieces. | Checked and frozen: `universalBorelSigma_limit_construction` returns both internal graphs, the increasing cofinal property, and actual universality; finite padding is proved in `UniversalUnion.lean` |
 | (11.8) | 141 / 143 | Diagonal pullback of the universal Borel set; prove the contradiction if its complement were at the same Sigma level. | Checked in `BorelSections.lean`; full positive-countable-rank instantiation checked in `UniversalBorel.lean` |
-| (11.9) | 143 / 145 | Suslin operation as the union over Baire branches of the relative intersection of all prefix-indexed values, including the empty prefix. | Pending |
-| (11.10) | 143 / 145 | Normalize a scheme by finite prefix intersections without changing its Suslin value. | Pending |
-| (11.11) | 144 / 146 | For a continuous Baire map, the intersections of its prefix-cylinder images and of their closures are both the singleton image of the branch. | Pending |
+| (11.9) | 143 / 145 | Suslin operation as the union over Baire branches of the relative intersection of all prefix-indexed values, including the empty prefix. | Checked and frozen in `SuslinOperation.lean` |
+| (11.10) | 143 / 145 | Normalize a scheme by finite prefix intersections without changing its Suslin value. | Checked and frozen in `SuslinOperation.lean`: exact finite prefix family, branch equality, and closed/Borel preservation |
+| (11.11) | 144 / 146 | For a continuous Baire map, the intersections of its prefix-cylinder images and of their closures are both the singleton image of the branch. | Checked and frozen in `ContinuousImageSchemes.lean`, with the exact two singleton intersection identities |
 | (11.12) | 144 / 146 | Actual projective hierarchy: analytic level one, complements, projections of the preceding complementary level, and Delta intersections. | Pending |
 | (11.13) | 145 / 147 | Explicit universal projective set through a Baire-square homeomorphism and a preceding universal set. | Pending |
 | (11.14) | 145 / 147 | Closed/proper projective predecessor projection normal form used to prove universality. | Pending |
@@ -170,8 +172,8 @@ numbered-item count remains twenty.
 | (11.15)(v) | 147 / 149 | All null subsets are measurable; null sets form a sigma ideal and contain singletons in positive dimension. | Pending |
 | (11.15)(vi) | 147 / 149 | Measure equals the supremum of measures of compact subsets for every measurable set, including infinite measure. | Pending |
 | (11.15)(vii) | 147 / 149 | Every measurable set lies between an F-sigma subset and a G-delta superset with null gap. | Pending |
-| (11.16) | 150 / 152 | An analytic image is the Suslin value both of its cylinder-image scheme and of the closure scheme. | Pending |
-| (11.17) | 150 / 152 | Every cylinder image is the union of all one-coordinate extensions. | Pending |
+| (11.16) | 150 / 152 | An analytic image is the Suslin value both of its cylinder-image scheme and of the closure scheme. | Checked and frozen in `ContinuousImageSchemes.lean`: exact range equality for both actual schemes |
+| (11.17) | 150 / 152 | Every cylinder image is the union of all one-coordinate extensions. | Compiled in `CylinderImageChildren.lean`; separate subsequent-batch gates pending |
 | (11.18) | 151 / 153 | The root value minus a Suslin value is contained in the union of all parent-minus-children spill sets; build a witnessing branch using least natural choices. | Pending |
 
 Display (11.15) has seven tracked subparts but is one numbered display.
@@ -192,10 +194,10 @@ Display (11.15) has seven tracked subparts but is one numbered display.
 | 140–141 / 142–143 | Same-rank subspace extension and homeomorphic transport needed to transfer Borel witnesses. | Checked and frozen in `BorelSubspaces.lean`, with explicit CountableChoice for selecting countably many ambient extensions |
 | 141 / 143 | The Borel hierarchy is strict on every uncountable Polish space, with a proved transport from the Baire/perfect-space construction; explain the countable-space exception. | Checked and frozen in `BorelStrictPolish.lean`: unary Baire-to-Cantor transport, actual closed Cantor copy, and strict successive Sigma levels |
 | 140 / 142 | The parenthetical extension of Lemma 11.2: every uncountable Polish X admits a universal Sigma-alpha subset of X times X, not only strictness witnesses. | Pending: requires parameter coding and product-subspace transport beyond the already compiled strictness transfer |
-| 142 / 144 | All Borel subsets of a Polish space are analytic; analytic sets are closed under countable unions and intersections, continuous images, and continuous inverse images. | Pending |
+| 142 / 144 | All Borel subsets of a Polish space are analytic; analytic sets are closed under countable unions and intersections, continuous images, and continuous inverse images. | Checked and frozen throughout the analytic foundations, including `BorelAnalytic.lean` and `AnalyticPreimages.lean`; exact CountableChoice boundary retained |
 | 142–143 / 144–145 | A continuous graph into a Hausdorff space is closed; projections are continuous; binary products and closed subspaces used in 11.6 are Polish. | Checked: `PolishProducts.lean` and `PolishPreliminaries.lean` |
-| 143 / 145 | Closed projections are closed under countable unions and intersections, with explicit Baire coding of countably many witnesses. | Compiled in `ClosedProjectionOperations.lean`; separate analytic batch gates pending |
-| 143–144 / 145–146 | Suslin operation preserves analyticity; closed and Borel schemes give analytic values. | Pending |
+| 143 / 145 | Closed projections are closed under countable unions and intersections, with explicit Baire coding of countably many witnesses. | Checked and frozen in `ClosedProjectionOperations.lean` |
+| 143–144 / 145–146 | Suslin operation preserves analyticity; closed and Borel schemes give analytic values. | Checked and frozen in `SuslinClosed.lean` and `SuslinAnalytic.lean`, through actual point-branch relations and analytic level-rectangle decomposition |
 | 144–145 / 146–147 | Projective-level inclusions, finite union/intersection closure, continuous inverse-image closure, and strictness in Baire space. | Pending |
 | 145 / 147 | Delta-one-one is a sigma algebra containing the Borel sets, before its equality is derived from separation. | Pending |
 | 146 / 148 | If each pair A_n,B_m has a Borel separator, their countable unions have one; select the countable separator family with Countable Choice. | Pending |
@@ -220,8 +222,8 @@ Display (11.15) has seven tracked subparts but is one numbered display.
 
 | Exercise | Printed / PDF | Full obligation, paraphrased | Status |
 |---|---|---|---|
-| 11.1 | 152 / 154 | Express countable union and countable intersection as explicit Suslin operations, with the empty-prefix value handled. | Pending |
-| 11.2 | 152 / 154 | A normalized Borel scheme with disjoint siblings has a Borel Suslin value; prove equality with the intersection of the unions at each finite level. | Pending |
+| 11.1 | 152 / 154 | Express countable union and countable intersection as explicit Suslin operations, with the empty-prefix value handled. | Compiled in `SuslinBasicExercises.lean`, including actual normalized schemes; separate exercise-batch gates pending |
+| 11.2 | 152 / 154 | A normalized Borel scheme with disjoint siblings has a Borel Suslin value; prove equality with the intersection of the unions at each finite level. | Compiled in `DisjointSuslinSchemes.lean`: exact level formula and canonical least-successor branch, with no Choice premise; separate exercise-batch gates pending |
 | 11.3 | 152 / 154 | A pairwise disjoint countable family of analytic sets has a pairwise disjoint countable family of Borel supersets. | Pending |
 | 11.4 | 152 / 154 | For a null real set and a nonincreasing positive sequence tending to zero, construct a union cover by finite unions of open rational-endpoint intervals, with the nth measure strictly below its prescribed budget. | Pending |
 | 11.5 | 152 / 154 | Every Baire-property set is between a G-delta subset and an F-sigma superset whose difference is meager. | Pending |

@@ -1,64 +1,112 @@
 {
-  "title": "Chapter 11 — Borel hierarchy and universal sets",
+  "title": "Borel and Analytic Sets",
   "chapter": "11",
   "modules": [
     {
       "path": "Jech/Chapter11/PolishPreliminaries.lean",
-      "title": "PolishPreliminaries"
+      "title": "Polish preliminaries"
     },
     {
       "path": "Jech/Chapter11/BorelOperations.lean",
-      "title": "BorelOperations"
+      "title": "Countable Borel operations"
     },
     {
       "path": "Jech/Chapter11/BorelHierarchy.lean",
-      "title": "BorelHierarchy"
+      "title": "The Borel hierarchy"
     },
     {
       "path": "Jech/Chapter11/BorelRanks.lean",
-      "title": "BorelRanks"
+      "title": "Countable Borel ranks"
     },
     {
       "path": "Jech/Chapter11/PolishProducts.lean",
-      "title": "PolishProducts"
+      "title": "Products of Polish spaces"
     },
     {
       "path": "Jech/Chapter11/BorelClosure.lean",
-      "title": "BorelClosure"
+      "title": "Closure properties of Borel levels"
     },
     {
       "path": "Jech/Chapter11/BorelSections.lean",
-      "title": "BorelSections"
+      "title": "Sections and diagonal sets"
     },
     {
       "path": "Jech/Chapter11/UniversalOpen.lean",
-      "title": "UniversalOpen"
+      "title": "A universal open set"
     },
     {
       "path": "Jech/Chapter11/BaireCoordinates.lean",
-      "title": "BaireCoordinates"
+      "title": "Coding Baire coordinates"
     },
     {
       "path": "Jech/Chapter11/UniversalUnion.lean",
-      "title": "UniversalUnion"
+      "title": "Unions of universal sections"
     },
     {
       "path": "Jech/Chapter11/BorelSchedules.lean",
-      "title": "BorelSchedules"
+      "title": "Cofinal schedules of Borel ranks"
     },
     {
       "path": "Jech/Chapter11/UniversalBorel.lean",
-      "title": "UniversalBorel"
+      "title": "Universal Borel sets"
     },
     {
       "path": "Jech/Chapter11/BorelSubspaces.lean",
-      "title": "BorelSubspaces"
+      "title": "Borel sets in subspaces"
     },
     {
       "path": "Jech/Chapter11/BorelStrictPolish.lean",
-      "title": "BorelStrictPolish"
+      "title": "Strictness on uncountable Polish spaces"
+    },
+    {
+      "path": "Jech/Chapter11/ProductMaps.lean",
+      "title": "Coordinate maps of products"
+    },
+    {
+      "path": "Jech/Chapter11/AnalyticSets.lean",
+      "title": "Analytic sets and projections"
+    },
+    {
+      "path": "Jech/Chapter11/BaireUnionParameters.lean",
+      "title": "Coding a union witness"
+    },
+    {
+      "path": "Jech/Chapter11/ClosedProjectionOperations.lean",
+      "title": "Countable operations on closed projections"
+    },
+    {
+      "path": "Jech/Chapter11/BorelAnalytic.lean",
+      "title": "Borel sets are analytic"
+    },
+    {
+      "path": "Jech/Chapter11/AnalyticPreimages.lean",
+      "title": "Continuous inverse images of analytic sets"
+    },
+    {
+      "path": "Jech/Chapter11/AnalyticFamilies.lean",
+      "title": "Combining analytic families"
+    },
+    {
+      "path": "Jech/Chapter11/SuslinOperation.lean",
+      "title": "The Suslin operation"
+    },
+    {
+      "path": "Jech/Chapter11/SuslinClosed.lean",
+      "title": "Closed schemes give analytic sets"
+    },
+    {
+      "path": "Jech/Chapter11/ContinuousImageSchemes.lean",
+      "title": "Continuous images and their finite observations"
+    },
+    {
+      "path": "Jech/Chapter11/SuslinRepresentation.lean",
+      "title": "The closed Suslin representation theorem"
+    },
+    {
+      "path": "Jech/Chapter11/SuslinAnalytic.lean",
+      "title": "Analytic schemes and Suslin closure"
     }
   ],
   "expected_exercises": [],
-  "subtitle": "Chapter 11 · Universal Borel sets at every countable rank · Work in progress"
+  "subtitle": "Chapter 11 · Analytic sets and the Suslin operation · Work in progress"
 }

@@ -11,6 +11,16 @@ import Jech.Chapter05.PowerSetOrder
 import Jech.Chapter05.UnionBounds
 import Jech.Chapter05.Zorn
 import Jech.Chapter05.ZornConverse
+import Jech.Chapter05.FiniteCharacter
+import Jech.Chapter05.FieldVectorSpaces
+import Jech.Chapter05.LinearSpans
+import Jech.Chapter05.OneVectorExtensions
+import Jech.Chapter05.LinearIndependence
+import Jech.Chapter05.HamelBases
+import Jech.Chapter05.SubbasisTopologies
+import Jech.Chapter05.IndexedProductTopologies
+import Jech.Chapter05.UltrafilterCompactness
+import Jech.Chapter05.Tychonoff
 import Jech.Chapter05.CountableChoiceConsequences
 import Jech.Chapter05.CountableChoiceReals
 import Jech.Chapter05.CountableChoiceBorel
@@ -44,14 +54,11 @@ import Jech.Chapter05.MilnerRado
 import Jech.Chapter05.HistoricalNotes
 
 /-!
-# Chapter 5: all numbered results, equations, and exercises
+# Chapter 5: Hamel bases and compact products
 
-All results 5.1–5.22, equations (5.1)–(5.23), and Exercises 5.1–5.29
-have checked proofs with every subpart. This includes the actual Bernstein
-construction, Milner–Rado ordinal cover, finite continuum-offset result,
-and short-sum singularity characterization. Historical notes are included.
-The named Zorn applications to vector spaces, algebraic closure, Hahn–Banach,
-and compact products remain explicitly pending; the chapter is not yet
-marked complete. Choice and cardinal hypotheses remain explicit.
+All numbered results 5.1–5.22, equations (5.1)–(5.23), and all twenty-nine exercises remain checked. The named vector-space application now constructs a basis over an arbitrary internal field, with every independent set extended to a basis and the zero-space boundary included. Tychonoff is proved for actual arbitrary indexed compact products, using the least topology making all coordinate projections continuous, with no Hausdorff restriction and both empty-factor and empty-index cases handled. The algebraic-closure and Hahn–Banach applications remain explicit obligations.
 
+## Remaining scope
+
+- Named Zorn applications: algebraic closure and uniqueness up to base-field isomorphism, and the Hahn–Banach theorem with precise hypotheses and actual constructions.
 -/

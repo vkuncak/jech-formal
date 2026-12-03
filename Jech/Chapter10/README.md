@@ -57,9 +57,9 @@ visible and English solutions and Lean code remain folded by default.
 | Corollary 10.15 | 132 | Every real-valued measurable cardinal is weakly inaccessible. | Checked in `UlamConsequences.lean`: combines proved regularity with the successor obstruction to obtain full weak inaccessibility; AC is explicit |
 | Lemma 10.16 | 133 | A cardinal admitting the specified strict eventual-domination scale is not real-valued measurable; include the actual matrix and positive-measure bounded set. | Pending |
 | Corollary 10.17 | 133–134 | A measure on the continuum implies the continuum exceeds aleph one; construct the omega-one scale under CH. | Pending |
-| Lemma 10.18 | 134 | Every measurable cardinal is weakly compact; construct the cofinal branch of each kappa-tree from the transported measure. | Pending |
-| Lemma 10.19 | 134 | Every member of a normal measure is stationary. | Pending |
-| Theorem 10.20 | 134–135 | Every nonprincipal kappa-complete ultrafilter on an uncountable cardinal admits a normal-measure pushforward; build the actual function quotient well-order and least unbounded class. | Pending |
+| Lemma 10.18 | 134 | Every measurable cardinal is weakly compact; construct the cofinal branch of each kappa-tree from the transported measure. | Checked in CompleteUltrafilterUnions.lean, MeasuredTreeCones.lean, and MeasurableTreeProperty.lean: actual bijective transport, small initial levels, large successor cones, the maximal cofinal branch, and the established tree-property equivalence; AC explicit |
+| Lemma 10.19 | 134 | Every member of a normal measure is stationary. | Checked in NormalMeasures.lean: dual-ideal regressive characterization, all final segments and clubs large, and an actual club-meeting point |
+| Theorem 10.20 | 134–135 | Every nonprincipal kappa-complete ultrafilter on an uncountable cardinal admits a normal-measure pushforward; build the actual function quotient well-order and least unbounded class. | Checked in MeasureFunctionOrder.lean, MeasureFunctionWellFounded.lean, MeasureFunctionQuotient.lean, UnboundedMeasureFunctions.lean, and NormalMeasureConstruction.lean: actual function quotient well-order and constructed minimal graph, nonprincipal complete pushforward, and full normality; DC explicit at minimality |
 | Lemma 10.21 | 135 | Every measurable cardinal is Mahlo; the regular cardinals form a normal-measure member, and the strong-limit club completes the argument. | Pending |
 | Theorem 10.22 | 136 | Every partition of finite subsets into fewer than kappa pieces is homogeneous by arity on some normal-measure member; conclude the Ramsey-cardinal property. | Pending |
 | Definition 10.23 | 136 | Strong compactness via extension of every kappa-complete filter on every set; prove the stated measurability consequence and fine-measure existence. | Pending |
@@ -95,8 +95,8 @@ visible and English solutions and Lean code remain folded by default.
 | The splitting-tree construction, positive levels, countable branch lengths, branch cardinal bound, exhaustive disjoint null fibres and the induced measure/ideal. | Pending |
 | Extension of an atomless measure from a smaller carrier to the continuum. | Pending |
 | Exact binary halving tree, its Cantor-space measure, binary-expansion pushforward, agreement with Lebesgue measure on Borel and all Lebesgue measurable sets. | Pending |
-| Actual quotient of natural kappa-valued functions modulo the measure, order invariance and well-foundedness, least unbounded function class and normalizing graph. | Pending |
-| Regressive-function characterization of normal measures, normal fine measures and their diagonal-intersection characterization. | Pending |
+| Actual quotient of natural kappa-valued functions modulo the measure, order invariance and well-foundedness, least unbounded function class and normalizing graph. | Checked in the function-order, well-foundedness, quotient, unbounded-function and normal-construction modules; the carrier and relation are actual internal sets, with DC explicit |
+| Regressive-function characterization of normal measures, normal fine measures and their diagonal-intersection characterization. | Normal measures: checked in NormalMeasures.lean and NormalMeasureConstruction.lean. The fine-measure and generalized diagonal characterization remains pending |
 | Strongly compact implies measurable; fine-measure existence from strong compactness. The converse deferred to Part II is exposition only. | Pending |
 | Historical attributions and explicit references to later consistency and large-cardinal developments. | Pending exposition |
 
@@ -108,7 +108,7 @@ visible and English solutions and Lean code remain folded by default.
 | 10.2 | Prove directly that the measure induced by the null-branch partition in Lemma 10.9(i) is atomless; retain the positive-intersection branch argument. | Pending |
 | 10.3 | Every atomless probability measure has a set of mass one half; more generally every subset has a subset of half its mass, including zero mass. | Pending |
 | 10.4 | A two-valued measure is kappa-additive iff its measure-one ultrafilter is kappa-complete. | Checked in `TwoValuedAdditivity.lean`: exact full-measure/null-ideal duality and finite positive support prove both directions without additional Choice; actual indicator graph gives measurable implies real-valued measurable |
-| 10.5 | A measure is normal iff the identity/diagonal function represents the least class unbounded above every constant modulo the measure. | Pending |
+| 10.5 | A measure is normal iff the identity/diagonal function represents the least class unbounded above every constant modulo the measure. | Checked in DiagonalNormality.lean: both directions of the comparison statement and literal leastness of the actual diagonal quotient class; no additional Choice |
 | 10.6 | For a finite-subset map with value zero or below the minimum, obtain one normal-measure member on which the map is constant separately at every finite arity. | Pending |
 | 10.7 | A measurable cardinal carries a normal fine measure on its own small-subset space. | Pending |
 

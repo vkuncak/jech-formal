@@ -1,10 +1,11 @@
 {
   "title": "Measurable Cardinals",
-  "subtitle": "Chapter 10 · Vitali sets and the translation-invariance obstruction · Work in progress",
+  "subtitle": "Chapter 10 · Measurable trees and normal measures · Work in progress",
   "chapter": "10",
   "expected_exercises": [
     "10.4",
-    "10.1"
+    "10.1",
+    "10.5"
   ],
   "modules": [
     {
@@ -218,6 +219,46 @@
     {
       "path": "Jech/Chapter10/TranslationObstruction.lean",
       "title": "No invariant measure on every unit subset"
+    },
+    {
+      "path": "Jech/Chapter10/CompleteUltrafilterUnions.lean",
+      "title": "Small unions detected by a complete ultrafilter"
+    },
+    {
+      "path": "Jech/Chapter10/MeasuredTreeCones.lean",
+      "title": "Successor cones of measure one form a cofinal chain"
+    },
+    {
+      "path": "Jech/Chapter10/MeasurableTreeProperty.lean",
+      "title": "Measurable cardinals are weakly compact"
+    },
+    {
+      "path": "Jech/Chapter10/NormalMeasures.lean",
+      "title": "Normal measures and stationary sets"
+    },
+    {
+      "path": "Jech/Chapter10/MeasureFunctionOrder.lean",
+      "title": "Comparing ordinal-valued functions modulo a measure"
+    },
+    {
+      "path": "Jech/Chapter10/MeasureFunctionWellFounded.lean",
+      "title": "Why the order modulo a measure is well founded"
+    },
+    {
+      "path": "Jech/Chapter10/MeasureFunctionQuotient.lean",
+      "title": "The actual quotient well-order"
+    },
+    {
+      "path": "Jech/Chapter10/UnboundedMeasureFunctions.lean",
+      "title": "Functions above every constant"
+    },
+    {
+      "path": "Jech/Chapter10/NormalMeasureConstruction.lean",
+      "title": "Constructing a normal measure"
+    },
+    {
+      "path": "Jech/Chapter10/DiagonalNormality.lean",
+      "title": "Exercise 10.5: the diagonal function characterizes normality"
     }
   ]
 }

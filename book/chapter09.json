@@ -1,6 +1,6 @@
 {
   "title": "Combinatorial Set Theory",
-  "subtitle": "Chapter 9 · Erdos–Rado and finite partition relations · Work in progress",
+  "subtitle": "Chapter 9 · The actual Aronszajn construction · Work in progress",
   "chapter": "9",
   "expected_exercises": [
     "9.1(i)",
@@ -11,6 +11,7 @@
     "9.5",
     "9.6",
     "9.7",
+    "9.8",
     "9.9",
     "9.10",
     "9.11",
@@ -109,6 +110,34 @@
     {
       "path": "Jech/Chapter09/NormalTreeRepresentation.lean",
       "title": "Normal trees as trees of ordinal sequences"
+    },
+    {
+      "path": "Jech/Chapter09/RationalTreeSequences.lean",
+      "title": "Rational sequences with room to extend"
+    },
+    {
+      "path": "Jech/Chapter09/RationalSequenceUnions.lean",
+      "title": "Unions of compatible rational sequences"
+    },
+    {
+      "path": "Jech/Chapter09/RationalLimitBranches.lean",
+      "title": "Extending through a countable limit level"
+    },
+    {
+      "path": "Jech/Chapter09/RationalLevelSelections.lean",
+      "title": "Selecting the levels of the Aronszajn tree"
+    },
+    {
+      "path": "Jech/Chapter09/RationalLimitSelections.lean",
+      "title": "One countable level at a limit stage"
+    },
+    {
+      "path": "Jech/Chapter09/Aronszajn.lean",
+      "title": "An actual Aronszajn tree"
+    },
+    {
+      "path": "Jech/Chapter09/AronszajnRealLabels.lean",
+      "title": "A real-valued increasing map on the constructed tree"
     },
     {
       "path": "Jech/Chapter09/AlmostDisjoint.lean",

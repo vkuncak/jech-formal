@@ -2,11 +2,11 @@ Chapter 1: completed; 304 public declarations; exact source/math coverage
 Chapter 2: completed; 609 public declarations; exact source/math coverage
 Chapter 3: completed; 458 public declarations; exact source/math coverage
 Chapter 4: completed; 2146 public declarations; exact source/math coverage
-Chapter 5: in_progress; 390 public declarations; exact source/math coverage
+Chapter 5: in_progress; 474 public declarations; exact source/math coverage
 Chapter 6: completed; 199 public declarations; exact source/math coverage
 Chapter 7: completed; 1317 public declarations; exact source/math coverage
 Chapter 8: completed; 631 public declarations; exact source/math coverage
-Chapter 9: in_progress; 666 public declarations; exact source/math coverage
-Chapter 10: in_progress; 316 public declarations; exact source/math coverage
-Chapter 11: in_progress; 207 public declarations; exact source/math coverage
-All 11 implemented chapters cover 7243 compiled declarations.
+Chapter 9: in_progress; 751 public declarations; exact source/math coverage
+Chapter 10: in_progress; 379 public declarations; exact source/math coverage
+Chapter 11: in_progress; 339 public declarations; exact source/math coverage
+All 11 implemented chapters cover 7607 compiled declarations.

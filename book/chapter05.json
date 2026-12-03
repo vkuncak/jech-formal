@@ -1,6 +1,6 @@
 {
   "title": "The Axiom of Choice and Cardinal Arithmetic",
-  "subtitle": "Chapter 5 · Checkpoint: all numbered results, equations, and twenty-nine exercises · Applications in progress",
+  "subtitle": "Chapter 5 · Hamel bases and compact products · Work in progress",
   "chapter": "5",
   "expected_exercises": [
     "5.1",
@@ -85,6 +85,46 @@
     {
       "path": "Jech/Chapter05/ZornConverse.lean",
       "title": "Recovering Choice from maximality"
+    },
+    {
+      "path": "Jech/Chapter05/FiniteCharacter.lean",
+      "title": "Finite tests and maximal extension"
+    },
+    {
+      "path": "Jech/Chapter05/FieldVectorSpaces.lean",
+      "title": "Fields and vector spaces on internal sets"
+    },
+    {
+      "path": "Jech/Chapter05/LinearSpans.lean",
+      "title": "Subspaces and finite span witnesses"
+    },
+    {
+      "path": "Jech/Chapter05/OneVectorExtensions.lean",
+      "title": "Adjoining one vector"
+    },
+    {
+      "path": "Jech/Chapter05/LinearIndependence.lean",
+      "title": "Independence and finite character"
+    },
+    {
+      "path": "Jech/Chapter05/HamelBases.lean",
+      "title": "Every vector space has a basis"
+    },
+    {
+      "path": "Jech/Chapter05/SubbasisTopologies.lean",
+      "title": "Finite intersections of subbasic open sets"
+    },
+    {
+      "path": "Jech/Chapter05/IndexedProductTopologies.lean",
+      "title": "The topology of an arbitrary product"
+    },
+    {
+      "path": "Jech/Chapter05/UltrafilterCompactness.lean",
+      "title": "Compactness and convergent ultrafilters"
+    },
+    {
+      "path": "Jech/Chapter05/Tychonoff.lean",
+      "title": "Products of compact spaces are compact"
     },
     {
       "path": "Jech/Chapter05/CountableChoiceConsequences.lean",

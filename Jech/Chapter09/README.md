@@ -305,6 +305,30 @@ uniqueness gates all pass. The remaining mathematical constructions are
 Suslin normalization and the line/tree equivalence (9.13–9.14), and the
 Aronszajn construction (9.16), its two extension equations, and Exercise
 9.8.
+A twenty-seventh frozen batch adds `RationalTreeSequences.lean`,
+`RationalSequenceUnions.lean`, `RationalLimitBranches.lean`,
+`RationalLevelSelections.lean`, `RationalLimitSelections.lean`,
+`Aronszajn.lean`, and `AronszajnRealLabels.lean`, completing
+**Theorem 9.16**, **equations (9.10)–(9.11)**, and **Exercise 9.8**.
+Rational gap witnesses are proved equivalent to the exact strict real
+supremum condition. The countable-limit construction uses an actual
+bounded state graph and internal omega iteration, reaches every ordinal
+in the target domain, and gives a verified maximal prefix branch of the
+exact length. A fixed internal selector then chooses the countable limit
+levels; actual ordinal recursion verifies all level invariants and forms
+the final node carrier. The tree has exact height omega one, exact
+selected levels, and only countable maximal branches. The explicit
+supremum-label graph is strictly order preserving on that same tree,
+including the empty-root case. The eighty-eight-module strict reader
+passes with **751 public declarations** and **1681 mathematical
+expressions**; the compiled audit of **3497** loaded roots has zero
+forbidden universe paths. The final leaf builds in **260 jobs**. All
+Chapter 9 exercise statements and numbered subparts now have their
+verified solutions and exact visible/folded reader structure. Remaining
+mathematical work is Suslin-tree normalization and the Suslin line/tree
+equivalence (9.13–9.14), the Chapter 4 completion/endpoint convention
+normalization, and the further unnumbered refinement constructing a
+rational-valued special Aronszajn example.
 All other items remain pending until their corresponding checked modules
 are handed off.
 No existence of a weakly compact, Ramsey, Suslin, or Kurepa object is assumed
@@ -346,7 +370,7 @@ simultaneous selection or arbitrary well-ordering is used.
 | Lemma 9.13 | 115 | Every Suslin tree yields a normal Suslin tree; check pruning, limit-node identification, splitting, and root selection. | Pending |
 | Lemma 9.14 | 115–116 | A Suslin line exists if and only if a Suslin tree exists, with actual interval-tree and lexicographically ordered branch-carrier constructions. | Pending |
 | Definition 9.15 | 116 | An Aronszajn tree has height omega_1, at-most-countable levels, and no uncountable branch. | Checked in `SpecialTrees.lean`, with the proved Suslin-to-Aronszajn implication |
-| Theorem 9.16 | 116–117 | Construct an Aronszajn tree of bounded increasing rational sequences with countable levels and the extension invariant (9.10), including the limit-stage branch argument (9.11). | Pending |
+| Theorem 9.16 | 116–117 | Construct an Aronszajn tree of bounded increasing rational sequences with countable levels and the extension invariant (9.10), including the limit-stage branch argument (9.11). | Checked in the seven-module rational-sequence construction ending in `Aronszajn.lean`: actual bounded selector, ordinal-recursive levels, exact node domains and tree levels, countability and nonempty levels, full-height carrier and countable maximal branches |
 | Definition 9.17 | 117 | A delta system of finite sets has a common finite intersection root for every distinct pair. | Checked in `DeltaSystems.lean`, with actual image and pullback root laws |
 | Theorem 9.18 | 118 | Every uncountable family of finite sets contains an uncountable delta system. | Checked in `FiniteDeltaLemma.lean` by the Fodor-based specialization of 9.19; the source finite-size induction is explained separately in a folded natural-language proof |
 | Theorem 9.19 | 118 | If kappa^(<kappa)=kappa, every kappa-successor-sized family of sets of size below kappa has a kappa-successor-sized delta subfamily. | Checked in `DeltaBounds.lean`, `DeltaClosure.lean`, `DeltaStationary.lean`, and `GeneralizedDeltaLemma.lean`; actual ordinal normalization, Fodor thinning, exact cardinality and small root, and pullback are proved with explicit AC |
@@ -372,11 +396,11 @@ simultaneous selection or arbitrary well-ordering is used.
 | (9.7) | 112 | In the second Dushnik–Miller case, every forward color-one neighborhood intersects the chosen large set in fewer than kappa points. | Checked in `LargeForwardNeighbours.lean` and `RegularPairAvoidance.lean`, including the actual neighborhood/intersection equality and the exact case dichotomy |
 | (9.8) | 114 | Node height is predecessor order type; levels are exact fibers; tree height is the supremum of successor node heights and the first empty level. | Checked in `Trees.lean`, with exact rank-graph and relation-height correspondence |
 | (9.9)(i)–(vi) | 114–115 | Normal-tree height, unique root, countable levels, infinitely many immediate successors when nonmaximal, extension to each higher level, and uniqueness at limit levels. | Checked in `SpecialTrees.lean`, with root uniqueness, nonzero height, and absence of maximal nodes at limit height proved |
-| (9.10) | 116 | Every lower rational-sequence node extends to a chosen higher level below any rational bound strictly above its supremum. | Pending |
-| (9.11) | 117 | At a countable limit stage, a bounded cofinal chain of nodes gives a full-length branch below the desired rational bound. | Pending |
+| (9.10) | 116 | Every lower rational-sequence node extends to a chosen higher level below any rational bound strictly above its supremum. | Checked as `equation_9_10` in `Aronszajn.lean`, with the exact source supremum interpretation and the stronger gap-preserving recursive invariant |
+| (9.11) | 117 | At a countable limit stage, a bounded cofinal chain of nodes gives a full-length branch below the desired rational bound. | Checked as `equation_9_11` in `RationalLimitBranches.lean`: actual bounded omega-state recursion, exact domain, old prefixes, non-strict source bound, maximal prefix-branch carrier, and exact ordinal branch length |
 | (9.12)(i),(ii) | 119 | A family of at least aleph_2 subsets of omega_1 with countably many distinct initial traces at every countable ordinal. | Checked in `KurepaTraceTrees.lean` and `KurepaTraceFamilies.lean`, including both directions of 9.25 |
 | (9.13) | 120 | Partition the long branch in the coloring tree according to the next color; the resulting sets H_i are homogeneous and some has size kappa. | Checked in `ColoringTreeBranches.lean`: exact source `coloringBranchClass`, canonical branch-union next-color graph, equality with its actual fibres, full-cardinality class, and monochromaticity |
-| (9.14) | 121 | The simultaneous finite-arity arrow relation: one ordered subset is homogeneous separately in each finite arity, with the color allowed to depend on that arity. | Checked definition in `PartitionRelations.lean`; consequences pending |
+| (9.14) | 121 | The simultaneous finite-arity arrow relation: one ordered subset is homogeneous separately in each finite arity, with the color allowed to depend on that arity. | Checked in `PartitionRelations.lean`; fixed-arity consequences and the Ramsey-to-weak-compact implication are checked in `PartitionCardinals.lean`, and failure at omega in `FiniteArityColoring.lean` |
 
 ## Surrounding mathematical claims
 
@@ -388,7 +412,8 @@ simultaneous selection or arbitrary well-ordering is used.
 | The threshold kappa arrows omega_1 in pairs exactly above the continuum, combining 9.4 with 9.6. | Checked in `ErdosRado.lean`: `omegaOne_pair_partition_iff_above_continuum`, using the exact binary-color negative relation and the countable-color positive theorem |
 | Tree predecessors form initial segments; levels are antichains; chains are well-ordered; maximal-chain branches and their lengths are actual bounded sets. | Checked in `Trees.lean`; maximal extension and further branch structure being developed separately |
 | The general complete-line and dense-line formulations of Suslin's problem agree, preserving the corrected endpoint conventions from Chapter 4. | Pending |
-| The source Aronszajn tree admits a strictly increasing real-valued map, and special means such a map into the rationals; construct a special example if the refined construction is used. | Pending |
+| The source Aronszajn tree admits a strictly increasing real-valued map, and special means such a map into the rationals. | The actual real-map graph and root value are checked in `AronszajnRealLabels.lean`; rational specialness and its countable-antichain-cover equivalence are checked in `SpecializingTrees.lean` |
+| The further unnumbered refinement constructs a special Aronszajn tree with a strictly increasing rational-valued map. | Pending; the verified real-valued map alone is not counted as this stronger construction |
 | Almost disjoint function graphs give an almost disjoint family of kappa-successor many kappa-sized subsets of kappa, using the proved infinite cardinal square bijection. | Checked in `AlmostDisjointFunctions.lean` and `DiagonalFamilies.lean`, with exact cardinality and actual transported families |
 | Kurepa branches give aleph_2 almost disjoint functions from omega_1 into omega through chosen level enumerations. | Checked in `KurepaFunctions.lean`, with actual bounded level injections, canonical branch nodes, permanent separation, and exact cardinality |
 | Tree property on regular uncountable cardinals; the stated finite-arity strengthening for inaccessible cardinals with the tree property. | Tree-property definition and full pair characterization are checked in `TreeProperty.lean`, `TreePropertyPartition.lean`, and `WeakCompactTrees.lean`; the higher-finite-arity strengthening is checked in `FiniteArityWeakCompact.lean`, with actual locally small coloring trees and finite-profile reduction for every fixed finite arity |
@@ -411,7 +436,7 @@ natural-language solution. A partial subpart does not complete its parent.
 | 9.5 | König's lemma for an internal height-omega tree with finite levels: existence of an infinite branch. | Checked in `TreeKonig.lean`, with actual finite-cone pruning, explicit AC-to-DC, and a maximal branch of exact length omega |
 | 9.6 | Every normal alpha-tree is isomorphic to a downward-closed tree of ordinal-length sequences, with level equal to domain length. | Checked in `TreeHistories.lean` and `NormalTreeRepresentation.lean`: actual code image/map, exact extension reflection, all ordinal-domain initial segments, and level/domain equality; no additional Choice |
 | 9.7 | A normal omega_1-tree with an uncountable branch has an uncountable antichain, using a distinct off-branch successor at every branch level. | Checked in `NormalTreeBranches.lean`, including an actual equinumerous antichain for every branch of a normal limit-height tree |
-| 9.8 | The actual tree constructed in 9.16 has a real-valued map strictly increasing along the tree relation. | Pending |
+| 9.8 | The actual tree constructed in 9.16 has a real-valued map strictly increasing along the tree relation. | Checked in `AronszajnRealLabels.lean`: actual supremum graph on the named constructed tree, real typing, strict graph-extension comparison and exact empty-root value |
 | 9.9 | An Aronszajn tree is special exactly when it is a countable union of antichains. | Checked in `SpecializingTrees.lean`; stronger strict-partial-order equivalence, actual least-label dyadic graph and rational-fibre cover, with no additional Choice |
 | 9.10 | A second proof of 9.18 using Fodor's theorem on finite initial traces and a recursive thinning. | Checked in `FiniteDeltaLemma.lean`; the formal proof prepares a closure club before pressing down and thins equal actual trace values, obtaining the exact requested delta subfamily without a separate recursive thinning |
 | 9.11 | If 2^(<kappa)=kappa, there is an almost disjoint family of 2^kappa subsets of kappa, via binary initial segments. | Checked in `BinaryPrefixFamilies.lean` for every infinite cardinal under explicit AC; exact short-sequence carrier size and family size are proved, and regularity is unnecessary |
@@ -456,6 +481,16 @@ natural-language solution. A partial subpart does not complete its parent.
    sequence tree is connected to this definition by a proved result; it
    is not silently substituted for it. Similarly the first-empty-level
    characterization of height is proved from the supremum formula.
+
+8. **Rational bounds at limit stages are strict supremum bounds.** A
+   pointwise strict rational bound can equal the supremum, so it cannot
+   replace the hypothesis in (9.10). The construction retains an
+   intermediate rational gap and proves its exact equivalence to the
+   real-supremum comparison. Positive rational entries and zero included
+   in the value family provide an explicit empty-root supremum. This
+   witness refinement preserves the source existence statement and gives
+   the real-valued map of Exercise 9.8 a defined root value. The stronger
+   rational-valued special-tree refinement is tracked separately.
 
 ## Implementation sequence
 
