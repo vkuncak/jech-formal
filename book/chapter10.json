@@ -1,8 +1,10 @@
 {
   "title": "Measurable Cardinals",
-  "subtitle": "Chapter 10 · Sigma-saturation, finite mass bounds, and least ideal carriers · Work in progress",
+  "subtitle": "Chapter 10 · Complete additivity, Ulam matrices, and weak inaccessibility · Work in progress",
   "chapter": "10",
-  "expected_exercises": [],
+  "expected_exercises": [
+    "10.4"
+  ],
   "modules": [
     {
       "path": "Jech/Chapter10/TotalMeasures.lean",
@@ -111,6 +113,66 @@
     {
       "path": "Jech/Chapter10/LeastSaturatedIdeal.lean",
       "title": "The ideal on a least sigma-saturated carrier"
+    },
+    {
+      "path": "Jech/Chapter10/IndexedNonnegativeSums.lean",
+      "title": "Arbitrary sums of nonnegative terms"
+    },
+    {
+      "path": "Jech/Chapter10/IndexedSeriesBridge.lean",
+      "title": "Indexed sums and ordinary series"
+    },
+    {
+      "path": "Jech/Chapter10/FiniteSumTransport.lean",
+      "title": "Reindexing finite sums"
+    },
+    {
+      "path": "Jech/Chapter10/IndexedSumTransport.lean",
+      "title": "Reindexing arbitrary sums and removing zero terms"
+    },
+    {
+      "path": "Jech/Chapter10/IndexedSumSupport.lean",
+      "title": "Why a finite sum has countable positive support"
+    },
+    {
+      "path": "Jech/Chapter10/CountableIndexedSums.lean",
+      "title": "Turning a countable family into a series"
+    },
+    {
+      "path": "Jech/Chapter10/CountableMeasureFamilies.lean",
+      "title": "Adding the measures of a countable disjoint family"
+    },
+    {
+      "path": "Jech/Chapter10/SmallDisjointMeasureFamilies.lean",
+      "title": "Separating the positive and null parts"
+    },
+    {
+      "path": "Jech/Chapter10/DisjointIndexedFamilies.lean",
+      "title": "From a family of sets to an indexed family"
+    },
+    {
+      "path": "Jech/Chapter10/KappaAdditiveMeasures.lean",
+      "title": "Complete null ideals and kappa-additivity"
+    },
+    {
+      "path": "Jech/Chapter10/RealValuedMeasurable.lean",
+      "title": "Real-valued measurable cardinals"
+    },
+    {
+      "path": "Jech/Chapter10/TwoValuedAdditivity.lean",
+      "title": "Exercise 10.4: two-valued measures and complete ultrafilters"
+    },
+    {
+      "path": "Jech/Chapter10/UlamMatrices.lean",
+      "title": "Constructing Ulam matrices"
+    },
+    {
+      "path": "Jech/Chapter10/UlamSaturation.lean",
+      "title": "Why successor cardinals cannot carry a complete saturated ideal"
+    },
+    {
+      "path": "Jech/Chapter10/UlamConsequences.lean",
+      "title": "The first uncountable cardinal and weak inaccessibility"
     }
   ]
 }

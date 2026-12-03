@@ -1,71 +1,62 @@
-# Checkpoint 021: Boolean isomorphisms, completed stationary theory and sigma-saturation
+# Checkpoint 022: Boolean logic and countable powers, the tree property, Ulam matrices and Borel sets
 
 Chapters 1–4, 6 and 8 have complete inventoried mathematical scope.
-The final Chapter 8 source and reader review also covers historical context.
 Chapter 1's fifteen Lean files and approved HTML preserve the exact baseline.
 Chapter 5 retains every numbered result, equation and all twenty-nine exercises;
-the named Zorn applications remain pending. Chapter 11 now has its first
-checked module and reader, with every later obligation retained explicitly.
+the named Zorn applications remain pending. Chapter 7 retains the two explicit
+subalgebra counterexamples described below. Chapters 9–11 contain the checked
+scope below; every remaining obligation is retained explicitly.
 
 ## Chapter 7
 
-Included reader modules: 115.
+Included reader modules: 129.
 
-Full Exercise 7.28 now constructs a Boolean Cantor–Bernstein isomorphism from embeddings into complete principal ideals, including the actual iteration, countable join and pasted inverse graph. Full Exercise 7.22 constructs the actual back-and-forth isomorphism between countable atomless Boolean algebras. Both new constructions need no internal Choice assumption. Earlier complete algebra, filter, representation, generation and completion-extension results remain included.
+The reader includes all thirty-three Chapter 7 exercises and all subparts. Two explicit counterexamples concerning complete subalgebras and ambient maximality remain pending after final source comparison. The final batches construct the partition-product and atomic/atomless decomposition for Exercise 7.32, the actual first-order syntax and finite proof codes, the Boolean algebra of provable-equivalence classes, and the exact Borel null/meager examples. Historical notes distinguish the cited Comfort–Hager sigma-complete strengthening from the exercise theorem actually formalized. The source retains explicit Choice assumptions and all internal carrier constructions.
 
 Remaining obligations:
 
-- Exercise 7.32 with every subpart.
-- Actual first-order provability and Lindenbaum construction, and remaining surrounding applications.
-- Historical notes and final source-qualification review.
-
-## Chapter 8
-
-Included reader modules: 54.
-
-The complete inventoried Chapter 8 is now included: all numbered results and displays, intervening mathematical claims, all nineteen exercises with visible statements and folded solutions, exact source qualifications, and historical context. The final batch proves Exercise 8.5 with actual closed-range constructions and the corrected induction for arbitrary countable order types. The local closure convention and globally closed successor-length variant are distinguished explicitly.
-
-No inventoried chapter obligations remain.
+- Explicit counterexample: an abstractly complete Boolean subalgebra need not preserve ambient suprema.
+- Explicit counterexample: an internally maximal antichain need not remain maximal in the ambient Boolean algebra; final source review after the shared example.
 
 ## Chapter 9
 
-Included reader modules: 56.
+Included reader modules: 67.
 
-Theorem 9.7 (Dushnik–Miller) is now proved for every infinite cardinal under the explicit Choice hypothesis, including the actual singular-cardinal block construction and gluing. A precise tree-property interface and its exact tree-carrier size, cofinal-chain and full-branch bridges are included for the forthcoming weak-compactness equivalence. Earlier partition exercises, specialization, delta, almost disjoint and Kurepa results remain included.
+Both directions of Lemma 9.26 and the exact equivalence of weak compactness with inaccessibility plus the tree property are now checked. The construction includes actual ordinal sequence trees, coloring trees, lexicographic orders, large cones, cofinal chains and full-size branches, with explicit AC. The full Dushnik–Miller theorem and earlier partition, tree and exercise developments remain included.
 
 Remaining obligations:
 
-- Remaining partition results, including Erdos–Rado with all source hypotheses.
-- Suslin-line normalization and tree equivalence, Suslin/Aronszajn existence and the two directions of the weak-compactness/tree-property equivalence.
+- Higher finite-arity consequences following Lemma 9.26 and remaining partition results including Erdos–Rado with all source hypotheses.
+- Suslin-line normalization and tree equivalence, Suslin/Aronszajn existence and all associated constructions.
 - Exercises 9.2 and 9.8 with every subpart.
 - Remaining source constructions and historical exposition.
 
 ## Chapter 10
 
-Included reader modules: 27.
+Included reader modules: 42.
 
-The exact sigma-saturation condition is proved for null ideals under explicit Countable Choice. Finite internal sums, finite-family measure addition and the positive-threshold finiteness bound are constructed without additional Choice. Actual positive restrictions and pushforwards of ideals prove the full Lemma 10.5(ii). The Chapter 4 and Chapter 10 pushforward graphs are identified exactly. The earlier atom, normalization, least-measure, least-ultrafilter and inaccessible results remain included.
+Arbitrary indexed nonnegative sums are actual suprema of finite subsums. Exact reindexing and series bridges, countable positive support, complete additivity, Lemma 10.6, Corollary 10.7, real-valued measurability and regularity are checked. Full Exercise 10.4 requires no additional Choice. Actual Ulam matrices prove Lemmas10.12–10.14 and Corollary 10.15, including the finite predecessor boundary. AC is explicit in the Ulam selection and union bound; CountableChoice is explicit in general positive-support arguments.
 
 Remaining obligations:
 
-- Theorem 10.1, Lemma 10.6 and Corollary 10.7, including exact arbitrary indexed sums and countable positive support.
-- The bridge between literal disjoint-family sigma-saturation and Boolean quotient antichains.
-- Real-valued measurability, splitting and halving trees, Ulam matrices and scale constructions.
+- Theorem 10.1, Lemma 10.9 and Corollary 10.10 with actual splitting trees, branch-null partitions and induced atomless measures.
+- Literal-disjoint sigma-saturation versus Boolean quotient antichains.
+- Exact halving trees, Lebesgue extension, scale matrix and Lemma 10.16/Corollary 10.17.
 - Measurable-tree, normal quotient, Mahlo and Ramsey results 10.18–10.22.
-- Strong compactness/supercompactness and fine normal measures 10.23–10.24 with all stated consequences.
-- All seven exercises, remaining displayed constructions and historical exposition.
+- Strong compactness and supercompactness with fine normal measures 10.23–10.24 and stated consequences.
+- Exercises 10.1–10.3 and 10.5–10.7, remaining displayed constructions, continuity and historical exposition.
 
 ## Chapter 11
 
-Included reader modules: 1.
+Included reader modules: 8.
 
-The opening checked batch constructs compatible complete metrics and countable bases on actual Polish carriers, proves the closed-subspace result and the exact continuous Baire-space parametrization in Lemma 11.1, including the empty-space boundary. This batch needs no additional Choice. The complete source inventory records all remaining numbered statements, displays, exercises, intervening constructions and history.
+The checked reader now includes the actual Borel operations and hierarchy, all four rank inclusions, Borel-rank exhaustion under CountableChoice, binary Polish products, finite/countable pointclass closure, exact-rank continuous preimages, sections and diagonals, and a constructed universal open set with the rank-one strictness consequence. Polish preliminaries and Lemma 11.1 remain included. The higher-rank universal-set induction and subsequent analytic theory remain explicit obligations.
 
 Remaining obligations:
 
-- Literal closed-ball scheme in (11.1), remaining Polish preliminaries and Borel hierarchy/universal-set constructions through 11.3.
+- Literal closed-ball scheme in (11.1), finite-product iteration, and the higher-rank universal-set induction for full Lemma 11.2/Corollary 11.3.
 - Analytic projections, actual Suslin schemes and separation in 11.4–11.11.
-- Lebesgue envelopes, Fubini, Baire property and category quotient results 11.12–11.17.
+- Lebesgue envelopes, Fubini, Baire property and category quotient results11.12–11.17.
 - Analytic regularity and perfect sets in 11.18–11.20 with every subpart.
 - All eight exercises, remaining numbered displays and unnumbered constructions, and historical exposition.
 
@@ -82,22 +73,22 @@ are included and can be inspected directly.
 
 ## Excluded active Lean files at the lock
 
-- `Jech/Chapter07/BooleanPartitionProducts.lean`
-- `Jech/Chapter07/CardinalityStableBooleanParts.lean`
-- `Jech/Chapter07/RelativeBooleanAtoms.lean`
-- `Jech/Chapter09/ColoringTreeStep.lean`
-- `Jech/Chapter09/OrdinalSequenceTrees.lean`
-- `Jech/Chapter09/RegularTreeBounds.lean`
-- `Jech/Chapter10/IndexedNonnegativeSums.lean`
-- `Jech/Chapter11/BorelOperations.lean`
-
-## Reader-title correction for revision 1
-
-The first 021 candidate passed compilation, source/dependency audits, renderer
-coverage, archive integrity and Chapter 1 preservation. Its browser check found
-a 416-pixel document at a 390-pixel viewport in Chapter 7. The cause was the
-unspaced module title FinitePartialBooleanIsomorphisms, not a mathematical
-formula or proof failure. Revision 1 gives all fourteen recent Boolean-module
-headings readable English titles. The Lean sources and renderer assets are
-identical to the first candidate. The revised archive receives its own immutable
-name and verification evidence; the earlier candidate is not the released link.
+- `Jech/Chapter09/ConfigurationProfiles.lean`
+- `Jech/Chapter09/FiniteArityWeakCompact.lean`
+- `Jech/Chapter09/FiniteConfigurationEnds.lean`
+- `Jech/Chapter09/FiniteProfileReduction.lean`
+- `Jech/Chapter09/LocalTreeBounds.lean`
+- `Jech/Chapter09/LocallyBoundedColorings.lean`
+- `Jech/Chapter09/PointColorings.lean`
+- `Jech/Chapter09/PointPartitionBounds.lean`
+- `Jech/Chapter10/LebesgueTranslations.lean`
+- `Jech/Chapter10/MeasurableFamilySums.lean`
+- `Jech/Chapter10/RealTranslations.lean`
+- `Jech/Chapter10/VitaliRepresentatives.lean`
+- `Jech/Chapter10/VitaliTranslations.lean`
+- `Jech/Chapter11/BaireCoordinates.lean`
+- `Jech/Chapter11/BorelSchedules.lean`
+- `Jech/Chapter11/BorelStrictPolish.lean`
+- `Jech/Chapter11/BorelSubspaces.lean`
+- `Jech/Chapter11/UniversalBorel.lean`
+- `Jech/Chapter11/UniversalUnion.lean`

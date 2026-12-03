@@ -8,7 +8,7 @@ been rendered and visually inspected against the text extraction. Chapter 11
 starts at printed p.139 / PDF p.141. The chapter has **24 numbered definitions
 or results, 15 numbered equations, and seven exercises**.
 
-**Status: in progress; sigma-saturation and least ideal carrier batch prepared for checkpoint 021.** This inventory records
+**Status: in progress; complete additivity and Ulam matrices prepared for checkpoint 022.** This inventory records
 the complete target, including the constructions and unnumbered claims.
 Pending rows are obligations, not assumed theorems. Each completed batch
 will receive a cumulative build and dependency audit before release.
@@ -44,17 +44,17 @@ visible and English solutions and Lean code remain folded by default.
 | Lemma 10.4 | 127–128 | Every measurable cardinal is regular and strong limit, hence inaccessible; retain the binary-coordinate argument. | Checked in `MeasurableInaccessible.lean`: actual binary-coordinate argument; uniformity and regularity are in `CardinalMeasures.lean`; explicit AC for strong-limit comparison |
 | Lemma 10.5(i) | 128–129 | The null ideal of a measure on the least cardinal carrying a nontrivial countably additive measure is kappa-complete; use an actual normalized pushforward. | Checked in `LeastMeasure.lean`: actual first-containing-index graph and small nonempty-fibre partition from `SmallIdealCovers.lean`, positive restricted mass, exact normalized pushforward and minimality contradiction; no additional Choice |
 | Lemma 10.5(ii) | 128–129 | A countably complete sigma-saturated ideal on the least carrier cardinal is kappa-complete; construct the induced ideal. | Checked in `LeastSaturatedIdeal.lean`, `IdealRestrictions.lean` and `IdealPushforwards.lean`: actual positive restriction, small null-fibre map, sigma-saturated smaller ideal and minimality contradiction; no additional Choice |
-| Lemma 10.6 | 129 | A measure is kappa-additive when its null ideal is kappa-complete; prove the countable-positive-support and arbitrary-sum bridges. | Pending |
-| Corollary 10.7 | 130 | A measure on the least measure-carrying cardinal is kappa-additive. | Pending |
-| Definition 10.8 | 130 | An uncountable cardinal is real-valued measurable if it carries a nontrivial kappa-additive measure. | Pending |
+| Lemma 10.6 | 129 | A measure is kappa-additive when its null ideal is kappa-complete; prove the countable-positive-support and arbitrary-sum bridges. | Checked in `KappaAdditiveMeasures.lean`: actual finite-subsum supremum, countable positive support, zero-padded series, positive/null decomposition and exact ordinal-indexed addition; CountableChoice is explicit |
+| Corollary 10.7 | 130 | A measure on the least measure-carrying cardinal is kappa-additive. | Checked in `KappaAdditiveMeasures.lean` using Lemma 10.5(i) and Lemma 10.6; CountableChoice is explicit |
+| Definition 10.8 | 130 | An uncountable cardinal is real-valued measurable if it carries a nontrivial kappa-additive measure. | Checked in `RealValuedMeasurable.lean`: actual nontrivial kappa-additive measure witness; small-null, positive-full-size and regularity consequences proved |
 | Lemma 10.9(i) | 130 | Construct from an atomless measure a null partition with at most continuum many parts and the induced nontrivial measure on its index cardinal. | Pending |
 | Lemma 10.9(ii) | 130 | A countably complete sigma-saturated ideal has a prime positive restriction, or induces such an ideal on a cardinal at most the continuum. | Pending |
 | Corollary 10.10 | 131 | A real-valued measurable cardinal is measurable or at most the continuum; include the more general complete sigma-saturated ideal version. | Pending |
-| Definition 10.11 | 131 | Actual Ulam matrix on omega one, with pairwise disjoint columns and co-countable row unions. | Pending |
-| Lemma 10.12 | 132 | Construct the Ulam matrix from an actual bounded family of countable enumerations. | Pending |
-| Lemma 10.13 | 132 | No nontrivial countably additive measure, and no countably complete sigma-saturated ideal, exists on omega one. | Pending |
-| Lemma 10.14 | 132 | Generalize the matrix and obstruction to successor kappa=lambda-plus and a kappa-complete sigma-saturated ideal. | Pending |
-| Corollary 10.15 | 132 | Every real-valued measurable cardinal is weakly inaccessible. | Pending |
+| Definition 10.11 | 131 | Actual Ulam matrix on omega one, with pairwise disjoint columns and co-countable row unions. | Checked in `UlamMatrices.lean`: actual graph of row graphs, disjoint columns and the exact row-complement size bound; omega-one specialization has countable complements |
+| Lemma 10.12 | 132 | Construct the Ulam matrix from an actual bounded family of countable enumerations. | Checked in `UlamMatrices.lean`: bounded actual Choice family of covering functions, exact entry formula (10.13), and both matrix properties |
+| Lemma 10.13 | 132 | No nontrivial countably additive measure, and no countably complete sigma-saturated ideal, exists on omega one. | Checked in `UlamConsequences.lean`: countable completeness converted to omega-one completeness, complete saturated-ideal obstruction, and full nontrivial-measure conclusion |
+| Lemma 10.14 | 132 | Generalize the matrix and obstruction to successor kappa=lambda-plus and a kappa-complete sigma-saturated ideal. | Checked in `UlamSaturation.lean`: actual countable positive-index families, small union bound, all-null row and small complement; includes finite predecessor boundary |
+| Corollary 10.15 | 132 | Every real-valued measurable cardinal is weakly inaccessible. | Checked in `UlamConsequences.lean`: combines proved regularity with the successor obstruction to obtain full weak inaccessibility; AC is explicit |
 | Lemma 10.16 | 133 | A cardinal admitting the specified strict eventual-domination scale is not real-valued measurable; include the actual matrix and positive-measure bounded set. | Pending |
 | Corollary 10.17 | 133–134 | A measure on the continuum implies the continuum exceeds aleph one; construct the omega-one scale under CH. | Pending |
 | Lemma 10.18 | 134 | Every measurable cardinal is weakly compact; construct the cofinal branch of each kappa-tree from the transported measure. | Pending |
@@ -78,10 +78,10 @@ visible and English solutions and Lean code remain folded by default.
 | (10.7) | The actual null ideal, containing every singleton and closed under countable unions. | Checked in `MeasureNullIdeals.lean`: actual null ideal, countable completeness, all singletons and nonprincipality |
 | (10.8) | Disjoint positive sets form an at most countable family; exact source sigma-saturation predicate and its relation to quotient antichains. | Exact predicate and full null-ideal conclusion checked in `SigmaSaturatedIdeals.lean` and `MeasureSaturation.lean`, using actual finite sums and finite threshold bounds. CountableChoice is explicit for the union of finite threshold families. The separate quotient-antichain bridge remains pending |
 | (10.9) | Restriction to a positive set and normalization by its nonzero mass, followed by pushforward. | Checked in `MeasureRestrictions.lean`, `PositiveSeriesScaling.lean`, `MeasureNormalization.lean`, `MeasurePushforwards.lean` and `NormalizedPushforwards.lean`: actual graphs, exact reciprocal formula, full countable additivity, finite positive denominator and null-fibre equivalence |
-| (10.10) | Arbitrary nonnegative indexed sums as suprema of finite subsums; at most countable positive support for finite sums. | Pending |
-| (10.11) | Exact ordinal-indexed kappa-additivity and its equivalence with small null-union closure. | Pending |
-| (10.12)–(10.13) | Actual Ulam matrix entries and all row/column properties. | Pending |
-| (10.14) | The full successor-cardinal Ulam matrix with its exact smaller-complement bound. | Pending |
+| (10.10) | Arbitrary nonnegative indexed sums as suprema of finite subsums; at most countable positive support for finite sums. | Checked in `IndexedNonnegativeSums.lean`, `IndexedSeriesBridge.lean`, `FiniteSumTransport.lean`, `IndexedSumTransport.lean`, `IndexedSumSupport.lean` and `CountableIndexedSums.lean`: actual finite-subsum supremum, exact reindexing and series bridges, countable positive support under CountableChoice |
+| (10.11) | Exact ordinal-indexed kappa-additivity and its equivalence with small null-union closure. | Checked in `KappaAdditiveMeasures.lean`, `CountableMeasureFamilies.lean`, `SmallDisjointMeasureFamilies.lean` and `DisjointIndexedFamilies.lean`: exact ordinal-indexed definition and equivalence with null-ideal completeness; CountableChoice only in the general completeness-to-additivity direction |
+| (10.12)–(10.13) | Actual Ulam matrix entries and all row/column properties. | Checked in `UlamMatrices.lean`: exact selected covering functions, separated entry sets, disjoint columns and co-countable omega-one rows |
+| (10.14) | The full successor-cardinal Ulam matrix with its exact smaller-complement bound. | Checked in `UlamMatrices.lean` and `UlamSaturation.lean`: full infinite-successor construction, exact complement size bound and ideal contradiction |
 | (10.15) | The scale-value matrix, countable row partitions, selected finite row segments and the positive-measure intersection. | Pending |
 
 ## Unnumbered obligations
@@ -91,7 +91,7 @@ visible and English solutions and Lean code remain folded by default.
 | Nonnegative and at-most-one measure values, finite additivity, monotonicity, continuity along increasing/decreasing sequences, restriction, normalization and pushforward. | Bounds, finite additivity and monotonicity checked in `MeasureArithmetic.lean`; total outer-measure bridge checked in `TotalMeasures.lean`; restriction, normalization and pushforward checked in the new transport modules; continuity remains pending |
 | No countable carrier supports a nontrivial measure; countable-completeness partition criterion for ultrafilters. | Checked in `TotalMeasures.lean` and `TwoValuedMeasures.lean`: countable-null theorem and countable union membership criterion; no additional Choice |
 | Atoms and atomlessness; positive sets split into two positive disjoint pieces exactly in the atomless case. | Checked in `MeasureAtoms.lean`: exact definitions and both directions of the actual positive-splitting characterization |
-| A measurable-cardinal measure is uniform; every small subset is null for a kappa-additive nontrivial measure; resulting regularity. | Cardinal-measure uniformity, smallness and regularity checked in `CardinalMeasures.lean`; general real-valued kappa-additive smallness remains pending |
+| A measurable-cardinal measure is uniform; every small subset is null for a kappa-additive nontrivial measure; resulting regularity. | Checked in `CardinalMeasures.lean` and `RealValuedMeasurable.lean`: full small-null, positive-full-size and regularity results for kappa-additive nontrivial measures |
 | The splitting-tree construction, positive levels, countable branch lengths, branch cardinal bound, exhaustive disjoint null fibres and the induced measure/ideal. | Pending |
 | Extension of an atomless measure from a smaller carrier to the continuum. | Pending |
 | Exact binary halving tree, its Cantor-space measure, binary-expansion pushforward, agreement with Lebesgue measure on Borel and all Lebesgue measurable sets. | Pending |
@@ -107,7 +107,7 @@ visible and English solutions and Lean code remain folded by default.
 | 10.1 (Vitali) | A maximal subset M of the unit interval whose distinct points have irrational difference is not Lebesgue measurable. Include existence of a maximal representative set, disjoint rational translates, and the unit-interval/three-unit-interval bounds. | Pending |
 | 10.2 | Prove directly that the measure induced by the null-branch partition in Lemma 10.9(i) is atomless; retain the positive-intersection branch argument. | Pending |
 | 10.3 | Every atomless probability measure has a set of mass one half; more generally every subset has a subset of half its mass, including zero mass. | Pending |
-| 10.4 | A two-valued measure is kappa-additive iff its measure-one ultrafilter is kappa-complete. | Pending |
+| 10.4 | A two-valued measure is kappa-additive iff its measure-one ultrafilter is kappa-complete. | Checked in `TwoValuedAdditivity.lean`: exact full-measure/null-ideal duality and finite positive support prove both directions without additional Choice; actual indicator graph gives measurable implies real-valued measurable |
 | 10.5 | A measure is normal iff the identity/diagonal function represents the least class unbounded above every constant modulo the measure. | Pending |
 | 10.6 | For a finite-subset map with value zero or below the minimum, obtain one normal-measure member on which the map is constant separately at every finite arity. | Pending |
 | 10.7 | A measurable cardinal carries a normal fine measure on its own small-subset space. | Pending |

@@ -302,15 +302,17 @@
         "Infinite-generator exact cardinality and full Exercises 7.24–7.25, with actual split ideal, lifted filters and selector graph",
         "Exercise 7.31: complete embedding extension across arbitrary Boolean completions, commuting graph and exact uniqueness",
         "Exercise 7.28: actual Boolean Cantor–Bernstein construction through principal ideals of complete Boolean algebras, with no internal Choice",
-        "Exercise 7.22: actual finite extensions, omega-state back-and-forth and union isomorphism of countable atomless Boolean algebras, with no internal Choice"
+        "Exercise 7.22: actual finite extensions, omega-state back-and-forth and union isomorphism of countable atomless Boolean algebras, with no internal Choice",
+        "Exercise 7.32: actual Boolean partition products, stable parts, atomic/atomless decomposition and exact countable-power equality",
+        "Actual arbitrary-language first-order syntax, bounded injective codes, finite proof trees, finite truth-table tautologies, singleton soundness and the full Lindenbaum Boolean algebra",
+        "Exact Borel null/meager Boolean examples and final source/history review with bibliographic qualifications"
       ],
       "pending_items": [
-        "Exercise 7.32 with every subpart",
-        "Actual first-order provability and Lindenbaum construction, and remaining surrounding applications",
-        "Historical notes and final source-qualification review"
+        "Explicit counterexample: an abstractly complete Boolean subalgebra need not preserve ambient suprema",
+        "Explicit counterexample: an internally maximal antichain need not remain maximal in the ambient Boolean algebra; final source review after the shared example"
       ],
       "manifest": "book/chapter07.json",
-      "summary": "Full Exercise 7.28 now constructs a Boolean Cantor–Bernstein isomorphism from embeddings into complete principal ideals, including the actual iteration, countable join and pasted inverse graph. Full Exercise 7.22 constructs the actual back-and-forth isomorphism between countable atomless Boolean algebras. Both new constructions need no internal Choice assumption. Earlier complete algebra, filter, representation, generation and completion-extension results remain included."
+      "summary": "The reader includes all thirty-three Chapter 7 exercises and all subparts. Two explicit counterexamples concerning complete subalgebras and ambient maximality remain pending after final source comparison. The final batches construct the partition-product and atomic/atomless decomposition for Exercise 7.32, the actual first-order syntax and finite proof codes, the Boolean algebra of provable-equivalence classes, and the exact Borel null/meager examples. Historical notes distinguish the cited Comfort–Hager sigma-complete strengthening from the exercise theorem actually formalized. The source retains explicit Choice assumptions and all internal carrier constructions."
     },
     {
       "chapter": 8,
@@ -392,15 +394,16 @@
         "Finite-arity monotonicity with explicit prefix size and finite padding",
         "Dushnik–Miller: equation (9.7), general large-neighborhood case and full regular-cardinal case; singular case remains pending",
         "Theorem 9.7: full Dushnik–Miller partition relation, including actual singular scales, separated cofinal blocks and gluing",
-        "Exact tree-property interface, tree-carrier cardinality and full-size cofinal branch bridges"
+        "Exact tree-property interface, tree-carrier cardinality and full-size cofinal branch bridges",
+        "Full Lemma 9.26(i–ii), exact weak-compactness/inaccessible-tree-property equivalence, and smaller-color pair partitions"
       ],
       "pending_items": [
-        "Remaining partition results, including Erdos–Rado with all source hypotheses",
-        "Suslin-line normalization and tree equivalence, Suslin/Aronszajn existence and the two directions of the weak-compactness/tree-property equivalence",
+        "Higher finite-arity consequences following Lemma 9.26 and remaining partition results including Erdos–Rado with all source hypotheses",
+        "Suslin-line normalization and tree equivalence, Suslin/Aronszajn existence and all associated constructions",
         "Exercises 9.2 and 9.8 with every subpart",
         "Remaining source constructions and historical exposition"
       ],
-      "summary": "Theorem 9.7 (Dushnik–Miller) is now proved for every infinite cardinal under the explicit Choice hypothesis, including the actual singular-cardinal block construction and gluing. A precise tree-property interface and its exact tree-carrier size, cofinal-chain and full-branch bridges are included for the forthcoming weak-compactness equivalence. Earlier partition exercises, specialization, delta, almost disjoint and Kurepa results remain included.",
+      "summary": "Both directions of Lemma 9.26 and the exact equivalence of weak compactness with inaccessibility plus the tree property are now checked. The construction includes actual ordinal sequence trees, coloring trees, lexicographic orders, large cones, cofinal chains and full-size branches, with explicit AC. The full Dushnik–Miller theorem and earlier partition, tree and exercise developments remain included.",
       "manifest": "book/chapter09.json"
     },
     {
@@ -421,18 +424,21 @@
         "Exact sigma-saturated set ideals, finite subsums, finite-family additivity and positive-threshold finiteness without additional Choice",
         "Equation (10.8): null-ideal sigma-saturation with explicit CountableChoice for the union of finite threshold families",
         "Lemma 10.5(ii): actual positive ideal restriction and small-carrier pushforward preserving sigma-saturation and countable completeness",
-        "Exact graph equality of Chapter4 general and Chapter10 total pushforward measures"
+        "Exact graph equality of Chapter4 general and Chapter10 total pushforward measures",
+        "Exact equations (10.10)–(10.11), indexed/series transport, countable positive support, full Lemma 10.6 and Corollary 10.7",
+        "Definition 10.8, small-null and positive-full-size consequences, regularity, and full Choice-free Exercise 10.4",
+        "Definition 10.11 and actual Ulam matrix equations (10.12)–(10.14), Lemmas10.12–10.14 and full weak-inaccessibility Corollary 10.15"
       ],
       "pending_items": [
-        "Theorem 10.1, Lemma 10.6 and Corollary 10.7, including exact arbitrary indexed sums and countable positive support",
-        "The bridge between literal disjoint-family sigma-saturation and Boolean quotient antichains",
-        "Real-valued measurability, splitting and halving trees, Ulam matrices and scale constructions",
+        "Theorem 10.1, Lemma 10.9 and Corollary 10.10 with actual splitting trees, branch-null partitions and induced atomless measures",
+        "Literal-disjoint sigma-saturation versus Boolean quotient antichains",
+        "Exact halving trees, Lebesgue extension, scale matrix and Lemma 10.16/Corollary 10.17",
         "Measurable-tree, normal quotient, Mahlo and Ramsey results 10.18–10.22",
-        "Strong compactness/supercompactness and fine normal measures 10.23–10.24 with all stated consequences",
-        "All seven exercises, remaining displayed constructions and historical exposition"
+        "Strong compactness and supercompactness with fine normal measures 10.23–10.24 and stated consequences",
+        "Exercises 10.1–10.3 and 10.5–10.7, remaining displayed constructions, continuity and historical exposition"
       ],
       "manifest": "book/chapter10.json",
-      "summary": "The exact sigma-saturation condition is proved for null ideals under explicit Countable Choice. Finite internal sums, finite-family measure addition and the positive-threshold finiteness bound are constructed without additional Choice. Actual positive restrictions and pushforwards of ideals prove the full Lemma 10.5(ii). The Chapter 4 and Chapter 10 pushforward graphs are identified exactly. The earlier atom, normalization, least-measure, least-ultrafilter and inaccessible results remain included."
+      "summary": "Arbitrary indexed nonnegative sums are actual suprema of finite subsums. Exact reindexing and series bridges, countable positive support, complete additivity, Lemma 10.6, Corollary 10.7, real-valued measurability and regularity are checked. Full Exercise 10.4 requires no additional Choice. Actual Ulam matrices prove Lemmas10.12–10.14 and Corollary 10.15, including the finite predecessor boundary. AC is explicit in the Ulam selection and union bound; CountableChoice is explicit in general positive-support arguments."
     },
     {
       "chapter": 11,
@@ -441,17 +447,19 @@
       "completed_items": [
         "Compatible complete metrics and countable bases on actual Polish carriers; full closed-subspace theorem",
         "Lemma 11.1: actual continuous Baire parametrization with the empty-space boundary handled explicitly",
-        "Detailed source inventory of all 20 numbered items, 18 displays, 8 exercises, intervening obligations and source qualifications"
+        "Detailed source inventory of all 20 numbered items, 18 displays, 8 exercises, intervening obligations and source qualifications",
+        "Actual Borel operations/ranks, rank inclusions and countable-choice rank exhaustion, binary Polish products",
+        "Finite/countable closure, exact-rank continuous preimages, actual sections/diagonal, and explicit universal open set with rank-one strictness"
       ],
       "pending_items": [
-        "Literal closed-ball scheme in (11.1), remaining Polish preliminaries and Borel hierarchy/universal-set constructions through 11.3",
+        "Literal closed-ball scheme in (11.1), finite-product iteration, and the higher-rank universal-set induction for full Lemma 11.2/Corollary 11.3",
         "Analytic projections, actual Suslin schemes and separation in 11.4–11.11",
-        "Lebesgue envelopes, Fubini, Baire property and category quotient results 11.12–11.17",
+        "Lebesgue envelopes, Fubini, Baire property and category quotient results11.12–11.17",
         "Analytic regularity and perfect sets in 11.18–11.20 with every subpart",
         "All eight exercises, remaining numbered displays and unnumbered constructions, and historical exposition"
       ],
       "manifest": "book/chapter11.json",
-      "summary": "The opening checked batch constructs compatible complete metrics and countable bases on actual Polish carriers, proves the closed-subspace result and the exact continuous Baire-space parametrization in Lemma 11.1, including the empty-space boundary. This batch needs no additional Choice. The complete source inventory records all remaining numbered statements, displays, exercises, intervening constructions and history."
+      "summary": "The checked reader now includes the actual Borel operations and hierarchy, all four rank inclusions, Borel-rank exhaustion under CountableChoice, binary Polish products, finite/countable pointclass closure, exact-rank continuous preimages, sections and diagonals, and a constructed universal open set with the rank-one strictness consequence. Polish preliminaries and Lemma 11.1 remain included. The higher-rank universal-set induction and subsequent analytic theory remain explicit obligations."
     }
   ]
 }

@@ -49,6 +49,12 @@ import Jech.Chapter07.BooleanHomomorphisms
 import Jech.Chapter07.BooleanIdeals
 import Jech.Chapter07.BooleanDifferences
 import Jech.Chapter07.BooleanQuotientOperations
+import Jech.Chapter07.FirstOrderSyntax
+import Jech.Chapter07.FirstOrderSyntaxCodes
+import Jech.Chapter07.FirstOrderCalculus
+import Jech.Chapter07.ProvableEquivalence
+import Jech.Chapter07.SingletonFirstOrderModel
+import Jech.Chapter07.LindenbaumAlgebra
 import Jech.Chapter07.BooleanIdealQuotients
 import Jech.Chapter07.SetIdealQuotients
 import Jech.Chapter07.BooleanCompleteness
@@ -72,6 +78,8 @@ import Jech.Chapter07.CompleteSubalgebras
 import Jech.Chapter07.BooleanAntichains
 import Jech.Chapter07.RegularSubalgebras
 import Jech.Chapter07.BooleanInfinitaryLaws
+import Jech.Chapter07.BorelBooleanIdeals
+import Jech.Chapter07.BooleanCompletenessTerminology
 import Jech.Chapter07.RelativeBooleanAlgebras
 import Jech.Chapter07.BooleanFirstIsomorphism
 import Jech.Chapter07.BooleanAtoms
@@ -113,15 +121,20 @@ import Jech.Chapter07.FiniteBooleanExtensions
 import Jech.Chapter07.FinitePartialBooleanIsomorphisms
 import Jech.Chapter07.BooleanBackAndForth
 import Jech.Chapter07.CountableAtomlessAlgebras
+import Jech.Chapter07.BooleanPartitionProducts
+import Jech.Chapter07.RelativeBooleanAtoms
+import Jech.Chapter07.CardinalityStableBooleanParts
+import Jech.Chapter07.BooleanAtomicDecomposition
+import Jech.Chapter07.BooleanCountablePowers
+import Jech.Chapter07.HistoricalNotes
 
 /-!
-# Chapter 7: Boolean Cantor–Bernstein and countable atomless algebras
+# Chapter 7: The Lindenbaum algebra and all thirty-three exercises
 
-Full Exercise 7.28 now constructs a Boolean Cantor–Bernstein isomorphism from embeddings into complete principal ideals, including the actual iteration, countable join and pasted inverse graph. Full Exercise 7.22 constructs the actual back-and-forth isomorphism between countable atomless Boolean algebras. Both new constructions need no internal Choice assumption. Earlier complete algebra, filter, representation, generation and completion-extension results remain included.
+The reader includes all thirty-three Chapter 7 exercises and all subparts. Two explicit counterexamples concerning complete subalgebras and ambient maximality remain pending after final source comparison. The final batches construct the partition-product and atomic/atomless decomposition for Exercise 7.32, the actual first-order syntax and finite proof codes, the Boolean algebra of provable-equivalence classes, and the exact Borel null/meager examples. Historical notes distinguish the cited Comfort–Hager sigma-complete strengthening from the exercise theorem actually formalized. The source retains explicit Choice assumptions and all internal carrier constructions.
 
 ## Remaining scope
 
-- Exercise 7.32 with every subpart.
-- Actual first-order provability and Lindenbaum construction, and remaining surrounding applications.
-- Historical notes and final source-qualification review.
+- Explicit counterexample: an abstractly complete Boolean subalgebra need not preserve ambient suprema.
+- Explicit counterexample: an internally maximal antichain need not remain maximal in the ambient Boolean algebra; final source review after the shared example.
 -/

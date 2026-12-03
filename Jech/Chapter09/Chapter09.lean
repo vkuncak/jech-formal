@@ -54,16 +54,27 @@ import Jech.Chapter09.SeparatedCofinalIndices
 import Jech.Chapter09.SingularPairGluing
 import Jech.Chapter09.DushnikMiller
 import Jech.Chapter09.TreeProperty
+import Jech.Chapter09.OrdinalSequenceTrees
+import Jech.Chapter09.RegularTreeBounds
+import Jech.Chapter09.ColoringTreeStep
+import Jech.Chapter09.ColoringTrees
+import Jech.Chapter09.ColoringTreeBranches
+import Jech.Chapter09.TreePropertyPartition
+import Jech.Chapter09.OrdinalLexicographic
+import Jech.Chapter09.TreeLexicographic
+import Jech.Chapter09.OrderAgreementColoring
+import Jech.Chapter09.LargeTreeCones
+import Jech.Chapter09.WeakCompactTrees
 
 /-!
-# Chapter 9: Dushnik–Miller and foundations of the tree property
+# Chapter 9: The weak-compactness and tree-property equivalence
 
-Theorem 9.7 (Dushnik–Miller) is now proved for every infinite cardinal under the explicit Choice hypothesis, including the actual singular-cardinal block construction and gluing. A precise tree-property interface and its exact tree-carrier size, cofinal-chain and full-branch bridges are included for the forthcoming weak-compactness equivalence. Earlier partition exercises, specialization, delta, almost disjoint and Kurepa results remain included.
+Both directions of Lemma 9.26 and the exact equivalence of weak compactness with inaccessibility plus the tree property are now checked. The construction includes actual ordinal sequence trees, coloring trees, lexicographic orders, large cones, cofinal chains and full-size branches, with explicit AC. The full Dushnik–Miller theorem and earlier partition, tree and exercise developments remain included.
 
 ## Remaining scope
 
-- Remaining partition results, including Erdos–Rado with all source hypotheses.
-- Suslin-line normalization and tree equivalence, Suslin/Aronszajn existence and the two directions of the weak-compactness/tree-property equivalence.
+- Higher finite-arity consequences following Lemma 9.26 and remaining partition results including Erdos–Rado with all source hypotheses.
+- Suslin-line normalization and tree equivalence, Suslin/Aronszajn existence and all associated constructions.
 - Exercises 9.2 and 9.8 with every subpart.
 - Remaining source constructions and historical exposition.
 -/

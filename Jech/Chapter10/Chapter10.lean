@@ -25,26 +25,51 @@ import Jech.Chapter10.LeastMeasure
 import Jech.Chapter10.IdealRestrictions
 import Jech.Chapter10.IdealPushforwards
 import Jech.Chapter10.LeastSaturatedIdeal
+import Jech.Chapter10.IndexedNonnegativeSums
+import Jech.Chapter10.IndexedSeriesBridge
+import Jech.Chapter10.FiniteSumTransport
+import Jech.Chapter10.IndexedSumTransport
+import Jech.Chapter10.IndexedSumSupport
+import Jech.Chapter10.CountableIndexedSums
+import Jech.Chapter10.CountableMeasureFamilies
+import Jech.Chapter10.SmallDisjointMeasureFamilies
+import Jech.Chapter10.DisjointIndexedFamilies
+import Jech.Chapter10.KappaAdditiveMeasures
+import Jech.Chapter10.RealValuedMeasurable
+import Jech.Chapter10.TwoValuedAdditivity
+import Jech.Chapter10.UlamMatrices
+import Jech.Chapter10.UlamSaturation
+import Jech.Chapter10.UlamConsequences
 
 /-!
 # Chapter 10: measures and measurable cardinals
 
-The current development constructs total nontrivial measures, null ideals,
-full-measure filters and both inverse two-valued measure/ultrafilter graphs.
-It includes atoms, the original-carrier atom ultrafilter (10.5), exact
-normalized transport (10.9), the least-ultrafilter argument in Lemma 10.2,
-measurable inaccessibility in Lemma 10.4 and both parts of Lemma 10.5.
+The checked development constructs nontrivial measures, their null ideals
+and full-measure filters, both inverse two-valued measure/ultrafilter
+graphs, atoms and their actual ultrafilters, restriction, normalization,
+pushforward and least-cardinal completeness. It includes both parts of
+Lemma 10.5 and null-ideal sigma-saturation with explicit Countable Choice.
 
-The exact sigma-saturation condition is proved for null ideals under
-Countable Choice. Finite-family additivity and the positive-threshold
-finiteness bound require no additional Choice; Countable Choice is used
-only to combine the finite threshold families. Positive ideal restrictions
-and actual pushforwards preserve the required completeness and saturation
-properties. The smaller-carrier ideal construction proves Lemma 10.5(ii).
-The Chapter 4 and Chapter 10 pushforward graphs are identified exactly.
+Arbitrary nonnegative sums are actual suprema of finite subsums. Their
+reindexing and countable-series identities, finite positive-support bound,
+and measure-family bridges prove Lemma 10.6 and Corollary 10.7. Countable
+Choice is explicit where countable positive support is required. The
+converse from additivity to null-ideal completeness requires no Choice.
 
-The chapter remains in progress. Arbitrary indexed sums and Lemma 10.6,
-the remaining real-valued measurable and Ulam results, splitting trees,
-normal measures, strong compactness, supercompactness, exercises and
+Real-valued measurable cardinals are defined with actual kappa-additive
+measure witnesses. Small sets are null, positive subsets have full
+cardinality, and the carrying cardinal is regular. Exercise 10.4 proves
+the exact equivalence for two-valued measures without additional Choice;
+the constructed indicator measure proves that every measurable cardinal
+is real-valued measurable.
+
+Actual Ulam matrices prove Lemmas 10.12 through 10.14, including the
+finite-predecessor boundary. Corollary 10.15 proves weak inaccessibility
+of real-valued measurable cardinals, with explicit AC for the selected
+function family and union-cardinality bound.
+
+The chapter remains in progress. The full measure problem, splitting
+and halving trees, scale arguments, normal measures,
+strong compactness, supercompactness, the remaining six exercises and
 historical exposition remain explicit obligations in the inventory.
 -/

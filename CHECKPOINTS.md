@@ -8,6 +8,7 @@ utility, pinned dependencies, and verification evidence are included alongside t
 |---|---|---:|---:|---|
 | 020 | Initial repository baseline | 6,374 | 906 | Existing repository commit |
 | 021-r1 | Complete Chapter 8, Boolean isomorphisms, Dushnik–Miller and tree properties, saturated ideals, Polish preliminaries | 6,572 | 968 | [Receipt](verification/releases/checkpoint021-r1.json) · [Browser checks](verification/releases/checkpoint021-r1.browser.json) |
+| 022 | Lindenbaum algebra and all Chapter 7 exercises, weak compactness equivalence, indexed additivity and Ulam matrices, Borel hierarchy | 7,002 | 1,062 | [Receipt](verification/releases/checkpoint022.json) · [Browser checks](verification/releases/checkpoint022.browser.json) |
 
 The declaration totals cover the cumulative checked development. They do not mean
 that every chapter is finished: `book/progress.json` and the chapter inventories

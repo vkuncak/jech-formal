@@ -2,9 +2,11 @@
 
 ## Source, scope, and verification policy
 
-**Status: the complete source has been inventoried. The first Polish
-preliminaries and Lemma 11.1 statement are checked; later obligations remain
-Pending as recorded below.** Existing results from Chapter 4 are prerequisites,
+**Status: the complete source has been inventoried. The Polish preliminaries,
+Lemma 11.1 statement, Borel recursion (11.2), countable-rank coverage (11.3),
+level closure, continuous inverse images, sections, and the actual universal
+open set (11.5) are checked; later
+obligations remain Pending.** Existing results from Chapter 4 are prerequisites,
 not automatic completion of a Chapter 11 row.
 
 The supplied Springer PDF is the specification. Chapter 11 occupies **printed
@@ -114,8 +116,8 @@ premise. Countable Choice must not silently be replaced by Dependent Choice.
 | Item | Printed / PDF | Exact obligation, paraphrased | Status |
 |---|---|---|---|
 | Lemma 11.1 | 139 / 141 | Every nonempty Polish space is the range of an actual continuous function from Baire space, with the empty-space boundary explicit. The literal proof scheme is tracked separately as (11.1). | Checked: `PolishPreliminaries.lean` |
-| Lemma 11.2 | 140–141 / 142–143 | For every positive countable ordinal alpha, construct a Sigma-zero-alpha subset of Baire square whose sections enumerate every Sigma-zero-alpha subset of Baire space. | Pending |
-| Corollary 11.3 | 141 / 143 | For each positive countable alpha there is a Sigma-zero-alpha set of Baire space outside Pi-zero-alpha, using the universal-set diagonal. | Pending |
+| Lemma 11.2 | 140–141 / 142–143 | For every positive countable ordinal alpha, construct a Sigma-zero-alpha subset of Baire square whose sections enumerate every Sigma-zero-alpha subset of Baire space. | Rank one checked in `UniversalOpen.lean`; successor and limit ranks pending |
+| Corollary 11.3 | 141 / 143 | For each positive countable alpha there is a Sigma-zero-alpha set of Baire space outside Pi-zero-alpha, using the universal-set diagonal. | Rank one and the conditional diagonal argument checked; general existence pending |
 | Definition 11.4 | 142 / 144 | Analytic subsets of a Polish space, including the empty-set convention and the exact nonempty continuous-image characterization. | Pending |
 | Definition 11.5 | 142 / 144 | Projection of an actual subset of a product onto its first factor, with exact element and subset laws. | Pending |
 | Lemma 11.6(i–iv) | 142–143 / 144–145 | Equivalence of analytic, continuous image of a Borel subset of a Polish space, projection of a Borel subset of a Polish product, and projection of a closed subset of X times Baire space. Include both directions and all empty cases. | Pending |
@@ -144,13 +146,13 @@ numbered-item count remains twenty.
 | Display | Printed / PDF | Obligation | Status |
 |---|---|---|---|
 | (11.1) | 139 / 141 | A finite-sequence-indexed family of closed balls/regions with root X, positive-length shrinking diameters, child cover, and descendant-center containment; prove branch uniqueness, continuity, and surjectivity. | Pending |
-| (11.2) | 140 / 142 | Actual Borel hierarchy: open/closed level one; higher Sigma levels are countable unions of lower positive Pi levels, with dual Pi clause. | Pending |
-| (11.3) | 140 / 142 | The unions of all positive countable Sigma and Pi levels both equal the existing Borel family. | Pending |
-| (11.4) | 140 / 142 | Exact section equation for universal Borel sets. | Pending |
-| (11.5) | 141 / 143 | Universal open set from a natural enumeration of a countable basis with an empty element. | Pending |
+| (11.2) | 140 / 142 | Actual Borel hierarchy: open/closed level one; higher Sigma levels are countable unions of lower positive Pi levels, with dual Pi clause. | Checked: `BorelOperations.lean` and `BorelHierarchy.lean` |
+| (11.3) | 140 / 142 | The unions of all positive countable Sigma and Pi levels both equal the existing Borel family. | Checked: `BorelRanks.lean`, with explicit CountableChoice and actual rank selection/bounding |
+| (11.4) | 140 / 142 | Exact section equation for universal Borel sets. | Checked in `BorelSections.lean`: actual sections, membership equation, and precise universal property |
+| (11.5) | 141 / 143 | Universal open set from a natural enumeration of a countable basis with an empty element. | Checked in `UniversalOpen.lean`: actual enumeration, product-open set, and every open section |
 | (11.6) | 141 / 143 | Successor universal set obtained by taking the countable union of complements of coordinate sections, with actual Gamma-based coordinate decoding. | Pending |
 | (11.7) | 141 / 143 | Limit universal set using a fixed positive increasing cofinal sequence and a proved schedule for lower-rank pieces. | Pending |
-| (11.8) | 141 / 143 | Diagonal pullback of the universal Borel set; prove the contradiction if its complement were at the same Sigma level. | Pending |
+| (11.8) | 141 / 143 | Diagonal pullback of the universal Borel set; prove the contradiction if its complement were at the same Sigma level. | Checked in `BorelSections.lean`, with supplied universality; instantiated at rank one in `UniversalOpen.lean` |
 | (11.9) | 143 / 145 | Suslin operation as the union over Baire branches of the relative intersection of all prefix-indexed values, including the empty prefix. | Pending |
 | (11.10) | 143 / 145 | Normalize a scheme by finite prefix intersections without changing its Suslin value. | Pending |
 | (11.11) | 144 / 146 | For a continuous Baire map, the intersections of its prefix-cylinder images and of their closures are both the singleton image of the branch. | Pending |
@@ -176,15 +178,16 @@ Display (11.15) has seven tracked subparts but is one numbered display.
 |---|---|---|
 | 139 / 141 | A Polish space has a compatible complete metric on its original carrier and a countable basis; retain separability, T1 and Hausdorff properties. | Checked: `PolishPreliminaries.lean` |
 | 139 / 141 | Closed subspaces of Polish spaces are Polish, including the empty subspace and the full homeomorphism-based definition. | Checked: `PolishPreliminaries.lean` |
-| 139 / 141 | Finite products of Polish spaces are Polish, with actual product topology and metric transport. | Pending |
-| 140 / 142 | Every open set of a metric/Polish space is F-sigma and every closed set is G-delta. | Pending |
-| 140 / 142 | Every subset of a countable Polish space is F-sigma, including finite and empty spaces. | Pending |
-| 140 / 142 | For positive alpha below beta, all four same/opposite Borel-level inclusions hold. | Pending |
-| 140 / 142 | Each positive Borel level is closed under finite unions and intersections, and under continuous inverse images. | Pending |
-| 140–141 / 142–143 | Countable families of countable ranks have a countable upper bound under Countable Choice; this justifies the sigma-algebra union of the hierarchy. | Pending |
+| 139 / 141 | Finite products of Polish spaces are Polish, with actual product topology and metric transport. | Binary construction checked: `PolishProducts.lean`; explicit finite iteration remains pending |
+| 140 / 142 | Every open set of a metric/Polish space is F-sigma and every closed set is G-delta. | Checked: `BorelOperations.lean` |
+| 140 / 142 | Every subset of a countable Polish space is F-sigma, including finite and empty spaces. | Checked: `BorelOperations.lean` |
+| 140 / 142 | For positive alpha below beta, all four same/opposite Borel-level inclusions hold. | Checked: `BorelHierarchy.lean` |
+| 140 / 142 | Each positive Borel level is closed under finite unions and intersections. Sigma levels are closed under countable unions and Pi levels under countable intersections. | Checked in `BorelClosure.lean`, including empty finite families and explicit CountableChoice for countable witness selection |
+| 140 / 142 | Continuous inverse images preserve each positive Borel level. | Checked in `BorelClosure.lean`; no additional Choice premise |
+| 140–141 / 142–143 | Countable families of countable ranks have a countable upper bound under Countable Choice; this justifies the sigma-algebra union of the hierarchy. | Checked: `BorelRanks.lean` |
 | 141 / 143 | The Borel hierarchy is strict on every uncountable Polish space, with a proved transport from the Baire/perfect-space construction; explain the countable-space exception. | Pending |
 | 142 / 144 | All Borel subsets of a Polish space are analytic; analytic sets are closed under countable unions and intersections, continuous images, and continuous inverse images. | Pending |
-| 142–143 / 144–145 | A continuous graph into a Hausdorff space is closed; projections are continuous; products and closed subspaces used in 11.6 are Polish. | Pending |
+| 142–143 / 144–145 | A continuous graph into a Hausdorff space is closed; projections are continuous; binary products and closed subspaces used in 11.6 are Polish. | Checked: `PolishProducts.lean` and `PolishPreliminaries.lean` |
 | 143 / 145 | Closed projections are closed under countable unions and intersections, with explicit Baire coding of countably many witnesses. | Pending |
 | 143–144 / 145–146 | Suslin operation preserves analyticity; closed and Borel schemes give analytic values. | Pending |
 | 144–145 / 146–147 | Projective-level inclusions, finite union/intersection closure, continuous inverse-image closure, and strictness in Baire space. | Pending |

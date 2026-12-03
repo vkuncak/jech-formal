@@ -48,7 +48,7 @@ test_unmatched_math_and_unparsed_html_math_fail_explicitly (test_render_textbook
 test_word_count_excludes_code_math_and_metadata (test_render_textbook.MarkdownTests.test_word_count_excludes_code_math_and_metadata) ... ok
 
 ----------------------------------------------------------------------
-Ran 48 tests in 4.567s
+Ran 48 tests in 4.482s
 
 OK
 Chapter 1: completed; 1 public declarations; exact source/math coverage

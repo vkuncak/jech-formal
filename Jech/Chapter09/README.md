@@ -238,6 +238,45 @@ the later measurable-cardinal argument; neither direction of Lemma
 **502 public declarations** and **1148 mathematical expressions**;
 the compiled audit of 3243 loaded roots has zero forbidden universe
 paths. The new leaf builds in 218 jobs.
+A twenty-fourth frozen batch adds `OrdinalSequenceTrees.lean`,
+`RegularTreeBounds.lean`, `ColoringTreeStep.lean`, `ColoringTrees.lean`,
+`ColoringTreeBranches.lean`, and `TreePropertyPartition.lean`, completing
+**Lemma 9.26(ii)** and the exact classes in **equation (9.13)**.
+The source's two nested ordinal recursions are implemented: the inner
+walk stops at the first unused prefix, while the outer recursion
+constructs one distinct color-valued graph per ordinal label. Prefix
+closure, the strict label comparison, and the exact next-value/pair-color
+identity are all proved. Internal function-space bounds and regular
+level unions establish the constructed tree's exact height. A full
+branch's union graph canonically reads its next colors; its actual
+fibres equal the two-condition source classes, one of which has full
+cardinality and is monochromatic. The result permits any actual color
+carrier of size below the inaccessible cardinal. The sixty-two-module
+strict reader passes with **541 public declarations** and **1248
+mathematical expressions**; the compiled audit of **3282** loaded roots
+has zero forbidden universe paths. The new leaf builds in **260 jobs**,
+and the scoped source audit has no duplicate qualified names or missing
+metadata. Lemma 9.26(i) and the following higher-finite-arity consequence
+remain pending.
+A twenty-fifth frozen batch adds `OrdinalLexicographic.lean`,
+`TreeLexicographic.lean`, `OrderAgreementColoring.lean`,
+`LargeTreeCones.lean`, and `WeakCompactTrees.lean`, completing
+**Lemma 9.26(i)** and the full weak-compactness/tree-property
+characterization. Actual labeled closed-history graphs give a proved
+linear order extending the tree and separating incomparable successor
+cones. The actual order-agreement coloring yields a homogeneous set;
+regular initial-level bounds and canonical ancestor fibres show that
+its large-cone nodes meet every level. Three increasing labels from
+two alleged incomparable large cones contradict homogeneity, giving
+a cofinal chain and then a full-sized maximal branch. The original
+carrier is retained with an internal ordinal-label bijection, rather
+than identified literally with the cardinal. The sixty-seven-module
+strict reader passes with **568 public declarations** and **1337
+mathematical expressions**; the compiled audit of **3309** loaded roots
+has zero forbidden universe paths. The leaf builds in **286 jobs**,
+and the source/reader gates report no duplicate qualified names or
+missing metadata. The later higher-finite-arity consequence remains
+pending.
 All other items remain pending until their corresponding checked modules
 are handed off.
 No existence of a weakly compact, Ramsey, Suslin, or Kurepa object is assumed
@@ -289,8 +328,8 @@ simultaneous selection or arbitrary well-ordering is used.
 | Lemma 9.23 | 119 | For every infinite regular cardinal kappa, construct kappa-successor many pairwise almost disjoint functions kappa to kappa by recursive diagonal avoidance. | Checked in `DiagonalFamilies.lean`; stronger eventual-disagreement construction works for every infinite cardinal, with one bounded explicit AC selection |
 | Definition 9.24(i)–(iii) | 119 | A Kurepa tree has height omega_1, countable levels, and at least aleph_2 uncountable branches. | Checked in `SpecialTrees.lean`; the branch family is an actual separated subset of the carrier power set |
 | Lemma 9.25 | 119 | Kurepa-tree existence is equivalent to the large family of subsets of omega_1 with only countably many initial traces at each ordinal, as in (9.12). | Checked in `OrdinalPrefixTrees.lean`, `KurepaTraceTrees.lean`, and `KurepaTraceFamilies.lean`; both actual constructions, exact levels/height/maximal branches, and internal cardinal witnesses are proved |
-| Lemma 9.26(i) | 120 | Every weakly compact cardinal has the tree property. | Pending |
-| Lemma 9.26(ii) | 120–121 | Every inaccessible cardinal with the tree property is weakly compact, and satisfies the pair relation for every number of colors below the cardinal; prove the recursively constructed partition tree and (9.13). | Pending |
+| Lemma 9.26(i) | 120 | Every weakly compact cardinal has the tree property. | Checked in `OrdinalLexicographic.lean`, `TreeLexicographic.lean`, `OrderAgreementColoring.lean`, `LargeTreeCones.lean`, and `WeakCompactTrees.lean`: actual ordinal-label histories, verified linear extension and separated cones, full-sized homogeneous carrier, every-level large-cone set, chain proof and full maximal branch; both directions give the exact characterization |
+| Lemma 9.26(ii) | 120–121 | Every inaccessible cardinal with the tree property is weakly compact, and satisfies the pair relation for every number of colors below the cardinal; prove the recursively constructed partition tree and (9.13). | Checked in `ColoringTreeStep.lean`, `ColoringTrees.lean`, `ColoringTreeBranches.lean`, and `TreePropertyPartition.lean`, using `OrdinalSequenceTrees.lean` and `RegularTreeBounds.lean`; actual nested recursion, new-node stopping, prefix closure, exact height and small levels, and exact full-sized monochromatic branch-color classes |
 
 ## Numbered equations
 
@@ -308,7 +347,7 @@ simultaneous selection or arbitrary well-ordering is used.
 | (9.10) | 116 | Every lower rational-sequence node extends to a chosen higher level below any rational bound strictly above its supremum. | Pending |
 | (9.11) | 117 | At a countable limit stage, a bounded cofinal chain of nodes gives a full-length branch below the desired rational bound. | Pending |
 | (9.12)(i),(ii) | 119 | A family of at least aleph_2 subsets of omega_1 with countably many distinct initial traces at every countable ordinal. | Checked in `KurepaTraceTrees.lean` and `KurepaTraceFamilies.lean`, including both directions of 9.25 |
-| (9.13) | 120 | Partition the long branch in the coloring tree according to the next color; the resulting sets H_i are homogeneous and some has size kappa. | Pending |
+| (9.13) | 120 | Partition the long branch in the coloring tree according to the next color; the resulting sets H_i are homogeneous and some has size kappa. | Checked in `ColoringTreeBranches.lean`: exact source `coloringBranchClass`, canonical branch-union next-color graph, equality with its actual fibres, full-cardinality class, and monochromaticity |
 | (9.14) | 121 | The simultaneous finite-arity arrow relation: one ordered subset is homogeneous separately in each finite arity, with the color allowed to depend on that arity. | Checked definition in `PartitionRelations.lean`; consequences pending |
 
 ## Surrounding mathematical claims
@@ -324,7 +363,7 @@ simultaneous selection or arbitrary well-ordering is used.
 | The source Aronszajn tree admits a strictly increasing real-valued map, and special means such a map into the rationals; construct a special example if the refined construction is used. | Pending |
 | Almost disjoint function graphs give an almost disjoint family of kappa-successor many kappa-sized subsets of kappa, using the proved infinite cardinal square bijection. | Checked in `AlmostDisjointFunctions.lean` and `DiagonalFamilies.lean`, with exact cardinality and actual transported families |
 | Kurepa branches give aleph_2 almost disjoint functions from omega_1 into omega through chosen level enumerations. | Checked in `KurepaFunctions.lean`, with actual bounded level injections, canonical branch nodes, permanent separation, and exact cardinality |
-| Tree property on regular uncountable cardinals; the stated finite-arity strengthening for inaccessible cardinals with the tree property. | Pending |
+| Tree property on regular uncountable cardinals; the stated finite-arity strengthening for inaccessible cardinals with the tree property. | Tree-property definition and full pair characterization are checked in `TreeProperty.lean`, `TreePropertyPartition.lean`, and `WeakCompactTrees.lean`; the higher-finite-arity strengthening remains pending |
 | Ramsey-cardinal definition, implication to weak compactness, and the failure of the simultaneous relation on omega. | Checked in `PartitionCardinals.lean` and `FiniteArityColoring.lean` |
 | Baumgartner–Hajnal and the best-possible Erdős–Rado discussion; the consistency/independence/equiconsistency assertions about arrows, Suslin trees, special Aronszajn trees, and Kurepa trees. | Source context: no metatheoretic result will be claimed without a corresponding formal development |
 | The later-chapter assertion that a weakly compact cardinal is its own indexed inaccessible cardinal. | Forward reference, to be discharged in its assigned later chapter |
