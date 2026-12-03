@@ -2,16 +2,16 @@
   "status": "passed",
   "renderer_version": "1.1.0",
   "manifest": "book/chapter10.json",
-  "manifest_sha256": "5de3cfec0b197fd4b54446f2e2936c0ee9f646e925c469aa96b0f17e9581ae6e",
+  "manifest_sha256": "5c84700d443315caaeed0cde3f748f8075bcd6b2fdb9c1ee9147513c1403a946",
   "html_generated": true,
-  "module_count": 18,
-  "narrative_word_count": 5236,
-  "visible_narrative_word_count": 2959,
-  "folded_proof_word_count": 2277,
+  "module_count": 27,
+  "narrative_word_count": 7816,
+  "visible_narrative_word_count": 4528,
+  "folded_proof_word_count": 3288,
   "word_count_method": "All narrative Unicode word tokens, excluding mathematical spans, code, and declaration metadata; default-visible text and folded proof text are also counted separately",
-  "narrative_block_count": 18,
-  "formal_group_count": 36,
-  "proof_disclosure_count": 18,
+  "narrative_block_count": 27,
+  "formal_group_count": 54,
+  "proof_disclosure_count": 27,
   "solution_disclosure_count": 0,
   "proof_disclosures": [
     {
@@ -43,6 +43,56 @@
       "removed_open_attribute": false,
       "path": "Jech/Chapter10/MeasureNullIdeals.lean",
       "context": "module-jech-chapter10-measurenullideals-a058db642c-prose-1"
+    },
+    {
+      "id": "proof-module-jech-chapter10-sigmasaturatedideals-f13f584346-prose-1-1-58ea08a809",
+      "summary": "Proof of nonprincipality and the countable-carrier obstruction",
+      "kind": "Proof",
+      "heading": "The exact disjoint-family condition",
+      "closed_by_default": true,
+      "removed_open_attribute": false,
+      "path": "Jech/Chapter10/SigmaSaturatedIdeals.lean",
+      "context": "module-jech-chapter10-sigmasaturatedideals-f13f584346-prose-1"
+    },
+    {
+      "id": "proof-module-jech-chapter10-finitenonnegativesums-1b079d722e-prose-1-1-c3251c8765",
+      "summary": "Proof of enumeration independence and finite-sum bounds",
+      "kind": "Proof",
+      "heading": "The basic comparison laws",
+      "closed_by_default": true,
+      "removed_open_attribute": false,
+      "path": "Jech/Chapter10/FiniteNonnegativeSums.lean",
+      "context": "module-jech-chapter10-finitenonnegativesums-1b079d722e-prose-1"
+    },
+    {
+      "id": "proof-module-jech-chapter10-finitesumestimates-2394148d8b-prose-1-1-b954f44625",
+      "summary": "Proof of the finite counting estimate",
+      "kind": "Proof",
+      "heading": "A common lower bound controls the number of terms",
+      "closed_by_default": true,
+      "removed_open_attribute": false,
+      "path": "Jech/Chapter10/FiniteSumEstimates.lean",
+      "context": "module-jech-chapter10-finitesumestimates-2394148d8b-prose-1"
+    },
+    {
+      "id": "proof-module-jech-chapter10-finitemeasurefamilies-70b35aa87c-prose-1-1-964651f9c8",
+      "summary": "Proof of the finite additivity and threshold bounds",
+      "kind": "Proof",
+      "heading": "A fixed positive threshold allows only finitely many pieces",
+      "closed_by_default": true,
+      "removed_open_attribute": false,
+      "path": "Jech/Chapter10/FiniteMeasureFamilies.lean",
+      "context": "module-jech-chapter10-finitemeasurefamilies-70b35aa87c-prose-1"
+    },
+    {
+      "id": "proof-module-jech-chapter10-measuresaturation-fdcf3c69d8-prose-1-1-21d92454d2",
+      "summary": "Proof of countability and null-ideal saturation",
+      "kind": "Proof",
+      "heading": "Applying the bound to negligible sets",
+      "closed_by_default": true,
+      "removed_open_attribute": false,
+      "path": "Jech/Chapter10/MeasureSaturation.lean",
+      "context": "module-jech-chapter10-measuresaturation-fdcf3c69d8-prose-1"
     },
     {
       "id": "proof-module-jech-chapter10-twovaluedmeasures-b08b27421e-prose-1-1-b4eb4f40ed",
@@ -145,6 +195,16 @@
       "context": "module-jech-chapter10-measurepushforwards-2f1a1fa963-prose-1"
     },
     {
+      "id": "proof-module-jech-chapter10-measuretransportcompatibility-9d9af10d43-prose-1-1-434fd47a01",
+      "summary": "Proof of compatibility with Chapter 4",
+      "kind": "Proof",
+      "heading": "The same pushforward construction in both measure settings",
+      "closed_by_default": true,
+      "removed_open_attribute": false,
+      "path": "Jech/Chapter10/MeasureTransportCompatibility.lean",
+      "context": "module-jech-chapter10-measuretransportcompatibility-9d9af10d43-prose-1"
+    },
+    {
       "id": "proof-module-jech-chapter10-positiveseriesscaling-3b9909a9c1-prose-1-1-657ac5ad4c",
       "summary": "Proof by the universal property of the series total",
       "kind": "Proof",
@@ -193,6 +253,36 @@
       "removed_open_attribute": false,
       "path": "Jech/Chapter10/LeastMeasure.lean",
       "context": "module-jech-chapter10-leastmeasure-abddaafa76-prose-1"
+    },
+    {
+      "id": "proof-module-jech-chapter10-idealrestrictions-b2e6287b6c-prose-1-1-dcd2d80ead",
+      "summary": "Proof of the restriction properties",
+      "kind": "Proof",
+      "heading": "The new carrier must remain positive",
+      "closed_by_default": true,
+      "removed_open_attribute": false,
+      "path": "Jech/Chapter10/IdealRestrictions.lean",
+      "context": "module-jech-chapter10-idealrestrictions-b2e6287b6c-prose-1"
+    },
+    {
+      "id": "proof-module-jech-chapter10-idealpushforwards-9def48a86d-prose-1-1-23c29171bf",
+      "summary": "Proof of ideal transport and sigma-saturation",
+      "kind": "Proof",
+      "heading": "Smallness is tested by inverse image",
+      "closed_by_default": true,
+      "removed_open_attribute": false,
+      "path": "Jech/Chapter10/IdealPushforwards.lean",
+      "context": "module-jech-chapter10-idealpushforwards-9def48a86d-prose-1"
+    },
+    {
+      "id": "proof-module-jech-chapter10-leastsaturatedideal-4fb5f67870-prose-1-1-8bb4c55d2b",
+      "summary": "Proof of the smaller ideal and Lemma 10.5(ii)",
+      "kind": "Proof",
+      "heading": "Lemma 10.5(ii)",
+      "closed_by_default": true,
+      "removed_open_attribute": false,
+      "path": "Jech/Chapter10/LeastSaturatedIdeal.lean",
+      "context": "module-jech-chapter10-leastsaturatedideal-4fb5f67870-prose-1"
     }
   ],
   "exercise_coverage": {
@@ -206,8 +296,8 @@
     "missing_collapsed_solution": [],
     "exercises": []
   },
-  "public_declaration_count": 128,
-  "private_declaration_count": 1,
+  "public_declaration_count": 168,
+  "private_declaration_count": 10,
   "public_declarations": [
     "Jech.Chapter10.total_measure_isOuterMeasure",
     "Jech.Chapter10.IsNontrivialMeasure",
@@ -237,6 +327,28 @@
     "Jech.Chapter10.mem_fullMeasureFamily",
     "Jech.Chapter10.fullMeasureFamily_eq_dual",
     "Jech.Chapter10.IsNontrivialMeasure.fullMeasure_countablyComplete",
+    "Jech.Chapter10.IsSigmaSaturatedSetIdealOn",
+    "Jech.Chapter10.IsSigmaSaturatedSetIdealOn.union_eq",
+    "Jech.Chapter10.IsSigmaSaturatedSetIdealOn.nonprincipal",
+    "Jech.Chapter10.IsSigmaSaturatedSetIdealOn.not_countable",
+    "Jech.Chapter10.ennFiniteSum",
+    "Jech.Chapter10.ennFiniteSum_eq_list",
+    "Jech.Chapter10.ennFiniteSum_empty",
+    "Jech.Chapter10.ennFiniteSum_mem",
+    "Jech.Chapter10.ennFiniteSum_adjoin",
+    "Jech.Chapter10.ennFiniteSum_mono",
+    "Jech.Chapter10.ennFiniteSum_pointwise_mono",
+    "Jech.Chapter10.ennFiniteSum_congr",
+    "Jech.Chapter10.ennFiniteSum_zero",
+    "Jech.Chapter10.ennFiniteSum_singleton",
+    "Jech.Chapter10.finite_enumeration_length_of_size",
+    "Jech.Chapter10.ennFiniteSum_lower_constant",
+    "Jech.Chapter10.measure_finite_family_add",
+    "Jech.Chapter10.probability_finite_family_sum_le_one",
+    "Jech.Chapter10.probability_disjoint_threshold_finite",
+    "Jech.Chapter10.probability_disjoint_positive_countable",
+    "Jech.Chapter10.IsNontrivialMeasure.positive_of_not_null",
+    "Jech.Chapter10.IsNontrivialMeasure.sigmaSaturatedNullIdeal",
     "Jech.Chapter10.IsTwoValuedMeasure",
     "Jech.Chapter10.IsTwoValuedMeasure.fullMeasure_ultrafilter",
     "Jech.Chapter10.IsTwoValuedMeasure.fullMeasure_nonprincipal",
@@ -306,6 +418,8 @@
     "Jech.Chapter10.measurePushforward_whole",
     "Jech.Chapter10.measurePushforward_probability",
     "Jech.Chapter10.measurePushforward_nontrivial_iff",
+    "Jech.Chapter10.pushforwardMeasurableSets_power",
+    "Jech.Chapter10.measurePushforward_eq_pushforwardMeasure",
     "Jech.Chapter10.finite_ennSum_term_real",
     "Jech.Chapter10.finite_ennSum_partial_real",
     "Jech.Chapter10.realScaledSequence",
@@ -336,26 +450,51 @@
     "Jech.Chapter10.not_kappaCompleteIdeal_small_partition",
     "Jech.Chapter10.IsLeastNontrivialMeasureCardinal",
     "Jech.Chapter10.lemma_10_5_i",
-    "Jech.Chapter10.IsLeastNontrivialMeasureCardinal.uncountable"
+    "Jech.Chapter10.IsLeastNontrivialMeasureCardinal.uncountable",
+    "Jech.Chapter10.idealRestriction",
+    "Jech.Chapter10.mem_idealRestriction",
+    "Jech.Chapter10.idealRestriction_isIdeal",
+    "Jech.Chapter10.idealRestriction_countablyComplete",
+    "Jech.Chapter10.idealRestriction_kappaComplete",
+    "Jech.Chapter10.idealRestriction_sigmaSaturated",
+    "Jech.Chapter10.pushforwardIdeal",
+    "Jech.Chapter10.mem_pushforwardIdeal",
+    "Jech.Chapter10.pushforwardIdeal_isIdeal",
+    "Jech.Chapter10.pushforwardIdeal_countablyComplete",
+    "Jech.Chapter10.pushforwardIdeal_kappaComplete",
+    "Jech.Chapter10.pushforwardIdeal_sigmaSaturated",
+    "Jech.Chapter10.not_kappaComplete_smaller_sigmaSaturatedIdeal",
+    "Jech.Chapter10.IsLeastSigmaSaturatedIdealCardinal",
+    "Jech.Chapter10.lemma_10_5_ii",
+    "Jech.Chapter10.IsLeastSigmaSaturatedIdealCardinal.uncountable"
   ],
   "private_declarations": [
+    "Jech.Chapter10.ennListSum",
+    "Jech.Chapter10.ennListSum_perm",
+    "Jech.Chapter10.ennListSum_mem",
+    "Jech.Chapter10.ennListSum_mono",
+    "Jech.Chapter10.ennListSum_filter_le",
+    "Jech.Chapter10.ennFiniteSum_eq_ennListSum",
+    "Jech.Chapter10.list_sum_lower_constant",
+    "Jech.Chapter10.familyUnion_subset",
+    "Jech.Chapter10.union_adjoin_piece",
     "Jech.Chapter10.positive_mul_cancel_pair"
   ],
   "missing_attached_metadata": [],
   "source_coverage_exact": true,
-  "source_bytes": 167867,
-  "covered_bytes": 167867,
+  "source_bytes": 230757,
+  "covered_bytes": 230757,
   "source_accounting": "Contiguous, nonoverlapping spans reconstruct every source character exactly; complete original files and exact declaration spans are embedded for copy/download",
   "math_validation": "Complete TeX spans are protected before Markdown/HTML parsing; every source delimiter is accounted for and each exact expression must survive once; browser diagnostics additionally verify KaTeX errors and expected counts",
   "math_coverage": {
     "status": "passed",
     "all_source_math_accounted": true,
     "scope": "Every rendered narrative and attached declaration-metadata Markdown comment; code and escaped/HTML literals are classified separately",
-    "source_expression_count": 295,
-    "rendered_expression_count": 295,
+    "source_expression_count": 386,
+    "rendered_expression_count": 386,
     "source_dollar_accounting": {
-      "source": 628,
-      "math": 628,
+      "source": 820,
+      "math": 820,
       "code": 0,
       "html": 0,
       "escaped": 0
@@ -1219,6 +1358,824 @@
       {
         "path": "Jech/Chapter10/MeasureNullIdeals.lean",
         "context": "decl-Jech.Chapter10.IsNontrivialMeasure.fullMeasure_countablyComplete-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/SigmaSaturatedIdeals.lean",
+        "context": "module-jech-chapter10-sigmasaturatedideals-f13f584346-prose-1",
+        "scope": "narrative",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/SigmaSaturatedIdeals.lean",
+        "context": "decl-Jech.Chapter10.IsSigmaSaturatedSetIdealOn-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/SigmaSaturatedIdeals.lean",
+        "context": "decl-Jech.Chapter10.IsSigmaSaturatedSetIdealOn.union_eq-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/SigmaSaturatedIdeals.lean",
+        "context": "decl-Jech.Chapter10.IsSigmaSaturatedSetIdealOn.nonprincipal-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/SigmaSaturatedIdeals.lean",
+        "context": "decl-Jech.Chapter10.IsSigmaSaturatedSetIdealOn.not_countable-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/FiniteNonnegativeSums.lean",
+        "context": "module-jech-chapter10-finitenonnegativesums-1b079d722e-prose-1",
+        "scope": "narrative",
+        "inline": 3,
+        "display": 1,
+        "source_expression_count": 4,
+        "rendered_expression_count": 4,
+        "source_dollar_accounting": {
+          "source": 10,
+          "math": 10,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math-itenonnegativesums-1b079d722e-prose-1-jechprotectedmathc6e883eb8fbff7d2x0end-04d9eba3fb",
+            "start": 234,
+            "end": 237,
+            "delimiter": "$",
+            "display": false,
+            "tex": "r"
+          },
+          {
+            "id": "math-itenonnegativesums-1b079d722e-prose-1-jechprotectedmathc6e883eb8fbff7d2x1end-8cc9e0e25a",
+            "start": 272,
+            "end": 275,
+            "delimiter": "$",
+            "display": false,
+            "tex": "E"
+          },
+          {
+            "id": "math-itenonnegativesums-1b079d722e-prose-1-jechprotectedmathc6e883eb8fbff7d2x2end-45d48334b7",
+            "start": 302,
+            "end": 323,
+            "delimiter": "$$",
+            "display": true,
+            "tex": "\\sum_{i\\in E}r(i)"
+          },
+          {
+            "id": "math-itenonnegativesums-1b079d722e-prose-1-jechprotectedmathc6e883eb8fbff7d2x3end-8c35329a15",
+            "start": 521,
+            "end": 524,
+            "delimiter": "$",
+            "display": false,
+            "tex": "E"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter10/FiniteNonnegativeSums.lean",
+        "context": "decl-Jech.Chapter10.ennFiniteSum-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/FiniteNonnegativeSums.lean",
+        "context": "decl-Jech.Chapter10.ennFiniteSum_eq_list-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/FiniteNonnegativeSums.lean",
+        "context": "decl-Jech.Chapter10.ennFiniteSum_empty-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/FiniteNonnegativeSums.lean",
+        "context": "decl-Jech.Chapter10.ennFiniteSum_mem-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/FiniteNonnegativeSums.lean",
+        "context": "decl-Jech.Chapter10.ennFiniteSum_adjoin-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/FiniteNonnegativeSums.lean",
+        "context": "decl-Jech.Chapter10.ennFiniteSum_mono-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/FiniteNonnegativeSums.lean",
+        "context": "decl-Jech.Chapter10.ennFiniteSum_pointwise_mono-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/FiniteNonnegativeSums.lean",
+        "context": "decl-Jech.Chapter10.ennFiniteSum_congr-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/FiniteNonnegativeSums.lean",
+        "context": "decl-Jech.Chapter10.ennFiniteSum_zero-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/FiniteNonnegativeSums.lean",
+        "context": "decl-Jech.Chapter10.ennFiniteSum_singleton-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/FiniteSumEstimates.lean",
+        "context": "module-jech-chapter10-finitesumestimates-2394148d8b-prose-1",
+        "scope": "narrative",
+        "inline": 10,
+        "display": 0,
+        "source_expression_count": 10,
+        "rendered_expression_count": 10,
+        "source_dollar_accounting": {
+          "source": 20,
+          "math": 20,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math-finitesumestimates-2394148d8b-prose-1-jechprotectedmatha6b72b70d9c675abx0end-776c28dc26",
+            "start": 125,
+            "end": 128,
+            "delimiter": "$",
+            "display": false,
+            "tex": "c"
+          },
+          {
+            "id": "math-finitesumestimates-2394148d8b-prose-1-jechprotectedmatha6b72b70d9c675abx1end-dc8581fada",
+            "start": 143,
+            "end": 146,
+            "delimiter": "$",
+            "display": false,
+            "tex": "n"
+          },
+          {
+            "id": "math-finitesumestimates-2394148d8b-prose-1-jechprotectedmatha6b72b70d9c675abx2end-fa42987481",
+            "start": 178,
+            "end": 182,
+            "delimiter": "$",
+            "display": false,
+            "tex": "nc"
+          },
+          {
+            "id": "math-finitesumestimates-2394148d8b-prose-1-jechprotectedmatha6b72b70d9c675abx3end-2cdef21321",
+            "start": 412,
+            "end": 415,
+            "delimiter": "$",
+            "display": false,
+            "tex": "n"
+          },
+          {
+            "id": "math-finitesumestimates-2394148d8b-prose-1-jechprotectedmatha6b72b70d9c675abx4end-142ec4df06",
+            "start": 512,
+            "end": 516,
+            "delimiter": "$",
+            "display": false,
+            "tex": "nc"
+          },
+          {
+            "id": "math-finitesumestimates-2394148d8b-prose-1-jechprotectedmatha6b72b70d9c675abx5end-f4a15823b7",
+            "start": 804,
+            "end": 807,
+            "delimiter": "$",
+            "display": false,
+            "tex": "n"
+          },
+          {
+            "id": "math-finitesumestimates-2394148d8b-prose-1-jechprotectedmatha6b72b70d9c675abx6end-44cf9e1810",
+            "start": 988,
+            "end": 991,
+            "delimiter": "$",
+            "display": false,
+            "tex": "n"
+          },
+          {
+            "id": "math-finitesumestimates-2394148d8b-prose-1-jechprotectedmatha6b72b70d9c675abx7end-b75f269ecd",
+            "start": 1107,
+            "end": 1111,
+            "delimiter": "$",
+            "display": false,
+            "tex": "nc"
+          },
+          {
+            "id": "math-finitesumestimates-2394148d8b-prose-1-jechprotectedmatha6b72b70d9c675abx8end-5c5c564e0f",
+            "start": 1115,
+            "end": 1128,
+            "delimiter": "$",
+            "display": false,
+            "tex": "(n+1)c=nc+c"
+          },
+          {
+            "id": "math-finitesumestimates-2394148d8b-prose-1-jechprotectedmatha6b72b70d9c675abx9end-5933d6acfc",
+            "start": 1159,
+            "end": 1162,
+            "delimiter": "$",
+            "display": false,
+            "tex": "c"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter10/FiniteSumEstimates.lean",
+        "context": "decl-Jech.Chapter10.finite_enumeration_length_of_size-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/FiniteSumEstimates.lean",
+        "context": "decl-Jech.Chapter10.ennFiniteSum_lower_constant-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/FiniteMeasureFamilies.lean",
+        "context": "module-jech-chapter10-finitemeasurefamilies-70b35aa87c-prose-1",
+        "scope": "narrative",
+        "inline": 10,
+        "display": 1,
+        "source_expression_count": 11,
+        "rendered_expression_count": 11,
+        "source_dollar_accounting": {
+          "source": 24,
+          "math": 24,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math-itemeasurefamilies-70b35aa87c-prose-1-jechprotectedmathc11b33da55dac91ax0end-89d62f3221",
+            "start": 254,
+            "end": 257,
+            "delimiter": "$",
+            "display": false,
+            "tex": "E"
+          },
+          {
+            "id": "math-itemeasurefamilies-70b35aa87c-prose-1-jechprotectedmathc11b33da55dac91ax1end-453d6d03e2",
+            "start": 260,
+            "end": 312,
+            "delimiter": "$$",
+            "display": true,
+            "tex": "\\mu\\!\\left(\\bigcup E\\right)=\\sum_{A\\in E}\\mu(A)."
+          },
+          {
+            "id": "math-itemeasurefamilies-70b35aa87c-prose-1-jechprotectedmathc11b33da55dac91ax2end-88db236bf6",
+            "start": 405,
+            "end": 410,
+            "delimiter": "$",
+            "display": false,
+            "tex": "c>0"
+          },
+          {
+            "id": "math-itemeasurefamilies-70b35aa87c-prose-1-jechprotectedmathc11b33da55dac91ax3end-9b27f953c5",
+            "start": 430,
+            "end": 433,
+            "delimiter": "$",
+            "display": false,
+            "tex": "n"
+          },
+          {
+            "id": "math-itemeasurefamilies-70b35aa87c-prose-1-jechprotectedmathc11b33da55dac91ax4end-1d7bb04bf3",
+            "start": 488,
+            "end": 496,
+            "delimiter": "$",
+            "display": false,
+            "tex": "nc\\le1"
+          },
+          {
+            "id": "math-itemeasurefamilies-70b35aa87c-prose-1-jechprotectedmathc11b33da55dac91ax5end-dbc57a6302",
+            "start": 656,
+            "end": 659,
+            "delimiter": "$",
+            "display": false,
+            "tex": "c"
+          },
+          {
+            "id": "math-itemeasurefamilies-70b35aa87c-prose-1-jechprotectedmathc11b33da55dac91ax6end-09969e5636",
+            "start": 791,
+            "end": 794,
+            "delimiter": "$",
+            "display": false,
+            "tex": "n"
+          },
+          {
+            "id": "math-itemeasurefamilies-70b35aa87c-prose-1-jechprotectedmathc11b33da55dac91ax7end-157a5d809c",
+            "start": 800,
+            "end": 806,
+            "delimiter": "$",
+            "display": false,
+            "tex": "nc>1"
+          },
+          {
+            "id": "math-itemeasurefamilies-70b35aa87c-prose-1-jechprotectedmathc11b33da55dac91ax8end-9d00ab16c3",
+            "start": 1707,
+            "end": 1710,
+            "delimiter": "$",
+            "display": false,
+            "tex": "n"
+          },
+          {
+            "id": "math-itemeasurefamilies-70b35aa87c-prose-1-jechprotectedmathc11b33da55dac91ax9end-4ed599a789",
+            "start": 1853,
+            "end": 1856,
+            "delimiter": "$",
+            "display": false,
+            "tex": "n"
+          },
+          {
+            "id": "math-temeasurefamilies-70b35aa87c-prose-1-jechprotectedmathc11b33da55dac91ax10end-c527bd5224",
+            "start": 1878,
+            "end": 1882,
+            "delimiter": "$",
+            "display": false,
+            "tex": "nc"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter10/FiniteMeasureFamilies.lean",
+        "context": "decl-Jech.Chapter10.measure_finite_family_add-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/FiniteMeasureFamilies.lean",
+        "context": "decl-Jech.Chapter10.probability_finite_family_sum_le_one-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/FiniteMeasureFamilies.lean",
+        "context": "decl-Jech.Chapter10.probability_disjoint_threshold_finite-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/MeasureSaturation.lean",
+        "context": "module-jech-chapter10-measuresaturation-fdcf3c69d8-prose-1",
+        "scope": "narrative",
+        "inline": 16,
+        "display": 0,
+        "source_expression_count": 16,
+        "rendered_expression_count": 16,
+        "source_dollar_accounting": {
+          "source": 32,
+          "math": 32,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math--measuresaturation-fdcf3c69d8-prose-1-jechprotectedmath9d9b7c755d49fc29x0end-8162b40da5",
+            "start": 80,
+            "end": 83,
+            "delimiter": "$",
+            "display": false,
+            "tex": "W"
+          },
+          {
+            "id": "math--measuresaturation-fdcf3c69d8-prose-1-jechprotectedmath9d9b7c755d49fc29x1end-449781e449",
+            "start": 325,
+            "end": 328,
+            "delimiter": "$",
+            "display": false,
+            "tex": "W"
+          },
+          {
+            "id": "math--measuresaturation-fdcf3c69d8-prose-1-jechprotectedmath9d9b7c755d49fc29x2end-3c71c6a5fa",
+            "start": 348,
+            "end": 351,
+            "delimiter": "$",
+            "display": false,
+            "tex": "n"
+          },
+          {
+            "id": "math--measuresaturation-fdcf3c69d8-prose-1-jechprotectedmath9d9b7c755d49fc29x3end-8cf1f64292",
+            "start": 362,
+            "end": 367,
+            "delimiter": "$",
+            "display": false,
+            "tex": "W_n"
+          },
+          {
+            "id": "math--measuresaturation-fdcf3c69d8-prose-1-jechprotectedmath9d9b7c755d49fc29x4end-7c11ae4c23",
+            "start": 402,
+            "end": 410,
+            "delimiter": "$",
+            "display": false,
+            "tex": "2^{-n}"
+          },
+          {
+            "id": "math--measuresaturation-fdcf3c69d8-prose-1-jechprotectedmath9d9b7c755d49fc29x5end-dfa6f572ba",
+            "start": 417,
+            "end": 422,
+            "delimiter": "$",
+            "display": false,
+            "tex": "W_n"
+          },
+          {
+            "id": "math--measuresaturation-fdcf3c69d8-prose-1-jechprotectedmath9d9b7c755d49fc29x6end-c61b65aa3f",
+            "start": 536,
+            "end": 539,
+            "delimiter": "$",
+            "display": false,
+            "tex": "W"
+          },
+          {
+            "id": "math--measuresaturation-fdcf3c69d8-prose-1-jechprotectedmath9d9b7c755d49fc29x7end-4b2f2fe4a2",
+            "start": 594,
+            "end": 597,
+            "delimiter": "$",
+            "display": false,
+            "tex": "W"
+          },
+          {
+            "id": "math--measuresaturation-fdcf3c69d8-prose-1-jechprotectedmath9d9b7c755d49fc29x8end-8c0417583c",
+            "start": 2037,
+            "end": 2042,
+            "delimiter": "$",
+            "display": false,
+            "tex": "W_n"
+          },
+          {
+            "id": "math--measuresaturation-fdcf3c69d8-prose-1-jechprotectedmath9d9b7c755d49fc29x9end-8d71158782",
+            "start": 2048,
+            "end": 2051,
+            "delimiter": "$",
+            "display": false,
+            "tex": "W"
+          },
+          {
+            "id": "math-measuresaturation-fdcf3c69d8-prose-1-jechprotectedmath9d9b7c755d49fc29x10end-b40dc1dc01",
+            "start": 2073,
+            "end": 2090,
+            "delimiter": "$",
+            "display": false,
+            "tex": "2^{-n}\\le\\mu(A)"
+          },
+          {
+            "id": "math-measuresaturation-fdcf3c69d8-prose-1-jechprotectedmath9d9b7c755d49fc29x11end-a30bf238b6",
+            "start": 2185,
+            "end": 2190,
+            "delimiter": "$",
+            "display": false,
+            "tex": "W_n"
+          },
+          {
+            "id": "math-measuresaturation-fdcf3c69d8-prose-1-jechprotectedmath9d9b7c755d49fc29x12end-1a8446d2a2",
+            "start": 2196,
+            "end": 2204,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\omega"
+          },
+          {
+            "id": "math-measuresaturation-fdcf3c69d8-prose-1-jechprotectedmath9d9b7c755d49fc29x13end-caf4438415",
+            "start": 2381,
+            "end": 2384,
+            "delimiter": "$",
+            "display": false,
+            "tex": "W"
+          },
+          {
+            "id": "math-measuresaturation-fdcf3c69d8-prose-1-jechprotectedmath9d9b7c755d49fc29x14end-1d20a1bd3c",
+            "start": 2473,
+            "end": 2478,
+            "delimiter": "$",
+            "display": false,
+            "tex": "W_n"
+          },
+          {
+            "id": "math-measuresaturation-fdcf3c69d8-prose-1-jechprotectedmath9d9b7c755d49fc29x15end-dc8be565fb",
+            "start": 2571,
+            "end": 2574,
+            "delimiter": "$",
+            "display": false,
+            "tex": "W"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter10/MeasureSaturation.lean",
+        "context": "decl-Jech.Chapter10.probability_disjoint_positive_countable-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/MeasureSaturation.lean",
+        "context": "decl-Jech.Chapter10.IsNontrivialMeasure.positive_of_not_null-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/MeasureSaturation.lean",
+        "context": "decl-Jech.Chapter10.IsNontrivialMeasure.sigmaSaturatedNullIdeal-notes",
         "scope": "declaration metadata",
         "inline": 0,
         "display": 0,
@@ -4035,6 +4992,60 @@
         "expressions": []
       },
       {
+        "path": "Jech/Chapter10/MeasureTransportCompatibility.lean",
+        "context": "module-jech-chapter10-measuretransportcompatibility-9d9af10d43-prose-1",
+        "scope": "narrative",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/MeasureTransportCompatibility.lean",
+        "context": "decl-Jech.Chapter10.pushforwardMeasurableSets_power-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/MeasureTransportCompatibility.lean",
+        "context": "decl-Jech.Chapter10.measurePushforward_eq_pushforwardMeasure-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
         "path": "Jech/Chapter10/PositiveSeriesScaling.lean",
         "context": "module-jech-chapter10-positiveseriesscaling-3b9909a9c1-prose-1",
         "scope": "narrative",
@@ -5366,11 +6377,756 @@
         },
         "all_math_accounted": true,
         "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/IdealRestrictions.lean",
+        "context": "module-jech-chapter10-idealrestrictions-b2e6287b6c-prose-1",
+        "scope": "narrative",
+        "inline": 14,
+        "display": 1,
+        "source_expression_count": 15,
+        "rendered_expression_count": 15,
+        "source_dollar_accounting": {
+          "source": 32,
+          "math": 32,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math--idealrestrictions-b2e6287b6c-prose-1-jechprotectedmath3f2c8b58d8909f67x0end-2166a2c001",
+            "start": 96,
+            "end": 99,
+            "delimiter": "$",
+            "display": false,
+            "tex": "I"
+          },
+          {
+            "id": "math--idealrestrictions-b2e6287b6c-prose-1-jechprotectedmath3f2c8b58d8909f67x1end-0d161fa4a5",
+            "start": 103,
+            "end": 106,
+            "delimiter": "$",
+            "display": false,
+            "tex": "S"
+          },
+          {
+            "id": "math--idealrestrictions-b2e6287b6c-prose-1-jechprotectedmath3f2c8b58d8909f67x2end-3ba2b3f040",
+            "start": 120,
+            "end": 134,
+            "delimiter": "$",
+            "display": false,
+            "tex": "A\\subseteq S"
+          },
+          {
+            "id": "math--idealrestrictions-b2e6287b6c-prose-1-jechprotectedmath3f2c8b58d8909f67x3end-91d3133c19",
+            "start": 162,
+            "end": 218,
+            "delimiter": "$$",
+            "display": true,
+            "tex": "I\\mathbin{\\upharpoonright}A=\\{B\\subseteq A:B\\in I\\}."
+          },
+          {
+            "id": "math--idealrestrictions-b2e6287b6c-prose-1-jechprotectedmath3f2c8b58d8909f67x4end-8f2cb709f6",
+            "start": 244,
+            "end": 247,
+            "delimiter": "$",
+            "display": false,
+            "tex": "A"
+          },
+          {
+            "id": "math--idealrestrictions-b2e6287b6c-prose-1-jechprotectedmath3f2c8b58d8909f67x5end-d4b858dc7d",
+            "start": 261,
+            "end": 264,
+            "delimiter": "$",
+            "display": false,
+            "tex": "A"
+          },
+          {
+            "id": "math--idealrestrictions-b2e6287b6c-prose-1-jechprotectedmath3f2c8b58d8909f67x6end-bb653812de",
+            "start": 586,
+            "end": 594,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\kappa"
+          },
+          {
+            "id": "math--idealrestrictions-b2e6287b6c-prose-1-jechprotectedmath3f2c8b58d8909f67x7end-f9346e1e62",
+            "start": 630,
+            "end": 633,
+            "delimiter": "$",
+            "display": false,
+            "tex": "A"
+          },
+          {
+            "id": "math--idealrestrictions-b2e6287b6c-prose-1-jechprotectedmath3f2c8b58d8909f67x8end-34a7e718fa",
+            "start": 1032,
+            "end": 1053,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\mathcal P(A)\\cap I"
+          },
+          {
+            "id": "math--idealrestrictions-b2e6287b6c-prose-1-jechprotectedmath3f2c8b58d8909f67x9end-97735b7bb0",
+            "start": 1150,
+            "end": 1153,
+            "delimiter": "$",
+            "display": false,
+            "tex": "A"
+          },
+          {
+            "id": "math-idealrestrictions-b2e6287b6c-prose-1-jechprotectedmath3f2c8b58d8909f67x10end-c47e412373",
+            "start": 1167,
+            "end": 1175,
+            "delimiter": "$",
+            "display": false,
+            "tex": "A\\in I"
+          },
+          {
+            "id": "math-idealrestrictions-b2e6287b6c-prose-1-jechprotectedmath3f2c8b58d8909f67x11end-157510100a",
+            "start": 1299,
+            "end": 1302,
+            "delimiter": "$",
+            "display": false,
+            "tex": "A"
+          },
+          {
+            "id": "math-idealrestrictions-b2e6287b6c-prose-1-jechprotectedmath3f2c8b58d8909f67x12end-878061bf36",
+            "start": 1406,
+            "end": 1409,
+            "delimiter": "$",
+            "display": false,
+            "tex": "A"
+          },
+          {
+            "id": "math-idealrestrictions-b2e6287b6c-prose-1-jechprotectedmath3f2c8b58d8909f67x13end-9618967773",
+            "start": 1424,
+            "end": 1427,
+            "delimiter": "$",
+            "display": false,
+            "tex": "S"
+          },
+          {
+            "id": "math-idealrestrictions-b2e6287b6c-prose-1-jechprotectedmath3f2c8b58d8909f67x14end-44ae4d56e4",
+            "start": 1594,
+            "end": 1597,
+            "delimiter": "$",
+            "display": false,
+            "tex": "A"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter10/IdealRestrictions.lean",
+        "context": "decl-Jech.Chapter10.idealRestriction-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/IdealRestrictions.lean",
+        "context": "decl-Jech.Chapter10.mem_idealRestriction-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/IdealRestrictions.lean",
+        "context": "decl-Jech.Chapter10.idealRestriction_isIdeal-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/IdealRestrictions.lean",
+        "context": "decl-Jech.Chapter10.idealRestriction_countablyComplete-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/IdealRestrictions.lean",
+        "context": "decl-Jech.Chapter10.idealRestriction_kappaComplete-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/IdealRestrictions.lean",
+        "context": "decl-Jech.Chapter10.idealRestriction_sigmaSaturated-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/IdealPushforwards.lean",
+        "context": "module-jech-chapter10-idealpushforwards-9def48a86d-prose-1",
+        "scope": "narrative",
+        "inline": 10,
+        "display": 1,
+        "source_expression_count": 11,
+        "rendered_expression_count": 11,
+        "source_dollar_accounting": {
+          "source": 24,
+          "math": 24,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math--idealpushforwards-9def48a86d-prose-1-jechprotectedmath4a60b0a85836b2a7x0end-8504309150",
+            "start": 85,
+            "end": 95,
+            "delimiter": "$",
+            "display": false,
+            "tex": "f:S\\to T"
+          },
+          {
+            "id": "math--idealpushforwards-9def48a86d-prose-1-jechprotectedmath4a60b0a85836b2a7x1end-867d0787b3",
+            "start": 109,
+            "end": 112,
+            "delimiter": "$",
+            "display": false,
+            "tex": "I"
+          },
+          {
+            "id": "math--idealpushforwards-9def48a86d-prose-1-jechprotectedmath4a60b0a85836b2a7x2end-186cbfdf46",
+            "start": 116,
+            "end": 119,
+            "delimiter": "$",
+            "display": false,
+            "tex": "S"
+          },
+          {
+            "id": "math--idealpushforwards-9def48a86d-prose-1-jechprotectedmath4a60b0a85836b2a7x3end-f457b28f2d",
+            "start": 126,
+            "end": 169,
+            "delimiter": "$$",
+            "display": true,
+            "tex": "f_*(I)=\\{B\\subseteq T:f^{-1}[B]\\in I\\}."
+          },
+          {
+            "id": "math--idealpushforwards-9def48a86d-prose-1-jechprotectedmath4a60b0a85836b2a7x4end-ee212ea093",
+            "start": 471,
+            "end": 479,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\kappa"
+          },
+          {
+            "id": "math--idealpushforwards-9def48a86d-prose-1-jechprotectedmath4a60b0a85836b2a7x5end-eea4ff24d9",
+            "start": 508,
+            "end": 516,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\kappa"
+          },
+          {
+            "id": "math--idealpushforwards-9def48a86d-prose-1-jechprotectedmath4a60b0a85836b2a7x6end-5a8452ce7a",
+            "start": 738,
+            "end": 741,
+            "delimiter": "$",
+            "display": false,
+            "tex": "I"
+          },
+          {
+            "id": "math--idealpushforwards-9def48a86d-prose-1-jechprotectedmath4a60b0a85836b2a7x7end-834bcb12ab",
+            "start": 847,
+            "end": 850,
+            "delimiter": "$",
+            "display": false,
+            "tex": "S"
+          },
+          {
+            "id": "math--idealpushforwards-9def48a86d-prose-1-jechprotectedmath4a60b0a85836b2a7x8end-9d5139bb52",
+            "start": 1005,
+            "end": 1008,
+            "delimiter": "$",
+            "display": false,
+            "tex": "f"
+          },
+          {
+            "id": "math--idealpushforwards-9def48a86d-prose-1-jechprotectedmath4a60b0a85836b2a7x9end-21176dc3b8",
+            "start": 1597,
+            "end": 1600,
+            "delimiter": "$",
+            "display": false,
+            "tex": "I"
+          },
+          {
+            "id": "math-idealpushforwards-9def48a86d-prose-1-jechprotectedmath4a60b0a85836b2a7x10end-91b57d49db",
+            "start": 1623,
+            "end": 1626,
+            "delimiter": "$",
+            "display": false,
+            "tex": "I"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter10/IdealPushforwards.lean",
+        "context": "decl-Jech.Chapter10.pushforwardIdeal-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/IdealPushforwards.lean",
+        "context": "decl-Jech.Chapter10.mem_pushforwardIdeal-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/IdealPushforwards.lean",
+        "context": "decl-Jech.Chapter10.pushforwardIdeal_isIdeal-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/IdealPushforwards.lean",
+        "context": "decl-Jech.Chapter10.pushforwardIdeal_countablyComplete-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/IdealPushforwards.lean",
+        "context": "decl-Jech.Chapter10.pushforwardIdeal_kappaComplete-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/IdealPushforwards.lean",
+        "context": "decl-Jech.Chapter10.pushforwardIdeal_sigmaSaturated-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/LeastSaturatedIdeal.lean",
+        "context": "module-jech-chapter10-leastsaturatedideal-4fb5f67870-prose-1",
+        "scope": "narrative",
+        "inline": 23,
+        "display": 1,
+        "source_expression_count": 24,
+        "rendered_expression_count": 24,
+        "source_dollar_accounting": {
+          "source": 50,
+          "math": 50,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math-eastsaturatedideal-4fb5f67870-prose-1-jechprotectedmathcac9b04a54010c34x0end-5ddda1ff63",
+            "start": 86,
+            "end": 94,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\kappa"
+          },
+          {
+            "id": "math-eastsaturatedideal-4fb5f67870-prose-1-jechprotectedmathcac9b04a54010c34x1end-cc640e66ca",
+            "start": 178,
+            "end": 181,
+            "delimiter": "$",
+            "display": false,
+            "tex": "I"
+          },
+          {
+            "id": "math-eastsaturatedideal-4fb5f67870-prose-1-jechprotectedmathcac9b04a54010c34x2end-1182bd1b21",
+            "start": 202,
+            "end": 210,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\kappa"
+          },
+          {
+            "id": "math-eastsaturatedideal-4fb5f67870-prose-1-jechprotectedmathcac9b04a54010c34x3end-0eaaf7bfbc",
+            "start": 217,
+            "end": 220,
+            "delimiter": "$",
+            "display": false,
+            "tex": "I"
+          },
+          {
+            "id": "math-eastsaturatedideal-4fb5f67870-prose-1-jechprotectedmathcac9b04a54010c34x4end-13c3d29859",
+            "start": 224,
+            "end": 232,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\kappa"
+          },
+          {
+            "id": "math-eastsaturatedideal-4fb5f67870-prose-1-jechprotectedmathcac9b04a54010c34x5end-6e8555207b",
+            "start": 573,
+            "end": 576,
+            "delimiter": "$",
+            "display": false,
+            "tex": "I"
+          },
+          {
+            "id": "math-eastsaturatedideal-4fb5f67870-prose-1-jechprotectedmathcac9b04a54010c34x6end-8f48509a08",
+            "start": 584,
+            "end": 592,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\kappa"
+          },
+          {
+            "id": "math-eastsaturatedideal-4fb5f67870-prose-1-jechprotectedmathcac9b04a54010c34x7end-12df2fe237",
+            "start": 626,
+            "end": 634,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\kappa"
+          },
+          {
+            "id": "math-eastsaturatedideal-4fb5f67870-prose-1-jechprotectedmathcac9b04a54010c34x8end-3ee8c7a709",
+            "start": 667,
+            "end": 670,
+            "delimiter": "$",
+            "display": false,
+            "tex": "A"
+          },
+          {
+            "id": "math-eastsaturatedideal-4fb5f67870-prose-1-jechprotectedmathcac9b04a54010c34x9end-1acf7a5f16",
+            "start": 703,
+            "end": 717,
+            "delimiter": "$",
+            "display": false,
+            "tex": "f:A\\to\\gamma"
+          },
+          {
+            "id": "math-astsaturatedideal-4fb5f67870-prose-1-jechprotectedmathcac9b04a54010c34x10end-4ceded81a2",
+            "start": 734,
+            "end": 749,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\gamma<\\kappa"
+          },
+          {
+            "id": "math-astsaturatedideal-4fb5f67870-prose-1-jechprotectedmathcac9b04a54010c34x11end-e3f5bd1128",
+            "start": 783,
+            "end": 786,
+            "delimiter": "$",
+            "display": false,
+            "tex": "I"
+          },
+          {
+            "id": "math-astsaturatedideal-4fb5f67870-prose-1-jechprotectedmathcac9b04a54010c34x12end-9ff2d8b45e",
+            "start": 790,
+            "end": 793,
+            "delimiter": "$",
+            "display": false,
+            "tex": "A"
+          },
+          {
+            "id": "math-astsaturatedideal-4fb5f67870-prose-1-jechprotectedmathcac9b04a54010c34x13end-b91b4c6a4d",
+            "start": 806,
+            "end": 848,
+            "delimiter": "$$",
+            "display": true,
+            "tex": "J=\\{B\\subseteq\\gamma:f^{-1}[B]\\in I\\}."
+          },
+          {
+            "id": "math-astsaturatedideal-4fb5f67870-prose-1-jechprotectedmathcac9b04a54010c34x14end-a83d0daeaf",
+            "start": 884,
+            "end": 887,
+            "delimiter": "$",
+            "display": false,
+            "tex": "A"
+          },
+          {
+            "id": "math-astsaturatedideal-4fb5f67870-prose-1-jechprotectedmathcac9b04a54010c34x15end-d3a58e8f81",
+            "start": 1034,
+            "end": 1037,
+            "delimiter": "$",
+            "display": false,
+            "tex": "J"
+          },
+          {
+            "id": "math-astsaturatedideal-4fb5f67870-prose-1-jechprotectedmathcac9b04a54010c34x16end-7c58950435",
+            "start": 1044,
+            "end": 1047,
+            "delimiter": "$",
+            "display": false,
+            "tex": "J"
+          },
+          {
+            "id": "math-astsaturatedideal-4fb5f67870-prose-1-jechprotectedmathcac9b04a54010c34x17end-44af875b73",
+            "start": 1336,
+            "end": 1339,
+            "delimiter": "$",
+            "display": false,
+            "tex": "A"
+          },
+          {
+            "id": "math-astsaturatedideal-4fb5f67870-prose-1-jechprotectedmathcac9b04a54010c34x18end-3f72a5a494",
+            "start": 1358,
+            "end": 1366,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\gamma"
+          },
+          {
+            "id": "math-astsaturatedideal-4fb5f67870-prose-1-jechprotectedmathcac9b04a54010c34x19end-44e459c080",
+            "start": 1380,
+            "end": 1383,
+            "delimiter": "$",
+            "display": false,
+            "tex": "f"
+          },
+          {
+            "id": "math-astsaturatedideal-4fb5f67870-prose-1-jechprotectedmathcac9b04a54010c34x20end-abfc598033",
+            "start": 1417,
+            "end": 1420,
+            "delimiter": "$",
+            "display": false,
+            "tex": "I"
+          },
+          {
+            "id": "math-astsaturatedideal-4fb5f67870-prose-1-jechprotectedmathcac9b04a54010c34x21end-c1c8837942",
+            "start": 1447,
+            "end": 1450,
+            "delimiter": "$",
+            "display": false,
+            "tex": "A"
+          },
+          {
+            "id": "math-astsaturatedideal-4fb5f67870-prose-1-jechprotectedmathcac9b04a54010c34x22end-1177c29610",
+            "start": 1497,
+            "end": 1518,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\mathcal P(A)\\cap I"
+          },
+          {
+            "id": "math-astsaturatedideal-4fb5f67870-prose-1-jechprotectedmathcac9b04a54010c34x23end-764b776a6c",
+            "start": 1616,
+            "end": 1624,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\gamma"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter10/LeastSaturatedIdeal.lean",
+        "context": "decl-Jech.Chapter10.not_kappaComplete_smaller_sigmaSaturatedIdeal-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/LeastSaturatedIdeal.lean",
+        "context": "decl-Jech.Chapter10.IsLeastSigmaSaturatedIdealCardinal-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/LeastSaturatedIdeal.lean",
+        "context": "decl-Jech.Chapter10.lemma_10_5_ii-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter10/LeastSaturatedIdeal.lean",
+        "context": "decl-Jech.Chapter10.IsLeastSigmaSaturatedIdealCardinal.uncountable-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
       }
     ],
     "whole_source_dollar_accounting": {
-      "source": 628,
-      "rendered_markdown": 628,
+      "source": 820,
+      "rendered_markdown": 820,
       "lean_source_or_plain_comments": 0,
       "exact": true
     }
@@ -5378,7 +7134,7 @@
   "compiled_audit_comparison": {
     "status": "passed",
     "audit_status": "passed",
-    "audit_declaration_count": 128,
+    "audit_declaration_count": 168,
     "missing_from_reader": [],
     "reader_only": []
   },
@@ -6382,6 +8138,1102 @@
           "kind": "context",
           "start": 9781,
           "end": 9800,
+          "bytes": 19
+        }
+      ]
+    },
+    {
+      "path": "Jech/Chapter10/SigmaSaturatedIdeals.lean",
+      "title": "Sigma-saturated ideals in the measure problem",
+      "kind": "main",
+      "anchor": "module-jech-chapter10-sigmasaturatedideals-f13f584346",
+      "source_sha256": "d62c227dc35e372921de338b35aec5211d69aa344f2e9755ae6f91c872562fb3",
+      "source_bytes": 5526,
+      "covered_bytes": 5526,
+      "source_characters": 5433,
+      "covered_characters": 5433,
+      "coverage_exact": true,
+      "narrative_blocks": 1,
+      "narrative_word_count": 290,
+      "visible_narrative_word_count": 189,
+      "folded_proof_word_count": 101,
+      "proofs": [
+        {
+          "id": "proof-module-jech-chapter10-sigmasaturatedideals-f13f584346-prose-1-1-58ea08a809",
+          "summary": "Proof of nonprincipality and the countable-carrier obstruction",
+          "kind": "Proof",
+          "heading": "The exact disjoint-family condition",
+          "closed_by_default": true,
+          "removed_open_attribute": false,
+          "path": "Jech/Chapter10/SigmaSaturatedIdeals.lean",
+          "context": "module-jech-chapter10-sigmasaturatedideals-f13f584346-prose-1"
+        }
+      ],
+      "exercises": [],
+      "narrative_math": {
+        "inline": 0,
+        "display": 0
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter10.IsSigmaSaturatedSetIdealOn",
+          "kind": "structure",
+          "anchor": "decl-Jech.Chapter10.IsSigmaSaturatedSetIdealOn",
+          "private": false,
+          "start": 2672,
+          "end": 3081,
+          "line": 59,
+          "metadata_comments": 1,
+          "exact_code_sha256": "9618a19625232b782e148151339a1f984c07c2d74b8a6d00896396721fc09ec2"
+        },
+        {
+          "name": "Jech.Chapter10.IsSigmaSaturatedSetIdealOn.union_eq",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.IsSigmaSaturatedSetIdealOn.union_eq",
+          "private": false,
+          "start": 3432,
+          "end": 3756,
+          "line": 70,
+          "metadata_comments": 1,
+          "exact_code_sha256": "7f14fa25bebd2c4501174a7f114c7e5862c52df132c303b1cca705aa487d69bd"
+        },
+        {
+          "name": "Jech.Chapter10.IsSigmaSaturatedSetIdealOn.nonprincipal",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.IsSigmaSaturatedSetIdealOn.nonprincipal",
+          "private": false,
+          "start": 4080,
+          "end": 4336,
+          "line": 83,
+          "metadata_comments": 1,
+          "exact_code_sha256": "df5c335323d483001fa2cd9147f2e8500981e2ffe4005219d439cecb4539cae2"
+        },
+        {
+          "name": "Jech.Chapter10.IsSigmaSaturatedSetIdealOn.not_countable",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.IsSigmaSaturatedSetIdealOn.not_countable",
+          "private": false,
+          "start": 4724,
+          "end": 5414,
+          "line": 94,
+          "metadata_comments": 1,
+          "exact_code_sha256": "7c97ddbeaf9d25b2a5dc0dddb15031ed5b75635606f90c5e4331f03ffad4d246"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 79,
+          "bytes": 79
+        },
+        {
+          "kind": "narrative",
+          "start": 79,
+          "end": 2011,
+          "bytes": 1932
+        },
+        {
+          "kind": "context",
+          "start": 2011,
+          "end": 2201,
+          "bytes": 190
+        },
+        {
+          "kind": "metadata",
+          "start": 2201,
+          "end": 2671,
+          "bytes": 470
+        },
+        {
+          "kind": "context",
+          "start": 2671,
+          "end": 2672,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 2672,
+          "end": 3081,
+          "bytes": 459
+        },
+        {
+          "kind": "metadata",
+          "start": 3081,
+          "end": 3431,
+          "bytes": 350
+        },
+        {
+          "kind": "context",
+          "start": 3431,
+          "end": 3432,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3432,
+          "end": 3756,
+          "bytes": 334
+        },
+        {
+          "kind": "metadata",
+          "start": 3756,
+          "end": 4079,
+          "bytes": 323
+        },
+        {
+          "kind": "context",
+          "start": 4079,
+          "end": 4080,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 4080,
+          "end": 4336,
+          "bytes": 257
+        },
+        {
+          "kind": "metadata",
+          "start": 4336,
+          "end": 4723,
+          "bytes": 389
+        },
+        {
+          "kind": "context",
+          "start": 4723,
+          "end": 4724,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 4724,
+          "end": 5414,
+          "bytes": 720
+        },
+        {
+          "kind": "context",
+          "start": 5414,
+          "end": 5433,
+          "bytes": 19
+        }
+      ]
+    },
+    {
+      "path": "Jech/Chapter10/FiniteNonnegativeSums.lean",
+      "title": "Finite sums without choosing an order",
+      "kind": "main",
+      "anchor": "module-jech-chapter10-finitenonnegativesums-1b079d722e",
+      "source_sha256": "d2f6d5691b53d7a4e3396e8287f7e2bff2458adcc14bd6266dfdd208f0f46e77",
+      "source_bytes": 13124,
+      "covered_bytes": 13124,
+      "source_characters": 12901,
+      "covered_characters": 12901,
+      "coverage_exact": true,
+      "narrative_blocks": 1,
+      "narrative_word_count": 335,
+      "visible_narrative_word_count": 214,
+      "folded_proof_word_count": 121,
+      "proofs": [
+        {
+          "id": "proof-module-jech-chapter10-finitenonnegativesums-1b079d722e-prose-1-1-c3251c8765",
+          "summary": "Proof of enumeration independence and finite-sum bounds",
+          "kind": "Proof",
+          "heading": "The basic comparison laws",
+          "closed_by_default": true,
+          "removed_open_attribute": false,
+          "path": "Jech/Chapter10/FiniteNonnegativeSums.lean",
+          "context": "module-jech-chapter10-finitenonnegativesums-1b079d722e-prose-1"
+        }
+      ],
+      "exercises": [],
+      "narrative_math": {
+        "inline": 3,
+        "display": 1
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter10.ennListSum",
+          "kind": "def",
+          "anchor": "decl-jech-chapter10-finitenonnegativesums-jech-chapter10-ennlistsum-9bcba6cdb1",
+          "private": true,
+          "start": 2543,
+          "end": 2671,
+          "line": 68,
+          "metadata_comments": 0,
+          "exact_code_sha256": "be4e312048c075ce7acd29d747da5477b1921c1f693e64384e46ddad08fb5603"
+        },
+        {
+          "name": "Jech.Chapter10.ennListSum_perm",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter10-finitenonnegativesums-jech-chapter10-ennlistsum-perm-204b9c4faf",
+          "private": true,
+          "start": 2671,
+          "end": 3147,
+          "line": 72,
+          "metadata_comments": 0,
+          "exact_code_sha256": "d5b231fc9065ad87d30b7a16e4c023524a3a9454d7724a343c62e8d74b28c444"
+        },
+        {
+          "name": "Jech.Chapter10.ennListSum_mem",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter10-finitenonnegativesums-jech-chapter10-ennlistsum-mem-05275cdbde",
+          "private": true,
+          "start": 3147,
+          "end": 3483,
+          "line": 83,
+          "metadata_comments": 0,
+          "exact_code_sha256": "14c929a56c4da61b5fd8727b0d4d644ae997b7ec653deb70e2bde3c47c9ea324"
+        },
+        {
+          "name": "Jech.Chapter10.ennListSum_mono",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter10-finitenonnegativesums-jech-chapter10-ennlistsum-mono-c8db5af6f2",
+          "private": true,
+          "start": 3483,
+          "end": 3805,
+          "line": 91,
+          "metadata_comments": 0,
+          "exact_code_sha256": "f52119f2f6663488fec5c1aba79d55fb138d2d9837007b9de138ae91ff2703d4"
+        },
+        {
+          "name": "Jech.Chapter10.ennListSum_filter_le",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter10-finitenonnegativesums-jech-chapter10-ennlistsum-filter-le-feb86b67ab",
+          "private": true,
+          "start": 3805,
+          "end": 4494,
+          "line": 99,
+          "metadata_comments": 0,
+          "exact_code_sha256": "5e22f12f62445ab767152660087b042b04fc8a396815596c882d0e8010679e75"
+        },
+        {
+          "name": "Jech.Chapter10.ennFiniteSum",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter10.ennFiniteSum",
+          "private": false,
+          "start": 4919,
+          "end": 5094,
+          "line": 118,
+          "metadata_comments": 1,
+          "exact_code_sha256": "c9e97b4c1091980162b81a90c459f752eb67c911e3f46acca96cac0c69ed615b"
+        },
+        {
+          "name": "Jech.Chapter10.ennFiniteSum_eq_list",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.ennFiniteSum_eq_list",
+          "private": false,
+          "start": 5534,
+          "end": 6238,
+          "line": 126,
+          "metadata_comments": 1,
+          "exact_code_sha256": "d49e90ccfeaab03c422ea0b55d08d384f6ce6d46083bf5d77e548851f85e96b9"
+        },
+        {
+          "name": "Jech.Chapter10.ennFiniteSum_eq_ennListSum",
+          "kind": "theorem",
+          "anchor": "decl-ch-chapter10-finitenonnegativesums-jech-chapter10-ennfinitesum-eq-ennlistsum-0f80c835bd",
+          "private": true,
+          "start": 6238,
+          "end": 6840,
+          "line": 141,
+          "metadata_comments": 0,
+          "exact_code_sha256": "eb1ecee372bec75e0811e1f8abc7dea6607888d39e1ffe7c1ab217fd961e22ce"
+        },
+        {
+          "name": "Jech.Chapter10.ennFiniteSum_empty",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.ennFiniteSum_empty",
+          "private": false,
+          "start": 7109,
+          "end": 7320,
+          "line": 159,
+          "metadata_comments": 1,
+          "exact_code_sha256": "5a63d1962dad9cd28d23ffeba342489d9c49ab88d5e36618051017b55b6b57c0"
+        },
+        {
+          "name": "Jech.Chapter10.ennFiniteSum_mem",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.ennFiniteSum_mem",
+          "private": false,
+          "start": 7664,
+          "end": 7977,
+          "line": 166,
+          "metadata_comments": 1,
+          "exact_code_sha256": "321cdaf3597ccbadfdf0606a89e31abcf83a83f5e6d199bbc03254b261c99aaa"
+        },
+        {
+          "name": "Jech.Chapter10.ennFiniteSum_adjoin",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.ennFiniteSum_adjoin",
+          "private": false,
+          "start": 8315,
+          "end": 8856,
+          "line": 177,
+          "metadata_comments": 1,
+          "exact_code_sha256": "018b77c944ad68af314e524fcb58406b8f3552d5631dda20e380d21b018ab139"
+        },
+        {
+          "name": "Jech.Chapter10.ennFiniteSum_mono",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.ennFiniteSum_mono",
+          "private": false,
+          "start": 9238,
+          "end": 9892,
+          "line": 192,
+          "metadata_comments": 1,
+          "exact_code_sha256": "83b17aa45dd8e30cb5212991408d9fca15ba1761388e8ab84e19fa0b000cb997"
+        },
+        {
+          "name": "Jech.Chapter10.ennFiniteSum_pointwise_mono",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.ennFiniteSum_pointwise_mono",
+          "private": false,
+          "start": 10261,
+          "end": 10617,
+          "line": 210,
+          "metadata_comments": 1,
+          "exact_code_sha256": "bd54eab00ce026aabae6ed926494524d393116192a036538b843f3adca1e7432"
+        },
+        {
+          "name": "Jech.Chapter10.ennFiniteSum_congr",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.ennFiniteSum_congr",
+          "private": false,
+          "start": 10918,
+          "end": 11241,
+          "line": 221,
+          "metadata_comments": 1,
+          "exact_code_sha256": "b4acc38904d3366b04a96d805786072b2c42e3b8c038012b4cf2e07596ac0d26"
+        },
+        {
+          "name": "Jech.Chapter10.ennFiniteSum_zero",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.ennFiniteSum_zero",
+          "private": false,
+          "start": 11556,
+          "end": 12235,
+          "line": 230,
+          "metadata_comments": 1,
+          "exact_code_sha256": "9d49cafb2bd114dab7b1e445be7ff38040fb19204ebedbd7ae90ea905d9cc6b0"
+        },
+        {
+          "name": "Jech.Chapter10.ennFiniteSum_singleton",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.ennFiniteSum_singleton",
+          "private": false,
+          "start": 12535,
+          "end": 12882,
+          "line": 249,
+          "metadata_comments": 1,
+          "exact_code_sha256": "6fe04d1d911511ff75b27bd9dbaf6446d73d67a422c2560469ec464dc067cc12"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 108,
+          "bytes": 108
+        },
+        {
+          "kind": "narrative",
+          "start": 108,
+          "end": 2346,
+          "bytes": 2238
+        },
+        {
+          "kind": "context",
+          "start": 2346,
+          "end": 2543,
+          "bytes": 197
+        },
+        {
+          "kind": "declaration",
+          "start": 2543,
+          "end": 2671,
+          "bytes": 130
+        },
+        {
+          "kind": "declaration",
+          "start": 2671,
+          "end": 3147,
+          "bytes": 478
+        },
+        {
+          "kind": "declaration",
+          "start": 3147,
+          "end": 3483,
+          "bytes": 348
+        },
+        {
+          "kind": "declaration",
+          "start": 3483,
+          "end": 3805,
+          "bytes": 334
+        },
+        {
+          "kind": "declaration",
+          "start": 3805,
+          "end": 4494,
+          "bytes": 714
+        },
+        {
+          "kind": "metadata",
+          "start": 4494,
+          "end": 4918,
+          "bytes": 424
+        },
+        {
+          "kind": "context",
+          "start": 4918,
+          "end": 4919,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 4919,
+          "end": 5094,
+          "bytes": 175
+        },
+        {
+          "kind": "metadata",
+          "start": 5094,
+          "end": 5533,
+          "bytes": 439
+        },
+        {
+          "kind": "context",
+          "start": 5533,
+          "end": 5534,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 5534,
+          "end": 6238,
+          "bytes": 719
+        },
+        {
+          "kind": "declaration",
+          "start": 6238,
+          "end": 6840,
+          "bytes": 613
+        },
+        {
+          "kind": "metadata",
+          "start": 6840,
+          "end": 7108,
+          "bytes": 268
+        },
+        {
+          "kind": "context",
+          "start": 7108,
+          "end": 7109,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 7109,
+          "end": 7320,
+          "bytes": 211
+        },
+        {
+          "kind": "metadata",
+          "start": 7320,
+          "end": 7663,
+          "bytes": 343
+        },
+        {
+          "kind": "context",
+          "start": 7663,
+          "end": 7664,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 7664,
+          "end": 7977,
+          "bytes": 330
+        },
+        {
+          "kind": "metadata",
+          "start": 7977,
+          "end": 8314,
+          "bytes": 337
+        },
+        {
+          "kind": "context",
+          "start": 8314,
+          "end": 8315,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 8315,
+          "end": 8856,
+          "bytes": 564
+        },
+        {
+          "kind": "metadata",
+          "start": 8856,
+          "end": 9237,
+          "bytes": 381
+        },
+        {
+          "kind": "context",
+          "start": 9237,
+          "end": 9238,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 9238,
+          "end": 9892,
+          "bytes": 697
+        },
+        {
+          "kind": "metadata",
+          "start": 9892,
+          "end": 10260,
+          "bytes": 368
+        },
+        {
+          "kind": "context",
+          "start": 10260,
+          "end": 10261,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 10261,
+          "end": 10617,
+          "bytes": 373
+        },
+        {
+          "kind": "metadata",
+          "start": 10617,
+          "end": 10917,
+          "bytes": 300
+        },
+        {
+          "kind": "context",
+          "start": 10917,
+          "end": 10918,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 10918,
+          "end": 11241,
+          "bytes": 334
+        },
+        {
+          "kind": "metadata",
+          "start": 11241,
+          "end": 11555,
+          "bytes": 314
+        },
+        {
+          "kind": "context",
+          "start": 11555,
+          "end": 11556,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 11556,
+          "end": 12235,
+          "bytes": 700
+        },
+        {
+          "kind": "metadata",
+          "start": 12235,
+          "end": 12534,
+          "bytes": 299
+        },
+        {
+          "kind": "context",
+          "start": 12534,
+          "end": 12535,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 12535,
+          "end": 12882,
+          "bytes": 359
+        },
+        {
+          "kind": "context",
+          "start": 12882,
+          "end": 12901,
+          "bytes": 19
+        }
+      ]
+    },
+    {
+      "path": "Jech/Chapter10/FiniteSumEstimates.lean",
+      "title": "A common lower bound controls the number of terms",
+      "kind": "main",
+      "anchor": "module-jech-chapter10-finitesumestimates-2394148d8b",
+      "source_sha256": "18c053794315f9e6f48b5867c918099ade612041ed0545c4568f37c8f6c34a21",
+      "source_bytes": 4594,
+      "covered_bytes": 4594,
+      "source_characters": 4507,
+      "covered_characters": 4507,
+      "coverage_exact": true,
+      "narrative_blocks": 1,
+      "narrative_word_count": 187,
+      "visible_narrative_word_count": 107,
+      "folded_proof_word_count": 80,
+      "proofs": [
+        {
+          "id": "proof-module-jech-chapter10-finitesumestimates-2394148d8b-prose-1-1-b954f44625",
+          "summary": "Proof of the finite counting estimate",
+          "kind": "Proof",
+          "heading": "A common lower bound controls the number of terms",
+          "closed_by_default": true,
+          "removed_open_attribute": false,
+          "path": "Jech/Chapter10/FiniteSumEstimates.lean",
+          "context": "module-jech-chapter10-finitesumestimates-2394148d8b-prose-1"
+        }
+      ],
+      "exercises": [],
+      "narrative_math": {
+        "inline": 10,
+        "display": 0
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter10.finite_enumeration_length_of_size",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.finite_enumeration_length_of_size",
+          "private": false,
+          "start": 1917,
+          "end": 2418,
+          "line": 47,
+          "metadata_comments": 1,
+          "exact_code_sha256": "f16aa4a888ca7be928db0e92bf59287990747f3fea6142b36ae5ccc78d4720d2"
+        },
+        {
+          "name": "Jech.Chapter10.list_sum_lower_constant",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter10-finitesumestimates-jech-chapter10-list-sum-lower-constant-76eee9e009",
+          "private": true,
+          "start": 2418,
+          "end": 3480,
+          "line": 58,
+          "metadata_comments": 0,
+          "exact_code_sha256": "06d3528ae7cb647c79e290faedde9e7c722bdccfdf49efc47a5b18c21dba9913"
+        },
+        {
+          "name": "Jech.Chapter10.ennFiniteSum_lower_constant",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.ennFiniteSum_lower_constant",
+          "private": false,
+          "start": 3933,
+          "end": 4488,
+          "line": 84,
+          "metadata_comments": 1,
+          "exact_code_sha256": "34813f6f5fdde65e24cfa50c6c7ac4aeb4d1de47be324c8dea393a53e8cddb6e"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 86,
+          "bytes": 86
+        },
+        {
+          "kind": "narrative",
+          "start": 86,
+          "end": 1378,
+          "bytes": 1292
+        },
+        {
+          "kind": "context",
+          "start": 1378,
+          "end": 1553,
+          "bytes": 175
+        },
+        {
+          "kind": "metadata",
+          "start": 1553,
+          "end": 1916,
+          "bytes": 363
+        },
+        {
+          "kind": "context",
+          "start": 1916,
+          "end": 1917,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 1917,
+          "end": 2418,
+          "bytes": 526
+        },
+        {
+          "kind": "declaration",
+          "start": 2418,
+          "end": 3480,
+          "bytes": 1091
+        },
+        {
+          "kind": "metadata",
+          "start": 3480,
+          "end": 3932,
+          "bytes": 452
+        },
+        {
+          "kind": "context",
+          "start": 3932,
+          "end": 3933,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3933,
+          "end": 4488,
+          "bytes": 588
+        },
+        {
+          "kind": "context",
+          "start": 4488,
+          "end": 4507,
+          "bytes": 19
+        }
+      ]
+    },
+    {
+      "path": "Jech/Chapter10/FiniteMeasureFamilies.lean",
+      "title": "Finitely many disjoint pieces above each positive threshold",
+      "kind": "main",
+      "anchor": "module-jech-chapter10-finitemeasurefamilies-70b35aa87c",
+      "source_sha256": "54f647e8538c3f9fc67f7162722c276c46abfea596121956007a13f1d4a9c4b6",
+      "source_bytes": 7455,
+      "covered_bytes": 7455,
+      "source_characters": 7339,
+      "covered_characters": 7339,
+      "coverage_exact": true,
+      "narrative_blocks": 1,
+      "narrative_word_count": 298,
+      "visible_narrative_word_count": 179,
+      "folded_proof_word_count": 119,
+      "proofs": [
+        {
+          "id": "proof-module-jech-chapter10-finitemeasurefamilies-70b35aa87c-prose-1-1-964651f9c8",
+          "summary": "Proof of the finite additivity and threshold bounds",
+          "kind": "Proof",
+          "heading": "A fixed positive threshold allows only finitely many pieces",
+          "closed_by_default": true,
+          "removed_open_attribute": false,
+          "path": "Jech/Chapter10/FiniteMeasureFamilies.lean",
+          "context": "module-jech-chapter10-finitemeasurefamilies-70b35aa87c-prose-1"
+        }
+      ],
+      "exercises": [],
+      "narrative_math": {
+        "inline": 10,
+        "display": 1
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter10.familyUnion_subset",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter10-finitemeasurefamilies-jech-chapter10-familyunion-subset-95af60dd0d",
+          "private": true,
+          "start": 2327,
+          "end": 2507,
+          "line": 62,
+          "metadata_comments": 0,
+          "exact_code_sha256": "5acaf7feb2765c35de2da6e6d27695c1767d7d049acd0583993c59b4f3dade4c"
+        },
+        {
+          "name": "Jech.Chapter10.union_adjoin_piece",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter10-finitemeasurefamilies-jech-chapter10-union-adjoin-piece-c295523d05",
+          "private": true,
+          "start": 2507,
+          "end": 3136,
+          "line": 67,
+          "metadata_comments": 0,
+          "exact_code_sha256": "661db2b5ff39497747517fa1425b3f9d6271d2e01bb0ec5a999672071afcb49c"
+        },
+        {
+          "name": "Jech.Chapter10.measure_finite_family_add",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.measure_finite_family_add",
+          "private": false,
+          "start": 3568,
+          "end": 5222,
+          "line": 87,
+          "metadata_comments": 1,
+          "exact_code_sha256": "7a1672a09ef9665b10378d92d3a518add0d60bf705e660abe689060efc7610bd"
+        },
+        {
+          "name": "Jech.Chapter10.probability_finite_family_sum_le_one",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.probability_finite_family_sum_le_one",
+          "private": false,
+          "start": 5586,
+          "end": 5930,
+          "line": 125,
+          "metadata_comments": 1,
+          "exact_code_sha256": "b5139188f6aa9d3c5849d17e319aac6cc45437cb99416f7c05c5c1207e3e0d72"
+        },
+        {
+          "name": "Jech.Chapter10.probability_disjoint_threshold_finite",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.probability_disjoint_threshold_finite",
+          "private": false,
+          "start": 6491,
+          "end": 7320,
+          "line": 136,
+          "metadata_comments": 1,
+          "exact_code_sha256": "24e9e3893b5fa53a0d441b3dc383f9ebf23a72bef05a9b3aa7cd6cb0f4191f6a"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 113,
+          "bytes": 113
+        },
+        {
+          "kind": "narrative",
+          "start": 113,
+          "end": 2152,
+          "bytes": 2039
+        },
+        {
+          "kind": "context",
+          "start": 2152,
+          "end": 2327,
+          "bytes": 175
+        },
+        {
+          "kind": "declaration",
+          "start": 2327,
+          "end": 2507,
+          "bytes": 190
+        },
+        {
+          "kind": "declaration",
+          "start": 2507,
+          "end": 3136,
+          "bytes": 657
+        },
+        {
+          "kind": "metadata",
+          "start": 3136,
+          "end": 3567,
+          "bytes": 431
+        },
+        {
+          "kind": "context",
+          "start": 3567,
+          "end": 3568,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3568,
+          "end": 5222,
+          "bytes": 1696
+        },
+        {
+          "kind": "metadata",
+          "start": 5222,
+          "end": 5585,
+          "bytes": 363
+        },
+        {
+          "kind": "context",
+          "start": 5585,
+          "end": 5586,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 5586,
+          "end": 5930,
+          "bytes": 352
+        },
+        {
+          "kind": "metadata",
+          "start": 5930,
+          "end": 6490,
+          "bytes": 560
+        },
+        {
+          "kind": "context",
+          "start": 6490,
+          "end": 6491,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 6491,
+          "end": 7320,
+          "bytes": 857
+        },
+        {
+          "kind": "context",
+          "start": 7320,
+          "end": 7339,
+          "bytes": 19
+        }
+      ]
+    },
+    {
+      "path": "Jech/Chapter10/MeasureSaturation.lean",
+      "title": "Why the null ideal is sigma-saturated",
+      "kind": "main",
+      "anchor": "module-jech-chapter10-measuresaturation-fdcf3c69d8",
+      "source_sha256": "8f225d5b409d761a7949baff9b300c3c4ade321fab59665651037a9b64a3a061",
+      "source_bytes": 6811,
+      "covered_bytes": 6811,
+      "source_characters": 6741,
+      "covered_characters": 6741,
+      "coverage_exact": true,
+      "narrative_blocks": 1,
+      "narrative_word_count": 434,
+      "visible_narrative_word_count": 287,
+      "folded_proof_word_count": 147,
+      "proofs": [
+        {
+          "id": "proof-module-jech-chapter10-measuresaturation-fdcf3c69d8-prose-1-1-21d92454d2",
+          "summary": "Proof of countability and null-ideal saturation",
+          "kind": "Proof",
+          "heading": "Applying the bound to negligible sets",
+          "closed_by_default": true,
+          "removed_open_attribute": false,
+          "path": "Jech/Chapter10/MeasureSaturation.lean",
+          "context": "module-jech-chapter10-measuresaturation-fdcf3c69d8-prose-1"
+        }
+      ],
+      "exercises": [],
+      "narrative_math": {
+        "inline": 16,
+        "display": 0
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter10.probability_disjoint_positive_countable",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.probability_disjoint_positive_countable",
+          "private": false,
+          "start": 3897,
+          "end": 5037,
+          "line": 83,
+          "metadata_comments": 1,
+          "exact_code_sha256": "c27d08ad586cc97f8fa68a97b1d878cc9c5037e3a112458ecb5a2a464e106d4a"
+        },
+        {
+          "name": "Jech.Chapter10.IsNontrivialMeasure.positive_of_not_null",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.IsNontrivialMeasure.positive_of_not_null",
+          "private": false,
+          "start": 5376,
+          "end": 5703,
+          "line": 111,
+          "metadata_comments": 1,
+          "exact_code_sha256": "9d95ffdda645e5027ca46506b8c9fb863a0a9bf53e4b0c8015543c327e5ffec7"
+        },
+        {
+          "name": "Jech.Chapter10.IsNontrivialMeasure.sigmaSaturatedNullIdeal",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.IsNontrivialMeasure.sigmaSaturatedNullIdeal",
+          "private": false,
+          "start": 6223,
+          "end": 6722,
+          "line": 123,
+          "metadata_comments": 1,
+          "exact_code_sha256": "4f0a491759b07b80abc180a2fcf0a082bfe704016d11185695f9c81e2e104418"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 212,
+          "bytes": 212
+        },
+        {
+          "kind": "narrative",
+          "start": 212,
+          "end": 3169,
+          "bytes": 2961
+        },
+        {
+          "kind": "context",
+          "start": 3169,
+          "end": 3374,
+          "bytes": 205
+        },
+        {
+          "kind": "metadata",
+          "start": 3374,
+          "end": 3896,
+          "bytes": 522
+        },
+        {
+          "kind": "context",
+          "start": 3896,
+          "end": 3897,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3897,
+          "end": 5037,
+          "bytes": 1185
+        },
+        {
+          "kind": "metadata",
+          "start": 5037,
+          "end": 5375,
+          "bytes": 340
+        },
+        {
+          "kind": "context",
+          "start": 5375,
+          "end": 5376,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 5376,
+          "end": 5703,
+          "bytes": 342
+        },
+        {
+          "kind": "metadata",
+          "start": 5703,
+          "end": 6222,
+          "bytes": 519
+        },
+        {
+          "kind": "context",
+          "start": 6222,
+          "end": 6223,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 6223,
+          "end": 6722,
+          "bytes": 503
+        },
+        {
+          "kind": "context",
+          "start": 6722,
+          "end": 6741,
           "bytes": 19
         }
       ]
@@ -8998,6 +11850,125 @@
       ]
     },
     {
+      "path": "Jech/Chapter10/MeasureTransportCompatibility.lean",
+      "title": "The same pushforward construction in both measure settings",
+      "kind": "main",
+      "anchor": "module-jech-chapter10-measuretransportcompatibility-9d9af10d43",
+      "source_sha256": "36111333a66c4dea38ed676c49a715e345c8612d02af216d4cdb9184227b6f6f",
+      "source_bytes": 3132,
+      "covered_bytes": 3132,
+      "source_characters": 3128,
+      "covered_characters": 3128,
+      "coverage_exact": true,
+      "narrative_blocks": 1,
+      "narrative_word_count": 204,
+      "visible_narrative_word_count": 121,
+      "folded_proof_word_count": 83,
+      "proofs": [
+        {
+          "id": "proof-module-jech-chapter10-measuretransportcompatibility-9d9af10d43-prose-1-1-434fd47a01",
+          "summary": "Proof of compatibility with Chapter 4",
+          "kind": "Proof",
+          "heading": "The same pushforward construction in both measure settings",
+          "closed_by_default": true,
+          "removed_open_attribute": false,
+          "path": "Jech/Chapter10/MeasureTransportCompatibility.lean",
+          "context": "module-jech-chapter10-measuretransportcompatibility-9d9af10d43-prose-1"
+        }
+      ],
+      "exercises": [],
+      "narrative_math": {
+        "inline": 0,
+        "display": 0
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter10.pushforwardMeasurableSets_power",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.pushforwardMeasurableSets_power",
+          "private": false,
+          "start": 2085,
+          "end": 2378,
+          "line": 47,
+          "metadata_comments": 1,
+          "exact_code_sha256": "7b36c240b71a1673c420538552fe4d31580dce52688427ddaf641c55e6680251"
+        },
+        {
+          "name": "Jech.Chapter10.measurePushforward_eq_pushforwardMeasure",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.measurePushforward_eq_pushforwardMeasure",
+          "private": false,
+          "start": 2850,
+          "end": 3109,
+          "line": 58,
+          "metadata_comments": 1,
+          "exact_code_sha256": "1f300742a02359aad88af38ff97bcc0db9802e744500b42bb7ff2dfb22747e55"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 83,
+          "bytes": 83
+        },
+        {
+          "kind": "narrative",
+          "start": 83,
+          "end": 1485,
+          "bytes": 1402
+        },
+        {
+          "kind": "context",
+          "start": 1485,
+          "end": 1660,
+          "bytes": 175
+        },
+        {
+          "kind": "metadata",
+          "start": 1660,
+          "end": 2084,
+          "bytes": 424
+        },
+        {
+          "kind": "context",
+          "start": 2084,
+          "end": 2085,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 2085,
+          "end": 2378,
+          "bytes": 297
+        },
+        {
+          "kind": "metadata",
+          "start": 2378,
+          "end": 2849,
+          "bytes": 471
+        },
+        {
+          "kind": "context",
+          "start": 2849,
+          "end": 2850,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 2850,
+          "end": 3109,
+          "bytes": 259
+        },
+        {
+          "kind": "context",
+          "start": 3109,
+          "end": 3128,
+          "bytes": 19
+        }
+      ]
+    },
+    {
       "path": "Jech/Chapter10/PositiveSeriesScaling.lean",
       "title": "Positive scaling of a finite nonnegative series",
       "kind": "main",
@@ -10217,10 +13188,657 @@
           "bytes": 19
         }
       ]
+    },
+    {
+      "path": "Jech/Chapter10/IdealRestrictions.lean",
+      "title": "Restricting a proper ideal to a positive set",
+      "kind": "main",
+      "anchor": "module-jech-chapter10-idealrestrictions-b2e6287b6c",
+      "source_sha256": "02f82e1817c144e506f9f10da3dd0c1831358f35964a16584950a388a12ac708",
+      "source_bytes": 6964,
+      "covered_bytes": 6964,
+      "source_characters": 6861,
+      "covered_characters": 6861,
+      "coverage_exact": true,
+      "narrative_blocks": 1,
+      "narrative_word_count": 240,
+      "visible_narrative_word_count": 135,
+      "folded_proof_word_count": 105,
+      "proofs": [
+        {
+          "id": "proof-module-jech-chapter10-idealrestrictions-b2e6287b6c-prose-1-1-dcd2d80ead",
+          "summary": "Proof of the restriction properties",
+          "kind": "Proof",
+          "heading": "The new carrier must remain positive",
+          "closed_by_default": true,
+          "removed_open_attribute": false,
+          "path": "Jech/Chapter10/IdealRestrictions.lean",
+          "context": "module-jech-chapter10-idealrestrictions-b2e6287b6c-prose-1"
+        }
+      ],
+      "exercises": [],
+      "narrative_math": {
+        "inline": 14,
+        "display": 1
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter10.idealRestriction",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter10.idealRestriction",
+          "private": false,
+          "start": 2316,
+          "end": 2387,
+          "line": 57,
+          "metadata_comments": 1,
+          "exact_code_sha256": "661ace14abf1de0b2903390118453d12e9a7bccc44422436c00367427ed66ebd"
+        },
+        {
+          "name": "Jech.Chapter10.mem_idealRestriction",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.mem_idealRestriction",
+          "private": false,
+          "start": 2732,
+          "end": 2887,
+          "line": 63,
+          "metadata_comments": 1,
+          "exact_code_sha256": "70b6f387d72e9e26622d6dbdde152cd6370605e54b62321cc894aabfcedcbc00"
+        },
+        {
+          "name": "Jech.Chapter10.idealRestriction_isIdeal",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.idealRestriction_isIdeal",
+          "private": false,
+          "start": 3276,
+          "end": 3942,
+          "line": 71,
+          "metadata_comments": 1,
+          "exact_code_sha256": "310efd9c689e90147cebf5cf7ea6c31b17b24b3df4bdf8da7172118bda5d6f33"
+        },
+        {
+          "name": "Jech.Chapter10.idealRestriction_countablyComplete",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.idealRestriction_countablyComplete",
+          "private": false,
+          "start": 4334,
+          "end": 4832,
+          "line": 88,
+          "metadata_comments": 1,
+          "exact_code_sha256": "21d2d33f145e452cc7b02f892df5d297450c5075e2d8b9f2d8dc51b280ea24b1"
+        },
+        {
+          "name": "Jech.Chapter10.idealRestriction_kappaComplete",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.idealRestriction_kappaComplete",
+          "private": false,
+          "start": 5196,
+          "end": 5684,
+          "line": 102,
+          "metadata_comments": 1,
+          "exact_code_sha256": "c796d8711c8c93327ce215ab5208a869296fae46eb20e2a8f5c33f7101eef1d1"
+        },
+        {
+          "name": "Jech.Chapter10.idealRestriction_sigmaSaturated",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.idealRestriction_sigmaSaturated",
+          "private": false,
+          "start": 6155,
+          "end": 6842,
+          "line": 116,
+          "metadata_comments": 1,
+          "exact_code_sha256": "bdbced06368bf70f59c0526888f0689bce2c4deccd8d537afb4771b5261c73e3"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 44,
+          "bytes": 44
+        },
+        {
+          "kind": "narrative",
+          "start": 44,
+          "end": 1779,
+          "bytes": 1735
+        },
+        {
+          "kind": "context",
+          "start": 1779,
+          "end": 1969,
+          "bytes": 190
+        },
+        {
+          "kind": "metadata",
+          "start": 1969,
+          "end": 2315,
+          "bytes": 348
+        },
+        {
+          "kind": "context",
+          "start": 2315,
+          "end": 2316,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 2316,
+          "end": 2387,
+          "bytes": 71
+        },
+        {
+          "kind": "metadata",
+          "start": 2387,
+          "end": 2731,
+          "bytes": 344
+        },
+        {
+          "kind": "context",
+          "start": 2731,
+          "end": 2732,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 2732,
+          "end": 2887,
+          "bytes": 168
+        },
+        {
+          "kind": "metadata",
+          "start": 2887,
+          "end": 3275,
+          "bytes": 390
+        },
+        {
+          "kind": "context",
+          "start": 3275,
+          "end": 3276,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3276,
+          "end": 3942,
+          "bytes": 691
+        },
+        {
+          "kind": "metadata",
+          "start": 3942,
+          "end": 4333,
+          "bytes": 393
+        },
+        {
+          "kind": "context",
+          "start": 4333,
+          "end": 4334,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 4334,
+          "end": 4832,
+          "bytes": 517
+        },
+        {
+          "kind": "metadata",
+          "start": 4832,
+          "end": 5195,
+          "bytes": 363
+        },
+        {
+          "kind": "context",
+          "start": 5195,
+          "end": 5196,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 5196,
+          "end": 5684,
+          "bytes": 507
+        },
+        {
+          "kind": "metadata",
+          "start": 5684,
+          "end": 6154,
+          "bytes": 472
+        },
+        {
+          "kind": "context",
+          "start": 6154,
+          "end": 6155,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 6155,
+          "end": 6842,
+          "bytes": 706
+        },
+        {
+          "kind": "context",
+          "start": 6842,
+          "end": 6861,
+          "bytes": 19
+        }
+      ]
+    },
+    {
+      "path": "Jech/Chapter10/IdealPushforwards.lean",
+      "title": "Transporting a sigma-saturated ideal",
+      "kind": "main",
+      "anchor": "module-jech-chapter10-idealpushforwards-9def48a86d",
+      "source_sha256": "492bf0861462b6be83f1d2fc789ec73bd264abe6d963662c02063fba305d8286",
+      "source_bytes": 9657,
+      "covered_bytes": 9657,
+      "source_characters": 9469,
+      "covered_characters": 9469,
+      "coverage_exact": true,
+      "narrative_blocks": 1,
+      "narrative_word_count": 328,
+      "visible_narrative_word_count": 189,
+      "folded_proof_word_count": 139,
+      "proofs": [
+        {
+          "id": "proof-module-jech-chapter10-idealpushforwards-9def48a86d-prose-1-1-23c29171bf",
+          "summary": "Proof of ideal transport and sigma-saturation",
+          "kind": "Proof",
+          "heading": "Smallness is tested by inverse image",
+          "closed_by_default": true,
+          "removed_open_attribute": false,
+          "path": "Jech/Chapter10/IdealPushforwards.lean",
+          "context": "module-jech-chapter10-idealpushforwards-9def48a86d-prose-1"
+        }
+      ],
+      "exercises": [],
+      "narrative_math": {
+        "inline": 10,
+        "display": 1
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter10.pushforwardIdeal",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter10.pushforwardIdeal",
+          "private": false,
+          "start": 2915,
+          "end": 2994,
+          "line": 67,
+          "metadata_comments": 1,
+          "exact_code_sha256": "f50e3e824f270f118e64dae487dd88a3df80740dffd05b555cd947686d48afb0"
+        },
+        {
+          "name": "Jech.Chapter10.mem_pushforwardIdeal",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.mem_pushforwardIdeal",
+          "private": false,
+          "start": 3357,
+          "end": 3493,
+          "line": 73,
+          "metadata_comments": 1,
+          "exact_code_sha256": "7da3654e86fbb56250ff4f0110fb6bbba1216cfb3458c48ff404329fab4560d9"
+        },
+        {
+          "name": "Jech.Chapter10.pushforwardIdeal_isIdeal",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.pushforwardIdeal_isIdeal",
+          "private": false,
+          "start": 3809,
+          "end": 4828,
+          "line": 80,
+          "metadata_comments": 1,
+          "exact_code_sha256": "ea75942a010bd97d138ab00b722854e5a2e7e939895a1731e6fb1eca377be2f2"
+        },
+        {
+          "name": "Jech.Chapter10.pushforwardIdeal_countablyComplete",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.pushforwardIdeal_countablyComplete",
+          "private": false,
+          "start": 5218,
+          "end": 5853,
+          "line": 105,
+          "metadata_comments": 1,
+          "exact_code_sha256": "569cce701da7526eadcad4b4981580fe584243f0bcbb2d1c8bfd87a234253947"
+        },
+        {
+          "name": "Jech.Chapter10.pushforwardIdeal_kappaComplete",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.pushforwardIdeal_kappaComplete",
+          "private": false,
+          "start": 6242,
+          "end": 6892,
+          "line": 123,
+          "metadata_comments": 1,
+          "exact_code_sha256": "c57133c262e5beefc3d35005673a22ac0caefd864cf22d114e6af4570e5034ec"
+        },
+        {
+          "name": "Jech.Chapter10.pushforwardIdeal_sigmaSaturated",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.pushforwardIdeal_sigmaSaturated",
+          "private": false,
+          "start": 7463,
+          "end": 9450,
+          "line": 143,
+          "metadata_comments": 1,
+          "exact_code_sha256": "398d4e5d54543c74f9df64d0f94a5ada372b4b7a6922a15afc1d99c7e2cef48a"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 90,
+          "bytes": 90
+        },
+        {
+          "kind": "narrative",
+          "start": 90,
+          "end": 2331,
+          "bytes": 2241
+        },
+        {
+          "kind": "context",
+          "start": 2331,
+          "end": 2521,
+          "bytes": 190
+        },
+        {
+          "kind": "metadata",
+          "start": 2521,
+          "end": 2914,
+          "bytes": 395
+        },
+        {
+          "kind": "context",
+          "start": 2914,
+          "end": 2915,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 2915,
+          "end": 2994,
+          "bytes": 79
+        },
+        {
+          "kind": "metadata",
+          "start": 2994,
+          "end": 3356,
+          "bytes": 364
+        },
+        {
+          "kind": "context",
+          "start": 3356,
+          "end": 3357,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3357,
+          "end": 3493,
+          "bytes": 149
+        },
+        {
+          "kind": "metadata",
+          "start": 3493,
+          "end": 3808,
+          "bytes": 317
+        },
+        {
+          "kind": "context",
+          "start": 3808,
+          "end": 3809,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3809,
+          "end": 4828,
+          "bytes": 1049
+        },
+        {
+          "kind": "metadata",
+          "start": 4828,
+          "end": 5217,
+          "bytes": 391
+        },
+        {
+          "kind": "context",
+          "start": 5217,
+          "end": 5218,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 5218,
+          "end": 5853,
+          "bytes": 653
+        },
+        {
+          "kind": "metadata",
+          "start": 5853,
+          "end": 6241,
+          "bytes": 388
+        },
+        {
+          "kind": "context",
+          "start": 6241,
+          "end": 6242,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 6242,
+          "end": 6892,
+          "bytes": 668
+        },
+        {
+          "kind": "metadata",
+          "start": 6892,
+          "end": 7462,
+          "bytes": 572
+        },
+        {
+          "kind": "context",
+          "start": 7462,
+          "end": 7463,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 7463,
+          "end": 9450,
+          "bytes": 2086
+        },
+        {
+          "kind": "context",
+          "start": 9450,
+          "end": 9469,
+          "bytes": 19
+        }
+      ]
+    },
+    {
+      "path": "Jech/Chapter10/LeastSaturatedIdeal.lean",
+      "title": "The ideal on a least sigma-saturated carrier",
+      "kind": "main",
+      "anchor": "module-jech-chapter10-leastsaturatedideal-4fb5f67870",
+      "source_sha256": "38aba9e82a3f789d44a8ebd7c26e635dfb2f4945c9f069e8be12a51ebf528c15",
+      "source_bytes": 5627,
+      "covered_bytes": 5627,
+      "source_characters": 5561,
+      "covered_characters": 5561,
+      "coverage_exact": true,
+      "narrative_blocks": 1,
+      "narrative_word_count": 264,
+      "visible_narrative_word_count": 148,
+      "folded_proof_word_count": 116,
+      "proofs": [
+        {
+          "id": "proof-module-jech-chapter10-leastsaturatedideal-4fb5f67870-prose-1-1-8bb4c55d2b",
+          "summary": "Proof of the smaller ideal and Lemma 10.5(ii)",
+          "kind": "Proof",
+          "heading": "Lemma 10.5(ii)",
+          "closed_by_default": true,
+          "removed_open_attribute": false,
+          "path": "Jech/Chapter10/LeastSaturatedIdeal.lean",
+          "context": "module-jech-chapter10-leastsaturatedideal-4fb5f67870-prose-1"
+        }
+      ],
+      "exercises": [],
+      "narrative_math": {
+        "inline": 23,
+        "display": 1
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter10.not_kappaComplete_smaller_sigmaSaturatedIdeal",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.not_kappaComplete_smaller_sigmaSaturatedIdeal",
+          "private": false,
+          "start": 2839,
+          "end": 3454,
+          "line": 66,
+          "metadata_comments": 1,
+          "exact_code_sha256": "65986e757f70c343f90b6b910839afe633418464dde41270907f1d12b44a233a"
+        },
+        {
+          "name": "Jech.Chapter10.IsLeastSigmaSaturatedIdealCardinal",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter10.IsLeastSigmaSaturatedIdealCardinal",
+          "private": false,
+          "start": 3840,
+          "end": 4026,
+          "line": 81,
+          "metadata_comments": 1,
+          "exact_code_sha256": "37020a83596ab5e4f36e8fc81265214ed3a3480e66f3aebb84b7f5ef149dc575"
+        },
+        {
+          "name": "Jech.Chapter10.lemma_10_5_ii",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.lemma_10_5_ii",
+          "private": false,
+          "start": 4457,
+          "end": 4779,
+          "line": 89,
+          "metadata_comments": 1,
+          "exact_code_sha256": "5346f165b52728676c037daedcb4428b1cc4b32229fae51ce116a9303dfe4e07"
+        },
+        {
+          "name": "Jech.Chapter10.IsLeastSigmaSaturatedIdealCardinal.uncountable",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter10.IsLeastSigmaSaturatedIdealCardinal.uncountable",
+          "private": false,
+          "start": 5149,
+          "end": 5542,
+          "line": 100,
+          "metadata_comments": 1,
+          "exact_code_sha256": "f1c01ac01786c0268ba871ac372599589c14a167677441fee4d379c3916450e3"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 120,
+          "bytes": 120
+        },
+        {
+          "kind": "narrative",
+          "start": 120,
+          "end": 2122,
+          "bytes": 2002
+        },
+        {
+          "kind": "context",
+          "start": 2122,
+          "end": 2312,
+          "bytes": 190
+        },
+        {
+          "kind": "metadata",
+          "start": 2312,
+          "end": 2838,
+          "bytes": 526
+        },
+        {
+          "kind": "context",
+          "start": 2838,
+          "end": 2839,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 2839,
+          "end": 3454,
+          "bytes": 639
+        },
+        {
+          "kind": "metadata",
+          "start": 3454,
+          "end": 3839,
+          "bytes": 385
+        },
+        {
+          "kind": "context",
+          "start": 3839,
+          "end": 3840,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3840,
+          "end": 4026,
+          "bytes": 204
+        },
+        {
+          "kind": "metadata",
+          "start": 4026,
+          "end": 4456,
+          "bytes": 432
+        },
+        {
+          "kind": "context",
+          "start": 4456,
+          "end": 4457,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 4457,
+          "end": 4779,
+          "bytes": 330
+        },
+        {
+          "kind": "metadata",
+          "start": 4779,
+          "end": 5148,
+          "bytes": 371
+        },
+        {
+          "kind": "context",
+          "start": 5148,
+          "end": 5149,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 5149,
+          "end": 5542,
+          "bytes": 405
+        },
+        {
+          "kind": "context",
+          "start": 5542,
+          "end": 5561,
+          "bytes": 19
+        }
+      ]
     }
   ],
-  "html_bytes": 3279252,
-  "html_sha256": "20c637eb3cc82e909962670010aa5b23cb86c857c12090b664a8374e790d745c",
+  "html_bytes": 4285385,
+  "html_sha256": "c26db87bd4220b5bd129224fa35f24b400cf7b9b904ae3e50c87759ec856b3c0",
   "chapter_progress_status": "in_progress",
-  "progress_ledger_sha256": "d3b1983818b5c2dcff8149292475f15629723bf892f1d04b27ad5c1a343ea347"
+  "progress_ledger_sha256": "8898c9c1e34a3cf54b484b067ac1a7abf8defcef6a0b4f2490a39e9733870a0d"
 }

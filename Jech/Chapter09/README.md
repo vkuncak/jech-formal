@@ -187,6 +187,57 @@ module strict reader passes with **454 public declarations** and
 **999 mathematical expressions**; the compiled audit of 3195 loaded
 roots has zero forbidden universe paths. The regular-case leaf builds
 156 jobs.
+A twentieth frozen batch adds `SingularRegularScales.lean` and
+`PairColorTransport.lean`. The existing cofinal cardinal graph is
+restricted to a cofinal tail and re-enumerated by its exact initial
+ordinal, producing the source's increasing cofinal sequence of regular
+successor cardinals above the cofinality. Internal configuration
+pullbacks transfer the regular theorem to arbitrary carrier blocks;
+a separate increasing-suborder construction rules out the countable
+color-one alternative under the source's no-omega assumption. These
+are prerequisites for singular gluing, which remains pending. The
+fifty-module strict reader passes with **466 public declarations** and
+**1032 mathematical expressions**; the compiled audit of 3207 loaded
+roots has zero forbidden universe paths. Both new leaves build together
+in 174 jobs, and the selected source checks have no duplicate public
+names or documentation failures.
+A twenty-first frozen batch adds `SmallSetRemoval.lean`,
+`SingularPairBlocks.lean`, and `SeparatedCofinalIndices.lean`. It
+proves that removing a smaller set preserves each uncountable block's
+full size, constructs the actual uniformly bounded color-zero block
+family with explicit bounded AC, and constructs the increasing cofinal
+index graph that exceeds all earlier bound labels. The index recursion
+works also at cofinality omega and introduces no additional Choice.
+The fifty-three-module strict reader passes with **476 public
+declarations** and **1085 mathematical expressions**; the compiled audit
+of 3217 loaded roots has zero forbidden universe paths. The two new
+leaf targets build in 188 jobs. The final singular gluing theorem is
+not part of this frozen batch.
+A twenty-second frozen batch adds `SingularPairGluing.lean` and
+`DushnikMiller.lean`, completing **Theorem 9.7 for every infinite
+cardinal**, including singular cardinals. Two explicit regular
+small-union estimates bound the earlier forbidden points in each
+current block. The retained pieces keep their exact sizes, all pairs
+in their union have color zero, and cofinality of those sizes proves
+the full singular cardinality. The final subset has a verified exact
+order-isomorphism graph to the cardinal. The fifty-five-module strict
+reader passes with **490 public declarations** and **1133 mathematical
+expressions**; the compiled audit of 3231 loaded roots has zero
+forbidden universe paths. The full Dushnik–Miller leaf builds in
+192 jobs. The source and reader gates report no duplicate public
+names, missing documentation, or unrendered mathematical expressions.
+A twenty-third frozen batch adds `TreeProperty.lean`, with the exact
+regular-uncountable tree-property definition and its carrier/branch
+foundations. Actual level-family unions prove node-carrier cardinality,
+including the converse that a full-sized small-level tree has the
+required height. The node-height graph injects every chain into the
+height; a cofinal chain extends to a full-sized maximal branch of the
+exact cardinal length. These helpers are available for Lemma 9.26 and
+the later measurable-cardinal argument; neither direction of Lemma
+9.26 is yet claimed. The fifty-six-module strict reader passes with
+**502 public declarations** and **1148 mathematical expressions**;
+the compiled audit of 3243 loaded roots has zero forbidden universe
+paths. The new leaf builds in 218 jobs.
 All other items remain pending until their corresponding checked modules
 are handed off.
 No existence of a weakly compact, Ramsey, Suslin, or Kurepa object is assumed
@@ -219,7 +270,7 @@ simultaneous selection or arbitrary well-ordering is used.
 | Lemma 9.4 | 110 | For infinite kappa, two colors on pairs of the cardinal 2^kappa can prevent a homogeneous set of cardinality kappa-successor. | Checked in `SierpinskiPartition.lean` |
 | Lemma 9.5 | 110 | Lexicographic order on binary kappa-sequences has no increasing or decreasing kappa-successor sequence, for infinite kappa. | Checked in `BinaryLexBounds.lean`; stronger eventual constancy for a larger regular index cardinal |
 | Theorem 9.6 | 111 | For every finite n, beth_n-successor arrows an omega_1-sized homogeneous set in arity n+1 with countably many colors; include the reflected-pattern closure construction and actual recursive selections. | Pending |
-| Theorem 9.7 | 112–113 | Dushnik–Miller: every infinite cardinal kappa arrows (kappa,omega) in arity two, including the singular-cardinal case. | Large-neighborhood case and full regular-cardinal case checked in `LargeForwardNeighbours.lean` and `RegularPairAvoidance.lean`; singular-cardinal gluing remains pending |
+| Theorem 9.7 | 112–113 | Dushnik–Miller: every infinite cardinal kappa arrows (kappa,omega) in arity two, including the singular-cardinal case. | Checked in `DushnikMiller.lean`: large-neighborhood, regular-avoidance, and full singular-gluing cases; actual cofinal regular sequence, uniform blocks, separated indices, both small-union bounds, exact full size and ordinal target |
 | Definition 9.8 | 113 | A weakly compact cardinal is uncountable and satisfies kappa arrows kappa in arity two with two colors. | Checked in `PartitionCardinals.lean` |
 | Lemma 9.9 | 113 | Every weakly compact cardinal is regular and strong limit, hence inaccessible. | Checked in `WeakCompactInaccessible.lean`; regularity is choice-free, and the binary-power strong-limit conclusion has explicit AC |
 | Definition 9.10 | 114 | A tree is an internal strict partial order whose predecessor set at each node is well-ordered; define levels, height, branches, and branch length. | Checked in `Trees.lean`, including the actual relation-code equivalence |

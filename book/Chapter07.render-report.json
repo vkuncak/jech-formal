@@ -2,17 +2,17 @@
   "status": "passed",
   "renderer_version": "1.1.0",
   "manifest": "book/chapter07.json",
-  "manifest_sha256": "f0eb96934d24a35a95c88bca099aced41d63a17d974f011f6a17444292e019d2",
+  "manifest_sha256": "69050608ff997d9f4e1806efde0b059642a9065c7ea053089ffdbb1150fc9981",
   "html_generated": true,
-  "module_count": 106,
-  "narrative_word_count": 34262,
-  "visible_narrative_word_count": 18924,
-  "folded_proof_word_count": 15338,
+  "module_count": 115,
+  "narrative_word_count": 36736,
+  "visible_narrative_word_count": 20096,
+  "folded_proof_word_count": 16640,
   "word_count_method": "All narrative Unicode word tokens, excluding mathematical spans, code, and declaration metadata; default-visible text and folded proof text are also counted separately",
-  "narrative_block_count": 134,
-  "formal_group_count": 240,
-  "proof_disclosure_count": 141,
-  "solution_disclosure_count": 30,
+  "narrative_block_count": 143,
+  "formal_group_count": 258,
+  "proof_disclosure_count": 150,
+  "solution_disclosure_count": 32,
   "proof_disclosures": [
     {
       "id": "proof-module-jech-chapter07-filters-8250f32a1b-prose-1-1-20e0db2582",
@@ -1453,6 +1453,98 @@
       "removed_open_attribute": false,
       "path": "Jech/Chapter07/BooleanCompletionExtensions.lean",
       "context": "module-jech-chapter07-booleancompletionextensions-3d2e7ebbe4-prose-2"
+    },
+    {
+      "id": "proof-module-jech-chapter07-booleancornerembeddings-9a887b4d84-prose-1-1-9632ca038c",
+      "summary": "Proof of the relative-part reformulation and bound preservation",
+      "kind": "Proof",
+      "heading": "Isomorphisms onto relative parts",
+      "closed_by_default": true,
+      "removed_open_attribute": false,
+      "path": "Jech/Chapter07/BooleanCornerEmbeddings.lean",
+      "context": "module-jech-chapter07-booleancornerembeddings-9a887b4d84-prose-1"
+    },
+    {
+      "id": "proof-module-jech-chapter07-booleancorneriteration-622d974f7e-prose-1-1-d6b20ef2e3",
+      "summary": "Proof of the countable fixed-point equation",
+      "kind": "Proof",
+      "heading": "The countable orbit used by Cantor–Bernstein",
+      "closed_by_default": true,
+      "removed_open_attribute": false,
+      "path": "Jech/Chapter07/BooleanCornerIteration.lean",
+      "context": "module-jech-chapter07-booleancorneriteration-622d974f7e-prose-1"
+    },
+    {
+      "id": "proof-module-jech-chapter07-booleancornerpasting-2ea9ff5652-prose-1-1-10dc067466",
+      "summary": "Proof that the pasted graph is a Boolean isomorphism",
+      "kind": "Proof",
+      "heading": "Joining the two Cantor–Bernstein pieces",
+      "closed_by_default": true,
+      "removed_open_attribute": false,
+      "path": "Jech/Chapter07/BooleanCornerPasting.lean",
+      "context": "module-jech-chapter07-booleancornerpasting-2ea9ff5652-prose-1"
+    },
+    {
+      "id": "proof-module-jech-chapter07-booleancantorbernstein-f471662879-prose-1-1-783315d4e8",
+      "summary": "Solution of Exercise 7.28",
+      "kind": "Solution",
+      "heading": "Exercise 7.28",
+      "closed_by_default": true,
+      "removed_open_attribute": false,
+      "path": "Jech/Chapter07/BooleanCantorBernstein.lean",
+      "context": "module-jech-chapter07-booleancantorbernstein-f471662879-prose-1",
+      "exercise": "7.28"
+    },
+    {
+      "id": "proof-module-jech-chapter07-finitebooleansplitting-0d7d2352b0-prose-1-1-ece964df24",
+      "summary": "Finite sums and the three splitting cases",
+      "kind": "Proof",
+      "heading": "The finite step in Exercise 7.22",
+      "closed_by_default": true,
+      "removed_open_attribute": false,
+      "path": "Jech/Chapter07/FiniteBooleanSplitting.lean",
+      "context": "module-jech-chapter07-finitebooleansplitting-0d7d2352b0-prose-1"
+    },
+    {
+      "id": "proof-module-jech-chapter07-finitebooleanextensions-85e798234f-prose-1-1-0c3f3d5931",
+      "summary": "Why the extension loses no information",
+      "kind": "Proof",
+      "heading": "Extending a finite Boolean isomorphism",
+      "closed_by_default": true,
+      "removed_open_attribute": false,
+      "path": "Jech/Chapter07/FiniteBooleanExtensions.lean",
+      "context": "module-jech-chapter07-finitebooleanextensions-85e798234f-prose-1"
+    },
+    {
+      "id": "proof-module-jech-chapter07-finitepartialbooleanisomorphisms-17f7acd66e-prose-1-1-76f1959729",
+      "summary": "The invariant and its first extension",
+      "kind": "Proof",
+      "heading": "Actual graphs between finite subalgebras",
+      "closed_by_default": true,
+      "removed_open_attribute": false,
+      "path": "Jech/Chapter07/FinitePartialBooleanIsomorphisms.lean",
+      "context": "module-jech-chapter07-finitepartialbooleanisomorphisms-17f7acd66e-prose-1"
+    },
+    {
+      "id": "proof-module-jech-chapter07-booleanbackandforth-838e2b8652-prose-1-1-eb9c1b3e7b",
+      "summary": "The recursion invariant",
+      "kind": "Proof",
+      "heading": "Making every stage definite",
+      "closed_by_default": true,
+      "removed_open_attribute": false,
+      "path": "Jech/Chapter07/BooleanBackAndForth.lean",
+      "context": "module-jech-chapter07-booleanbackandforth-838e2b8652-prose-1"
+    },
+    {
+      "id": "proof-module-jech-chapter07-countableatomlessalgebras-8045e54630-prose-1-1-a9fd881687",
+      "summary": "Solution to Exercise 7.22",
+      "kind": "Solution",
+      "heading": "Exercise 7.22 — Uniqueness up to isomorphism",
+      "closed_by_default": true,
+      "removed_open_attribute": false,
+      "path": "Jech/Chapter07/CountableAtomlessAlgebras.lean",
+      "context": "module-jech-chapter07-countableatomlessalgebras-8045e54630-prose-1",
+      "exercise": "7.22"
     }
   ],
   "exercise_coverage": {
@@ -1479,11 +1571,13 @@
       "7.19",
       "7.20",
       "7.21",
+      "7.22",
       "7.23",
       "7.24",
       "7.25",
       "7.26",
       "7.27",
+      "7.28",
       "7.29",
       "7.30",
       "7.31",
@@ -1519,7 +1613,9 @@
       "7.33",
       "7.24",
       "7.25",
-      "7.31"
+      "7.31",
+      "7.28",
+      "7.22"
     ],
     "missing": [],
     "unexpected": [],
@@ -1856,10 +1952,32 @@
           "proof-module-jech-chapter07-booleancompletionextensions-3d2e7ebbe4-prose-1-1-72462b1e97"
         ],
         "closed_by_default": true
+      },
+      {
+        "number": "7.28",
+        "heading": "Exercise 7.28",
+        "id": "heading-module-jech-chapter07-booleancantorbernstein-f471662879-exercise-7-28-2f6f59908e",
+        "path": "Jech/Chapter07/BooleanCantorBernstein.lean",
+        "visible_statement_count": 1,
+        "solutions": [
+          "proof-module-jech-chapter07-booleancantorbernstein-f471662879-prose-1-1-783315d4e8"
+        ],
+        "closed_by_default": true
+      },
+      {
+        "number": "7.22",
+        "heading": "Exercise 7.22 — Uniqueness up to isomorphism",
+        "id": "heading-ntableatomlessalgebras-8045e54630-exercise-7-22-uniqueness-up-to-isomorphism-8ccfcf1d38",
+        "path": "Jech/Chapter07/CountableAtomlessAlgebras.lean",
+        "visible_statement_count": 1,
+        "solutions": [
+          "proof-module-jech-chapter07-countableatomlessalgebras-8045e54630-prose-1-1-a9fd881687"
+        ],
+        "closed_by_default": true
       }
     ]
   },
-  "public_declaration_count": 1073,
+  "public_declaration_count": 1147,
   "private_declaration_count": 41,
   "public_declarations": [
     "Jech.Chapter07.IsFilterOn",
@@ -2934,7 +3052,81 @@
     "Jech.Chapter07.IsBooleanCompletion.extension_value",
     "Jech.Chapter07.IsBooleanCompletion.extension_unique",
     "Jech.Chapter07.complete_boolean_embedding_extension",
-    "Jech.Chapter07.exercise_7_31"
+    "Jech.Chapter07.exercise_7_31",
+    "Jech.Chapter07.IsBooleanCornerEmbedding",
+    "Jech.Chapter07.IsBooleanCornerEmbedding.injective",
+    "Jech.Chapter07.IsBooleanCornerEmbedding.top_ne_zero",
+    "Jech.Chapter07.IsBooleanCornerEmbedding.value_mem_relative",
+    "Jech.Chapter07.IsBooleanCornerEmbedding.bijective",
+    "Jech.Chapter07.IsBooleanCornerEmbedding.relative_isomorphism",
+    "Jech.Chapter07.IsBooleanCornerEmbedding.map_zero",
+    "Jech.Chapter07.IsBooleanCornerEmbedding.map_join",
+    "Jech.Chapter07.IsBooleanCornerEmbedding.map_meet",
+    "Jech.Chapter07.IsBooleanCornerEmbedding.map_neg",
+    "Jech.Chapter07.relativeBooleanAlgebra_supremum_ambient",
+    "Jech.Chapter07.IsBooleanCornerEmbedding.map_supremum",
+    "Jech.Chapter07.IsBooleanCornerEmbedding.compose",
+    "Jech.Chapter07.booleanCornerEmbedding_of_relative_isomorphism",
+    "Jech.Chapter07.IsBooleanCornerEmbedding.inverse_below",
+    "Jech.Chapter07.booleanCornerIterate",
+    "Jech.Chapter07.booleanCornerSequence",
+    "Jech.Chapter07.booleanCornerOrbit",
+    "Jech.Chapter07.booleanCornerIterate_mem",
+    "Jech.Chapter07.booleanCornerSequence_function",
+    "Jech.Chapter07.booleanCornerSequence_value",
+    "Jech.Chapter07.booleanCornerSequence_equations",
+    "Jech.Chapter07.booleanCornerSequence_range",
+    "Jech.Chapter07.booleanCornerOrbit_countable",
+    "Jech.Chapter07.booleanCornerOrbit_shift",
+    "Jech.Chapter07.booleanCornerSeries",
+    "Jech.Chapter07.booleanCornerSeries_spec",
+    "Jech.Chapter07.booleanCornerSeries_equation",
+    "Jech.Chapter07.IsBooleanAlgebraOn.split_left",
+    "Jech.Chapter07.IsBooleanAlgebraOn.complementary_join_parts",
+    "Jech.Chapter07.booleanCornerPaste",
+    "Jech.Chapter07.booleanCornerPaste_isomorphism",
+    "Jech.Chapter07.booleanCantorBernsteinPivot",
+    "Jech.Chapter07.booleanCantorBernsteinMap",
+    "Jech.Chapter07.booleanCantorBernsteinPivot_spec",
+    "Jech.Chapter07.booleanCantorBernsteinMap_isomorphism",
+    "Jech.Chapter07.exercise_7_28",
+    "Jech.Chapter07.IsBooleanSubalgebra.finite_supremum_ambient",
+    "Jech.Chapter07.IsBooleanEmbedding.map_finite_supremum",
+    "Jech.Chapter07.finiteSubalgebra_atoms_supremum",
+    "Jech.Chapter07.finiteSubalgebra_atomsBelow_supremum",
+    "Jech.Chapter07.booleanAtomSplitValue",
+    "Jech.Chapter07.booleanAtomSplitValue_spec",
+    "Jech.Chapter07.IsBooleanSupremum.meet_eq_zero_iff",
+    "Jech.Chapter07.finiteBooleanAtom_zero_test",
+    "Jech.Chapter07.finiteBooleanMatchingElement",
+    "Jech.Chapter07.finiteBooleanEmbedding_extend",
+    "Jech.Chapter07.IsFinitePartialBooleanIso",
+    "Jech.Chapter07.finitePartialBooleanIso_of_embedding",
+    "Jech.Chapter07.IsFinitePartialBooleanIso.finite_range",
+    "Jech.Chapter07.IsFinitePartialBooleanIso.inverse",
+    "Jech.Chapter07.IsFinitePartialBooleanIso.finite_graph",
+    "Jech.Chapter07.booleanTrivialSubalgebra",
+    "Jech.Chapter07.booleanInitialMap",
+    "Jech.Chapter07.booleanInitialMap_spec",
+    "Jech.Chapter07.IsFinitePartialBooleanIso.extend",
+    "Jech.Chapter07.finiteBooleanRound_exists",
+    "Jech.Chapter07.booleanBackAndForthRound",
+    "Jech.Chapter07.booleanBackAndForthRound_spec",
+    "Jech.Chapter07.booleanBackAndForthStep",
+    "Jech.Chapter07.booleanBackAndForthStates",
+    "Jech.Chapter07.booleanBackAndForthStates_sequence",
+    "Jech.Chapter07.booleanBackAndForthStates_counter",
+    "Jech.Chapter07.booleanBackAndForthStage",
+    "Jech.Chapter07.booleanBackAndForthStage_zero",
+    "Jech.Chapter07.booleanBackAndForthStage_succ",
+    "Jech.Chapter07.booleanBackAndForthStage_spec",
+    "Jech.Chapter07.booleanBackAndForthStage_subset_succ",
+    "Jech.Chapter07.booleanBackAndForthStage_mono",
+    "Jech.Chapter07.booleanBackAndForthStage_directed",
+    "Jech.Chapter07.booleanBackAndForthMap",
+    "Jech.Chapter07.mem_booleanBackAndForthMap",
+    "Jech.Chapter07.booleanBackAndForthMap_isomorphism",
+    "Jech.Chapter07.exercise_7_22"
   ],
   "private_declarations": [
     "Jech.Chapter07.union_le_sum",
@@ -2981,19 +3173,19 @@
   ],
   "missing_attached_metadata": [],
   "source_coverage_exact": true,
-  "source_bytes": 1307540,
-  "covered_bytes": 1307540,
+  "source_bytes": 1410738,
+  "covered_bytes": 1410738,
   "source_accounting": "Contiguous, nonoverlapping spans reconstruct every source character exactly; complete original files and exact declaration spans are embedded for copy/download",
   "math_validation": "Complete TeX spans are protected before Markdown/HTML parsing; every source delimiter is accounted for and each exact expression must survive once; browser diagnostics additionally verify KaTeX errors and expected counts",
   "math_coverage": {
     "status": "passed",
     "all_source_math_accounted": true,
     "scope": "Every rendered narrative and attached declaration-metadata Markdown comment; code and escaped/HTML literals are classified separately",
-    "source_expression_count": 2018,
-    "rendered_expression_count": 2018,
+    "source_expression_count": 2119,
+    "rendered_expression_count": 2119,
     "source_dollar_accounting": {
-      "source": 4156,
-      "math": 4156,
+      "source": 4376,
+      "math": 4376,
       "code": 0,
       "html": 0,
       "escaped": 0
@@ -40997,11 +41189,2321 @@
         },
         "all_math_accounted": true,
         "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/BooleanCornerEmbeddings.lean",
+        "context": "module-jech-chapter07-booleancornerembeddings-9a887b4d84-prose-1",
+        "scope": "narrative",
+        "inline": 11,
+        "display": 1,
+        "source_expression_count": 12,
+        "rendered_expression_count": 12,
+        "source_dollar_accounting": {
+          "source": 26,
+          "math": 26,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math-ancornerembeddings-9a887b4d84-prose-1-jechprotectedmath547a6473d6c8d79fx0end-78f5e35b97",
+            "start": 765,
+            "end": 792,
+            "delimiter": "$$",
+            "display": true,
+            "tex": "f(-x)=f(1)\\cdot(-f(x))."
+          },
+          {
+            "id": "math-ancornerembeddings-9a887b4d84-prose-1-jechprotectedmath547a6473d6c8d79fx1end-5158ad5b62",
+            "start": 1688,
+            "end": 1691,
+            "delimiter": "$",
+            "display": false,
+            "tex": "s"
+          },
+          {
+            "id": "math-ancornerembeddings-9a887b4d84-prose-1-jechprotectedmath547a6473d6c8d79fx2end-808ec500e7",
+            "start": 1719,
+            "end": 1722,
+            "delimiter": "$",
+            "display": false,
+            "tex": "t"
+          },
+          {
+            "id": "math-ancornerembeddings-9a887b4d84-prose-1-jechprotectedmath547a6473d6c8d79fx3end-6f3f93d19f",
+            "start": 1729,
+            "end": 1732,
+            "delimiter": "$",
+            "display": false,
+            "tex": "t"
+          },
+          {
+            "id": "math-ancornerembeddings-9a887b4d84-prose-1-jechprotectedmath547a6473d6c8d79fx4end-99cdf1a1f1",
+            "start": 1756,
+            "end": 1759,
+            "delimiter": "$",
+            "display": false,
+            "tex": "b"
+          },
+          {
+            "id": "math-ancornerembeddings-9a887b4d84-prose-1-jechprotectedmath547a6473d6c8d79fx5end-f6ce7c4ffe",
+            "start": 1835,
+            "end": 1855,
+            "delimiter": "$",
+            "display": false,
+            "tex": "s\\le b\\cdot t\\le t"
+          },
+          {
+            "id": "math-ancornerembeddings-9a887b4d84-prose-1-jechprotectedmath547a6473d6c8d79fx6end-23b7bcb28c",
+            "start": 2056,
+            "end": 2070,
+            "delimiter": "$",
+            "display": false,
+            "tex": "z\\le g(f(1))"
+          },
+          {
+            "id": "math-ancornerembeddings-9a887b4d84-prose-1-jechprotectedmath547a6473d6c8d79fx7end-962c74b552",
+            "start": 2083,
+            "end": 2086,
+            "delimiter": "$",
+            "display": false,
+            "tex": "z"
+          },
+          {
+            "id": "math-ancornerembeddings-9a887b4d84-prose-1-jechprotectedmath547a6473d6c8d79fx8end-6afe9d2557",
+            "start": 2100,
+            "end": 2103,
+            "delimiter": "$",
+            "display": false,
+            "tex": "g"
+          },
+          {
+            "id": "math-ancornerembeddings-9a887b4d84-prose-1-jechprotectedmath547a6473d6c8d79fx9end-0a162a0ba8",
+            "start": 2131,
+            "end": 2148,
+            "delimiter": "$",
+            "display": false,
+            "tex": "g(f(1))\\le g(1)"
+          },
+          {
+            "id": "math-ncornerembeddings-9a887b4d84-prose-1-jechprotectedmath547a6473d6c8d79fx10end-10e8fad943",
+            "start": 2192,
+            "end": 2198,
+            "delimiter": "$",
+            "display": false,
+            "tex": "f(1)"
+          },
+          {
+            "id": "math-ncornerembeddings-9a887b4d84-prose-1-jechprotectedmath547a6473d6c8d79fx11end-4e32b95836",
+            "start": 2238,
+            "end": 2241,
+            "delimiter": "$",
+            "display": false,
+            "tex": "f"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter07/BooleanCornerEmbeddings.lean",
+        "context": "decl-Jech.Chapter07.IsBooleanCornerEmbedding-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/BooleanCornerEmbeddings.lean",
+        "context": "decl-Jech.Chapter07.IsBooleanCornerEmbedding.injective-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/BooleanCornerEmbeddings.lean",
+        "context": "decl-Jech.Chapter07.IsBooleanCornerEmbedding.top_ne_zero-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/BooleanCornerEmbeddings.lean",
+        "context": "decl-Jech.Chapter07.IsBooleanCornerEmbedding.value_mem_relative-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/BooleanCornerEmbeddings.lean",
+        "context": "decl-Jech.Chapter07.IsBooleanCornerEmbedding.bijective-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/BooleanCornerEmbeddings.lean",
+        "context": "decl-Jech.Chapter07.IsBooleanCornerEmbedding.relative_isomorphism-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/BooleanCornerEmbeddings.lean",
+        "context": "decl-Jech.Chapter07.IsBooleanCornerEmbedding.map_zero-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/BooleanCornerEmbeddings.lean",
+        "context": "decl-Jech.Chapter07.IsBooleanCornerEmbedding.map_join-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/BooleanCornerEmbeddings.lean",
+        "context": "decl-Jech.Chapter07.IsBooleanCornerEmbedding.map_meet-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/BooleanCornerEmbeddings.lean",
+        "context": "decl-Jech.Chapter07.IsBooleanCornerEmbedding.map_neg-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/BooleanCornerEmbeddings.lean",
+        "context": "decl-Jech.Chapter07.relativeBooleanAlgebra_supremum_ambient-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/BooleanCornerEmbeddings.lean",
+        "context": "decl-Jech.Chapter07.IsBooleanCornerEmbedding.map_supremum-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/BooleanCornerEmbeddings.lean",
+        "context": "decl-Jech.Chapter07.IsBooleanCornerEmbedding.compose-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/BooleanCornerEmbeddings.lean",
+        "context": "decl-Jech.Chapter07.booleanCornerEmbedding_of_relative_isomorphism-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/BooleanCornerEmbeddings.lean",
+        "context": "decl-Jech.Chapter07.IsBooleanCornerEmbedding.inverse_below-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/BooleanCornerIteration.lean",
+        "context": "module-jech-chapter07-booleancorneriteration-622d974f7e-prose-1",
+        "scope": "narrative",
+        "inline": 9,
+        "display": 2,
+        "source_expression_count": 11,
+        "rendered_expression_count": 11,
+        "source_dollar_accounting": {
+          "source": 26,
+          "math": 26,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math-eancorneriteration-622d974f7e-prose-1-jechprotectedmathcdbbb8f84992e69ax0end-d94bf2151a",
+            "start": 299,
+            "end": 302,
+            "delimiter": "$",
+            "display": false,
+            "tex": "h"
+          },
+          {
+            "id": "math-eancorneriteration-622d974f7e-prose-1-jechprotectedmathcdbbb8f84992e69ax1end-d24fd1aa3d",
+            "start": 326,
+            "end": 329,
+            "delimiter": "$",
+            "display": false,
+            "tex": "u"
+          },
+          {
+            "id": "math-eancorneriteration-622d974f7e-prose-1-jechprotectedmathcdbbb8f84992e69ax2end-b82462187d",
+            "start": 335,
+            "end": 342,
+            "delimiter": "$",
+            "display": false,
+            "tex": "u_0=u"
+          },
+          {
+            "id": "math-eancorneriteration-622d974f7e-prose-1-jechprotectedmathcdbbb8f84992e69ax3end-750e493524",
+            "start": 347,
+            "end": 363,
+            "delimiter": "$",
+            "display": false,
+            "tex": "u_{n+1}=h(u_n)"
+          },
+          {
+            "id": "math-eancorneriteration-622d974f7e-prose-1-jechprotectedmathcdbbb8f84992e69ax4end-0527b4e5cc",
+            "start": 464,
+            "end": 489,
+            "delimiter": "$$",
+            "display": true,
+            "tex": "d=\\sup_{n<\\omega}u_n."
+          },
+          {
+            "id": "math-eancorneriteration-622d974f7e-prose-1-jechprotectedmathcdbbb8f84992e69ax5end-488c7cc30f",
+            "start": 572,
+            "end": 575,
+            "delimiter": "$",
+            "display": false,
+            "tex": "h"
+          },
+          {
+            "id": "math-eancorneriteration-622d974f7e-prose-1-jechprotectedmathcdbbb8f84992e69ax6end-2bdceda7a0",
+            "start": 642,
+            "end": 655,
+            "delimiter": "$$",
+            "display": true,
+            "tex": "d=u+h(d)."
+          },
+          {
+            "id": "math-eancorneriteration-622d974f7e-prose-1-jechprotectedmathcdbbb8f84992e69ax7end-953865df30",
+            "start": 1320,
+            "end": 1323,
+            "delimiter": "$",
+            "display": false,
+            "tex": "h"
+          },
+          {
+            "id": "math-eancorneriteration-622d974f7e-prose-1-jechprotectedmathcdbbb8f84992e69ax8end-799ba8867a",
+            "start": 1484,
+            "end": 1490,
+            "delimiter": "$",
+            "display": false,
+            "tex": "h(d)"
+          },
+          {
+            "id": "math-eancorneriteration-622d974f7e-prose-1-jechprotectedmathcdbbb8f84992e69ax9end-d2d0c60515",
+            "start": 1561,
+            "end": 1569,
+            "delimiter": "$",
+            "display": false,
+            "tex": "u+h(d)"
+          },
+          {
+            "id": "math-ancorneriteration-622d974f7e-prose-1-jechprotectedmathcdbbb8f84992e69ax10end-44b653a8e3",
+            "start": 1605,
+            "end": 1608,
+            "delimiter": "$",
+            "display": false,
+            "tex": "d"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter07/BooleanCornerIteration.lean",
+        "context": "decl-Jech.Chapter07.booleanCornerIterate-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/BooleanCornerIteration.lean",
+        "context": "decl-Jech.Chapter07.booleanCornerSequence-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/BooleanCornerIteration.lean",
+        "context": "decl-Jech.Chapter07.booleanCornerOrbit-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/BooleanCornerIteration.lean",
+        "context": "decl-Jech.Chapter07.booleanCornerIterate_mem-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/BooleanCornerIteration.lean",
+        "context": "decl-Jech.Chapter07.booleanCornerSequence_function-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/BooleanCornerIteration.lean",
+        "context": "decl-Jech.Chapter07.booleanCornerSequence_value-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/BooleanCornerIteration.lean",
+        "context": "decl-Jech.Chapter07.booleanCornerSequence_equations-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/BooleanCornerIteration.lean",
+        "context": "decl-Jech.Chapter07.booleanCornerSequence_range-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/BooleanCornerIteration.lean",
+        "context": "decl-Jech.Chapter07.booleanCornerOrbit_countable-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/BooleanCornerIteration.lean",
+        "context": "decl-Jech.Chapter07.booleanCornerOrbit_shift-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/BooleanCornerIteration.lean",
+        "context": "decl-Jech.Chapter07.booleanCornerSeries-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/BooleanCornerIteration.lean",
+        "context": "decl-Jech.Chapter07.booleanCornerSeries_spec-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/BooleanCornerIteration.lean",
+        "context": "decl-Jech.Chapter07.booleanCornerSeries_equation-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/BooleanCornerPasting.lean",
+        "context": "module-jech-chapter07-booleancornerpasting-2ea9ff5652-prose-1",
+        "scope": "narrative",
+        "inline": 26,
+        "display": 3,
+        "source_expression_count": 29,
+        "rendered_expression_count": 29,
+        "source_dollar_accounting": {
+          "source": 64,
+          "math": 64,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math-oleancornerpasting-2ea9ff5652-prose-1-jechprotectedmath77e34061ab8dce32x0end-e7a17d2659",
+            "start": 51,
+            "end": 61,
+            "delimiter": "$",
+            "display": false,
+            "tex": "f:B\\to C"
+          },
+          {
+            "id": "math-oleancornerpasting-2ea9ff5652-prose-1-jechprotectedmath77e34061ab8dce32x1end-88a4e07416",
+            "start": 66,
+            "end": 76,
+            "delimiter": "$",
+            "display": false,
+            "tex": "g:C\\to B"
+          },
+          {
+            "id": "math-oleancornerpasting-2ea9ff5652-prose-1-jechprotectedmath77e34061ab8dce32x2end-b659f6819a",
+            "start": 144,
+            "end": 147,
+            "delimiter": "$",
+            "display": false,
+            "tex": "d"
+          },
+          {
+            "id": "math-oleancornerpasting-2ea9ff5652-prose-1-jechprotectedmath77e34061ab8dce32x3end-ab0b802f91",
+            "start": 160,
+            "end": 176,
+            "delimiter": "$$",
+            "display": true,
+            "tex": "g(-f(d))=-d."
+          },
+          {
+            "id": "math-oleancornerpasting-2ea9ff5652-prose-1-jechprotectedmath77e34061ab8dce32x4end-5f12e2edec",
+            "start": 183,
+            "end": 186,
+            "delimiter": "$",
+            "display": false,
+            "tex": "f"
+          },
+          {
+            "id": "math-oleancornerpasting-2ea9ff5652-prose-1-jechprotectedmath77e34061ab8dce32x5end-ce57f8aff1",
+            "start": 207,
+            "end": 210,
+            "delimiter": "$",
+            "display": false,
+            "tex": "d"
+          },
+          {
+            "id": "math-oleancornerpasting-2ea9ff5652-prose-1-jechprotectedmath77e34061ab8dce32x6end-587e785b5b",
+            "start": 231,
+            "end": 237,
+            "delimiter": "$",
+            "display": false,
+            "tex": "f(d)"
+          },
+          {
+            "id": "math-oleancornerpasting-2ea9ff5652-prose-1-jechprotectedmath77e34061ab8dce32x7end-a3bde64626",
+            "start": 260,
+            "end": 263,
+            "delimiter": "$",
+            "display": false,
+            "tex": "g"
+          },
+          {
+            "id": "math-oleancornerpasting-2ea9ff5652-prose-1-jechprotectedmath77e34061ab8dce32x8end-3148bcc30b",
+            "start": 284,
+            "end": 288,
+            "delimiter": "$",
+            "display": false,
+            "tex": "-d"
+          },
+          {
+            "id": "math-oleancornerpasting-2ea9ff5652-prose-1-jechprotectedmath77e34061ab8dce32x9end-b8a9293d03",
+            "start": 309,
+            "end": 316,
+            "delimiter": "$",
+            "display": false,
+            "tex": "-f(d)"
+          },
+          {
+            "id": "math-leancornerpasting-2ea9ff5652-prose-1-jechprotectedmath77e34061ab8dce32x10end-2b1ecc3eaf",
+            "start": 381,
+            "end": 422,
+            "delimiter": "$$",
+            "display": true,
+            "tex": "H(x)=f(d\\cdot x)+g^{-1}((-d)\\cdot x)."
+          },
+          {
+            "id": "math-leancornerpasting-2ea9ff5652-prose-1-jechprotectedmath77e34061ab8dce32x11end-37335f9b3a",
+            "start": 524,
+            "end": 537,
+            "delimiter": "$",
+            "display": false,
+            "tex": "(-d)\\cdot x"
+          },
+          {
+            "id": "math-leancornerpasting-2ea9ff5652-prose-1-jechprotectedmath77e34061ab8dce32x12end-814085a264",
+            "start": 549,
+            "end": 562,
+            "delimiter": "$",
+            "display": false,
+            "tex": "-d=g(-f(d))"
+          },
+          {
+            "id": "math-leancornerpasting-2ea9ff5652-prose-1-jechprotectedmath77e34061ab8dce32x13end-18b2689a02",
+            "start": 591,
+            "end": 594,
+            "delimiter": "$",
+            "display": false,
+            "tex": "g"
+          },
+          {
+            "id": "math-leancornerpasting-2ea9ff5652-prose-1-jechprotectedmath77e34061ab8dce32x14end-9395b52c14",
+            "start": 748,
+            "end": 756,
+            "delimiter": "$",
+            "display": false,
+            "tex": "e=f(d)"
+          },
+          {
+            "id": "math-leancornerpasting-2ea9ff5652-prose-1-jechprotectedmath77e34061ab8dce32x15end-56b9ecc33d",
+            "start": 778,
+            "end": 784,
+            "delimiter": "$",
+            "display": false,
+            "tex": "H(x)"
+          },
+          {
+            "id": "math-leancornerpasting-2ea9ff5652-prose-1-jechprotectedmath77e34061ab8dce32x16end-2d950a17d9",
+            "start": 795,
+            "end": 798,
+            "delimiter": "$",
+            "display": false,
+            "tex": "e"
+          },
+          {
+            "id": "math-leancornerpasting-2ea9ff5652-prose-1-jechprotectedmath77e34061ab8dce32x17end-000d1ca240",
+            "start": 803,
+            "end": 807,
+            "delimiter": "$",
+            "display": false,
+            "tex": "-e"
+          },
+          {
+            "id": "math-leancornerpasting-2ea9ff5652-prose-1-jechprotectedmath77e34061ab8dce32x18end-89930c6bd3",
+            "start": 841,
+            "end": 847,
+            "delimiter": "$",
+            "display": false,
+            "tex": "H(x)"
+          },
+          {
+            "id": "math-leancornerpasting-2ea9ff5652-prose-1-jechprotectedmath77e34061ab8dce32x19end-ed38a7d9af",
+            "start": 933,
+            "end": 974,
+            "delimiter": "$$",
+            "display": true,
+            "tex": "K(y)=f^{-1}(e\\cdot y)+g((-e)\\cdot y)."
+          },
+          {
+            "id": "math-leancornerpasting-2ea9ff5652-prose-1-jechprotectedmath77e34061ab8dce32x20end-9544c92dcd",
+            "start": 999,
+            "end": 1002,
+            "delimiter": "$",
+            "display": false,
+            "tex": "d"
+          },
+          {
+            "id": "math-leancornerpasting-2ea9ff5652-prose-1-jechprotectedmath77e34061ab8dce32x21end-3d905add18",
+            "start": 1007,
+            "end": 1011,
+            "delimiter": "$",
+            "display": false,
+            "tex": "-d"
+          },
+          {
+            "id": "math-leancornerpasting-2ea9ff5652-prose-1-jechprotectedmath77e34061ab8dce32x22end-1c537f90a7",
+            "start": 1069,
+            "end": 1072,
+            "delimiter": "$",
+            "display": false,
+            "tex": "K"
+          },
+          {
+            "id": "math-leancornerpasting-2ea9ff5652-prose-1-jechprotectedmath77e34061ab8dce32x23end-d8e6d78c21",
+            "start": 1079,
+            "end": 1082,
+            "delimiter": "$",
+            "display": false,
+            "tex": "H"
+          },
+          {
+            "id": "math-leancornerpasting-2ea9ff5652-prose-1-jechprotectedmath77e34061ab8dce32x24end-904dd5a667",
+            "start": 1094,
+            "end": 1122,
+            "delimiter": "$",
+            "display": false,
+            "tex": "(d\\cdot x)+((-d)\\cdot x)=x"
+          },
+          {
+            "id": "math-leancornerpasting-2ea9ff5652-prose-1-jechprotectedmath77e34061ab8dce32x25end-66dc7c1c1b",
+            "start": 1180,
+            "end": 1183,
+            "delimiter": "$",
+            "display": false,
+            "tex": "H"
+          },
+          {
+            "id": "math-leancornerpasting-2ea9ff5652-prose-1-jechprotectedmath77e34061ab8dce32x26end-10087d4bfa",
+            "start": 1190,
+            "end": 1193,
+            "delimiter": "$",
+            "display": false,
+            "tex": "K"
+          },
+          {
+            "id": "math-leancornerpasting-2ea9ff5652-prose-1-jechprotectedmath77e34061ab8dce32x27end-fa1e388a56",
+            "start": 1738,
+            "end": 1743,
+            "delimiter": "$",
+            "display": false,
+            "tex": "d=0"
+          },
+          {
+            "id": "math-leancornerpasting-2ea9ff5652-prose-1-jechprotectedmath77e34061ab8dce32x28end-4fd985196e",
+            "start": 1747,
+            "end": 1752,
+            "delimiter": "$",
+            "display": false,
+            "tex": "d=1"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter07/BooleanCornerPasting.lean",
+        "context": "decl-Jech.Chapter07.IsBooleanAlgebraOn.split_left-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/BooleanCornerPasting.lean",
+        "context": "decl-Jech.Chapter07.IsBooleanAlgebraOn.complementary_join_parts-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/BooleanCornerPasting.lean",
+        "context": "decl-Jech.Chapter07.booleanCornerPaste-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/BooleanCornerPasting.lean",
+        "context": "decl-Jech.Chapter07.booleanCornerPaste_isomorphism-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/BooleanCantorBernstein.lean",
+        "context": "module-jech-chapter07-booleancantorbernstein-f471662879-prose-1",
+        "scope": "narrative",
+        "inline": 21,
+        "display": 3,
+        "source_expression_count": 24,
+        "rendered_expression_count": 24,
+        "source_dollar_accounting": {
+          "source": 54,
+          "math": 54,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math-eancantorbernstein-f471662879-prose-1-jechprotectedmath38fa9e1bf7268ce5x0end-696ef4d9ce",
+            "start": 87,
+            "end": 90,
+            "delimiter": "$",
+            "display": false,
+            "tex": "B"
+          },
+          {
+            "id": "math-eancantorbernstein-f471662879-prose-1-jechprotectedmath38fa9e1bf7268ce5x1end-85f7bc8f32",
+            "start": 95,
+            "end": 98,
+            "delimiter": "$",
+            "display": false,
+            "tex": "C"
+          },
+          {
+            "id": "math-eancantorbernstein-f471662879-prose-1-jechprotectedmath38fa9e1bf7268ce5x2end-be5a016a1d",
+            "start": 138,
+            "end": 141,
+            "delimiter": "$",
+            "display": false,
+            "tex": "B"
+          },
+          {
+            "id": "math-eancantorbernstein-f471662879-prose-1-jechprotectedmath38fa9e1bf7268ce5x3end-24916375c8",
+            "start": 159,
+            "end": 188,
+            "delimiter": "$",
+            "display": false,
+            "tex": "C\\mathbin{\\upharpoonright}b"
+          },
+          {
+            "id": "math-eancantorbernstein-f471662879-prose-1-jechprotectedmath38fa9e1bf7268ce5x4end-9a8957aa9f",
+            "start": 193,
+            "end": 196,
+            "delimiter": "$",
+            "display": false,
+            "tex": "C"
+          },
+          {
+            "id": "math-eancantorbernstein-f471662879-prose-1-jechprotectedmath38fa9e1bf7268ce5x5end-9ea01780c2",
+            "start": 214,
+            "end": 243,
+            "delimiter": "$",
+            "display": false,
+            "tex": "B\\mathbin{\\upharpoonright}a"
+          },
+          {
+            "id": "math-eancantorbernstein-f471662879-prose-1-jechprotectedmath38fa9e1bf7268ce5x6end-b7104b0849",
+            "start": 250,
+            "end": 253,
+            "delimiter": "$",
+            "display": false,
+            "tex": "B"
+          },
+          {
+            "id": "math-eancantorbernstein-f471662879-prose-1-jechprotectedmath38fa9e1bf7268ce5x7end-2db4b0afa8",
+            "start": 258,
+            "end": 261,
+            "delimiter": "$",
+            "display": false,
+            "tex": "C"
+          },
+          {
+            "id": "math-eancantorbernstein-f471662879-prose-1-jechprotectedmath38fa9e1bf7268ce5x8end-4052852edd",
+            "start": 583,
+            "end": 593,
+            "delimiter": "$",
+            "display": false,
+            "tex": "f:B\\to C"
+          },
+          {
+            "id": "math-eancantorbernstein-f471662879-prose-1-jechprotectedmath38fa9e1bf7268ce5x9end-a01b22e34a",
+            "start": 598,
+            "end": 608,
+            "delimiter": "$",
+            "display": false,
+            "tex": "g:C\\to B"
+          },
+          {
+            "id": "math-ancantorbernstein-f471662879-prose-1-jechprotectedmath38fa9e1bf7268ce5x10end-2c98019922",
+            "start": 614,
+            "end": 624,
+            "delimiter": "$",
+            "display": false,
+            "tex": "a=g(1_C)"
+          },
+          {
+            "id": "math-ancantorbernstein-f471662879-prose-1-jechprotectedmath38fa9e1bf7268ce5x11end-e86f6dc450",
+            "start": 651,
+            "end": 663,
+            "delimiter": "$",
+            "display": false,
+            "tex": "h=g\\circ f"
+          },
+          {
+            "id": "math-ancantorbernstein-f471662879-prose-1-jechprotectedmath38fa9e1bf7268ce5x12end-8c3fc0a2e6",
+            "start": 688,
+            "end": 692,
+            "delimiter": "$",
+            "display": false,
+            "tex": "-a"
+          },
+          {
+            "id": "math-ancantorbernstein-f471662879-prose-1-jechprotectedmath38fa9e1bf7268ce5x13end-61711cb2cd",
+            "start": 699,
+            "end": 728,
+            "delimiter": "$$",
+            "display": true,
+            "tex": "d=\\sup_{n<\\omega}h^n(-a)."
+          },
+          {
+            "id": "math-ancantorbernstein-f471662879-prose-1-jechprotectedmath38fa9e1bf7268ce5x14end-b7c9daa961",
+            "start": 762,
+            "end": 778,
+            "delimiter": "$",
+            "display": false,
+            "tex": "d=(-a)+g(f(d))"
+          },
+          {
+            "id": "math-ancantorbernstein-f471662879-prose-1-jechprotectedmath38fa9e1bf7268ce5x15end-20f8910380",
+            "start": 847,
+            "end": 850,
+            "delimiter": "$",
+            "display": false,
+            "tex": "g"
+          },
+          {
+            "id": "math-ancantorbernstein-f471662879-prose-1-jechprotectedmath38fa9e1bf7268ce5x16end-dc163748e5",
+            "start": 858,
+            "end": 871,
+            "delimiter": "$",
+            "display": false,
+            "tex": "g(-f(d))=-d"
+          },
+          {
+            "id": "math-ancantorbernstein-f471662879-prose-1-jechprotectedmath38fa9e1bf7268ce5x17end-6676d8310c",
+            "start": 1181,
+            "end": 1185,
+            "delimiter": "$",
+            "display": false,
+            "tex": "-a"
+          },
+          {
+            "id": "math-ancantorbernstein-f471662879-prose-1-jechprotectedmath38fa9e1bf7268ce5x18end-39876e163c",
+            "start": 1240,
+            "end": 1243,
+            "delimiter": "$",
+            "display": false,
+            "tex": "B"
+          },
+          {
+            "id": "math-ancantorbernstein-f471662879-prose-1-jechprotectedmath38fa9e1bf7268ce5x19end-27544e79f4",
+            "start": 1253,
+            "end": 1256,
+            "delimiter": "$",
+            "display": false,
+            "tex": "d"
+          },
+          {
+            "id": "math-ancantorbernstein-f471662879-prose-1-jechprotectedmath38fa9e1bf7268ce5x20end-ae00eb7fb7",
+            "start": 1369,
+            "end": 1402,
+            "delimiter": "$$",
+            "display": true,
+            "tex": "-d=a\\cdot(-g(f(d)))=g(-f(d))."
+          },
+          {
+            "id": "math-ancantorbernstein-f471662879-prose-1-jechprotectedmath38fa9e1bf7268ce5x21end-b2655b4797",
+            "start": 1443,
+            "end": 1491,
+            "delimiter": "$$",
+            "display": true,
+            "tex": "x\\longmapsto f(d\\cdot x)+g^{-1}((-d)\\cdot x)"
+          },
+          {
+            "id": "math-ancantorbernstein-f471662879-prose-1-jechprotectedmath38fa9e1bf7268ce5x22end-1c1016a8b5",
+            "start": 1514,
+            "end": 1517,
+            "delimiter": "$",
+            "display": false,
+            "tex": "B"
+          },
+          {
+            "id": "math-ancantorbernstein-f471662879-prose-1-jechprotectedmath38fa9e1bf7268ce5x23end-4b98f27b4e",
+            "start": 1523,
+            "end": 1526,
+            "delimiter": "$",
+            "display": false,
+            "tex": "C"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter07/BooleanCantorBernstein.lean",
+        "context": "decl-Jech.Chapter07.booleanCantorBernsteinPivot-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/BooleanCantorBernstein.lean",
+        "context": "decl-Jech.Chapter07.booleanCantorBernsteinMap-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/BooleanCantorBernstein.lean",
+        "context": "decl-Jech.Chapter07.booleanCantorBernsteinPivot_spec-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/BooleanCantorBernstein.lean",
+        "context": "decl-Jech.Chapter07.booleanCantorBernsteinMap_isomorphism-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/BooleanCantorBernstein.lean",
+        "context": "decl-Jech.Chapter07.exercise_7_28-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/FiniteBooleanSplitting.lean",
+        "context": "module-jech-chapter07-finitebooleansplitting-0d7d2352b0-prose-1",
+        "scope": "narrative",
+        "inline": 5,
+        "display": 0,
+        "source_expression_count": 5,
+        "rendered_expression_count": 5,
+        "source_dollar_accounting": {
+          "source": 10,
+          "math": 10,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math-tebooleansplitting-0d7d2352b0-prose-1-jechprotectedmathbf47e414f695f034x0end-acf3cb4af8",
+            "start": 1562,
+            "end": 1565,
+            "delimiter": "$",
+            "display": false,
+            "tex": "p"
+          },
+          {
+            "id": "math-tebooleansplitting-0d7d2352b0-prose-1-jechprotectedmathbf47e414f695f034x1end-832fefe251",
+            "start": 1584,
+            "end": 1587,
+            "delimiter": "$",
+            "display": false,
+            "tex": "u"
+          },
+          {
+            "id": "math-tebooleansplitting-0d7d2352b0-prose-1-jechprotectedmathbf47e414f695f034x2end-3b0c3e8cdf",
+            "start": 1597,
+            "end": 1607,
+            "delimiter": "$",
+            "display": false,
+            "tex": "p\\cdot u"
+          },
+          {
+            "id": "math-tebooleansplitting-0d7d2352b0-prose-1-jechprotectedmathbf47e414f695f034x3end-cffea6f296",
+            "start": 1656,
+            "end": 1659,
+            "delimiter": "$",
+            "display": false,
+            "tex": "p"
+          },
+          {
+            "id": "math-tebooleansplitting-0d7d2352b0-prose-1-jechprotectedmathbf47e414f695f034x4end-2cac752af2",
+            "start": 1686,
+            "end": 1689,
+            "delimiter": "$",
+            "display": false,
+            "tex": "p"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter07/FiniteBooleanSplitting.lean",
+        "context": "decl-Jech.Chapter07.IsBooleanSubalgebra.finite_supremum_ambient-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/FiniteBooleanSplitting.lean",
+        "context": "decl-Jech.Chapter07.IsBooleanEmbedding.map_finite_supremum-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/FiniteBooleanSplitting.lean",
+        "context": "decl-Jech.Chapter07.finiteSubalgebra_atoms_supremum-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/FiniteBooleanSplitting.lean",
+        "context": "decl-Jech.Chapter07.finiteSubalgebra_atomsBelow_supremum-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/FiniteBooleanSplitting.lean",
+        "context": "decl-Jech.Chapter07.booleanAtomSplitValue-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/FiniteBooleanSplitting.lean",
+        "context": "decl-Jech.Chapter07.booleanAtomSplitValue_spec-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/FiniteBooleanExtensions.lean",
+        "context": "module-jech-chapter07-finitebooleanextensions-85e798234f-prose-1",
+        "scope": "narrative",
+        "inline": 10,
+        "display": 0,
+        "source_expression_count": 10,
+        "rendered_expression_count": 10,
+        "source_dollar_accounting": {
+          "source": 20,
+          "math": 20,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math-ebooleanextensions-85e798234f-prose-1-jechprotectedmathdd56b20fe9a74088x0end-5ca5de3d71",
+            "start": 102,
+            "end": 105,
+            "delimiter": "$",
+            "display": false,
+            "tex": "v"
+          },
+          {
+            "id": "math-ebooleanextensions-85e798234f-prose-1-jechprotectedmathdd56b20fe9a74088x1end-e15ac1531b",
+            "start": 160,
+            "end": 163,
+            "delimiter": "$",
+            "display": false,
+            "tex": "v"
+          },
+          {
+            "id": "math-ebooleanextensions-85e798234f-prose-1-jechprotectedmathdd56b20fe9a74088x2end-8b9d8fd137",
+            "start": 422,
+            "end": 425,
+            "delimiter": "$",
+            "display": false,
+            "tex": "u"
+          },
+          {
+            "id": "math-ebooleanextensions-85e798234f-prose-1-jechprotectedmathdd56b20fe9a74088x3end-53300eb9c9",
+            "start": 478,
+            "end": 481,
+            "delimiter": "$",
+            "display": false,
+            "tex": "v"
+          },
+          {
+            "id": "math-ebooleanextensions-85e798234f-prose-1-jechprotectedmathdd56b20fe9a74088x4end-5dbb4dcc8b",
+            "start": 530,
+            "end": 533,
+            "delimiter": "$",
+            "display": false,
+            "tex": "u"
+          },
+          {
+            "id": "math-ebooleanextensions-85e798234f-prose-1-jechprotectedmathdd56b20fe9a74088x5end-fb57faf6f7",
+            "start": 538,
+            "end": 541,
+            "delimiter": "$",
+            "display": false,
+            "tex": "v"
+          },
+          {
+            "id": "math-ebooleanextensions-85e798234f-prose-1-jechprotectedmathdd56b20fe9a74088x6end-eaa1e0e6aa",
+            "start": 807,
+            "end": 816,
+            "delimiter": "$",
+            "display": false,
+            "tex": "[a,b]_u"
+          },
+          {
+            "id": "math-ebooleanextensions-85e798234f-prose-1-jechprotectedmathdd56b20fe9a74088x7end-2fd7217602",
+            "start": 831,
+            "end": 846,
+            "delimiter": "$",
+            "display": false,
+            "tex": "[f(a),f(b)]_v"
+          },
+          {
+            "id": "math-ebooleanextensions-85e798234f-prose-1-jechprotectedmathdd56b20fe9a74088x8end-9476de1804",
+            "start": 939,
+            "end": 951,
+            "delimiter": "$",
+            "display": false,
+            "tex": "u\\cdot a=0"
+          },
+          {
+            "id": "math-ebooleanextensions-85e798234f-prose-1-jechprotectedmathdd56b20fe9a74088x9end-bcd48574fa",
+            "start": 956,
+            "end": 971,
+            "delimiter": "$",
+            "display": false,
+            "tex": "(-u)\\cdot b=0"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter07/FiniteBooleanExtensions.lean",
+        "context": "decl-Jech.Chapter07.IsBooleanSupremum.meet_eq_zero_iff-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/FiniteBooleanExtensions.lean",
+        "context": "decl-Jech.Chapter07.finiteBooleanAtom_zero_test-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/FiniteBooleanExtensions.lean",
+        "context": "decl-Jech.Chapter07.finiteBooleanMatchingElement-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/FiniteBooleanExtensions.lean",
+        "context": "decl-Jech.Chapter07.finiteBooleanEmbedding_extend-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/FinitePartialBooleanIsomorphisms.lean",
+        "context": "module-jech-chapter07-finitepartialbooleanisomorphisms-17f7acd66e-prose-1",
+        "scope": "narrative",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/FinitePartialBooleanIsomorphisms.lean",
+        "context": "decl-Jech.Chapter07.IsFinitePartialBooleanIso-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/FinitePartialBooleanIsomorphisms.lean",
+        "context": "decl-Jech.Chapter07.finitePartialBooleanIso_of_embedding-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/FinitePartialBooleanIsomorphisms.lean",
+        "context": "decl-Jech.Chapter07.IsFinitePartialBooleanIso.finite_range-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/FinitePartialBooleanIsomorphisms.lean",
+        "context": "decl-Jech.Chapter07.IsFinitePartialBooleanIso.inverse-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/FinitePartialBooleanIsomorphisms.lean",
+        "context": "decl-Jech.Chapter07.IsFinitePartialBooleanIso.finite_graph-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/FinitePartialBooleanIsomorphisms.lean",
+        "context": "decl-Jech.Chapter07.booleanTrivialSubalgebra-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/FinitePartialBooleanIsomorphisms.lean",
+        "context": "decl-Jech.Chapter07.booleanInitialMap-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/FinitePartialBooleanIsomorphisms.lean",
+        "context": "decl-Jech.Chapter07.booleanInitialMap_spec-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/FinitePartialBooleanIsomorphisms.lean",
+        "context": "decl-Jech.Chapter07.IsFinitePartialBooleanIso.extend-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/BooleanBackAndForth.lean",
+        "context": "module-jech-chapter07-booleanbackandforth-838e2b8652-prose-1",
+        "scope": "narrative",
+        "inline": 4,
+        "display": 0,
+        "source_expression_count": 4,
+        "rendered_expression_count": 4,
+        "source_dollar_accounting": {
+          "source": 8,
+          "math": 8,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math-ooleanbackandforth-838e2b8652-prose-1-jechprotectedmath4eb883292725e88fx0end-896835af24",
+            "start": 369,
+            "end": 372,
+            "delimiter": "$",
+            "display": false,
+            "tex": "n"
+          },
+          {
+            "id": "math-ooleanbackandforth-838e2b8652-prose-1-jechprotectedmath4eb883292725e88fx1end-f48a8bcf47",
+            "start": 409,
+            "end": 412,
+            "delimiter": "$",
+            "display": false,
+            "tex": "n"
+          },
+          {
+            "id": "math-ooleanbackandforth-838e2b8652-prose-1-jechprotectedmath4eb883292725e88fx2end-80ced7a889",
+            "start": 459,
+            "end": 462,
+            "delimiter": "$",
+            "display": false,
+            "tex": "n"
+          },
+          {
+            "id": "math-ooleanbackandforth-838e2b8652-prose-1-jechprotectedmath4eb883292725e88fx3end-c61c8dfcd2",
+            "start": 830,
+            "end": 838,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\omega"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter07/BooleanBackAndForth.lean",
+        "context": "decl-Jech.Chapter07.finiteBooleanRound_exists-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/BooleanBackAndForth.lean",
+        "context": "decl-Jech.Chapter07.booleanBackAndForthRound-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/BooleanBackAndForth.lean",
+        "context": "decl-Jech.Chapter07.booleanBackAndForthRound_spec-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/BooleanBackAndForth.lean",
+        "context": "decl-Jech.Chapter07.booleanBackAndForthStep-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/BooleanBackAndForth.lean",
+        "context": "decl-Jech.Chapter07.booleanBackAndForthStates-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/BooleanBackAndForth.lean",
+        "context": "decl-Jech.Chapter07.booleanBackAndForthStates_sequence-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/BooleanBackAndForth.lean",
+        "context": "decl-Jech.Chapter07.booleanBackAndForthStates_counter-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/BooleanBackAndForth.lean",
+        "context": "decl-Jech.Chapter07.booleanBackAndForthStage-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/BooleanBackAndForth.lean",
+        "context": "decl-Jech.Chapter07.booleanBackAndForthStage_zero-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/BooleanBackAndForth.lean",
+        "context": "decl-Jech.Chapter07.booleanBackAndForthStage_succ-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/BooleanBackAndForth.lean",
+        "context": "decl-Jech.Chapter07.booleanBackAndForthStage_spec-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/BooleanBackAndForth.lean",
+        "context": "decl-Jech.Chapter07.booleanBackAndForthStage_subset_succ-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/BooleanBackAndForth.lean",
+        "context": "decl-Jech.Chapter07.booleanBackAndForthStage_mono-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/BooleanBackAndForth.lean",
+        "context": "decl-Jech.Chapter07.booleanBackAndForthStage_directed-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/CountableAtomlessAlgebras.lean",
+        "context": "module-jech-chapter07-countableatomlessalgebras-8045e54630-prose-1",
+        "scope": "narrative",
+        "inline": 6,
+        "display": 0,
+        "source_expression_count": 6,
+        "rendered_expression_count": 6,
+        "source_dollar_accounting": {
+          "source": 12,
+          "math": 12,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math-leatomlessalgebras-8045e54630-prose-1-jechprotectedmath895026496e671933x0end-c5eca95e25",
+            "start": 1456,
+            "end": 1459,
+            "delimiter": "$",
+            "display": false,
+            "tex": "F"
+          },
+          {
+            "id": "math-leatomlessalgebras-8045e54630-prose-1-jechprotectedmath895026496e671933x1end-54cded6d13",
+            "start": 1514,
+            "end": 1522,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\omega"
+          },
+          {
+            "id": "math-leatomlessalgebras-8045e54630-prose-1-jechprotectedmath895026496e671933x2end-db1dd96a01",
+            "start": 1541,
+            "end": 1544,
+            "delimiter": "$",
+            "display": false,
+            "tex": "F"
+          },
+          {
+            "id": "math-leatomlessalgebras-8045e54630-prose-1-jechprotectedmath895026496e671933x3end-5e61f72f34",
+            "start": 1768,
+            "end": 1793,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\operatorname{dom}(F)=B"
+          },
+          {
+            "id": "math-leatomlessalgebras-8045e54630-prose-1-jechprotectedmath895026496e671933x4end-76bcc44e66",
+            "start": 1798,
+            "end": 1823,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\operatorname{ran}(F)=C"
+          },
+          {
+            "id": "math-leatomlessalgebras-8045e54630-prose-1-jechprotectedmath895026496e671933x5end-614ab04b23",
+            "start": 2021,
+            "end": 2024,
+            "delimiter": "$",
+            "display": false,
+            "tex": "F"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter07/CountableAtomlessAlgebras.lean",
+        "context": "decl-Jech.Chapter07.booleanBackAndForthMap-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/CountableAtomlessAlgebras.lean",
+        "context": "decl-Jech.Chapter07.mem_booleanBackAndForthMap-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/CountableAtomlessAlgebras.lean",
+        "context": "decl-Jech.Chapter07.booleanBackAndForthMap_isomorphism-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter07/CountableAtomlessAlgebras.lean",
+        "context": "decl-Jech.Chapter07.exercise_7_22-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
       }
     ],
     "whole_source_dollar_accounting": {
-      "source": 4156,
-      "rendered_markdown": 4156,
+      "source": 4376,
+      "rendered_markdown": 4376,
       "lean_source_or_plain_comments": 0,
       "exact": true
     }
@@ -41009,7 +43511,7 @@
   "compiled_audit_comparison": {
     "status": "passed",
     "audit_status": "passed",
-    "audit_declaration_count": 1073,
+    "audit_declaration_count": 1147,
     "missing_from_reader": [],
     "reader_only": []
   },
@@ -79012,7 +81514,7 @@
     },
     {
       "path": "Jech/Chapter07/InfiniteBooleanGeneration.lean",
-      "title": "InfiniteBooleanGeneration",
+      "title": "The size of an infinitely generated Boolean algebra",
       "kind": "main",
       "anchor": "module-jech-chapter07-infinitebooleangeneration-5b9dca14e3",
       "source_sha256": "ea14a3a6c57a4a872f0012dc029d94515fe8d23330c83ea87f08a43ca03b82d4",
@@ -79270,7 +81772,7 @@
     },
     {
       "path": "Jech/Chapter07/BooleanUltrafilterSeparation.lean",
-      "title": "BooleanUltrafilterSeparation",
+      "title": "Separating Boolean elements by ultrafilters",
       "kind": "main",
       "anchor": "module-jech-chapter07-booleanultrafilterseparation-2fa1c9e503",
       "source_sha256": "9190a3cc5d428411e4977ffc40ebeb3bbc3b0fd07d6639330e0689e42b86a1dd",
@@ -79605,7 +82107,7 @@
     },
     {
       "path": "Jech/Chapter07/BooleanUltrafilterCount.lean",
-      "title": "BooleanUltrafilterCount",
+      "title": "Counting the ultrafilters of a Boolean algebra",
       "kind": "main",
       "anchor": "module-jech-chapter07-booleanultrafiltercount-e12b9b51e4",
       "source_sha256": "803fc481ad96386939cbca51d961336aa0ecd3dc4107894370dd3936aae1f551",
@@ -79824,7 +82326,7 @@
     },
     {
       "path": "Jech/Chapter07/RegularBooleanEmbeddings.lean",
-      "title": "RegularBooleanEmbeddings",
+      "title": "Regular embeddings of Boolean algebras",
       "kind": "main",
       "anchor": "module-jech-chapter07-regularbooleanembeddings-7b1e34646d",
       "source_sha256": "1ba7f36149fe3f7411864f5af388245f4ba86470dba8dd3926f5045ac2e08cd4",
@@ -80197,7 +82699,7 @@
     },
     {
       "path": "Jech/Chapter07/BooleanCompletionExtensions.lean",
-      "title": "BooleanCompletionExtensions",
+      "title": "Extending embeddings to Boolean completions",
       "kind": "main",
       "anchor": "module-jech-chapter07-booleancompletionextensions-3d2e7ebbe4",
       "source_sha256": "96d261ab976fa899d98d3223e695b66fac4db139de8342d489bcd1a3593555a8",
@@ -80464,10 +82966,2731 @@
           "bytes": 20
         }
       ]
+    },
+    {
+      "path": "Jech/Chapter07/BooleanCornerEmbeddings.lean",
+      "title": "Embeddings into principal Boolean ideals",
+      "kind": "main",
+      "anchor": "module-jech-chapter07-booleancornerembeddings-9a887b4d84",
+      "source_sha256": "a429f39b69f2a1a6ff78d8933c14851fc24512d9cb35ef32feaee7de375c07ff",
+      "source_bytes": 16565,
+      "covered_bytes": 16565,
+      "source_characters": 16335,
+      "covered_characters": 16335,
+      "coverage_exact": true,
+      "narrative_blocks": 1,
+      "narrative_word_count": 351,
+      "visible_narrative_word_count": 180,
+      "folded_proof_word_count": 171,
+      "proofs": [
+        {
+          "id": "proof-module-jech-chapter07-booleancornerembeddings-9a887b4d84-prose-1-1-9632ca038c",
+          "summary": "Proof of the relative-part reformulation and bound preservation",
+          "kind": "Proof",
+          "heading": "Isomorphisms onto relative parts",
+          "closed_by_default": true,
+          "removed_open_attribute": false,
+          "path": "Jech/Chapter07/BooleanCornerEmbeddings.lean",
+          "context": "module-jech-chapter07-booleancornerembeddings-9a887b4d84-prose-1"
+        }
+      ],
+      "exercises": [],
+      "narrative_math": {
+        "inline": 11,
+        "display": 1
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter07.IsBooleanCornerEmbedding",
+          "kind": "structure",
+          "anchor": "decl-Jech.Chapter07.IsBooleanCornerEmbedding",
+          "private": false,
+          "start": 3211,
+          "end": 3610,
+          "line": 76,
+          "metadata_comments": 1,
+          "exact_code_sha256": "9e593ce68562b6eca2f1709674da21ae79eb4d7884ba6a1e6a9dd1d4f3f72bae"
+        },
+        {
+          "name": "Jech.Chapter07.IsBooleanCornerEmbedding.injective",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter07.IsBooleanCornerEmbedding.injective",
+          "private": false,
+          "start": 3940,
+          "end": 4541,
+          "line": 89,
+          "metadata_comments": 1,
+          "exact_code_sha256": "ec1ea7f57d616e434c1ad5efe7b800912c8b197aef9e67fd2e5a416a9a3af0ee"
+        },
+        {
+          "name": "Jech.Chapter07.IsBooleanCornerEmbedding.top_ne_zero",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter07.IsBooleanCornerEmbedding.top_ne_zero",
+          "private": false,
+          "start": 4898,
+          "end": 5256,
+          "line": 107,
+          "metadata_comments": 1,
+          "exact_code_sha256": "47d4ae223111a9f3a0cb4d99e91dcf918ec612d6d37020c7c6246ed78b7e4578"
+        },
+        {
+          "name": "Jech.Chapter07.IsBooleanCornerEmbedding.value_mem_relative",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter07.IsBooleanCornerEmbedding.value_mem_relative",
+          "private": false,
+          "start": 5552,
+          "end": 5855,
+          "line": 118,
+          "metadata_comments": 1,
+          "exact_code_sha256": "39a55042352bea1796bde5f4695f4bf316b97d3b8ff5d7b265edd4f116cc6b3e"
+        },
+        {
+          "name": "Jech.Chapter07.IsBooleanCornerEmbedding.bijective",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter07.IsBooleanCornerEmbedding.bijective",
+          "private": false,
+          "start": 6194,
+          "end": 6881,
+          "line": 128,
+          "metadata_comments": 1,
+          "exact_code_sha256": "084cbf38d980191aed35ba6dcc67ecd3a6130620e0702b2d03779beb3f9bae48"
+        },
+        {
+          "name": "Jech.Chapter07.IsBooleanCornerEmbedding.relative_isomorphism",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter07.IsBooleanCornerEmbedding.relative_isomorphism",
+          "private": false,
+          "start": 7333,
+          "end": 7867,
+          "line": 145,
+          "metadata_comments": 1,
+          "exact_code_sha256": "cc6f0991c6e646f3fc34fc8ef8a5f2fbf5738be06d6d1cdf27d21c02c345dfb7"
+        },
+        {
+          "name": "Jech.Chapter07.IsBooleanCornerEmbedding.map_zero",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter07.IsBooleanCornerEmbedding.map_zero",
+          "private": false,
+          "start": 8145,
+          "end": 8296,
+          "line": 160,
+          "metadata_comments": 1,
+          "exact_code_sha256": "633d935b34d82c2f276b8b404c284a37660dbf2f918b58149677e43180e6d68d"
+        },
+        {
+          "name": "Jech.Chapter07.IsBooleanCornerEmbedding.map_join",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter07.IsBooleanCornerEmbedding.map_join",
+          "private": false,
+          "start": 8602,
+          "end": 8825,
+          "line": 167,
+          "metadata_comments": 1,
+          "exact_code_sha256": "8f491ca2896795aded8b22aa9a7dbb54328fb718ddb583a81a9e7b0e1708c097"
+        },
+        {
+          "name": "Jech.Chapter07.IsBooleanCornerEmbedding.map_meet",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter07.IsBooleanCornerEmbedding.map_meet",
+          "private": false,
+          "start": 9129,
+          "end": 9352,
+          "line": 175,
+          "metadata_comments": 1,
+          "exact_code_sha256": "54d0b0c68c73a7b26e63a358916b63bd3f269ee756aa2d59f564749d93aab145"
+        },
+        {
+          "name": "Jech.Chapter07.IsBooleanCornerEmbedding.map_neg",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter07.IsBooleanCornerEmbedding.map_neg",
+          "private": false,
+          "start": 9723,
+          "end": 9929,
+          "line": 183,
+          "metadata_comments": 1,
+          "exact_code_sha256": "f1e708c47f695f1569168ac459220d2f2a65d0b7bbe4bef6b97a367c6b99db0c"
+        },
+        {
+          "name": "Jech.Chapter07.relativeBooleanAlgebra_supremum_ambient",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter07.relativeBooleanAlgebra_supremum_ambient",
+          "private": false,
+          "start": 10294,
+          "end": 11290,
+          "line": 191,
+          "metadata_comments": 1,
+          "exact_code_sha256": "f593bdf32a7e427a999d5542f8d1cba00432e9abce0f5032dcc7494ef4df481b"
+        },
+        {
+          "name": "Jech.Chapter07.IsBooleanCornerEmbedding.map_supremum",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter07.IsBooleanCornerEmbedding.map_supremum",
+          "private": false,
+          "start": 11680,
+          "end": 12024,
+          "line": 213,
+          "metadata_comments": 1,
+          "exact_code_sha256": "38d6f80a88817cec54422ec2140616aa0c4b6ad56229e01312a6dcb905e174da"
+        },
+        {
+          "name": "Jech.Chapter07.IsBooleanCornerEmbedding.compose",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter07.IsBooleanCornerEmbedding.compose",
+          "private": false,
+          "start": 12404,
+          "end": 13560,
+          "line": 223,
+          "metadata_comments": 1,
+          "exact_code_sha256": "260abb553ad1305041337ef70a265ff9424141e92d34d688070a06a9d3d5c559"
+        },
+        {
+          "name": "Jech.Chapter07.booleanCornerEmbedding_of_relative_isomorphism",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter07.booleanCornerEmbedding_of_relative_isomorphism",
+          "private": false,
+          "start": 14025,
+          "end": 14982,
+          "line": 248,
+          "metadata_comments": 1,
+          "exact_code_sha256": "f41795edf1e5e89d835e481fb96febcfb33116c0ae47ce7a410fd4ac905a7907"
+        },
+        {
+          "name": "Jech.Chapter07.IsBooleanCornerEmbedding.inverse_below",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter07.IsBooleanCornerEmbedding.inverse_below",
+          "private": false,
+          "start": 15518,
+          "end": 16315,
+          "line": 268,
+          "metadata_comments": 1,
+          "exact_code_sha256": "a037cbd054aeb602c5c157871b530eceffcc1eaea54265903f1958127f59f9ba"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 47,
+          "bytes": 47
+        },
+        {
+          "kind": "narrative",
+          "start": 47,
+          "end": 2395,
+          "bytes": 2350
+        },
+        {
+          "kind": "context",
+          "start": 2395,
+          "end": 2805,
+          "bytes": 416
+        },
+        {
+          "kind": "metadata",
+          "start": 2805,
+          "end": 3210,
+          "bytes": 405
+        },
+        {
+          "kind": "context",
+          "start": 3210,
+          "end": 3211,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3211,
+          "end": 3610,
+          "bytes": 429
+        },
+        {
+          "kind": "metadata",
+          "start": 3610,
+          "end": 3939,
+          "bytes": 329
+        },
+        {
+          "kind": "context",
+          "start": 3939,
+          "end": 3940,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3940,
+          "end": 4541,
+          "bytes": 621
+        },
+        {
+          "kind": "metadata",
+          "start": 4541,
+          "end": 4897,
+          "bytes": 356
+        },
+        {
+          "kind": "context",
+          "start": 4897,
+          "end": 4898,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 4898,
+          "end": 5256,
+          "bytes": 362
+        },
+        {
+          "kind": "metadata",
+          "start": 5256,
+          "end": 5551,
+          "bytes": 295
+        },
+        {
+          "kind": "context",
+          "start": 5551,
+          "end": 5552,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 5552,
+          "end": 5855,
+          "bytes": 313
+        },
+        {
+          "kind": "metadata",
+          "start": 5855,
+          "end": 6193,
+          "bytes": 338
+        },
+        {
+          "kind": "context",
+          "start": 6193,
+          "end": 6194,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 6194,
+          "end": 6881,
+          "bytes": 721
+        },
+        {
+          "kind": "metadata",
+          "start": 6881,
+          "end": 7332,
+          "bytes": 451
+        },
+        {
+          "kind": "context",
+          "start": 7332,
+          "end": 7333,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 7333,
+          "end": 7867,
+          "bytes": 534
+        },
+        {
+          "kind": "metadata",
+          "start": 7867,
+          "end": 8144,
+          "bytes": 277
+        },
+        {
+          "kind": "context",
+          "start": 8144,
+          "end": 8145,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 8145,
+          "end": 8296,
+          "bytes": 151
+        },
+        {
+          "kind": "metadata",
+          "start": 8296,
+          "end": 8601,
+          "bytes": 305
+        },
+        {
+          "kind": "context",
+          "start": 8601,
+          "end": 8602,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 8602,
+          "end": 8825,
+          "bytes": 229
+        },
+        {
+          "kind": "metadata",
+          "start": 8825,
+          "end": 9128,
+          "bytes": 303
+        },
+        {
+          "kind": "context",
+          "start": 9128,
+          "end": 9129,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 9129,
+          "end": 9352,
+          "bytes": 229
+        },
+        {
+          "kind": "metadata",
+          "start": 9352,
+          "end": 9722,
+          "bytes": 370
+        },
+        {
+          "kind": "context",
+          "start": 9722,
+          "end": 9723,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 9723,
+          "end": 9929,
+          "bytes": 209
+        },
+        {
+          "kind": "metadata",
+          "start": 9929,
+          "end": 10293,
+          "bytes": 364
+        },
+        {
+          "kind": "context",
+          "start": 10293,
+          "end": 10294,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 10294,
+          "end": 11290,
+          "bytes": 1017
+        },
+        {
+          "kind": "metadata",
+          "start": 11290,
+          "end": 11679,
+          "bytes": 389
+        },
+        {
+          "kind": "context",
+          "start": 11679,
+          "end": 11680,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 11680,
+          "end": 12024,
+          "bytes": 344
+        },
+        {
+          "kind": "metadata",
+          "start": 12024,
+          "end": 12403,
+          "bytes": 379
+        },
+        {
+          "kind": "context",
+          "start": 12403,
+          "end": 12404,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 12404,
+          "end": 13560,
+          "bytes": 1176
+        },
+        {
+          "kind": "metadata",
+          "start": 13560,
+          "end": 14024,
+          "bytes": 464
+        },
+        {
+          "kind": "context",
+          "start": 14024,
+          "end": 14025,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 14025,
+          "end": 14982,
+          "bytes": 999
+        },
+        {
+          "kind": "metadata",
+          "start": 14982,
+          "end": 15517,
+          "bytes": 535
+        },
+        {
+          "kind": "context",
+          "start": 15517,
+          "end": 15518,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 15518,
+          "end": 16315,
+          "bytes": 823
+        },
+        {
+          "kind": "context",
+          "start": 16315,
+          "end": 16335,
+          "bytes": 20
+        }
+      ]
+    },
+    {
+      "path": "Jech/Chapter07/BooleanCornerIteration.lean",
+      "title": "The Boolean Cantor–Bernstein iteration",
+      "kind": "main",
+      "anchor": "module-jech-chapter07-booleancorneriteration-622d974f7e",
+      "source_sha256": "b91c14e793d1889fa5912cca153d21d1e8333bae570abcd707928776f63dff3f",
+      "source_bytes": 11477,
+      "covered_bytes": 11477,
+      "source_characters": 11346,
+      "covered_characters": 11346,
+      "coverage_exact": true,
+      "narrative_blocks": 1,
+      "narrative_word_count": 243,
+      "visible_narrative_word_count": 122,
+      "folded_proof_word_count": 121,
+      "proofs": [
+        {
+          "id": "proof-module-jech-chapter07-booleancorneriteration-622d974f7e-prose-1-1-d6b20ef2e3",
+          "summary": "Proof of the countable fixed-point equation",
+          "kind": "Proof",
+          "heading": "The countable orbit used by Cantor–Bernstein",
+          "closed_by_default": true,
+          "removed_open_attribute": false,
+          "path": "Jech/Chapter07/BooleanCornerIteration.lean",
+          "context": "module-jech-chapter07-booleancorneriteration-622d974f7e-prose-1"
+        }
+      ],
+      "exercises": [],
+      "narrative_math": {
+        "inline": 9,
+        "display": 2
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter07.booleanCornerIterate",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter07.booleanCornerIterate",
+          "private": false,
+          "start": 2489,
+          "end": 2610,
+          "line": 65,
+          "metadata_comments": 1,
+          "exact_code_sha256": "6927c45213f4e6544d9d0da277b3285ee2e80f2a5dae4f049054112ea65b310c"
+        },
+        {
+          "name": "Jech.Chapter07.booleanCornerSequence",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter07.booleanCornerSequence",
+          "private": false,
+          "start": 2957,
+          "end": 3082,
+          "line": 73,
+          "metadata_comments": 1,
+          "exact_code_sha256": "b8932888023697de212e9aa8b72cb85bb11060e1214d08eb3ab6ecd4be334999"
+        },
+        {
+          "name": "Jech.Chapter07.booleanCornerOrbit",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter07.booleanCornerOrbit",
+          "private": false,
+          "start": 3417,
+          "end": 3539,
+          "line": 80,
+          "metadata_comments": 1,
+          "exact_code_sha256": "a2cf07bd3bfd5be244f05dbf38364b42f9e2e50b2224f6df353db65068547dab"
+        },
+        {
+          "name": "Jech.Chapter07.booleanCornerIterate_mem",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter07.booleanCornerIterate_mem",
+          "private": false,
+          "start": 3820,
+          "end": 4069,
+          "line": 87,
+          "metadata_comments": 1,
+          "exact_code_sha256": "0e963fe58dd4193bcf8c2e21b06facc6f62fba56817cc8ee5b7f4ea727ce70e1"
+        },
+        {
+          "name": "Jech.Chapter07.booleanCornerSequence_function",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter07.booleanCornerSequence_function",
+          "private": false,
+          "start": 4400,
+          "end": 4648,
+          "line": 97,
+          "metadata_comments": 1,
+          "exact_code_sha256": "542dac910cab82eed63caa31d05225ab085843e197dc2ba72401e5f99821086b"
+        },
+        {
+          "name": "Jech.Chapter07.booleanCornerSequence_value",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter07.booleanCornerSequence_value",
+          "private": false,
+          "start": 5006,
+          "end": 5306,
+          "line": 105,
+          "metadata_comments": 1,
+          "exact_code_sha256": "883d88de06f79f18ddf6d670144521e9f91e159c3f3bc5e7bc141fa5130f4315"
+        },
+        {
+          "name": "Jech.Chapter07.booleanCornerSequence_equations",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter07.booleanCornerSequence_equations",
+          "private": false,
+          "start": 5691,
+          "end": 6184,
+          "line": 114,
+          "metadata_comments": 1,
+          "exact_code_sha256": "0ab1738c62e27e3acef7188ac3744e06eb3b7bb7e70f5fe60ed9a4b2580501d0"
+        },
+        {
+          "name": "Jech.Chapter07.booleanCornerSequence_range",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter07.booleanCornerSequence_range",
+          "private": false,
+          "start": 6536,
+          "end": 6931,
+          "line": 130,
+          "metadata_comments": 1,
+          "exact_code_sha256": "0f0db53dbf5565ace5da81eefe1e7537d06ac0d7b96f6b808d16532bf2a1f50e"
+        },
+        {
+          "name": "Jech.Chapter07.booleanCornerOrbit_countable",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter07.booleanCornerOrbit_countable",
+          "private": false,
+          "start": 7231,
+          "end": 7376,
+          "line": 147,
+          "metadata_comments": 1,
+          "exact_code_sha256": "1b054fe5419248e695140e5cf3fbc2893f9f629a65d49ccbe6a03b609afa9809"
+        },
+        {
+          "name": "Jech.Chapter07.booleanCornerOrbit_shift",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter07.booleanCornerOrbit_shift",
+          "private": false,
+          "start": 7793,
+          "end": 8788,
+          "line": 154,
+          "metadata_comments": 1,
+          "exact_code_sha256": "e4e14e18f320c18c02c93651cb15c26c470ae2ecf9e5712d2c690ba07016403e"
+        },
+        {
+          "name": "Jech.Chapter07.booleanCornerSeries",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter07.booleanCornerSeries",
+          "private": false,
+          "start": 9199,
+          "end": 9347,
+          "line": 182,
+          "metadata_comments": 1,
+          "exact_code_sha256": "8d1d6fdd3e69006163a517aba74ab3388eed50bbae7af7daadcae4dfa021ccc3"
+        },
+        {
+          "name": "Jech.Chapter07.booleanCornerSeries_spec",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter07.booleanCornerSeries_spec",
+          "private": false,
+          "start": 9771,
+          "end": 10391,
+          "line": 189,
+          "metadata_comments": 1,
+          "exact_code_sha256": "1e902ff0d4bab00547157c0ed1cff9f61f824d5681840e9576158b823b539459"
+        },
+        {
+          "name": "Jech.Chapter07.booleanCornerSeries_equation",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter07.booleanCornerSeries_equation",
+          "private": false,
+          "start": 10906,
+          "end": 11326,
+          "line": 204,
+          "metadata_comments": 1,
+          "exact_code_sha256": "e5829a8765405b7b3634381d630fbe9c1c6b435f3e426e48d7fd393dfa35c160"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 78,
+          "bytes": 78
+        },
+        {
+          "kind": "narrative",
+          "start": 78,
+          "end": 1791,
+          "bytes": 1717
+        },
+        {
+          "kind": "context",
+          "start": 1791,
+          "end": 2085,
+          "bytes": 300
+        },
+        {
+          "kind": "metadata",
+          "start": 2085,
+          "end": 2488,
+          "bytes": 403
+        },
+        {
+          "kind": "context",
+          "start": 2488,
+          "end": 2489,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 2489,
+          "end": 2610,
+          "bytes": 123
+        },
+        {
+          "kind": "metadata",
+          "start": 2610,
+          "end": 2956,
+          "bytes": 346
+        },
+        {
+          "kind": "context",
+          "start": 2956,
+          "end": 2957,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 2957,
+          "end": 3082,
+          "bytes": 125
+        },
+        {
+          "kind": "metadata",
+          "start": 3082,
+          "end": 3416,
+          "bytes": 334
+        },
+        {
+          "kind": "context",
+          "start": 3416,
+          "end": 3417,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3417,
+          "end": 3539,
+          "bytes": 122
+        },
+        {
+          "kind": "metadata",
+          "start": 3539,
+          "end": 3819,
+          "bytes": 280
+        },
+        {
+          "kind": "context",
+          "start": 3819,
+          "end": 3820,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3820,
+          "end": 4069,
+          "bytes": 255
+        },
+        {
+          "kind": "metadata",
+          "start": 4069,
+          "end": 4399,
+          "bytes": 330
+        },
+        {
+          "kind": "context",
+          "start": 4399,
+          "end": 4400,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 4400,
+          "end": 4648,
+          "bytes": 251
+        },
+        {
+          "kind": "metadata",
+          "start": 4648,
+          "end": 5005,
+          "bytes": 357
+        },
+        {
+          "kind": "context",
+          "start": 5005,
+          "end": 5006,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 5006,
+          "end": 5306,
+          "bytes": 300
+        },
+        {
+          "kind": "metadata",
+          "start": 5306,
+          "end": 5690,
+          "bytes": 384
+        },
+        {
+          "kind": "context",
+          "start": 5690,
+          "end": 5691,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 5691,
+          "end": 6184,
+          "bytes": 508
+        },
+        {
+          "kind": "metadata",
+          "start": 6184,
+          "end": 6535,
+          "bytes": 351
+        },
+        {
+          "kind": "context",
+          "start": 6535,
+          "end": 6536,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 6536,
+          "end": 6931,
+          "bytes": 423
+        },
+        {
+          "kind": "metadata",
+          "start": 6931,
+          "end": 7230,
+          "bytes": 299
+        },
+        {
+          "kind": "context",
+          "start": 7230,
+          "end": 7231,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 7231,
+          "end": 7376,
+          "bytes": 145
+        },
+        {
+          "kind": "metadata",
+          "start": 7376,
+          "end": 7792,
+          "bytes": 416
+        },
+        {
+          "kind": "context",
+          "start": 7792,
+          "end": 7793,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 7793,
+          "end": 8788,
+          "bytes": 1035
+        },
+        {
+          "kind": "metadata",
+          "start": 8788,
+          "end": 9198,
+          "bytes": 412
+        },
+        {
+          "kind": "context",
+          "start": 9198,
+          "end": 9199,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 9199,
+          "end": 9347,
+          "bytes": 148
+        },
+        {
+          "kind": "metadata",
+          "start": 9347,
+          "end": 9770,
+          "bytes": 423
+        },
+        {
+          "kind": "context",
+          "start": 9770,
+          "end": 9771,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 9771,
+          "end": 10391,
+          "bytes": 638
+        },
+        {
+          "kind": "metadata",
+          "start": 10391,
+          "end": 10905,
+          "bytes": 516
+        },
+        {
+          "kind": "context",
+          "start": 10905,
+          "end": 10906,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 10906,
+          "end": 11326,
+          "bytes": 425
+        },
+        {
+          "kind": "context",
+          "start": 11326,
+          "end": 11346,
+          "bytes": 20
+        }
+      ]
+    },
+    {
+      "path": "Jech/Chapter07/BooleanCornerPasting.lean",
+      "title": "Pasting the two Boolean isomorphisms",
+      "kind": "main",
+      "anchor": "module-jech-chapter07-booleancornerpasting-2ea9ff5652",
+      "source_sha256": "359aada6276b6930e1d90692bc21f1838827e6424e5fbba246102ef9bd9dc6e0",
+      "source_bytes": 11126,
+      "covered_bytes": 11126,
+      "source_characters": 10943,
+      "covered_characters": 10943,
+      "coverage_exact": true,
+      "narrative_blocks": 1,
+      "narrative_word_count": 245,
+      "visible_narrative_word_count": 82,
+      "folded_proof_word_count": 163,
+      "proofs": [
+        {
+          "id": "proof-module-jech-chapter07-booleancornerpasting-2ea9ff5652-prose-1-1-10dc067466",
+          "summary": "Proof that the pasted graph is a Boolean isomorphism",
+          "kind": "Proof",
+          "heading": "Joining the two Cantor–Bernstein pieces",
+          "closed_by_default": true,
+          "removed_open_attribute": false,
+          "path": "Jech/Chapter07/BooleanCornerPasting.lean",
+          "context": "module-jech-chapter07-booleancornerpasting-2ea9ff5652-prose-1"
+        }
+      ],
+      "exercises": [],
+      "narrative_math": {
+        "inline": 26,
+        "display": 3
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter07.IsBooleanAlgebraOn.split_left",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter07.IsBooleanAlgebraOn.split_left",
+          "private": false,
+          "start": 2735,
+          "end": 2985,
+          "line": 73,
+          "metadata_comments": 1,
+          "exact_code_sha256": "9ed0d1a74b8e7e78a9e0a44f783021bde76f971771f4c35a7e8aa028a598f2f0"
+        },
+        {
+          "name": "Jech.Chapter07.IsBooleanAlgebraOn.complementary_join_parts",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter07.IsBooleanAlgebraOn.complementary_join_parts",
+          "private": false,
+          "start": 3388,
+          "end": 4370,
+          "line": 82,
+          "metadata_comments": 1,
+          "exact_code_sha256": "d949a6d658c59159fff72ad84a2ea13b4b7b233af2f12a014336bccb393b7ea1"
+        },
+        {
+          "name": "Jech.Chapter07.booleanCornerPaste",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter07.booleanCornerPaste",
+          "private": false,
+          "start": 4758,
+          "end": 5003,
+          "line": 108,
+          "metadata_comments": 1,
+          "exact_code_sha256": "5ff50f13f76694f356ccc2990b867168ebe8b758458ff995eb77f41e59f07fee"
+        },
+        {
+          "name": "Jech.Chapter07.booleanCornerPaste_isomorphism",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter07.booleanCornerPaste_isomorphism",
+          "private": false,
+          "start": 5546,
+          "end": 10923,
+          "line": 117,
+          "metadata_comments": 1,
+          "exact_code_sha256": "e2d2460e8d31ec93b55c0b654b0be6b57affe2e7e8d435127500d2257d05d705"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 86,
+          "bytes": 86
+        },
+        {
+          "kind": "narrative",
+          "start": 86,
+          "end": 2022,
+          "bytes": 1938
+        },
+        {
+          "kind": "context",
+          "start": 2022,
+          "end": 2363,
+          "bytes": 347
+        },
+        {
+          "kind": "metadata",
+          "start": 2363,
+          "end": 2734,
+          "bytes": 371
+        },
+        {
+          "kind": "context",
+          "start": 2734,
+          "end": 2735,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 2735,
+          "end": 2985,
+          "bytes": 256
+        },
+        {
+          "kind": "metadata",
+          "start": 2985,
+          "end": 3387,
+          "bytes": 402
+        },
+        {
+          "kind": "context",
+          "start": 3387,
+          "end": 3388,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3388,
+          "end": 4370,
+          "bytes": 995
+        },
+        {
+          "kind": "metadata",
+          "start": 4370,
+          "end": 4757,
+          "bytes": 389
+        },
+        {
+          "kind": "context",
+          "start": 4757,
+          "end": 4758,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 4758,
+          "end": 5003,
+          "bytes": 245
+        },
+        {
+          "kind": "metadata",
+          "start": 5003,
+          "end": 5545,
+          "bytes": 542
+        },
+        {
+          "kind": "context",
+          "start": 5545,
+          "end": 5546,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 5546,
+          "end": 10923,
+          "bytes": 5531
+        },
+        {
+          "kind": "context",
+          "start": 10923,
+          "end": 10943,
+          "bytes": 20
+        }
+      ]
+    },
+    {
+      "path": "Jech/Chapter07/BooleanCantorBernstein.lean",
+      "title": "The Boolean Cantor–Bernstein theorem",
+      "kind": "main",
+      "anchor": "module-jech-chapter07-booleancantorbernstein-f471662879",
+      "source_sha256": "67fb311405ea12e3e89075deb2970d22cf9a4265bedc7be00ad940dcdff55720",
+      "source_bytes": 7318,
+      "covered_bytes": 7318,
+      "source_characters": 7277,
+      "covered_characters": 7277,
+      "coverage_exact": true,
+      "narrative_blocks": 1,
+      "narrative_word_count": 250,
+      "visible_narrative_word_count": 109,
+      "folded_proof_word_count": 141,
+      "proofs": [
+        {
+          "id": "proof-module-jech-chapter07-booleancantorbernstein-f471662879-prose-1-1-783315d4e8",
+          "summary": "Solution of Exercise 7.28",
+          "kind": "Solution",
+          "heading": "Exercise 7.28",
+          "closed_by_default": true,
+          "removed_open_attribute": false,
+          "path": "Jech/Chapter07/BooleanCantorBernstein.lean",
+          "context": "module-jech-chapter07-booleancantorbernstein-f471662879-prose-1",
+          "exercise": "7.28"
+        }
+      ],
+      "exercises": [
+        {
+          "number": "7.28",
+          "heading": "Exercise 7.28",
+          "id": "heading-module-jech-chapter07-booleancantorbernstein-f471662879-exercise-7-28-2f6f59908e",
+          "path": "Jech/Chapter07/BooleanCantorBernstein.lean",
+          "visible_statement_count": 1,
+          "solutions": [
+            "proof-module-jech-chapter07-booleancantorbernstein-f471662879-prose-1-1-783315d4e8"
+          ],
+          "closed_by_default": true
+        }
+      ],
+      "narrative_math": {
+        "inline": 21,
+        "display": 3
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter07.booleanCantorBernsteinPivot",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter07.booleanCantorBernsteinPivot",
+          "private": false,
+          "start": 2886,
+          "end": 3102,
+          "line": 79,
+          "metadata_comments": 1,
+          "exact_code_sha256": "9728dbf90942f57f512378354a66332ad80a2583715448b8394e6d69b376d046"
+        },
+        {
+          "name": "Jech.Chapter07.booleanCantorBernsteinMap",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter07.booleanCantorBernsteinMap",
+          "private": false,
+          "start": 3459,
+          "end": 3686,
+          "line": 88,
+          "metadata_comments": 1,
+          "exact_code_sha256": "114645d7123d780c484be0086e08cac25e08d1dae1e1e47d9df3e41b4a181774"
+        },
+        {
+          "name": "Jech.Chapter07.booleanCantorBernsteinPivot_spec",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter07.booleanCantorBernsteinPivot_spec",
+          "private": false,
+          "start": 4256,
+          "end": 5137,
+          "line": 97,
+          "metadata_comments": 1,
+          "exact_code_sha256": "90e1b8da71b74bb7b802829c1d21176cf6d0d36c92c40e766a55d24a73dee43b"
+        },
+        {
+          "name": "Jech.Chapter07.booleanCantorBernsteinMap_isomorphism",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter07.booleanCantorBernsteinMap_isomorphism",
+          "private": false,
+          "start": 5642,
+          "end": 6036,
+          "line": 116,
+          "metadata_comments": 1,
+          "exact_code_sha256": "c01e80510e562826ce72a40ede6b8ee5e385ff01e3bd6e4231fea1913005b1b5"
+        },
+        {
+          "name": "Jech.Chapter07.exercise_7_28",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter07.exercise_7_28",
+          "private": false,
+          "start": 6617,
+          "end": 7257,
+          "line": 127,
+          "metadata_comments": 1,
+          "exact_code_sha256": "ebc09978910bc6a908e7450d44c1eedf0d96f508884658a10a2e99737a8b55f0"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 89,
+          "bytes": 89
+        },
+        {
+          "kind": "narrative",
+          "start": 89,
+          "end": 2124,
+          "bytes": 2039
+        },
+        {
+          "kind": "context",
+          "start": 2124,
+          "end": 2465,
+          "bytes": 347
+        },
+        {
+          "kind": "metadata",
+          "start": 2465,
+          "end": 2885,
+          "bytes": 420
+        },
+        {
+          "kind": "context",
+          "start": 2885,
+          "end": 2886,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 2886,
+          "end": 3102,
+          "bytes": 216
+        },
+        {
+          "kind": "metadata",
+          "start": 3102,
+          "end": 3458,
+          "bytes": 356
+        },
+        {
+          "kind": "context",
+          "start": 3458,
+          "end": 3459,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3459,
+          "end": 3686,
+          "bytes": 227
+        },
+        {
+          "kind": "metadata",
+          "start": 3686,
+          "end": 4255,
+          "bytes": 571
+        },
+        {
+          "kind": "context",
+          "start": 4255,
+          "end": 4256,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 4256,
+          "end": 5137,
+          "bytes": 890
+        },
+        {
+          "kind": "metadata",
+          "start": 5137,
+          "end": 5641,
+          "bytes": 506
+        },
+        {
+          "kind": "context",
+          "start": 5641,
+          "end": 5642,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 5642,
+          "end": 6036,
+          "bytes": 394
+        },
+        {
+          "kind": "metadata",
+          "start": 6036,
+          "end": 6616,
+          "bytes": 582
+        },
+        {
+          "kind": "context",
+          "start": 6616,
+          "end": 6617,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 6617,
+          "end": 7257,
+          "bytes": 656
+        },
+        {
+          "kind": "context",
+          "start": 7257,
+          "end": 7277,
+          "bytes": 20
+        }
+      ]
+    },
+    {
+      "path": "Jech/Chapter07/FiniteBooleanSplitting.lean",
+      "title": "Splitting the atoms of a finite Boolean algebra",
+      "kind": "main",
+      "anchor": "module-jech-chapter07-finitebooleansplitting-0d7d2352b0",
+      "source_sha256": "252d2aa678c9c342fc0d18319d7a2ed9f6993deb102f4dc5233f5318c9240f66",
+      "source_bytes": 8448,
+      "covered_bytes": 8448,
+      "source_characters": 8340,
+      "covered_characters": 8340,
+      "coverage_exact": true,
+      "narrative_blocks": 1,
+      "narrative_word_count": 314,
+      "visible_narrative_word_count": 181,
+      "folded_proof_word_count": 133,
+      "proofs": [
+        {
+          "id": "proof-module-jech-chapter07-finitebooleansplitting-0d7d2352b0-prose-1-1-ece964df24",
+          "summary": "Finite sums and the three splitting cases",
+          "kind": "Proof",
+          "heading": "The finite step in Exercise 7.22",
+          "closed_by_default": true,
+          "removed_open_attribute": false,
+          "path": "Jech/Chapter07/FiniteBooleanSplitting.lean",
+          "context": "module-jech-chapter07-finitebooleansplitting-0d7d2352b0-prose-1"
+        }
+      ],
+      "exercises": [],
+      "narrative_math": {
+        "inline": 5,
+        "display": 0
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter07.IsBooleanSubalgebra.finite_supremum_ambient",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter07.IsBooleanSubalgebra.finite_supremum_ambient",
+          "private": false,
+          "start": 2958,
+          "end": 3324,
+          "line": 69,
+          "metadata_comments": 1,
+          "exact_code_sha256": "30304ad8f204a24cd014fe42ed86be126cb31a30ad29ea98e582a3acac31fdb6"
+        },
+        {
+          "name": "Jech.Chapter07.IsBooleanEmbedding.map_finite_supremum",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter07.IsBooleanEmbedding.map_finite_supremum",
+          "private": false,
+          "start": 3675,
+          "end": 4006,
+          "line": 81,
+          "metadata_comments": 1,
+          "exact_code_sha256": "4c11225f38f899990a45db5b73b8a51b454aad887b589d7476ea278ec064e0f2"
+        },
+        {
+          "name": "Jech.Chapter07.finiteSubalgebra_atoms_supremum",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter07.finiteSubalgebra_atoms_supremum",
+          "private": false,
+          "start": 4368,
+          "end": 4679,
+          "line": 92,
+          "metadata_comments": 1,
+          "exact_code_sha256": "fca45d1da21b07ee3213eacdc9600e480d40cbb0464d0b8bca5d7ab53ac83175"
+        },
+        {
+          "name": "Jech.Chapter07.finiteSubalgebra_atomsBelow_supremum",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter07.finiteSubalgebra_atomsBelow_supremum",
+          "private": false,
+          "start": 5016,
+          "end": 5397,
+          "line": 102,
+          "metadata_comments": 1,
+          "exact_code_sha256": "deb469cf4069ddb4edc3c1a18e4ebc86e5534d2a9255b921576aeed6b2d7e8fb"
+        },
+        {
+          "name": "Jech.Chapter07.booleanAtomSplitValue",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter07.booleanAtomSplitValue",
+          "private": false,
+          "start": 5790,
+          "end": 6120,
+          "line": 113,
+          "metadata_comments": 1,
+          "exact_code_sha256": "11cfa71eb65b30fe87b35be883aec6019e41409e88cc275889e4ee4867ba2c8a"
+        },
+        {
+          "name": "Jech.Chapter07.booleanAtomSplitValue_spec",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter07.booleanAtomSplitValue_spec",
+          "private": false,
+          "start": 6618,
+          "end": 8321,
+          "line": 125,
+          "metadata_comments": 1,
+          "exact_code_sha256": "9210550ab6f5de8f12a089cf9585fe43980a6138d5ed0d41ee86c4cf8d352bcc"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 226,
+          "bytes": 226
+        },
+        {
+          "kind": "narrative",
+          "start": 226,
+          "end": 2214,
+          "bytes": 1992
+        },
+        {
+          "kind": "context",
+          "start": 2214,
+          "end": 2577,
+          "bytes": 369
+        },
+        {
+          "kind": "metadata",
+          "start": 2577,
+          "end": 2957,
+          "bytes": 380
+        },
+        {
+          "kind": "context",
+          "start": 2957,
+          "end": 2958,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 2958,
+          "end": 3324,
+          "bytes": 372
+        },
+        {
+          "kind": "metadata",
+          "start": 3324,
+          "end": 3674,
+          "bytes": 350
+        },
+        {
+          "kind": "context",
+          "start": 3674,
+          "end": 3675,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3675,
+          "end": 4006,
+          "bytes": 331
+        },
+        {
+          "kind": "metadata",
+          "start": 4006,
+          "end": 4367,
+          "bytes": 361
+        },
+        {
+          "kind": "context",
+          "start": 4367,
+          "end": 4368,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 4368,
+          "end": 4679,
+          "bytes": 311
+        },
+        {
+          "kind": "metadata",
+          "start": 4679,
+          "end": 5015,
+          "bytes": 336
+        },
+        {
+          "kind": "context",
+          "start": 5015,
+          "end": 5016,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 5016,
+          "end": 5397,
+          "bytes": 384
+        },
+        {
+          "kind": "metadata",
+          "start": 5397,
+          "end": 5789,
+          "bytes": 392
+        },
+        {
+          "kind": "context",
+          "start": 5789,
+          "end": 5790,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 5790,
+          "end": 6120,
+          "bytes": 344
+        },
+        {
+          "kind": "metadata",
+          "start": 6120,
+          "end": 6617,
+          "bytes": 497
+        },
+        {
+          "kind": "context",
+          "start": 6617,
+          "end": 6618,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 6618,
+          "end": 8321,
+          "bytes": 1778
+        },
+        {
+          "kind": "context",
+          "start": 8321,
+          "end": 8340,
+          "bytes": 19
+        }
+      ]
+    },
+    {
+      "path": "Jech/Chapter07/FiniteBooleanExtensions.lean",
+      "title": "Extending a finite Boolean isomorphism",
+      "kind": "main",
+      "anchor": "module-jech-chapter07-finitebooleanextensions-85e798234f",
+      "source_sha256": "8cc2ebd9c5c1aadc890fd415dfede2043b7d622a9f16bb942a02d637351ff823",
+      "source_bytes": 11444,
+      "covered_bytes": 11444,
+      "source_characters": 11255,
+      "covered_characters": 11255,
+      "coverage_exact": true,
+      "narrative_blocks": 1,
+      "narrative_word_count": 208,
+      "visible_narrative_word_count": 103,
+      "folded_proof_word_count": 105,
+      "proofs": [
+        {
+          "id": "proof-module-jech-chapter07-finitebooleanextensions-85e798234f-prose-1-1-0c3f3d5931",
+          "summary": "Why the extension loses no information",
+          "kind": "Proof",
+          "heading": "Extending a finite Boolean isomorphism",
+          "closed_by_default": true,
+          "removed_open_attribute": false,
+          "path": "Jech/Chapter07/FiniteBooleanExtensions.lean",
+          "context": "module-jech-chapter07-finitebooleanextensions-85e798234f-prose-1"
+        }
+      ],
+      "exercises": [],
+      "narrative_math": {
+        "inline": 10,
+        "display": 0
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter07.IsBooleanSupremum.meet_eq_zero_iff",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter07.IsBooleanSupremum.meet_eq_zero_iff",
+          "private": false,
+          "start": 2260,
+          "end": 2846,
+          "line": 54,
+          "metadata_comments": 1,
+          "exact_code_sha256": "1f760f073d9de11d9ea0cecea2fcf634a885e8b720af672777f2aa80c3eb1689"
+        },
+        {
+          "name": "Jech.Chapter07.finiteBooleanAtom_zero_test",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter07.finiteBooleanAtom_zero_test",
+          "private": false,
+          "start": 3268,
+          "end": 4745,
+          "line": 75,
+          "metadata_comments": 1,
+          "exact_code_sha256": "7c71043c8be44b32b4a9ff280bd08f75113ca8329b15e1a9c27905a89de29d81"
+        },
+        {
+          "name": "Jech.Chapter07.finiteBooleanMatchingElement",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter07.finiteBooleanMatchingElement",
+          "private": false,
+          "start": 5242,
+          "end": 8318,
+          "line": 109,
+          "metadata_comments": 1,
+          "exact_code_sha256": "28b841645e53127310d673583e46fad7fc4eff6793d59eb461b03ab9be5602ed"
+        },
+        {
+          "name": "Jech.Chapter07.finiteBooleanEmbedding_extend",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter07.finiteBooleanEmbedding_extend",
+          "private": false,
+          "start": 8873,
+          "end": 11236,
+          "line": 178,
+          "metadata_comments": 1,
+          "exact_code_sha256": "aba4c5b75589a1ca683c0d4205f4b83f0168218c5596dee2b1e7c72cc9f959cb"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 46,
+          "bytes": 46
+        },
+        {
+          "kind": "narrative",
+          "start": 46,
+          "end": 1504,
+          "bytes": 1458
+        },
+        {
+          "kind": "context",
+          "start": 1504,
+          "end": 1867,
+          "bytes": 369
+        },
+        {
+          "kind": "metadata",
+          "start": 1867,
+          "end": 2259,
+          "bytes": 392
+        },
+        {
+          "kind": "context",
+          "start": 2259,
+          "end": 2260,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 2260,
+          "end": 2846,
+          "bytes": 606
+        },
+        {
+          "kind": "metadata",
+          "start": 2846,
+          "end": 3267,
+          "bytes": 421
+        },
+        {
+          "kind": "context",
+          "start": 3267,
+          "end": 3268,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3268,
+          "end": 4745,
+          "bytes": 1504
+        },
+        {
+          "kind": "metadata",
+          "start": 4745,
+          "end": 5241,
+          "bytes": 496
+        },
+        {
+          "kind": "context",
+          "start": 5241,
+          "end": 5242,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 5242,
+          "end": 8318,
+          "bytes": 3178
+        },
+        {
+          "kind": "metadata",
+          "start": 8318,
+          "end": 8872,
+          "bytes": 554
+        },
+        {
+          "kind": "context",
+          "start": 8872,
+          "end": 8873,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 8873,
+          "end": 11236,
+          "bytes": 2397
+        },
+        {
+          "kind": "context",
+          "start": 11236,
+          "end": 11255,
+          "bytes": 19
+        }
+      ]
+    },
+    {
+      "path": "Jech/Chapter07/FinitePartialBooleanIsomorphisms.lean",
+      "title": "Finite partial Boolean isomorphisms",
+      "kind": "main",
+      "anchor": "module-jech-chapter07-finitepartialbooleanisomorphisms-17f7acd66e",
+      "source_sha256": "f9803f768aab0daecd8eba7b43c75386a87576d7255d2a962a2bb3288387eed8",
+      "source_bytes": 12719,
+      "covered_bytes": 12719,
+      "source_characters": 12567,
+      "covered_characters": 12567,
+      "coverage_exact": true,
+      "narrative_blocks": 1,
+      "narrative_word_count": 247,
+      "visible_narrative_word_count": 129,
+      "folded_proof_word_count": 118,
+      "proofs": [
+        {
+          "id": "proof-module-jech-chapter07-finitepartialbooleanisomorphisms-17f7acd66e-prose-1-1-76f1959729",
+          "summary": "The invariant and its first extension",
+          "kind": "Proof",
+          "heading": "Actual graphs between finite subalgebras",
+          "closed_by_default": true,
+          "removed_open_attribute": false,
+          "path": "Jech/Chapter07/FinitePartialBooleanIsomorphisms.lean",
+          "context": "module-jech-chapter07-finitepartialbooleanisomorphisms-17f7acd66e-prose-1"
+        }
+      ],
+      "exercises": [],
+      "narrative_math": {
+        "inline": 0,
+        "display": 0
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter07.IsFinitePartialBooleanIso",
+          "kind": "structure",
+          "anchor": "decl-Jech.Chapter07.IsFinitePartialBooleanIso",
+          "private": false,
+          "start": 2482,
+          "end": 2813,
+          "line": 59,
+          "metadata_comments": 1,
+          "exact_code_sha256": "3d398bac4f6c5c1e0b40332f2601788064c13948baaa2528e22bb4713dfd04e4"
+        },
+        {
+          "name": "Jech.Chapter07.finitePartialBooleanIso_of_embedding",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter07.finitePartialBooleanIso_of_embedding",
+          "private": false,
+          "start": 3174,
+          "end": 3572,
+          "line": 70,
+          "metadata_comments": 1,
+          "exact_code_sha256": "0afa5e41b587a5adfc75fcf2d2c3166d249cc3c4b71d1a1af2e7afae78618b9a"
+        },
+        {
+          "name": "Jech.Chapter07.IsFinitePartialBooleanIso.finite_range",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter07.IsFinitePartialBooleanIso.finite_range",
+          "private": false,
+          "start": 3921,
+          "end": 4232,
+          "line": 83,
+          "metadata_comments": 1,
+          "exact_code_sha256": "a4ffd5aa77f68bdc8cba3ca8bcf160e9a4b90512d40a7996081bb138ae6fb33a"
+        },
+        {
+          "name": "Jech.Chapter07.IsFinitePartialBooleanIso.inverse",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter07.IsFinitePartialBooleanIso.inverse",
+          "private": false,
+          "start": 4596,
+          "end": 5322,
+          "line": 94,
+          "metadata_comments": 1,
+          "exact_code_sha256": "84e25cd63eeaeab03352df3e3f0b3ab7853490d14d7073464d0ccaa1c3cc0fa2"
+        },
+        {
+          "name": "Jech.Chapter07.IsFinitePartialBooleanIso.finite_graph",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter07.IsFinitePartialBooleanIso.finite_graph",
+          "private": false,
+          "start": 5745,
+          "end": 6404,
+          "line": 113,
+          "metadata_comments": 1,
+          "exact_code_sha256": "3e9ad88820e32f3a2c01e044978f58f405fa072cc2abaa05cbbb87de12071a3d"
+        },
+        {
+          "name": "Jech.Chapter07.booleanTrivialSubalgebra",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter07.booleanTrivialSubalgebra",
+          "private": false,
+          "start": 6741,
+          "end": 7664,
+          "line": 131,
+          "metadata_comments": 1,
+          "exact_code_sha256": "deb7e3111b724fc2cc9622dc03048726113ba5e6329677c94d52463b2f9816c9"
+        },
+        {
+          "name": "Jech.Chapter07.booleanInitialMap",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter07.booleanInitialMap",
+          "private": false,
+          "start": 7996,
+          "end": 8138,
+          "line": 163,
+          "metadata_comments": 1,
+          "exact_code_sha256": "f6f681f51b00fd65f43ecad16afd41555431c3db430a50d998767e916e576c97"
+        },
+        {
+          "name": "Jech.Chapter07.booleanInitialMap_spec",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter07.booleanInitialMap_spec",
+          "private": false,
+          "start": 8514,
+          "end": 11485,
+          "line": 171,
+          "metadata_comments": 1,
+          "exact_code_sha256": "9b4c283a6b3a1a7dbc8bfa34461cf4fff84867908d9a15f320bf647e4172da01"
+        },
+        {
+          "name": "Jech.Chapter07.IsFinitePartialBooleanIso.extend",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter07.IsFinitePartialBooleanIso.extend",
+          "private": false,
+          "start": 11899,
+          "end": 12548,
+          "line": 231,
+          "metadata_comments": 1,
+          "exact_code_sha256": "788362e9c5e9ca40e59a6fe922289f683f9dab89dd92f5da9e8151215c19ae23"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 47,
+          "bytes": 47
+        },
+        {
+          "kind": "narrative",
+          "start": 47,
+          "end": 1721,
+          "bytes": 1674
+        },
+        {
+          "kind": "context",
+          "start": 1721,
+          "end": 2084,
+          "bytes": 369
+        },
+        {
+          "kind": "metadata",
+          "start": 2084,
+          "end": 2481,
+          "bytes": 397
+        },
+        {
+          "kind": "context",
+          "start": 2481,
+          "end": 2482,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 2482,
+          "end": 2813,
+          "bytes": 331
+        },
+        {
+          "kind": "metadata",
+          "start": 2813,
+          "end": 3173,
+          "bytes": 360
+        },
+        {
+          "kind": "context",
+          "start": 3173,
+          "end": 3174,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3174,
+          "end": 3572,
+          "bytes": 406
+        },
+        {
+          "kind": "metadata",
+          "start": 3572,
+          "end": 3920,
+          "bytes": 348
+        },
+        {
+          "kind": "context",
+          "start": 3920,
+          "end": 3921,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3921,
+          "end": 4232,
+          "bytes": 323
+        },
+        {
+          "kind": "metadata",
+          "start": 4232,
+          "end": 4595,
+          "bytes": 363
+        },
+        {
+          "kind": "context",
+          "start": 4595,
+          "end": 4596,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 4596,
+          "end": 5322,
+          "bytes": 738
+        },
+        {
+          "kind": "metadata",
+          "start": 5322,
+          "end": 5744,
+          "bytes": 422
+        },
+        {
+          "kind": "context",
+          "start": 5744,
+          "end": 5745,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 5745,
+          "end": 6404,
+          "bytes": 692
+        },
+        {
+          "kind": "metadata",
+          "start": 6404,
+          "end": 6740,
+          "bytes": 336
+        },
+        {
+          "kind": "context",
+          "start": 6740,
+          "end": 6741,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 6741,
+          "end": 7664,
+          "bytes": 941
+        },
+        {
+          "kind": "metadata",
+          "start": 7664,
+          "end": 7995,
+          "bytes": 331
+        },
+        {
+          "kind": "context",
+          "start": 7995,
+          "end": 7996,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 7996,
+          "end": 8138,
+          "bytes": 142
+        },
+        {
+          "kind": "metadata",
+          "start": 8138,
+          "end": 8513,
+          "bytes": 375
+        },
+        {
+          "kind": "context",
+          "start": 8513,
+          "end": 8514,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 8514,
+          "end": 11485,
+          "bytes": 3011
+        },
+        {
+          "kind": "metadata",
+          "start": 11485,
+          "end": 11898,
+          "bytes": 413
+        },
+        {
+          "kind": "context",
+          "start": 11898,
+          "end": 11899,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 11899,
+          "end": 12548,
+          "bytes": 672
+        },
+        {
+          "kind": "context",
+          "start": 12548,
+          "end": 12567,
+          "bytes": 19
+        }
+      ]
+    },
+    {
+      "path": "Jech/Chapter07/BooleanBackAndForth.lean",
+      "title": "The back-and-forth construction",
+      "kind": "main",
+      "anchor": "module-jech-chapter07-booleanbackandforth-838e2b8652",
+      "source_sha256": "5f6d3980832605be4c350290ef1631eab79b8413b0b96635b27a976291957340",
+      "source_bytes": 14757,
+      "covered_bytes": 14757,
+      "source_characters": 14577,
+      "covered_characters": 14577,
+      "coverage_exact": true,
+      "narrative_blocks": 1,
+      "narrative_word_count": 286,
+      "visible_narrative_word_count": 135,
+      "folded_proof_word_count": 151,
+      "proofs": [
+        {
+          "id": "proof-module-jech-chapter07-booleanbackandforth-838e2b8652-prose-1-1-eb9c1b3e7b",
+          "summary": "The recursion invariant",
+          "kind": "Proof",
+          "heading": "Making every stage definite",
+          "closed_by_default": true,
+          "removed_open_attribute": false,
+          "path": "Jech/Chapter07/BooleanBackAndForth.lean",
+          "context": "module-jech-chapter07-booleanbackandforth-838e2b8652-prose-1"
+        }
+      ],
+      "exercises": [],
+      "narrative_math": {
+        "inline": 4,
+        "display": 0
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter07.finiteBooleanRound_exists",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter07.finiteBooleanRound_exists",
+          "private": false,
+          "start": 2696,
+          "end": 3477,
+          "line": 63,
+          "metadata_comments": 1,
+          "exact_code_sha256": "1dc08e9b8e0f733c6e4a0eb711e0c70dfa14ba5facc98e0388372a1737eeb08b"
+        },
+        {
+          "name": "Jech.Chapter07.booleanBackAndForthRound",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter07.booleanBackAndForthRound",
+          "private": false,
+          "start": 3875,
+          "end": 4221,
+          "line": 81,
+          "metadata_comments": 1,
+          "exact_code_sha256": "7af1bc00596bfe8081a86e3992e80114d6c6652a93b8de831cb05626a3332a10"
+        },
+        {
+          "name": "Jech.Chapter07.booleanBackAndForthRound_spec",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter07.booleanBackAndForthRound_spec",
+          "private": false,
+          "start": 4645,
+          "end": 5824,
+          "line": 92,
+          "metadata_comments": 1,
+          "exact_code_sha256": "3604169165fd3c838c665eb75498be6ea4d023247e27ed0dee76a018874613e0"
+        },
+        {
+          "name": "Jech.Chapter07.booleanBackAndForthStep",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter07.booleanBackAndForthStep",
+          "private": false,
+          "start": 6188,
+          "end": 6454,
+          "line": 117,
+          "metadata_comments": 1,
+          "exact_code_sha256": "772b2821a587f24321483449f687cac7a5d96ba76b68c63211620eb24379dd6f"
+        },
+        {
+          "name": "Jech.Chapter07.booleanBackAndForthStates",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter07.booleanBackAndForthStates",
+          "private": false,
+          "start": 6776,
+          "end": 7045,
+          "line": 127,
+          "metadata_comments": 1,
+          "exact_code_sha256": "5eb08cab5a169745107df5a2d4af73f93884dc9aaa3f93becdd45cc68889b6b7"
+        },
+        {
+          "name": "Jech.Chapter07.booleanBackAndForthStates_sequence",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter07.booleanBackAndForthStates_sequence",
+          "private": false,
+          "start": 7391,
+          "end": 7549,
+          "line": 137,
+          "metadata_comments": 1,
+          "exact_code_sha256": "28065d0ca83602392919c8c93a04f6ed96fd1b9ba56c5f6153aaf3c2dc7474b5"
+        },
+        {
+          "name": "Jech.Chapter07.booleanBackAndForthStates_counter",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter07.booleanBackAndForthStates_counter",
+          "private": false,
+          "start": 7866,
+          "end": 8488,
+          "line": 145,
+          "metadata_comments": 1,
+          "exact_code_sha256": "18381a12257b11f3bcb6900021ecbe7b406d671896338d3fdb4adcafedb1f1eb"
+        },
+        {
+          "name": "Jech.Chapter07.booleanBackAndForthStage",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter07.booleanBackAndForthStage",
+          "private": false,
+          "start": 8768,
+          "end": 8996,
+          "line": 161,
+          "metadata_comments": 1,
+          "exact_code_sha256": "b743b6d9200fa4ebae7d0e59e9b3897276522f592aa0ce2215b38386d924d9fc"
+        },
+        {
+          "name": "Jech.Chapter07.booleanBackAndForthStage_zero",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter07.booleanBackAndForthStage_zero",
+          "private": false,
+          "start": 9251,
+          "end": 9493,
+          "line": 170,
+          "metadata_comments": 1,
+          "exact_code_sha256": "46aae594185069d92c027727d0601ba9d841a7a2c40854b845f3d3b918932e8b"
+        },
+        {
+          "name": "Jech.Chapter07.booleanBackAndForthStage_succ",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter07.booleanBackAndForthStage_succ",
+          "private": false,
+          "start": 9804,
+          "end": 10419,
+          "line": 178,
+          "metadata_comments": 1,
+          "exact_code_sha256": "79df49d6d34d71492a1e5275bd91e4cf2df9e7d4421d9db578b281c97098b680"
+        },
+        {
+          "name": "Jech.Chapter07.booleanBackAndForthStage_spec",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter07.booleanBackAndForthStage_spec",
+          "private": false,
+          "start": 10742,
+          "end": 11466,
+          "line": 194,
+          "metadata_comments": 1,
+          "exact_code_sha256": "c151c584713b11f6f03ec6939800bfc2b9a8bd6606048dda7a382c19f9d2241e"
+        },
+        {
+          "name": "Jech.Chapter07.booleanBackAndForthStage_subset_succ",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter07.booleanBackAndForthStage_subset_succ",
+          "private": false,
+          "start": 11766,
+          "end": 12356,
+          "line": 212,
+          "metadata_comments": 1,
+          "exact_code_sha256": "803ade1d4fafad9bea99813c6825c484379aa87fbf70b406ef797efcc916f131"
+        },
+        {
+          "name": "Jech.Chapter07.booleanBackAndForthStage_mono",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter07.booleanBackAndForthStage_mono",
+          "private": false,
+          "start": 12693,
+          "end": 13432,
+          "line": 227,
+          "metadata_comments": 1,
+          "exact_code_sha256": "f053f20cd811f5fce07f4a8e7ee926f23933e78e3931beac0d8425423c24505a"
+        },
+        {
+          "name": "Jech.Chapter07.booleanBackAndForthStage_directed",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter07.booleanBackAndForthStage_directed",
+          "private": false,
+          "start": 13729,
+          "end": 14558,
+          "line": 249,
+          "metadata_comments": 1,
+          "exact_code_sha256": "090f264f0692d6a9723e053208aaa2a47895400c8f931e6cd2e8b492221b99c7"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 56,
+          "bytes": 56
+        },
+        {
+          "kind": "narrative",
+          "start": 56,
+          "end": 1946,
+          "bytes": 1890
+        },
+        {
+          "kind": "context",
+          "start": 1946,
+          "end": 2307,
+          "bytes": 367
+        },
+        {
+          "kind": "metadata",
+          "start": 2307,
+          "end": 2695,
+          "bytes": 388
+        },
+        {
+          "kind": "context",
+          "start": 2695,
+          "end": 2696,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 2696,
+          "end": 3477,
+          "bytes": 825
+        },
+        {
+          "kind": "metadata",
+          "start": 3477,
+          "end": 3874,
+          "bytes": 397
+        },
+        {
+          "kind": "context",
+          "start": 3874,
+          "end": 3875,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3875,
+          "end": 4221,
+          "bytes": 361
+        },
+        {
+          "kind": "metadata",
+          "start": 4221,
+          "end": 4644,
+          "bytes": 423
+        },
+        {
+          "kind": "context",
+          "start": 4644,
+          "end": 4645,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 4645,
+          "end": 5824,
+          "bytes": 1235
+        },
+        {
+          "kind": "metadata",
+          "start": 5824,
+          "end": 6187,
+          "bytes": 363
+        },
+        {
+          "kind": "context",
+          "start": 6187,
+          "end": 6188,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 6188,
+          "end": 6454,
+          "bytes": 266
+        },
+        {
+          "kind": "metadata",
+          "start": 6454,
+          "end": 6775,
+          "bytes": 321
+        },
+        {
+          "kind": "context",
+          "start": 6775,
+          "end": 6776,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 6776,
+          "end": 7045,
+          "bytes": 269
+        },
+        {
+          "kind": "metadata",
+          "start": 7045,
+          "end": 7390,
+          "bytes": 345
+        },
+        {
+          "kind": "context",
+          "start": 7390,
+          "end": 7391,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 7391,
+          "end": 7549,
+          "bytes": 158
+        },
+        {
+          "kind": "metadata",
+          "start": 7549,
+          "end": 7865,
+          "bytes": 316
+        },
+        {
+          "kind": "context",
+          "start": 7865,
+          "end": 7866,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 7866,
+          "end": 8488,
+          "bytes": 627
+        },
+        {
+          "kind": "metadata",
+          "start": 8488,
+          "end": 8767,
+          "bytes": 279
+        },
+        {
+          "kind": "context",
+          "start": 8767,
+          "end": 8768,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 8768,
+          "end": 8996,
+          "bytes": 228
+        },
+        {
+          "kind": "metadata",
+          "start": 8996,
+          "end": 9250,
+          "bytes": 254
+        },
+        {
+          "kind": "context",
+          "start": 9250,
+          "end": 9251,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 9251,
+          "end": 9493,
+          "bytes": 242
+        },
+        {
+          "kind": "metadata",
+          "start": 9493,
+          "end": 9803,
+          "bytes": 310
+        },
+        {
+          "kind": "context",
+          "start": 9803,
+          "end": 9804,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 9804,
+          "end": 10419,
+          "bytes": 618
+        },
+        {
+          "kind": "metadata",
+          "start": 10419,
+          "end": 10741,
+          "bytes": 322
+        },
+        {
+          "kind": "context",
+          "start": 10741,
+          "end": 10742,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 10742,
+          "end": 11466,
+          "bytes": 729
+        },
+        {
+          "kind": "metadata",
+          "start": 11466,
+          "end": 11765,
+          "bytes": 299
+        },
+        {
+          "kind": "context",
+          "start": 11765,
+          "end": 11766,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 11766,
+          "end": 12356,
+          "bytes": 596
+        },
+        {
+          "kind": "metadata",
+          "start": 12356,
+          "end": 12692,
+          "bytes": 336
+        },
+        {
+          "kind": "context",
+          "start": 12692,
+          "end": 12693,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 12693,
+          "end": 13432,
+          "bytes": 746
+        },
+        {
+          "kind": "metadata",
+          "start": 13432,
+          "end": 13728,
+          "bytes": 296
+        },
+        {
+          "kind": "context",
+          "start": 13728,
+          "end": 13729,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 13729,
+          "end": 14558,
+          "bytes": 862
+        },
+        {
+          "kind": "context",
+          "start": 14558,
+          "end": 14577,
+          "bytes": 19
+        }
+      ]
+    },
+    {
+      "path": "Jech/Chapter07/CountableAtomlessAlgebras.lean",
+      "title": "Countable atomless Boolean algebras",
+      "kind": "main",
+      "anchor": "module-jech-chapter07-countableatomlessalgebras-8045e54630",
+      "source_sha256": "038fb2937ac89fad2860587d8dd4a0170e95354d8120bd49f7029c82afbdf668",
+      "source_bytes": 9344,
+      "covered_bytes": 9344,
+      "source_characters": 9082,
+      "covered_characters": 9082,
+      "coverage_exact": true,
+      "narrative_blocks": 1,
+      "narrative_word_count": 330,
+      "visible_narrative_word_count": 131,
+      "folded_proof_word_count": 199,
+      "proofs": [
+        {
+          "id": "proof-module-jech-chapter07-countableatomlessalgebras-8045e54630-prose-1-1-a9fd881687",
+          "summary": "Solution to Exercise 7.22",
+          "kind": "Solution",
+          "heading": "Exercise 7.22 — Uniqueness up to isomorphism",
+          "closed_by_default": true,
+          "removed_open_attribute": false,
+          "path": "Jech/Chapter07/CountableAtomlessAlgebras.lean",
+          "context": "module-jech-chapter07-countableatomlessalgebras-8045e54630-prose-1",
+          "exercise": "7.22"
+        }
+      ],
+      "exercises": [
+        {
+          "number": "7.22",
+          "heading": "Exercise 7.22 — Uniqueness up to isomorphism",
+          "id": "heading-ntableatomlessalgebras-8045e54630-exercise-7-22-uniqueness-up-to-isomorphism-8ccfcf1d38",
+          "path": "Jech/Chapter07/CountableAtomlessAlgebras.lean",
+          "visible_statement_count": 1,
+          "solutions": [
+            "proof-module-jech-chapter07-countableatomlessalgebras-8045e54630-prose-1-1-a9fd881687"
+          ],
+          "closed_by_default": true
+        }
+      ],
+      "narrative_math": {
+        "inline": 6,
+        "display": 0
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter07.booleanBackAndForthMap",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter07.booleanBackAndForthMap",
+          "private": false,
+          "start": 3049,
+          "end": 3272,
+          "line": 74,
+          "metadata_comments": 1,
+          "exact_code_sha256": "9a5641100f814af49f1c29ae9dd45abb48e6ab34f618408a2210ac94d1f2594f"
+        },
+        {
+          "name": "Jech.Chapter07.mem_booleanBackAndForthMap",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter07.mem_booleanBackAndForthMap",
+          "private": false,
+          "start": 3583,
+          "end": 3991,
+          "line": 83,
+          "metadata_comments": 1,
+          "exact_code_sha256": "0b4fbfc7b2da265b0a58b154246c82b6101c2f3f3cc2bf2a2ef80c586910bfd5"
+        },
+        {
+          "name": "Jech.Chapter07.booleanBackAndForthMap_isomorphism",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter07.booleanBackAndForthMap_isomorphism",
+          "private": false,
+          "start": 4432,
+          "end": 8010,
+          "line": 98,
+          "metadata_comments": 1,
+          "exact_code_sha256": "56f15da8b369444561e2af3070ccb890ca88d48cfb13ba446ad90bc4598ba5ee"
+        },
+        {
+          "name": "Jech.Chapter07.exercise_7_22",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter07.exercise_7_22",
+          "private": false,
+          "start": 8526,
+          "end": 9063,
+          "line": 177,
+          "metadata_comments": 1,
+          "exact_code_sha256": "ca7e622fad42ec925aa2d7159d70ea4c18f5ec49932e9de964cc7f6b22b9b660"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 43,
+          "bytes": 43
+        },
+        {
+          "kind": "narrative",
+          "start": 43,
+          "end": 2375,
+          "bytes": 2334
+        },
+        {
+          "kind": "context",
+          "start": 2375,
+          "end": 2736,
+          "bytes": 367
+        },
+        {
+          "kind": "metadata",
+          "start": 2736,
+          "end": 3048,
+          "bytes": 312
+        },
+        {
+          "kind": "context",
+          "start": 3048,
+          "end": 3049,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3049,
+          "end": 3272,
+          "bytes": 223
+        },
+        {
+          "kind": "metadata",
+          "start": 3272,
+          "end": 3582,
+          "bytes": 310
+        },
+        {
+          "kind": "context",
+          "start": 3582,
+          "end": 3583,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3583,
+          "end": 3991,
+          "bytes": 449
+        },
+        {
+          "kind": "metadata",
+          "start": 3991,
+          "end": 4431,
+          "bytes": 440
+        },
+        {
+          "kind": "context",
+          "start": 4431,
+          "end": 4432,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 4432,
+          "end": 8010,
+          "bytes": 3761
+        },
+        {
+          "kind": "metadata",
+          "start": 8010,
+          "end": 8525,
+          "bytes": 515
+        },
+        {
+          "kind": "context",
+          "start": 8525,
+          "end": 8526,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 8526,
+          "end": 9063,
+          "bytes": 567
+        },
+        {
+          "kind": "context",
+          "start": 9063,
+          "end": 9082,
+          "bytes": 19
+        }
+      ]
     }
   ],
-  "html_bytes": 22529627,
-  "html_sha256": "e542e27f741cb417b01bd5be56243f7a34d0fa1f5fdb53c86dd9fc1ee5964a4b",
+  "html_bytes": 24324594,
+  "html_sha256": "b3b2636927e73db4e409ccbd639af8b20616a518dca61664753f373a9d03d65f",
   "chapter_progress_status": "in_progress",
-  "progress_ledger_sha256": "d3b1983818b5c2dcff8149292475f15629723bf892f1d04b27ad5c1a343ea347"
+  "progress_ledger_sha256": "8898c9c1e34a3cf54b484b067ac1a7abf8defcef6a0b4f2490a39e9733870a0d"
 }

@@ -104,15 +104,24 @@ import Jech.Chapter07.BooleanUltrafilterSeparation
 import Jech.Chapter07.BooleanUltrafilterCount
 import Jech.Chapter07.RegularBooleanEmbeddings
 import Jech.Chapter07.BooleanCompletionExtensions
+import Jech.Chapter07.BooleanCornerEmbeddings
+import Jech.Chapter07.BooleanCornerIteration
+import Jech.Chapter07.BooleanCornerPasting
+import Jech.Chapter07.BooleanCantorBernstein
+import Jech.Chapter07.FiniteBooleanSplitting
+import Jech.Chapter07.FiniteBooleanExtensions
+import Jech.Chapter07.FinitePartialBooleanIsomorphisms
+import Jech.Chapter07.BooleanBackAndForth
+import Jech.Chapter07.CountableAtomlessAlgebras
 
 /-!
-# Chapter 7: Infinite generation, ultrafilter cardinality, and completion extensions
+# Chapter 7: Boolean Cantor–Bernstein and countable atomless algebras
 
-The infinite-generator cardinal bound and Exercises 7.24–7.25 now include actual separating subalgebras, lifted distinct ultrafilters and the selector graph that proves the ultrafilter-carrier lower bound. Exercise 7.31 proves the exact extension of a regular Boolean subalgebra embedding to arbitrary completions, including the actual commuting graph, completeness and graph-level uniqueness. The earlier saturation, finite generation, complete algebra, filter and representation results remain included.
+Full Exercise 7.28 now constructs a Boolean Cantor–Bernstein isomorphism from embeddings into complete principal ideals, including the actual iteration, countable join and pasted inverse graph. Full Exercise 7.22 constructs the actual back-and-forth isomorphism between countable atomless Boolean algebras. Both new constructions need no internal Choice assumption. Earlier complete algebra, filter, representation, generation and completion-extension results remain included.
 
 ## Remaining scope
 
-- Exercises 7.22, 7.28 and 7.32 with every subpart.
+- Exercise 7.32 with every subpart.
 - Actual first-order provability and Lindenbaum construction, and remaining surrounding applications.
 - Historical notes and final source-qualification review.
 -/

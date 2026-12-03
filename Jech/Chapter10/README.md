@@ -8,7 +8,7 @@ been rendered and visually inspected against the text extraction. Chapter 11
 starts at printed p.139 / PDF p.141. The chapter has **24 numbered definitions
 or results, 15 numbered equations, and seven exercises**.
 
-**Status: in progress; atoms and normalized transport batch prepared for checkpoint 020.** This inventory records
+**Status: in progress; sigma-saturation and least ideal carrier batch prepared for checkpoint 021.** This inventory records
 the complete target, including the constructions and unnumbered claims.
 Pending rows are obligations, not assumed theorems. Each completed batch
 will receive a cumulative build and dependency audit before release.
@@ -43,7 +43,7 @@ visible and English solutions and Lean code remain folded by default.
 | Definition 10.3 | 127 | Measurable means uncountable cardinal with a nonprincipal kappa-complete ultrafilter on itself. | Checked in `CardinalMeasures.lean`: actual nonprincipal kappa-complete ultrafilter witness; no existence assumption |
 | Lemma 10.4 | 127–128 | Every measurable cardinal is regular and strong limit, hence inaccessible; retain the binary-coordinate argument. | Checked in `MeasurableInaccessible.lean`: actual binary-coordinate argument; uniformity and regularity are in `CardinalMeasures.lean`; explicit AC for strong-limit comparison |
 | Lemma 10.5(i) | 128–129 | The null ideal of a measure on the least cardinal carrying a nontrivial countably additive measure is kappa-complete; use an actual normalized pushforward. | Checked in `LeastMeasure.lean`: actual first-containing-index graph and small nonempty-fibre partition from `SmallIdealCovers.lean`, positive restricted mass, exact normalized pushforward and minimality contradiction; no additional Choice |
-| Lemma 10.5(ii) | 128–129 | A countably complete sigma-saturated ideal on the least carrier cardinal is kappa-complete; construct the induced ideal. | Pending |
+| Lemma 10.5(ii) | 128–129 | A countably complete sigma-saturated ideal on the least carrier cardinal is kappa-complete; construct the induced ideal. | Checked in `LeastSaturatedIdeal.lean`, `IdealRestrictions.lean` and `IdealPushforwards.lean`: actual positive restriction, small null-fibre map, sigma-saturated smaller ideal and minimality contradiction; no additional Choice |
 | Lemma 10.6 | 129 | A measure is kappa-additive when its null ideal is kappa-complete; prove the countable-positive-support and arbitrary-sum bridges. | Pending |
 | Corollary 10.7 | 130 | A measure on the least measure-carrying cardinal is kappa-additive. | Pending |
 | Definition 10.8 | 130 | An uncountable cardinal is real-valued measurable if it carries a nontrivial kappa-additive measure. | Pending |
@@ -76,7 +76,7 @@ visible and English solutions and Lean code remain folded by default.
 | (10.5) | The full-measure-inside-an-atom family is a nonprincipal countably complete ultrafilter on the original carrier. | Checked in `AtomUltrafilters.lean`: literal separated family, exact inclusion-pushforward identity, nonprincipality, countable completeness and actual two-valued measure on the original carrier |
 | (10.6) | The smaller-carrier pushforward and its exact inverse-image membership equation, countable completeness and nonprincipality. | Checked in `CompleteFilterTransport.lean` and `LeastMeasurable.lean`: exact inverse-image family, both completeness transfers, first-failure map and nonprincipal smaller pushforward |
 | (10.7) | The actual null ideal, containing every singleton and closed under countable unions. | Checked in `MeasureNullIdeals.lean`: actual null ideal, countable completeness, all singletons and nonprincipality |
-| (10.8) | Disjoint positive sets form an at most countable family; exact source sigma-saturation predicate and its relation to quotient antichains. | Pending |
+| (10.8) | Disjoint positive sets form an at most countable family; exact source sigma-saturation predicate and its relation to quotient antichains. | Exact predicate and full null-ideal conclusion checked in `SigmaSaturatedIdeals.lean` and `MeasureSaturation.lean`, using actual finite sums and finite threshold bounds. CountableChoice is explicit for the union of finite threshold families. The separate quotient-antichain bridge remains pending |
 | (10.9) | Restriction to a positive set and normalization by its nonzero mass, followed by pushforward. | Checked in `MeasureRestrictions.lean`, `PositiveSeriesScaling.lean`, `MeasureNormalization.lean`, `MeasurePushforwards.lean` and `NormalizedPushforwards.lean`: actual graphs, exact reciprocal formula, full countable additivity, finite positive denominator and null-fibre equivalence |
 | (10.10) | Arbitrary nonnegative indexed sums as suprema of finite subsums; at most countable positive support for finite sums. | Pending |
 | (10.11) | Exact ordinal-indexed kappa-additivity and its equivalence with small null-union closure. | Pending |

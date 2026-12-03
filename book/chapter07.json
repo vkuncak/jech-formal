@@ -1,6 +1,6 @@
 {
   "title": "Filters, Ultrafilters and Boolean Algebras",
-  "subtitle": "Chapter 7 · Infinite generation, ultrafilter cardinality, and completion extensions · Work in progress",
+  "subtitle": "Chapter 7 · Boolean Cantor–Bernstein and countable atomless algebras · Work in progress",
   "chapter": "7",
   "expected_exercises": [
     "7.1",
@@ -24,11 +24,13 @@
     "7.19",
     "7.20",
     "7.21",
+    "7.22",
     "7.23",
     "7.24",
     "7.25",
     "7.26",
     "7.27",
+    "7.28",
     "7.29",
     "7.30",
     "7.31",
@@ -441,23 +443,59 @@
     },
     {
       "path": "Jech/Chapter07/InfiniteBooleanGeneration.lean",
-      "title": "InfiniteBooleanGeneration"
+      "title": "The size of an infinitely generated Boolean algebra"
     },
     {
       "path": "Jech/Chapter07/BooleanUltrafilterSeparation.lean",
-      "title": "BooleanUltrafilterSeparation"
+      "title": "Separating Boolean elements by ultrafilters"
     },
     {
       "path": "Jech/Chapter07/BooleanUltrafilterCount.lean",
-      "title": "BooleanUltrafilterCount"
+      "title": "Counting the ultrafilters of a Boolean algebra"
     },
     {
       "path": "Jech/Chapter07/RegularBooleanEmbeddings.lean",
-      "title": "RegularBooleanEmbeddings"
+      "title": "Regular embeddings of Boolean algebras"
     },
     {
       "path": "Jech/Chapter07/BooleanCompletionExtensions.lean",
-      "title": "BooleanCompletionExtensions"
+      "title": "Extending embeddings to Boolean completions"
+    },
+    {
+      "path": "Jech/Chapter07/BooleanCornerEmbeddings.lean",
+      "title": "Embeddings into principal Boolean ideals"
+    },
+    {
+      "path": "Jech/Chapter07/BooleanCornerIteration.lean",
+      "title": "The Boolean Cantor–Bernstein iteration"
+    },
+    {
+      "path": "Jech/Chapter07/BooleanCornerPasting.lean",
+      "title": "Pasting the two Boolean isomorphisms"
+    },
+    {
+      "path": "Jech/Chapter07/BooleanCantorBernstein.lean",
+      "title": "The Boolean Cantor–Bernstein theorem"
+    },
+    {
+      "path": "Jech/Chapter07/FiniteBooleanSplitting.lean",
+      "title": "Splitting the atoms of a finite Boolean algebra"
+    },
+    {
+      "path": "Jech/Chapter07/FiniteBooleanExtensions.lean",
+      "title": "Extending a finite Boolean isomorphism"
+    },
+    {
+      "path": "Jech/Chapter07/FinitePartialBooleanIsomorphisms.lean",
+      "title": "Finite partial Boolean isomorphisms"
+    },
+    {
+      "path": "Jech/Chapter07/BooleanBackAndForth.lean",
+      "title": "The back-and-forth construction"
+    },
+    {
+      "path": "Jech/Chapter07/CountableAtomlessAlgebras.lean",
+      "title": "Countable atomless Boolean algebras"
     }
   ]
 }

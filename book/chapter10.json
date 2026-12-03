@@ -1,6 +1,6 @@
 {
   "title": "Measurable Cardinals",
-  "subtitle": "Chapter 10 · Atoms, normalized transport, and least measure carriers · Work in progress",
+  "subtitle": "Chapter 10 · Sigma-saturation, finite mass bounds, and least ideal carriers · Work in progress",
   "chapter": "10",
   "expected_exercises": [],
   "modules": [
@@ -15,6 +15,26 @@
     {
       "path": "Jech/Chapter10/MeasureNullIdeals.lean",
       "title": "Null sets and sets of full measure"
+    },
+    {
+      "path": "Jech/Chapter10/SigmaSaturatedIdeals.lean",
+      "title": "Sigma-saturated ideals in the measure problem"
+    },
+    {
+      "path": "Jech/Chapter10/FiniteNonnegativeSums.lean",
+      "title": "Finite sums without choosing an order"
+    },
+    {
+      "path": "Jech/Chapter10/FiniteSumEstimates.lean",
+      "title": "A common lower bound controls the number of terms"
+    },
+    {
+      "path": "Jech/Chapter10/FiniteMeasureFamilies.lean",
+      "title": "Finitely many disjoint pieces above each positive threshold"
+    },
+    {
+      "path": "Jech/Chapter10/MeasureSaturation.lean",
+      "title": "Why the null ideal is sigma-saturated"
     },
     {
       "path": "Jech/Chapter10/TwoValuedMeasures.lean",
@@ -57,6 +77,10 @@
       "title": "Moving a measure along a function"
     },
     {
+      "path": "Jech/Chapter10/MeasureTransportCompatibility.lean",
+      "title": "The same pushforward construction in both measure settings"
+    },
+    {
       "path": "Jech/Chapter10/PositiveSeriesScaling.lean",
       "title": "Positive scaling of a finite nonnegative series"
     },
@@ -75,6 +99,18 @@
     {
       "path": "Jech/Chapter10/LeastMeasure.lean",
       "title": "The null ideal on a least measure carrier"
+    },
+    {
+      "path": "Jech/Chapter10/IdealRestrictions.lean",
+      "title": "Restricting a proper ideal to a positive set"
+    },
+    {
+      "path": "Jech/Chapter10/IdealPushforwards.lean",
+      "title": "Transporting a sigma-saturated ideal"
+    },
+    {
+      "path": "Jech/Chapter10/LeastSaturatedIdeal.lean",
+      "title": "The ideal on a least sigma-saturated carrier"
     }
   ]
 }

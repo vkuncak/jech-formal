@@ -1,0 +1,8 @@
+{
+  "status": "released_workspace",
+  "compiled_and_source_audits": "passed",
+  "archive_integrity": "passed",
+  "browser": "passed",
+  "archive_sha256": "6803e4f94a60415084016eff61edd415fb9f055f10dec5534df29ea09bfd034b",
+  "replaces_unreleased_candidate": "stationary-complete-saturation-021"
+}

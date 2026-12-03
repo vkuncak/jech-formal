@@ -1,4 +1,4 @@
-Jech audit passed: 6374 public mathematical declarations; kernel axioms [propext,
+Jech audit passed: 6572 public mathematical declarations; kernel axioms [propext,
  Classical.choice,
- Quot.sound]; 5683 retain documented universe-bootstrap paths; zero universe paths survive the bootstrap cut. Report: verification/overall-audit-report.json
+ Quot.sound]; 5867 retain documented universe-bootstrap paths; zero universe paths survive the bootstrap cut. Report: verification/overall-audit-report.json
 Finite-fragment audit passed: 4 roots; no ConLeche or full-foundation dependencies in types or bodies. Report: verification/finite-fragment-audit.json

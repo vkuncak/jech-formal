@@ -1,6 +1,6 @@
 {
   "title": "Combinatorial Set Theory",
-  "subtitle": "Chapter 9 · Infinite colorings and regular-cardinal partition relations · Work in progress",
+  "subtitle": "Chapter 9 · Dushnik–Miller and foundations of the tree property · Work in progress",
   "chapter": "9",
   "expected_exercises": [
     "9.1(i)",
@@ -208,6 +208,38 @@
     {
       "path": "Jech/Chapter09/RegularPairAvoidance.lean",
       "title": "Avoiding small neighborhoods at a regular cardinal"
+    },
+    {
+      "path": "Jech/Chapter09/SingularRegularScales.lean",
+      "title": "Regular cardinals cofinal in a singular cardinal"
+    },
+    {
+      "path": "Jech/Chapter09/PairColorTransport.lean",
+      "title": "Transporting pair colorings to regular blocks"
+    },
+    {
+      "path": "Jech/Chapter09/SmallSetRemoval.lean",
+      "title": "Removing small sets from large blocks"
+    },
+    {
+      "path": "Jech/Chapter09/SingularPairBlocks.lean",
+      "title": "Uniformly bounded homogeneous blocks"
+    },
+    {
+      "path": "Jech/Chapter09/SeparatedCofinalIndices.lean",
+      "title": "A cofinal subsequence past all earlier bounds"
+    },
+    {
+      "path": "Jech/Chapter09/SingularPairGluing.lean",
+      "title": "Gluing the singular-cardinal homogeneous set"
+    },
+    {
+      "path": "Jech/Chapter09/DushnikMiller.lean",
+      "title": "Dushnik–Miller for every infinite cardinal"
+    },
+    {
+      "path": "Jech/Chapter09/TreeProperty.lean",
+      "title": "The tree property and cardinal-sized branches"
     }
   ]
 }

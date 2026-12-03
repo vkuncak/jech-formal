@@ -1,0 +1,1332 @@
+{
+  "status": "passed",
+  "renderer_version": "1.1.0",
+  "manifest": "book/chapter11.json",
+  "manifest_sha256": "797154fdd8c7410a1c8c6561d14f82ae86b721b879b8716abdf6b2bda13077dd",
+  "html_generated": true,
+  "module_count": 1,
+  "narrative_word_count": 915,
+  "visible_narrative_word_count": 714,
+  "folded_proof_word_count": 201,
+  "word_count_method": "All narrative Unicode word tokens, excluding mathematical spans, code, and declaration metadata; default-visible text and folded proof text are also counted separately",
+  "narrative_block_count": 4,
+  "formal_group_count": 5,
+  "proof_disclosure_count": 2,
+  "solution_disclosure_count": 0,
+  "proof_disclosures": [
+    {
+      "id": "proof-module-jech-chapter11-polishpreliminaries-5fedf14beb-prose-1-1-667562d4fc",
+      "summary": "Proof of the transported metric facts",
+      "kind": "Proof",
+      "heading": "A complete metric on the original carrier",
+      "closed_by_default": true,
+      "removed_open_attribute": false,
+      "path": "Jech/Chapter11/PolishPreliminaries.lean",
+      "context": "module-jech-chapter11-polishpreliminaries-5fedf14beb-prose-1"
+    },
+    {
+      "id": "proof-module-jech-chapter11-polishpreliminaries-5fedf14beb-prose-4-1-fe2e31075b",
+      "summary": "Proof of Lemma 11.1 and the empty-space boundary",
+      "kind": "Proof",
+      "heading": "Lemma 11.1: points described by Baire sequences",
+      "closed_by_default": true,
+      "removed_open_attribute": false,
+      "path": "Jech/Chapter11/PolishPreliminaries.lean",
+      "context": "module-jech-chapter11-polishpreliminaries-5fedf14beb-prose-4"
+    }
+  ],
+  "exercise_coverage": {
+    "status": "not_requested",
+    "expected": [],
+    "observed": [],
+    "missing": [],
+    "unexpected": [],
+    "duplicates": [],
+    "missing_visible_statement": [],
+    "missing_collapsed_solution": [],
+    "exercises": []
+  },
+  "public_declaration_count": 18,
+  "private_declaration_count": 0,
+  "public_declarations": [
+    "Jech.Chapter11.pullbackMetric",
+    "Jech.Chapter11.metricDistance_pullback",
+    "Jech.Chapter11.pullbackMetric_isMetric",
+    "Jech.Chapter11.pullbackMetric_ball",
+    "Jech.Chapter11.pullbackMetric_topology",
+    "Jech.Chapter11.pullbackMetric_complete",
+    "Jech.Chapter11.denseMetricBasis",
+    "Jech.Chapter11.denseMetricBasis_isBasis",
+    "Jech.Chapter11.denseMetricBasis_atMostCountable",
+    "Jech.Chapter11.separable_metric_secondCountable",
+    "Jech.Chapter11.polish_complete_metric",
+    "Jech.Chapter11.polish_secondCountable",
+    "Jech.Chapter11.polish_t1",
+    "Jech.Chapter11.polish_hausdorff",
+    "Jech.Chapter11.polish_closed_subspace",
+    "Jech.Chapter11.polish_separable",
+    "Jech.Chapter11.lemma_11_1",
+    "Jech.Chapter11.lemma_11_1_iff_nonempty"
+  ],
+  "private_declarations": [],
+  "missing_attached_metadata": [],
+  "source_coverage_exact": true,
+  "source_bytes": 20106,
+  "covered_bytes": 20106,
+  "source_accounting": "Contiguous, nonoverlapping spans reconstruct every source character exactly; complete original files and exact declaration spans are embedded for copy/download",
+  "math_validation": "Complete TeX spans are protected before Markdown/HTML parsing; every source delimiter is accounted for and each exact expression must survive once; browser diagnostics additionally verify KaTeX errors and expected counts",
+  "math_coverage": {
+    "status": "passed",
+    "all_source_math_accounted": true,
+    "scope": "Every rendered narrative and attached declaration-metadata Markdown comment; code and escaped/HTML literals are classified separately",
+    "source_expression_count": 23,
+    "rendered_expression_count": 23,
+    "source_dollar_accounting": {
+      "source": 48,
+      "math": 48,
+      "code": 0,
+      "html": 0,
+      "escaped": 0
+    },
+    "contexts": [
+      {
+        "path": "Jech/Chapter11/PolishPreliminaries.lean",
+        "context": "module-jech-chapter11-polishpreliminaries-5fedf14beb-prose-1",
+        "scope": "narrative",
+        "inline": 18,
+        "display": 1,
+        "source_expression_count": 19,
+        "rendered_expression_count": 19,
+        "source_dollar_accounting": {
+          "source": 40,
+          "math": 40,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math-olishpreliminaries-5fedf14beb-prose-1-jechprotectedmathba246a93a9aaab95x0end-62399e77e1",
+            "start": 1645,
+            "end": 1655,
+            "delimiter": "$",
+            "display": false,
+            "tex": "f:X\\to Y"
+          },
+          {
+            "id": "math-olishpreliminaries-5fedf14beb-prose-1-jechprotectedmathba246a93a9aaab95x1end-6f73ddbb16",
+            "start": 1675,
+            "end": 1678,
+            "delimiter": "$",
+            "display": false,
+            "tex": "d"
+          },
+          {
+            "id": "math-olishpreliminaries-5fedf14beb-prose-1-jechprotectedmathba246a93a9aaab95x2end-292e482280",
+            "start": 1694,
+            "end": 1697,
+            "delimiter": "$",
+            "display": false,
+            "tex": "Y"
+          },
+          {
+            "id": "math-olishpreliminaries-5fedf14beb-prose-1-jechprotectedmathba246a93a9aaab95x3end-98dc16ed9c",
+            "start": 1707,
+            "end": 1735,
+            "delimiter": "$$",
+            "display": true,
+            "tex": "d_f(x,x')=d(f(x),f(x'))."
+          },
+          {
+            "id": "math-olishpreliminaries-5fedf14beb-prose-1-jechprotectedmathba246a93a9aaab95x4end-a731ba2222",
+            "start": 1840,
+            "end": 1843,
+            "delimiter": "$",
+            "display": false,
+            "tex": "f"
+          },
+          {
+            "id": "math-olishpreliminaries-5fedf14beb-prose-1-jechprotectedmathba246a93a9aaab95x5end-7511f1f05e",
+            "start": 1922,
+            "end": 1925,
+            "delimiter": "$",
+            "display": false,
+            "tex": "X"
+          },
+          {
+            "id": "math-olishpreliminaries-5fedf14beb-prose-1-jechprotectedmathba246a93a9aaab95x6end-e13d3d7c87",
+            "start": 1948,
+            "end": 1951,
+            "delimiter": "$",
+            "display": false,
+            "tex": "X"
+          },
+          {
+            "id": "math-olishpreliminaries-5fedf14beb-prose-1-jechprotectedmathba246a93a9aaab95x7end-c511f65691",
+            "start": 1981,
+            "end": 1984,
+            "delimiter": "$",
+            "display": false,
+            "tex": "Y"
+          },
+          {
+            "id": "math-olishpreliminaries-5fedf14beb-prose-1-jechprotectedmathba246a93a9aaab95x8end-41eb1549fc",
+            "start": 2024,
+            "end": 2027,
+            "delimiter": "$",
+            "display": false,
+            "tex": "f"
+          },
+          {
+            "id": "math-olishpreliminaries-5fedf14beb-prose-1-jechprotectedmathba246a93a9aaab95x9end-d9f30e248b",
+            "start": 2063,
+            "end": 2066,
+            "delimiter": "$",
+            "display": false,
+            "tex": "X"
+          },
+          {
+            "id": "math-lishpreliminaries-5fedf14beb-prose-1-jechprotectedmathba246a93a9aaab95x10end-a64bd077ae",
+            "start": 2219,
+            "end": 2230,
+            "delimiter": "$",
+            "display": false,
+            "tex": "X\\times X"
+          },
+          {
+            "id": "math-lishpreliminaries-5fedf14beb-prose-1-jechprotectedmathba246a93a9aaab95x11end-377013da5d",
+            "start": 2310,
+            "end": 2313,
+            "delimiter": "$",
+            "display": false,
+            "tex": "x"
+          },
+          {
+            "id": "math-lishpreliminaries-5fedf14beb-prose-1-jechprotectedmathba246a93a9aaab95x12end-1b60c01653",
+            "start": 2368,
+            "end": 2374,
+            "delimiter": "$",
+            "display": false,
+            "tex": "f(x)"
+          },
+          {
+            "id": "math-lishpreliminaries-5fedf14beb-prose-1-jechprotectedmathba246a93a9aaab95x13end-53d28c2e8e",
+            "start": 2726,
+            "end": 2729,
+            "delimiter": "$",
+            "display": false,
+            "tex": "f"
+          },
+          {
+            "id": "math-lishpreliminaries-5fedf14beb-prose-1-jechprotectedmathba246a93a9aaab95x14end-1d27ed2d00",
+            "start": 2800,
+            "end": 2803,
+            "delimiter": "$",
+            "display": false,
+            "tex": "Y"
+          },
+          {
+            "id": "math-lishpreliminaries-5fedf14beb-prose-1-jechprotectedmathba246a93a9aaab95x15end-3e2604430b",
+            "start": 2821,
+            "end": 2824,
+            "delimiter": "$",
+            "display": false,
+            "tex": "y"
+          },
+          {
+            "id": "math-lishpreliminaries-5fedf14beb-prose-1-jechprotectedmathba246a93a9aaab95x16end-4a8d6d492f",
+            "start": 2852,
+            "end": 2855,
+            "delimiter": "$",
+            "display": false,
+            "tex": "x"
+          },
+          {
+            "id": "math-lishpreliminaries-5fedf14beb-prose-1-jechprotectedmathba246a93a9aaab95x17end-2042cf97ce",
+            "start": 2861,
+            "end": 2869,
+            "delimiter": "$",
+            "display": false,
+            "tex": "f(x)=y"
+          },
+          {
+            "id": "math-lishpreliminaries-5fedf14beb-prose-1-jechprotectedmathba246a93a9aaab95x18end-4ca9ae9986",
+            "start": 2920,
+            "end": 2923,
+            "delimiter": "$",
+            "display": false,
+            "tex": "x"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter11/PolishPreliminaries.lean",
+        "context": "decl-Jech.Chapter11.pullbackMetric-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/PolishPreliminaries.lean",
+        "context": "decl-Jech.Chapter11.metricDistance_pullback-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/PolishPreliminaries.lean",
+        "context": "decl-Jech.Chapter11.pullbackMetric_isMetric-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/PolishPreliminaries.lean",
+        "context": "decl-Jech.Chapter11.pullbackMetric_ball-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/PolishPreliminaries.lean",
+        "context": "decl-Jech.Chapter11.pullbackMetric_topology-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/PolishPreliminaries.lean",
+        "context": "decl-Jech.Chapter11.pullbackMetric_complete-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/PolishPreliminaries.lean",
+        "context": "module-jech-chapter11-polishpreliminaries-5fedf14beb-prose-2",
+        "scope": "narrative",
+        "inline": 4,
+        "display": 0,
+        "source_expression_count": 4,
+        "rendered_expression_count": 4,
+        "source_dollar_accounting": {
+          "source": 8,
+          "math": 8,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math-olishpreliminaries-5fedf14beb-prose-2-jechprotectedmathdedc70d0aaaca5e9x0end-5bd5051ad6",
+            "start": 42,
+            "end": 45,
+            "delimiter": "$",
+            "display": false,
+            "tex": "D"
+          },
+          {
+            "id": "math-olishpreliminaries-5fedf14beb-prose-2-jechprotectedmathdedc70d0aaaca5e9x1end-3a20f2e0fe",
+            "start": 123,
+            "end": 126,
+            "delimiter": "$",
+            "display": false,
+            "tex": "D"
+          },
+          {
+            "id": "math-olishpreliminaries-5fedf14beb-prose-2-jechprotectedmathdedc70d0aaaca5e9x2end-a2f20cf127",
+            "start": 211,
+            "end": 214,
+            "delimiter": "$",
+            "display": false,
+            "tex": "x"
+          },
+          {
+            "id": "math-olishpreliminaries-5fedf14beb-prose-2-jechprotectedmathdedc70d0aaaca5e9x3end-77c1ec61d5",
+            "start": 353,
+            "end": 356,
+            "delimiter": "$",
+            "display": false,
+            "tex": "x"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter11/PolishPreliminaries.lean",
+        "context": "decl-Jech.Chapter11.denseMetricBasis-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/PolishPreliminaries.lean",
+        "context": "decl-Jech.Chapter11.denseMetricBasis_isBasis-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/PolishPreliminaries.lean",
+        "context": "decl-Jech.Chapter11.denseMetricBasis_atMostCountable-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/PolishPreliminaries.lean",
+        "context": "decl-Jech.Chapter11.separable_metric_secondCountable-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/PolishPreliminaries.lean",
+        "context": "decl-Jech.Chapter11.polish_complete_metric-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/PolishPreliminaries.lean",
+        "context": "decl-Jech.Chapter11.polish_secondCountable-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/PolishPreliminaries.lean",
+        "context": "decl-Jech.Chapter11.polish_t1-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/PolishPreliminaries.lean",
+        "context": "decl-Jech.Chapter11.polish_hausdorff-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/PolishPreliminaries.lean",
+        "context": "module-jech-chapter11-polishpreliminaries-5fedf14beb-prose-3",
+        "scope": "narrative",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/PolishPreliminaries.lean",
+        "context": "decl-Jech.Chapter11.polish_closed_subspace-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/PolishPreliminaries.lean",
+        "context": "decl-Jech.Chapter11.polish_separable-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/PolishPreliminaries.lean",
+        "context": "module-jech-chapter11-polishpreliminaries-5fedf14beb-prose-4",
+        "scope": "narrative",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/PolishPreliminaries.lean",
+        "context": "decl-Jech.Chapter11.lemma_11_1-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/PolishPreliminaries.lean",
+        "context": "decl-Jech.Chapter11.lemma_11_1_iff_nonempty-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      }
+    ],
+    "whole_source_dollar_accounting": {
+      "source": 48,
+      "rendered_markdown": 48,
+      "lean_source_or_plain_comments": 0,
+      "exact": true
+    }
+  },
+  "compiled_audit_comparison": {
+    "status": "passed",
+    "audit_status": "passed",
+    "audit_declaration_count": 18,
+    "missing_from_reader": [],
+    "reader_only": []
+  },
+  "dependencies": {
+    "vendored_checksums_verified": true,
+    "Markdown": "3.7",
+    "python-markdown-math": "0.8",
+    "KaTeX": "0.16.11",
+    "Pygments": "2.21.0",
+    "manifest_sha256": "689cc2f9ac7deca2391b05cd5ad2ab0831b3d6802aae3cc8591ce023e2ad93e4"
+  },
+  "modules": [
+    {
+      "path": "Jech/Chapter11/PolishPreliminaries.lean",
+      "title": "Polish spaces and continuous Baire images",
+      "kind": "main",
+      "anchor": "module-jech-chapter11-polishpreliminaries-5fedf14beb",
+      "source_sha256": "e77065561196f4bd8e6988680fdb7c2f0911c3187ab48c336b66d9e498fc92ea",
+      "source_bytes": 20106,
+      "covered_bytes": 20106,
+      "source_characters": 19873,
+      "covered_characters": 19873,
+      "coverage_exact": true,
+      "narrative_blocks": 4,
+      "narrative_word_count": 915,
+      "visible_narrative_word_count": 714,
+      "folded_proof_word_count": 201,
+      "proofs": [
+        {
+          "id": "proof-module-jech-chapter11-polishpreliminaries-5fedf14beb-prose-1-1-667562d4fc",
+          "summary": "Proof of the transported metric facts",
+          "kind": "Proof",
+          "heading": "A complete metric on the original carrier",
+          "closed_by_default": true,
+          "removed_open_attribute": false,
+          "path": "Jech/Chapter11/PolishPreliminaries.lean",
+          "context": "module-jech-chapter11-polishpreliminaries-5fedf14beb-prose-1"
+        },
+        {
+          "id": "proof-module-jech-chapter11-polishpreliminaries-5fedf14beb-prose-4-1-fe2e31075b",
+          "summary": "Proof of Lemma 11.1 and the empty-space boundary",
+          "kind": "Proof",
+          "heading": "Lemma 11.1: points described by Baire sequences",
+          "closed_by_default": true,
+          "removed_open_attribute": false,
+          "path": "Jech/Chapter11/PolishPreliminaries.lean",
+          "context": "module-jech-chapter11-polishpreliminaries-5fedf14beb-prose-4"
+        }
+      ],
+      "exercises": [],
+      "narrative_math": {
+        "inline": 22,
+        "display": 1
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter11.pullbackMetric",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter11.pullbackMetric",
+          "private": false,
+          "start": 3619,
+          "end": 3772,
+          "line": 80,
+          "metadata_comments": 1,
+          "exact_code_sha256": "c777b14e1d34743d152a71fd21b880194bdd0264202d0ab6a001b7af243ec93a"
+        },
+        {
+          "name": "Jech.Chapter11.metricDistance_pullback",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.metricDistance_pullback",
+          "private": false,
+          "start": 4064,
+          "end": 4371,
+          "line": 88,
+          "metadata_comments": 1,
+          "exact_code_sha256": "05e46f13e013c86b11f5a2004122e0311ba7ea8751418819e2e537a38979ca7c"
+        },
+        {
+          "name": "Jech.Chapter11.pullbackMetric_isMetric",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.pullbackMetric_isMetric",
+          "private": false,
+          "start": 4715,
+          "end": 5906,
+          "line": 99,
+          "metadata_comments": 1,
+          "exact_code_sha256": "5b1079cd43d70a9dee1fed714013ed86d4c38ffddae60c47c2d13fce1150ea9a"
+        },
+        {
+          "name": "Jech.Chapter11.pullbackMetric_ball",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.pullbackMetric_ball",
+          "private": false,
+          "start": 6220,
+          "end": 6854,
+          "line": 127,
+          "metadata_comments": 1,
+          "exact_code_sha256": "993cf5cedc2edf73281a2822d418107ef20daeb2cd3968adb625ae2beddc61a7"
+        },
+        {
+          "name": "Jech.Chapter11.pullbackMetric_topology",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.pullbackMetric_topology",
+          "private": false,
+          "start": 7166,
+          "end": 8376,
+          "line": 150,
+          "metadata_comments": 1,
+          "exact_code_sha256": "5bf6811be3dc42689b998c0eac050ab91ed0ba132b694386ce928478ed8c01d6"
+        },
+        {
+          "name": "Jech.Chapter11.pullbackMetric_complete",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.pullbackMetric_complete",
+          "private": false,
+          "start": 8769,
+          "end": 9808,
+          "line": 184,
+          "metadata_comments": 1,
+          "exact_code_sha256": "04ba90189835ba1d862747bc12ade3cb88f8a2f7b744a3f745231c1c85d89cb3"
+        },
+        {
+          "name": "Jech.Chapter11.denseMetricBasis",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter11.denseMetricBasis",
+          "private": false,
+          "start": 10785,
+          "end": 10928,
+          "line": 230,
+          "metadata_comments": 1,
+          "exact_code_sha256": "4f19b082c6a474baebb9d4568f0e9b5c3a60e1f212a4070f41453822c3877f2e"
+        },
+        {
+          "name": "Jech.Chapter11.denseMetricBasis_isBasis",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.denseMetricBasis_isBasis",
+          "private": false,
+          "start": 11224,
+          "end": 11946,
+          "line": 237,
+          "metadata_comments": 1,
+          "exact_code_sha256": "548036656ffd2f3aa9b858b9fcb4ae52c5b1a1bf5368440b8b8387cb98390737"
+        },
+        {
+          "name": "Jech.Chapter11.denseMetricBasis_atMostCountable",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.denseMetricBasis_atMostCountable",
+          "private": false,
+          "start": 12245,
+          "end": 12436,
+          "line": 258,
+          "metadata_comments": 1,
+          "exact_code_sha256": "108fb18b80da7d8c263d80e75e344b35b0bfa07135db7a1a42887f63d6eea915"
+        },
+        {
+          "name": "Jech.Chapter11.separable_metric_secondCountable",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.separable_metric_secondCountable",
+          "private": false,
+          "start": 12710,
+          "end": 13018,
+          "line": 266,
+          "metadata_comments": 1,
+          "exact_code_sha256": "ff1f2c71db5f29b323d0ae39e205db79f4e28948d1da139208b57d0174a480cf"
+        },
+        {
+          "name": "Jech.Chapter11.polish_complete_metric",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.polish_complete_metric",
+          "private": false,
+          "start": 13391,
+          "end": 13831,
+          "line": 278,
+          "metadata_comments": 1,
+          "exact_code_sha256": "ded83bcd082458876d4c9d345230ce5e3b3e708c85817d95528a17c1297e50a8"
+        },
+        {
+          "name": "Jech.Chapter11.polish_secondCountable",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.polish_secondCountable",
+          "private": false,
+          "start": 14115,
+          "end": 14324,
+          "line": 292,
+          "metadata_comments": 1,
+          "exact_code_sha256": "c60b8d14ef3c6059b19ccbde403cde805d0af57f549ade3a4781ffa63753b59e"
+        },
+        {
+          "name": "Jech.Chapter11.polish_t1",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.polish_t1",
+          "private": false,
+          "start": 14595,
+          "end": 14760,
+          "line": 301,
+          "metadata_comments": 1,
+          "exact_code_sha256": "720b3d29063534e3b0abd407e8a41560d3126b96a770617add1e0b1a3ec7b051"
+        },
+        {
+          "name": "Jech.Chapter11.polish_hausdorff",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.polish_hausdorff",
+          "private": false,
+          "start": 15046,
+          "end": 15232,
+          "line": 309,
+          "metadata_comments": 1,
+          "exact_code_sha256": "4fce41d0efdcd36b8559fc21d69c817858c2c668be8dd2dd3b1f25dbae85c5f4"
+        },
+        {
+          "name": "Jech.Chapter11.polish_closed_subspace",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.polish_closed_subspace",
+          "private": false,
+          "start": 16268,
+          "end": 16524,
+          "line": 333,
+          "metadata_comments": 1,
+          "exact_code_sha256": "3f9c6f897dbaf0a10b24850f608dec64b322faa60743d8067ed42f0878d9baab"
+        },
+        {
+          "name": "Jech.Chapter11.polish_separable",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.polish_separable",
+          "private": false,
+          "start": 16812,
+          "end": 16966,
+          "line": 343,
+          "metadata_comments": 1,
+          "exact_code_sha256": "49afad04ce7e6b4346f5210c62705cc399e688e6ca4e7ecbfc9f2dbcf53dc632"
+        },
+        {
+          "name": "Jech.Chapter11.lemma_11_1",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.lemma_11_1",
+          "private": false,
+          "start": 19130,
+          "end": 19325,
+          "line": 388,
+          "metadata_comments": 1,
+          "exact_code_sha256": "9a1d6bb45bb2bd5ea8854728e02b7bd7612135e482243799386235645d43c56a"
+        },
+        {
+          "name": "Jech.Chapter11.lemma_11_1_iff_nonempty",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.lemma_11_1_iff_nonempty",
+          "private": false,
+          "start": 19637,
+          "end": 19854,
+          "line": 396,
+          "metadata_comments": 1,
+          "exact_code_sha256": "c84043d1b96de5f7d05ab71965dea820fecf00caf4d219ebd8bee6858356a165"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 83,
+          "bytes": 83
+        },
+        {
+          "kind": "narrative",
+          "start": 83,
+          "end": 3145,
+          "bytes": 3062
+        },
+        {
+          "kind": "context",
+          "start": 3145,
+          "end": 3320,
+          "bytes": 175
+        },
+        {
+          "kind": "metadata",
+          "start": 3320,
+          "end": 3618,
+          "bytes": 298
+        },
+        {
+          "kind": "context",
+          "start": 3618,
+          "end": 3619,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3619,
+          "end": 3772,
+          "bytes": 153
+        },
+        {
+          "kind": "metadata",
+          "start": 3772,
+          "end": 4063,
+          "bytes": 291
+        },
+        {
+          "kind": "context",
+          "start": 4063,
+          "end": 4064,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 4064,
+          "end": 4371,
+          "bytes": 317
+        },
+        {
+          "kind": "metadata",
+          "start": 4371,
+          "end": 4714,
+          "bytes": 343
+        },
+        {
+          "kind": "context",
+          "start": 4714,
+          "end": 4715,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 4715,
+          "end": 5906,
+          "bytes": 1208
+        },
+        {
+          "kind": "metadata",
+          "start": 5906,
+          "end": 6219,
+          "bytes": 313
+        },
+        {
+          "kind": "context",
+          "start": 6219,
+          "end": 6220,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 6220,
+          "end": 6854,
+          "bytes": 659
+        },
+        {
+          "kind": "metadata",
+          "start": 6854,
+          "end": 7165,
+          "bytes": 311
+        },
+        {
+          "kind": "context",
+          "start": 7165,
+          "end": 7166,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 7166,
+          "end": 8376,
+          "bytes": 1252
+        },
+        {
+          "kind": "metadata",
+          "start": 8376,
+          "end": 8768,
+          "bytes": 392
+        },
+        {
+          "kind": "context",
+          "start": 8768,
+          "end": 8769,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 8769,
+          "end": 9808,
+          "bytes": 1079
+        },
+        {
+          "kind": "narrative",
+          "start": 9808,
+          "end": 10493,
+          "bytes": 685
+        },
+        {
+          "kind": "context",
+          "start": 10493,
+          "end": 10495,
+          "bytes": 2
+        },
+        {
+          "kind": "metadata",
+          "start": 10495,
+          "end": 10784,
+          "bytes": 289
+        },
+        {
+          "kind": "context",
+          "start": 10784,
+          "end": 10785,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 10785,
+          "end": 10928,
+          "bytes": 143
+        },
+        {
+          "kind": "metadata",
+          "start": 10928,
+          "end": 11223,
+          "bytes": 295
+        },
+        {
+          "kind": "context",
+          "start": 11223,
+          "end": 11224,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 11224,
+          "end": 11946,
+          "bytes": 749
+        },
+        {
+          "kind": "metadata",
+          "start": 11946,
+          "end": 12244,
+          "bytes": 298
+        },
+        {
+          "kind": "context",
+          "start": 12244,
+          "end": 12245,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 12245,
+          "end": 12436,
+          "bytes": 191
+        },
+        {
+          "kind": "metadata",
+          "start": 12436,
+          "end": 12709,
+          "bytes": 273
+        },
+        {
+          "kind": "context",
+          "start": 12709,
+          "end": 12710,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 12710,
+          "end": 13018,
+          "bytes": 316
+        },
+        {
+          "kind": "metadata",
+          "start": 13018,
+          "end": 13390,
+          "bytes": 372
+        },
+        {
+          "kind": "context",
+          "start": 13390,
+          "end": 13391,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 13391,
+          "end": 13831,
+          "bytes": 458
+        },
+        {
+          "kind": "metadata",
+          "start": 13831,
+          "end": 14114,
+          "bytes": 283
+        },
+        {
+          "kind": "context",
+          "start": 14114,
+          "end": 14115,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 14115,
+          "end": 14324,
+          "bytes": 215
+        },
+        {
+          "kind": "metadata",
+          "start": 14324,
+          "end": 14594,
+          "bytes": 270
+        },
+        {
+          "kind": "context",
+          "start": 14594,
+          "end": 14595,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 14595,
+          "end": 14760,
+          "bytes": 171
+        },
+        {
+          "kind": "metadata",
+          "start": 14760,
+          "end": 15045,
+          "bytes": 285
+        },
+        {
+          "kind": "context",
+          "start": 15045,
+          "end": 15046,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 15046,
+          "end": 15232,
+          "bytes": 192
+        },
+        {
+          "kind": "narrative",
+          "start": 15232,
+          "end": 15923,
+          "bytes": 691
+        },
+        {
+          "kind": "context",
+          "start": 15923,
+          "end": 15925,
+          "bytes": 2
+        },
+        {
+          "kind": "metadata",
+          "start": 15925,
+          "end": 16267,
+          "bytes": 342
+        },
+        {
+          "kind": "context",
+          "start": 16267,
+          "end": 16268,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 16268,
+          "end": 16524,
+          "bytes": 264
+        },
+        {
+          "kind": "metadata",
+          "start": 16524,
+          "end": 16811,
+          "bytes": 287
+        },
+        {
+          "kind": "context",
+          "start": 16811,
+          "end": 16812,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 16812,
+          "end": 16966,
+          "bytes": 160
+        },
+        {
+          "kind": "narrative",
+          "start": 16966,
+          "end": 18715,
+          "bytes": 1749
+        },
+        {
+          "kind": "context",
+          "start": 18715,
+          "end": 18717,
+          "bytes": 2
+        },
+        {
+          "kind": "metadata",
+          "start": 18717,
+          "end": 19129,
+          "bytes": 412
+        },
+        {
+          "kind": "context",
+          "start": 19129,
+          "end": 19130,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 19130,
+          "end": 19325,
+          "bytes": 201
+        },
+        {
+          "kind": "metadata",
+          "start": 19325,
+          "end": 19636,
+          "bytes": 311
+        },
+        {
+          "kind": "context",
+          "start": 19636,
+          "end": 19637,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 19637,
+          "end": 19854,
+          "bytes": 225
+        },
+        {
+          "kind": "context",
+          "start": 19854,
+          "end": 19873,
+          "bytes": 19
+        }
+      ]
+    }
+  ],
+  "html_bytes": 971433,
+  "html_sha256": "2c497c1446d90aeed21c9e4a9f6a1c6df1ac72369e9e5729b34b713c406ee7a1",
+  "chapter_progress_status": "in_progress",
+  "progress_ledger_sha256": "8898c9c1e34a3cf54b484b067ac1a7abf8defcef6a0b4f2490a39e9733870a0d"
+}

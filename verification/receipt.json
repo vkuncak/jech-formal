@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "completed_at_utc": "2026-12-03T20:29:11.812203+00:00",
+  "completed_at_utc": "2026-12-03T21:03:02.182809+00:00",
   "commands": [
     "python3 scripts/check_upstream.py",
     "lake build",
@@ -23,8 +23,8 @@
   "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
   "lake": "Lake version 5.0.0-src+611c117 (Lean version 4.36.0)",
   "upstream_commit": "f619b39396be03e2a51ee96aa9ff20f9df6f3b78",
-  "declaration_count": 6374,
-  "public_source_declaration_count": 6374,
+  "declaration_count": 6572,
+  "public_source_declaration_count": 6572,
   "kernel_axioms": [
     "propext",
     "Classical.choice",

@@ -1,0 +1,12 @@
+{
+  "title": "Borel and analytic sets: Polish preliminaries",
+  "subtitle": "Chapter 11 · Polish spaces and continuous Baire images · Work in progress",
+  "chapter": "11",
+  "modules": [
+    {
+      "path": "Jech/Chapter11/PolishPreliminaries.lean",
+      "title": "Polish spaces and continuous Baire images"
+    }
+  ],
+  "expected_exercises": []
+}

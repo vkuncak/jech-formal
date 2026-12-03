@@ -1,59 +1,73 @@
-# Checkpoint 020: atoms, normalization and the Kueker club basis
+# Checkpoint 021: Boolean isomorphisms, completed stationary theory and sigma-saturation
 
-Chapters 1–4 and 6 retain their complete inventoried mathematical scope.
+Chapters 1–4, 6 and 8 have complete inventoried mathematical scope.
+The final Chapter 8 source and reader review also covers historical context.
 Chapter 1's fifteen Lean files and approved HTML preserve the exact baseline.
 Chapter 5 retains every numbered result, equation and all twenty-nine exercises;
-the named Zorn applications remain pending. Chapter 11 remains pending.
+the named Zorn applications remain pending. Chapter 11 now has its first
+checked module and reader, with every later obligation retained explicitly.
 
 ## Chapter 7
 
-Included reader modules: 106.
+Included reader modules: 115.
 
-The infinite-generator cardinal bound and Exercises 7.24–7.25 now include actual separating subalgebras, lifted distinct ultrafilters and the selector graph that proves the ultrafilter-carrier lower bound. Exercise 7.31 proves the exact extension of a regular Boolean subalgebra embedding to arbitrary completions, including the actual commuting graph, completeness and graph-level uniqueness. The earlier saturation, finite generation, complete algebra, filter and representation results remain included.
+Full Exercise 7.28 now constructs a Boolean Cantor–Bernstein isomorphism from embeddings into complete principal ideals, including the actual iteration, countable join and pasted inverse graph. Full Exercise 7.22 constructs the actual back-and-forth isomorphism between countable atomless Boolean algebras. Both new constructions need no internal Choice assumption. Earlier complete algebra, filter, representation, generation and completion-extension results remain included.
 
 Remaining obligations:
 
-- Exercises 7.22, 7.28 and 7.32 with every subpart.
+- Exercise 7.32 with every subpart.
 - Actual first-order provability and Lindenbaum construction, and remaining surrounding applications.
 - Historical notes and final source-qualification review.
 
 ## Chapter 8
 
-Included reader modules: 51.
+Included reader modules: 54.
 
-All numbered results through Theorem 8.28 are checked. The new six-file batch proves ambient-bijection transport and Kueker’s single-operation basis theorem on the exact countable-subset club carrier. Actual finite padding, arity coding, bounded enumeration selection and the operation graph are constructed. The countable ambient boundary is proved separately, so the final theorem retains the exact source hypotheses. Every exercise except 8.5 is checked.
+The complete inventoried Chapter 8 is now included: all numbered results and displays, intervening mathematical claims, all nineteen exercises with visible statements and folded solutions, exact source qualifications, and historical context. The final batch proves Exercise 8.5 with actual closed-range constructions and the corrected induction for arbitrary countable order types. The local closure convention and globally closed successor-length variant are distinguished explicitly.
 
-Remaining obligations:
-
-- Exercise 8.5 with its exact local-closure convention and repaired countable order-type induction.
-- Historical narrative and final source-qualification review.
+No inventoried chapter obligations remain.
 
 ## Chapter 9
 
-Included reader modules: 48.
+Included reader modules: 56.
 
-Exercises 9.3–9.4 are now checked with actual clique constructions, exact omega-one and omega-plus-one targets, and a concrete finite-change/parity coloring of infinite subsets. Finite-arity monotonicity has its exact prefix and padding proof. The Dushnik–Miller development proves equation (9.7), the general large-neighborhood case and the full regular-cardinal case; singular gluing remains explicitly pending. Earlier delta, specialization, tree, almost disjoint and Kurepa results remain included.
+Theorem 9.7 (Dushnik–Miller) is now proved for every infinite cardinal under the explicit Choice hypothesis, including the actual singular-cardinal block construction and gluing. A precise tree-property interface and its exact tree-carrier size, cofinal-chain and full-branch bridges are included for the forthcoming weak-compactness equivalence. Earlier partition exercises, specialization, delta, almost disjoint and Kurepa results remain included.
 
 Remaining obligations:
 
-- Remaining partition results, including the singular Dushnik–Miller case and Erdos–Rado with all source hypotheses.
-- Suslin-line normalization and tree equivalence, Suslin/Aronszajn existence and weak-compactness/tree-property results.
+- Remaining partition results, including Erdos–Rado with all source hypotheses.
+- Suslin-line normalization and tree equivalence, Suslin/Aronszajn existence and the two directions of the weak-compactness/tree-property equivalence.
 - Exercises 9.2 and 9.8 with every subpart.
 - Remaining source constructions and historical exposition.
 
 ## Chapter 10
 
-Included reader modules: 18.
+Included reader modules: 27.
 
-The new ten-module batch adds atoms and the exact original-carrier atom ultrafilter (10.5), positive splitting, restrictions, pushforwards, positive finite-series scaling and actual normalization (10.9). It proves the exact null-fibre criterion for normalized transport. A first-containing-index graph disjointifies a small ideal cover and supplies the smaller normalized measure proving the full Lemma 10.5(i). Earlier two-valued measure equivalences, Lemma 10.2 and measurable-inaccessible Lemma 10.4 remain included. No new Choice is used in the new constructions.
+The exact sigma-saturation condition is proved for null ideals under explicit Countable Choice. Finite internal sums, finite-family measure addition and the positive-threshold finiteness bound are constructed without additional Choice. Actual positive restrictions and pushforwards of ideals prove the full Lemma 10.5(ii). The Chapter 4 and Chapter 10 pushforward graphs are identified exactly. The earlier atom, normalization, least-measure, least-ultrafilter and inaccessible results remain included.
 
 Remaining obligations:
 
-- Theorem 10.1, Lemmas 10.5(ii) and 10.6, and Corollary 10.7, including exact sigma-saturation and arbitrary nonnegative indexed sums.
-- Real-valued measurability, countable positive support, splitting and halving trees, Ulam matrices and scale constructions.
+- Theorem 10.1, Lemma 10.6 and Corollary 10.7, including exact arbitrary indexed sums and countable positive support.
+- The bridge between literal disjoint-family sigma-saturation and Boolean quotient antichains.
+- Real-valued measurability, splitting and halving trees, Ulam matrices and scale constructions.
 - Measurable-tree, normal quotient, Mahlo and Ramsey results 10.18–10.22.
 - Strong compactness/supercompactness and fine normal measures 10.23–10.24 with all stated consequences.
 - All seven exercises, remaining displayed constructions and historical exposition.
+
+## Chapter 11
+
+Included reader modules: 1.
+
+The opening checked batch constructs compatible complete metrics and countable bases on actual Polish carriers, proves the closed-subspace result and the exact continuous Baire-space parametrization in Lemma 11.1, including the empty-space boundary. This batch needs no additional Choice. The complete source inventory records all remaining numbered statements, displays, exercises, intervening constructions and history.
+
+Remaining obligations:
+
+- Literal closed-ball scheme in (11.1), remaining Polish preliminaries and Borel hierarchy/universal-set constructions through 11.3.
+- Analytic projections, actual Suslin schemes and separation in 11.4–11.11.
+- Lebesgue envelopes, Fubini, Baire property and category quotient results 11.12–11.17.
+- Analytic regularity and perfect sets in 11.18–11.20 with every subpart.
+- All eight exercises, remaining numbered displays and unnumbered constructions, and historical exposition.
 
 ## Verification and source control
 
@@ -68,11 +82,22 @@ are included and can be inspected directly.
 
 ## Excluded active Lean files at the lock
 
-- `Jech/Chapter07/BooleanCantorBernstein.lean`
-- `Jech/Chapter07/BooleanCornerEmbeddings.lean`
-- `Jech/Chapter07/BooleanCornerIteration.lean`
-- `Jech/Chapter07/BooleanCornerPasting.lean`
-- `Jech/Chapter08/ClosedRangeTools.lean`
-- `Jech/Chapter09/PairColorTransport.lean`
-- `Jech/Chapter09/SingularRegularScales.lean`
-- `Jech/Chapter10/SigmaSaturatedIdeals.lean`
+- `Jech/Chapter07/BooleanPartitionProducts.lean`
+- `Jech/Chapter07/CardinalityStableBooleanParts.lean`
+- `Jech/Chapter07/RelativeBooleanAtoms.lean`
+- `Jech/Chapter09/ColoringTreeStep.lean`
+- `Jech/Chapter09/OrdinalSequenceTrees.lean`
+- `Jech/Chapter09/RegularTreeBounds.lean`
+- `Jech/Chapter10/IndexedNonnegativeSums.lean`
+- `Jech/Chapter11/BorelOperations.lean`
+
+## Reader-title correction for revision 1
+
+The first 021 candidate passed compilation, source/dependency audits, renderer
+coverage, archive integrity and Chapter 1 preservation. Its browser check found
+a 416-pixel document at a 390-pixel viewport in Chapter 7. The cause was the
+unspaced module title FinitePartialBooleanIsomorphisms, not a mathematical
+formula or proof failure. Revision 1 gives all fourteen recent Boolean-module
+headings readable English titles. The Lean sources and renderer assets are
+identical to the first candidate. The revised archive receives its own immutable
+name and verification evidence; the earlier candidate is not the released link.

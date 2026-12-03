@@ -46,16 +46,24 @@ import Jech.Chapter09.OmegaOnePairs
 import Jech.Chapter09.ArityMonotonicity
 import Jech.Chapter09.LargeForwardNeighbours
 import Jech.Chapter09.RegularPairAvoidance
+import Jech.Chapter09.SingularRegularScales
+import Jech.Chapter09.PairColorTransport
+import Jech.Chapter09.SmallSetRemoval
+import Jech.Chapter09.SingularPairBlocks
+import Jech.Chapter09.SeparatedCofinalIndices
+import Jech.Chapter09.SingularPairGluing
+import Jech.Chapter09.DushnikMiller
+import Jech.Chapter09.TreeProperty
 
 /-!
-# Chapter 9: Infinite colorings and regular-cardinal partition relations
+# Chapter 9: Dushnik–Miller and foundations of the tree property
 
-Exercises 9.3–9.4 are now checked with actual clique constructions, exact omega-one and omega-plus-one targets, and a concrete finite-change/parity coloring of infinite subsets. Finite-arity monotonicity has its exact prefix and padding proof. The Dushnik–Miller development proves equation (9.7), the general large-neighborhood case and the full regular-cardinal case; singular gluing remains explicitly pending. Earlier delta, specialization, tree, almost disjoint and Kurepa results remain included.
+Theorem 9.7 (Dushnik–Miller) is now proved for every infinite cardinal under the explicit Choice hypothesis, including the actual singular-cardinal block construction and gluing. A precise tree-property interface and its exact tree-carrier size, cofinal-chain and full-branch bridges are included for the forthcoming weak-compactness equivalence. Earlier partition exercises, specialization, delta, almost disjoint and Kurepa results remain included.
 
 ## Remaining scope
 
-- Remaining partition results, including the singular Dushnik–Miller case and Erdos–Rado with all source hypotheses.
-- Suslin-line normalization and tree equivalence, Suslin/Aronszajn existence and weak-compactness/tree-property results.
+- Remaining partition results, including Erdos–Rado with all source hypotheses.
+- Suslin-line normalization and tree equivalence, Suslin/Aronszajn existence and the two directions of the weak-compactness/tree-property equivalence.
 - Exercises 9.2 and 9.8 with every subpart.
 - Remaining source constructions and historical exposition.
 -/
