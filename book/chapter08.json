@@ -1,0 +1,231 @@
+{
+  "title": "Stationary Sets",
+  "subtitle": "Chapter 8 · Kueker’s single-operation countable club basis · Work in progress",
+  "chapter": "8",
+  "expected_exercises": [
+    "8.1",
+    "8.2",
+    "8.3",
+    "8.4",
+    "8.6",
+    "8.7",
+    "8.8",
+    "8.9",
+    "8.10",
+    "8.11",
+    "8.12",
+    "8.13",
+    "8.14",
+    "8.15",
+    "8.16",
+    "8.17",
+    "8.18",
+    "8.19"
+  ],
+  "modules": [
+    {
+      "path": "Jech/Chapter08/ClosedUnbounded.lean",
+      "title": "Chapter 8: closed unbounded and stationary sets"
+    },
+    {
+      "path": "Jech/Chapter08/ClubIntersections.lean",
+      "title": "Small intersections and diagonal intersections"
+    },
+    {
+      "path": "Jech/Chapter08/ClubThreads.lean",
+      "title": "Transfinite approximation through clubs"
+    },
+    {
+      "path": "Jech/Chapter08/ClubEnumerations.lean",
+      "title": "Normal enumerations of clubs"
+    },
+    {
+      "path": "Jech/Chapter08/ClosurePoints.lean",
+      "title": "Closure points and escaping bounded fibres"
+    },
+    {
+      "path": "Jech/Chapter08/Stationary.lean",
+      "title": "Stationarity and pressing down"
+    },
+    {
+      "path": "Jech/Chapter08/StationaryPartitions.lean",
+      "title": "Splitting stationary sets"
+    },
+    {
+      "path": "Jech/Chapter08/Nonreflection.lean",
+      "title": "Stationary points of nonreflection"
+    },
+    {
+      "path": "Jech/Chapter08/Solovay.lean",
+      "title": "Solovay's stationary splitting theorem"
+    },
+    {
+      "path": "Jech/Chapter08/StationaryExamples.lean",
+      "title": "Stationary sets with stationary complements"
+    },
+    {
+      "path": "Jech/Chapter08/CardinalClubs.lean",
+      "title": "Clubs of cardinal properties"
+    },
+    {
+      "path": "Jech/Chapter08/Mahlo.lean",
+      "title": "Mahlo cardinals"
+    },
+    {
+      "path": "Jech/Chapter08/MahloIndices.lean",
+      "title": "Inaccessible indices and Mahloness"
+    },
+    {
+      "path": "Jech/Chapter08/NormalFilters.lean",
+      "title": "The club filter and normality"
+    },
+    {
+      "path": "Jech/Chapter08/NormalFilterExercises.lean",
+      "title": "Pressing down for normal ideals"
+    },
+    {
+      "path": "Jech/Chapter08/StationaryQuotient.lean",
+      "title": "Diagonal bounds modulo nonstationarity"
+    },
+    {
+      "path": "Jech/Chapter08/NormalCofinalSequences.lean",
+      "title": "Making a cofinal sequence continuous"
+    },
+    {
+      "path": "Jech/Chapter08/SilverFamilies.lean",
+      "title": "Counting almost disjoint families"
+    },
+    {
+      "path": "Jech/Chapter08/SilverProducts.lean",
+      "title": "The successor bound for almost disjoint products"
+    },
+    {
+      "path": "Jech/Chapter08/SilverProfiles.lean",
+      "title": "Coding a full power by truncation profiles"
+    },
+    {
+      "path": "Jech/Chapter08/SilverClosure.lean",
+      "title": "Closing the local power bounds"
+    },
+    {
+      "path": "Jech/Chapter08/SilverTheorems.lean",
+      "title": "Silver's theorems"
+    },
+    {
+      "path": "Jech/Chapter08/GeneralOrdinalClubs.lean",
+      "title": "Clubs in ordinals of uncountable cofinality"
+    },
+    {
+      "path": "Jech/Chapter08/Trace.lean",
+      "title": "Reflection and the trace of a stationary set"
+    },
+    {
+      "path": "Jech/Chapter08/StationaryComparison.lean",
+      "title": "Comparing stationary sets by reflection"
+    },
+    {
+      "path": "Jech/Chapter08/TraceQuotient.lean",
+      "title": "Trace on the quotient by nonstationary sets"
+    },
+    {
+      "path": "Jech/Chapter08/StationaryWellFounded.lean",
+      "title": "The reflection comparison is well founded"
+    },
+    {
+      "path": "Jech/Chapter08/StationaryRanks.lean",
+      "title": "The order of a stationary set and of an ordinal"
+    },
+    {
+      "path": "Jech/Chapter08/TraceCofinality.lean",
+      "title": "Traces of cofinality classes"
+    },
+    {
+      "path": "Jech/Chapter08/StationaryRankCofinality.lean",
+      "title": "The orders of cofinality classes"
+    },
+    {
+      "path": "Jech/Chapter08/StationaryRankCardinals.lean",
+      "title": "Cardinal orders and the first large-cardinal thresholds"
+    },
+    {
+      "path": "Jech/Chapter08/SmallSubsetClubs.lean",
+      "title": "Clubs on spaces of small subsets"
+    },
+    {
+      "path": "Jech/Chapter08/SmallSubsetIntersections.lean",
+      "title": "Intersections of clubs on small-subset spaces"
+    },
+    {
+      "path": "Jech/Chapter08/SmallSubsetNormality.lean",
+      "title": "Diagonal intersections and generalized pressing down"
+    },
+    {
+      "path": "Jech/Chapter08/DirectedHulls.lean",
+      "title": "Small directed hulls"
+    },
+    {
+      "path": "Jech/Chapter08/DirectedChains.lean",
+      "title": "Countable directed families have cofinal chains"
+    },
+    {
+      "path": "Jech/Chapter08/SmallSubsetDirectedUnions.lean",
+      "title": "Closed families contain small directed unions"
+    },
+    {
+      "path": "Jech/Chapter08/FiniteSubsetTools.lean",
+      "title": "Finite supports in increasing families"
+    },
+    {
+      "path": "Jech/Chapter08/SmallSubsetClosure.lean",
+      "title": "Closure under finite supports"
+    },
+    {
+      "path": "Jech/Chapter08/SmallSubsetBasis.lean",
+      "title": "A basis for the generalized club filter"
+    },
+    {
+      "path": "Jech/Chapter08/SmallSubsetProjections.lean",
+      "title": "Projection and lifting of stationary families"
+    },
+    {
+      "path": "Jech/Chapter08/SmallSubsetFilters.lean",
+      "title": "Fine normal filters and positive families"
+    },
+    {
+      "path": "Jech/Chapter08/SmallSubsetFilterExercises.lean",
+      "title": "Finite-valued pressing down and the least normal filter"
+    },
+    {
+      "path": "Jech/Chapter08/SmallSubsetSizeExamples.lean",
+      "title": "Size restrictions and one-operation closure"
+    },
+    {
+      "path": "Jech/Chapter08/SmallSubsetOrdinalClubs.lean",
+      "title": "Ordinal clubs inside the small-subset space"
+    },
+    {
+      "path": "Jech/Chapter08/SmallSubsetTransport.lean",
+      "title": "Ambient bijections"
+    },
+    {
+      "path": "Jech/Chapter08/FiniteSupportExtensions.lean",
+      "title": "Finite support extension"
+    },
+    {
+      "path": "Jech/Chapter08/KuekerArity.lean",
+      "title": "The arity schedule"
+    },
+    {
+      "path": "Jech/Chapter08/CountableSubsetClubs.lean",
+      "title": "The exact countable club convention"
+    },
+    {
+      "path": "Jech/Chapter08/KuekerOperation.lean",
+      "title": "Encoding one operation"
+    },
+    {
+      "path": "Jech/Chapter08/KuekerBasis.lean",
+      "title": "Theorem 8.28"
+    }
+  ]
+}

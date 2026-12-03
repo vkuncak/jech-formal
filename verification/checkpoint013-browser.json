@@ -1,0 +1,163 @@
+{
+  "status": "passed",
+  "chapters": [
+    {
+      "chapter": 4,
+      "html_sha256": "9765ec1216b30234f7d9f8b1caed534a6fa4ab7933ad5ad9c306e743569a9554",
+      "entry_mode": "file://, network offline",
+      "diagnostics": {
+        "mathErrors": [],
+        "mathCount": 1543,
+        "expectedMathCount": 1543,
+        "mathCoverageMatches": true,
+        "sourceFiles": 88,
+        "searchItems": 3481,
+        "proofCount": 206,
+        "expectedProofCount": 206,
+        "solutionCount": 22
+      },
+      "proof_panels": 206,
+      "initially_open_proofs": 0,
+      "initially_open_formalizations": 0,
+      "exercise_headings": [
+        "Exercise 4.14: the rationals are not a G delta set",
+        "Exercise 4.4 \u2014 deleting a countable subset",
+        "Exercise 4.3 \u2014 counting the algebraic real numbers",
+        "Exercise 4.5 \u2014 irrational and transcendental numbers",
+        "Exercise 4.6 \u2014 the number of open sets",
+        "Exercise 4.1 \u2014 continuous functions versus arbitrary functions",
+        "Exercise 4.2 \u2014 continuum many countable linear orders",
+        "Exercise 4.15: continuous inverse images of Borel sets",
+        "Exercise 4.18 \u2014 closed sets and trees without dead ends",
+        "Exercise 4.17(i) \u2014 interleaving two Baire points",
+        "Exercise 4.17(ii) \u2014 countably many Baire factors",
+        "Exercise 4.7 \u2014 the Cantor set is perfect",
+        "Exercise 4.19: A closed Cantor copy in a perfect Polish space",
+        "Exercise 4.8 \u2014 every open part of a perfect set is large",
+        "Exercise 4.9 \u2014 the difference between perfect sets",
+        "Exercise 4.10 \u2014 a perfect set consists of condensation points",
+        "Exercise 4.11 \u2014 perfect subsets survive condensation",
+        "Exercise 4.12 \u2014 condensation identifies the constructed kernel",
+        "Exercise 4.13 \u2014 uniqueness of the decomposition",
+        "Exercise 4.16 \u2014 the continuity set is G delta",
+        "Exercise 4.20 \u2014 an embedding with a G delta image"
+      ],
+      "heading_weights": [
+        "700"
+      ],
+      "missing_anchor_targets": [],
+      "search_opens_lean": true,
+      "mobile_document_width": 390,
+      "javascript_errors": [],
+      "external_requests": [],
+      "status": "passed"
+    },
+    {
+      "chapter": 6,
+      "html_sha256": "ccff86101ccf6278283c1ba0abcdffda08f154e90a1ca0c1285614b628f0865f",
+      "entry_mode": "file://, network offline",
+      "diagnostics": {
+        "mathErrors": [],
+        "mathCount": 403,
+        "expectedMathCount": 403,
+        "mathCoverageMatches": true,
+        "sourceFiles": 18,
+        "searchItems": 387,
+        "proofCount": 23,
+        "expectedProofCount": 23,
+        "solutionCount": 8
+      },
+      "proof_panels": 23,
+      "initially_open_proofs": 0,
+      "initially_open_formalizations": 0,
+      "exercise_headings": [
+        "Exercise 6.1: the successor-supremum formula",
+        "Exercise 6.6(ii): the largest transitive subclass",
+        "Exercise 6.6(i): a closure criterion, with the convention corrected",
+        "Exercise 6.4: finitely many extra levels suffice",
+        "Exercise 6.5: locating the actual constructed carriers",
+        "Exercise 6.2: the beth sequence measures the hierarchy",
+        "Exercise 6.3: the size of an inaccessible stage"
+      ],
+      "heading_weights": [
+        "700"
+      ],
+      "missing_anchor_targets": [],
+      "search_opens_lean": true,
+      "mobile_document_width": 390,
+      "javascript_errors": [],
+      "external_requests": [],
+      "status": "passed"
+    },
+    {
+      "chapter": 7,
+      "html_sha256": "e0d15ffa15e536d97e9ba9e1f05593719d29e81cac82e324a6fc52411aed98a8",
+      "entry_mode": "file://, network offline",
+      "diagnostics": {
+        "mathErrors": [],
+        "mathCount": 266,
+        "expectedMathCount": 266,
+        "mathCoverageMatches": true,
+        "sourceFiles": 9,
+        "searchItems": 225,
+        "proofCount": 20,
+        "expectedProofCount": 20,
+        "solutionCount": 6
+      },
+      "proof_panels": 20,
+      "initially_open_proofs": 0,
+      "initially_open_formalizations": 0,
+      "exercise_headings": [
+        "Exercise 7.3: deciding a union",
+        "Exercise 7.1: restrict the carrier to a large set",
+        "Exercise 7.5: transport along a function",
+        "Exercise 7.4: an iterated ultrafilter on a product",
+        "Exercise 7.2: singleton requirements generate every finite requirement",
+        "Exercise 7.16: allowing fewer than kappa requirements"
+      ],
+      "heading_weights": [
+        "700"
+      ],
+      "missing_anchor_targets": [],
+      "search_opens_lean": true,
+      "mobile_document_width": 390,
+      "javascript_errors": [],
+      "external_requests": [],
+      "status": "passed"
+    },
+    {
+      "chapter": 8,
+      "html_sha256": "f20447b718912a30641d557c613a4ae21be2d5e2cfd17277561249bbbdb24563",
+      "entry_mode": "file://, network offline",
+      "diagnostics": {
+        "mathErrors": [],
+        "mathCount": 230,
+        "expectedMathCount": 230,
+        "mathCoverageMatches": true,
+        "sourceFiles": 7,
+        "searchItems": 223,
+        "proofCount": 19,
+        "expectedProofCount": 19,
+        "solutionCount": 4
+      },
+      "proof_panels": 19,
+      "initially_open_proofs": 0,
+      "initially_open_formalizations": 0,
+      "exercise_headings": [
+        "Exercise 8.1: fixed points of a normal self-map",
+        "Exercise 8.2: closure under a function",
+        "Exercise 8.4: a regressive witness to nonstationarity",
+        "Exercise 8.3: retaining a club part"
+      ],
+      "heading_weights": [
+        "700"
+      ],
+      "missing_anchor_targets": [],
+      "search_opens_lean": true,
+      "mobile_document_width": 390,
+      "javascript_errors": [],
+      "external_requests": [],
+      "status": "passed"
+    }
+  ]
+}

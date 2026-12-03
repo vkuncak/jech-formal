@@ -1,0 +1,83 @@
+{
+  "status": "passed",
+  "html_generated": true,
+  "progress_ledger": "book/progress.json",
+  "progress_ledger_sha256": "d3b1983818b5c2dcff8149292475f15629723bf892f1d04b27ad5c1a343ea347",
+  "compiled_audit": "verification/overall-audit-report.json",
+  "compiled_audit_sha256": "ad0847e9cdb5c0cf250e7745700e24e2169f374df194f69cc97ea26ef0ffeade",
+  "compiled_declaration_count": 6374,
+  "reader_declaration_union_count": 6374,
+  "all_compiled_declarations_in_readers": true,
+  "chapters": [
+    {
+      "chapter": 1,
+      "status": "completed",
+      "public_declarations": 304,
+      "html_sha256": "d5498f8f24c53717f0608db6457ca41bb06cfb99e99c210a18fecd2ea9ad1824",
+      "source_bytes": 325728
+    },
+    {
+      "chapter": 2,
+      "status": "completed",
+      "public_declarations": 609,
+      "html_sha256": "f084197cfd6c069a9e020a49e4e095e90bfaab3f022b2dff93043199fad0db1f",
+      "source_bytes": 620517
+    },
+    {
+      "chapter": 3,
+      "status": "completed",
+      "public_declarations": 458,
+      "html_sha256": "bc02cb26aab3a98b37a217d3d7b9ba888a9b268f931cfd7c494e8a2be9832e6e",
+      "source_bytes": 493922
+    },
+    {
+      "chapter": 4,
+      "status": "completed",
+      "public_declarations": 2146,
+      "html_sha256": "9765ec1216b30234f7d9f8b1caed534a6fa4ab7933ad5ad9c306e743569a9554",
+      "source_bytes": 2249001
+    },
+    {
+      "chapter": 5,
+      "status": "in_progress",
+      "public_declarations": 390,
+      "html_sha256": "6b057b806f38c0a2bdedac937fc727a7e36fb400dd0f02f05860b2afb36388d6",
+      "source_bytes": 585231
+    },
+    {
+      "chapter": 6,
+      "status": "completed",
+      "public_declarations": 199,
+      "html_sha256": "ccff86101ccf6278283c1ba0abcdffda08f154e90a1ca0c1285614b628f0865f",
+      "source_bytes": 207914
+    },
+    {
+      "chapter": 7,
+      "status": "in_progress",
+      "public_declarations": 1073,
+      "html_sha256": "e542e27f741cb417b01bd5be56243f7a34d0fa1f5fdb53c86dd9fc1ee5964a4b",
+      "source_bytes": 1307540
+    },
+    {
+      "chapter": 8,
+      "status": "in_progress",
+      "public_declarations": 613,
+      "html_sha256": "83cc91590c1e399190222f7c525bb7f6432f84f9398aa2a97e63888d4aa9c022",
+      "source_bytes": 840054
+    },
+    {
+      "chapter": 9,
+      "status": "in_progress",
+      "public_declarations": 454,
+      "html_sha256": "e0e0111ae4dee749d36de43dd6e3f060a285a6a5e3816d340996d6c9fb7ea2f7",
+      "source_bytes": 632946
+    },
+    {
+      "chapter": 10,
+      "status": "in_progress",
+      "public_declarations": 128,
+      "html_sha256": "20c637eb3cc82e909962670010aa5b23cb86c857c12090b664a8374e790d745c",
+      "source_bytes": 167867
+    }
+  ]
+}

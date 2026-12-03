@@ -1,0 +1,88 @@
+{
+  "title": "The Axiom of Regularity",
+  "subtitle": "Chapter 6 · Complete mathematical development and all six exercises",
+  "chapter": "6",
+  "expected_exercises": [
+    "6.1",
+    "6.2",
+    "6.3",
+    "6.4",
+    "6.5",
+    "6.6(i)",
+    "6.6(ii)"
+  ],
+  "modules": [
+    {
+      "path": "Jech/Chapter06/TransitiveClosure.lean",
+      "title": "Transitive closure"
+    },
+    {
+      "path": "Jech/Chapter06/Regularity.lean",
+      "title": "Regularity and membership induction"
+    },
+    {
+      "path": "Jech/Chapter06/OrdinalDescriptions.lean",
+      "title": "Canonical least ordinal witnesses"
+    },
+    {
+      "path": "Jech/Chapter06/CumulativeHierarchy.lean",
+      "title": "The cumulative hierarchy"
+    },
+    {
+      "path": "Jech/Chapter06/Rank.lean",
+      "title": "The rank of a set"
+    },
+    {
+      "path": "Jech/Chapter06/ScottCollection.lean",
+      "title": "Scott representatives and Collection"
+    },
+    {
+      "path": "Jech/Chapter06/MembershipRecursion.lean",
+      "title": "Membership recursion"
+    },
+    {
+      "path": "Jech/Chapter06/HereditaryClasses.lean",
+      "title": "Hereditary classes"
+    },
+    {
+      "path": "Jech/Chapter06/ClassIsomorphisms.lean",
+      "title": "Rigidity of transitive classes"
+    },
+    {
+      "path": "Jech/Chapter06/ClassWellFounded.lean",
+      "title": "Well-founded relations on classes"
+    },
+    {
+      "path": "Jech/Chapter06/ClassRecursion.lean",
+      "title": "Class recursion and local solutions"
+    },
+    {
+      "path": "Jech/Chapter06/ClassRanks.lean",
+      "title": "Ranks of class relations"
+    },
+    {
+      "path": "Jech/Chapter06/Collapse.lean",
+      "title": "Mostowski’s collapsing theorem"
+    },
+    {
+      "path": "Jech/Chapter06/RankOperations.lean",
+      "title": "Ranks of set operations"
+    },
+    {
+      "path": "Jech/Chapter06/HierarchyNumbers.lean",
+      "title": "The constructed number systems in the hierarchy"
+    },
+    {
+      "path": "Jech/Chapter06/HierarchyCardinals.lean",
+      "title": "Cardinal sizes of hierarchy stages"
+    },
+    {
+      "path": "Jech/Chapter06/InaccessibleHierarchy.lean",
+      "title": "Hierarchy stages at inaccessible cardinals"
+    },
+    {
+      "path": "Jech/Chapter06/FoundationalDiscussion.lean",
+      "title": "Bernays–Gödel theory and historical notes"
+    }
+  ]
+}

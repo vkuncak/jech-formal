@@ -1,0 +1,53 @@
+{
+  "status": "passed",
+  "chapters": [
+    {
+      "chapter": 3,
+      "html_sha256": "bc02cb26aab3a98b37a217d3d7b9ba888a9b268f931cfd7c494e8a2be9832e6e",
+      "entry_mode": "file://, network offline",
+      "diagnostics": {
+        "mathErrors": [],
+        "mathCount": 1037,
+        "expectedMathCount": 1037,
+        "mathCoverageMatches": true,
+        "sourceFiles": 16,
+        "searchItems": 809,
+        "proofCount": 74,
+        "expectedProofCount": 74,
+        "solutionCount": 21
+      },
+      "proof_panels": 74,
+      "initially_open_proofs": 0,
+      "initially_open_formalizations": 0,
+      "exercise_headings": [
+        "Exercise 3.1: closure properties of finite sets",
+        "Exercise 3.5: an ordinal exponential bound",
+        "Exercise 3.2: subsets, finite unions, and images",
+        "Exercise 3.3: pairs of natural numbers",
+        "Exercise 3.4: finite sequences and finite subsets",
+        "Exercise 3.6: one class order for all infinite cardinals",
+        "Exercise 3.8: finite subsets of an aleph",
+        "Exercise 3.12: cofinality of a limit aleph",
+        "Exercise 3.13: omega two is not a countable union of countable sets",
+        "Exercise 3.7: projections of an initial ordinal",
+        "Exercise 3.9: inverse images turn a projection into an injection",
+        "Exercise 3.10: the next initial ordinal is a projection of a power set",
+        "Exercise 3.11: a strict double-power bound",
+        "Exercise 3.14: a countable subset is exactly what is needed",
+        "Exercise 3.15(i): unions and products of two Dedekind finite sets",
+        "Exercise 3.15(ii): finite injective sequences",
+        "Exercise 3.15(iii): disjoint families",
+        "Exercise 3.16: two power sets always reveal a countable subset"
+      ],
+      "heading_weights": [
+        "700"
+      ],
+      "missing_anchor_targets": [],
+      "search_opens_lean": true,
+      "mobile_document_width": 390,
+      "javascript_errors": [],
+      "external_requests": [],
+      "status": "passed"
+    }
+  ]
+}

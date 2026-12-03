@@ -1,0 +1,120 @@
+{
+  "status": "passed",
+  "chapters": [
+    {
+      "chapter": 7,
+      "html_sha256": "184d1b074f4299f17defa3593d0d92270f5022870cec7f2bbfb72334fa85e410",
+      "entry_mode": "file://, network offline",
+      "diagnostics": {
+        "mathErrors": [],
+        "mathCount": 805,
+        "expectedMathCount": 805,
+        "mathCoverageMatches": true,
+        "sourceFiles": 39,
+        "searchItems": 852,
+        "proofCount": 60,
+        "expectedProofCount": 60,
+        "solutionCount": 13
+      },
+      "proof_panels": 60,
+      "initially_open_proofs": 0,
+      "initially_open_formalizations": 0,
+      "exercise_headings": [
+        "Exercise 7.3: deciding a union",
+        "Exercise 7.1: restrict the carrier to a large set",
+        "Exercise 7.5: transport along a function",
+        "Exercise 7.4: an iterated ultrafilter on a product",
+        "Exercise 7.2: singleton requirements generate every finite requirement",
+        "Exercise 7.16: allowing fewer than kappa requirements",
+        "Exercise 7.13: a singular carrier forces principality",
+        "Exercise 7.14: measure zero as countable smallness",
+        "Exercise 7.15: category as countable smallness",
+        "Exercise 7.6: a unique limit for every bounded real sequence",
+        "Exercise 7.7: the decreasing-sequence characterization",
+        "Exercise 7.9: constant or one-to-one on a large set",
+        "Exercise 7.26 \u2014 Sums alone characterize completeness"
+      ],
+      "heading_weights": [
+        "700"
+      ],
+      "missing_anchor_targets": [],
+      "search_opens_lean": true,
+      "mobile_document_width": 390,
+      "javascript_errors": [],
+      "external_requests": [],
+      "status": "passed"
+    },
+    {
+      "chapter": 8,
+      "html_sha256": "da517fc8b85fc7d9f0ac81ac58accc1ce0d36543b5278d145d809ee959d814cd",
+      "entry_mode": "file://, network offline",
+      "diagnostics": {
+        "mathErrors": [],
+        "mathCount": 455,
+        "expectedMathCount": 455,
+        "mathCoverageMatches": true,
+        "sourceFiles": 16,
+        "searchItems": 436,
+        "proofCount": 37,
+        "expectedProofCount": 37,
+        "solutionCount": 9
+      },
+      "proof_panels": 37,
+      "initially_open_proofs": 0,
+      "initially_open_formalizations": 0,
+      "exercise_headings": [
+        "Exercise 8.1: fixed points of a normal self-map",
+        "Exercise 8.2: closure under a function",
+        "Exercise 8.4: a regressive witness to nonstationarity",
+        "Exercise 8.3: retaining a club part",
+        "Exercise 8.7: unbounded strong limits upgrade weak properties",
+        "Exercise 8.6: the first inaccessible equal to its own index",
+        "Exercise 8.8: normality is a positive-set pressing-down property",
+        "Exercise 8.9: normal filters on omega are principal",
+        "Exercise 8.10: the singular-cardinal obstruction"
+      ],
+      "heading_weights": [
+        "700"
+      ],
+      "missing_anchor_targets": [],
+      "search_opens_lean": true,
+      "mobile_document_width": 390,
+      "javascript_errors": [],
+      "external_requests": [],
+      "status": "passed"
+    },
+    {
+      "chapter": 9,
+      "html_sha256": "59c13a7264df1f24ad53fa5f94041308b1d6f15f8185b0c3f120205e0ea27d8a",
+      "entry_mode": "file://, network offline",
+      "diagnostics": {
+        "mathErrors": [],
+        "mathCount": 300,
+        "expectedMathCount": 300,
+        "mathCoverageMatches": true,
+        "sourceFiles": 15,
+        "searchItems": 288,
+        "proofCount": 20,
+        "expectedProofCount": 20,
+        "solutionCount": 1
+      },
+      "proof_panels": 20,
+      "initially_open_proofs": 0,
+      "initially_open_formalizations": 0,
+      "exercise_headings": [
+        "Exercise 9.13: the simultaneous relation fails on omega"
+      ],
+      "heading_weights": [
+        "700"
+      ],
+      "missing_anchor_targets": [],
+      "search_opens_lean": true,
+      "mobile_document_width": 390,
+      "javascript_errors": [],
+      "external_requests": [],
+      "status": "passed"
+    }
+  ],
+  "archive_sha256": "78b48611cf7dff303d6b872a55f34a5f27b5cad42134871f05fa37cc56481b67",
+  "source_checkpoint": "stone-mahlo-ramsey-ultrafilters-015"
+}

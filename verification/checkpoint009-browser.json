@@ -1,0 +1,85 @@
+{
+  "status": "passed",
+  "chapters": [
+    {
+      "chapter": 4,
+      "html_sha256": "3ee71ef943c9634c7032d8adb3a46951aab82ea63d5925408cb0da1e355c6486",
+      "entry_mode": "file://, network offline",
+      "diagnostics": {
+        "mathErrors": [],
+        "mathCount": 1367,
+        "expectedMathCount": 1367,
+        "mathCoverageMatches": true,
+        "sourceFiles": 66,
+        "searchItems": 2852,
+        "proofCount": 174,
+        "expectedProofCount": 174,
+        "solutionCount": 22
+      },
+      "proof_panels": 174,
+      "initially_open_proofs": 0,
+      "initially_open_formalizations": 0,
+      "exercise_headings": [
+        "Exercise 4.14: the rationals are not a G delta set",
+        "Exercise 4.4 \u2014 deleting a countable subset",
+        "Exercise 4.3 \u2014 counting the algebraic real numbers",
+        "Exercise 4.5 \u2014 irrational and transcendental numbers",
+        "Exercise 4.6 \u2014 the number of open sets",
+        "Exercise 4.1 \u2014 continuous functions versus arbitrary functions",
+        "Exercise 4.2 \u2014 continuum many countable linear orders",
+        "Exercise 4.15: continuous inverse images of Borel sets",
+        "Exercise 4.18 \u2014 closed sets and trees without dead ends",
+        "Exercise 4.17(i) \u2014 interleaving two Baire points",
+        "Exercise 4.17(ii) \u2014 countably many Baire factors",
+        "Exercise 4.7 \u2014 the Cantor set is perfect",
+        "Exercise 4.19: A closed Cantor copy in a perfect Polish space",
+        "Exercise 4.8 \u2014 every open part of a perfect set is large",
+        "Exercise 4.9 \u2014 the difference between perfect sets",
+        "Exercise 4.10 \u2014 a perfect set consists of condensation points",
+        "Exercise 4.11 \u2014 perfect subsets survive condensation",
+        "Exercise 4.12 \u2014 condensation identifies the constructed kernel",
+        "Exercise 4.13 \u2014 uniqueness of the decomposition",
+        "Exercise 4.16 \u2014 the continuity set is G delta",
+        "Exercise 4.20 \u2014 an embedding with a G delta image"
+      ],
+      "heading_weights": [
+        "700"
+      ],
+      "missing_anchor_targets": [],
+      "search_opens_lean": true,
+      "mobile_document_width": 390,
+      "javascript_errors": [],
+      "external_requests": [],
+      "status": "passed"
+    },
+    {
+      "chapter": 5,
+      "html_sha256": "ba4236fe42f8a0579a133a7213848c0d79b1aa6a448dab2aea8a71567e3ca8cc",
+      "entry_mode": "file://, network offline",
+      "diagnostics": {
+        "mathErrors": [],
+        "mathCount": 141,
+        "expectedMathCount": 141,
+        "mathCoverageMatches": true,
+        "sourceFiles": 6,
+        "searchItems": 121,
+        "proofCount": 7,
+        "expectedProofCount": 7,
+        "solutionCount": 0
+      },
+      "proof_panels": 7,
+      "initially_open_proofs": 0,
+      "initially_open_formalizations": 0,
+      "exercise_headings": [],
+      "heading_weights": [
+        "700"
+      ],
+      "missing_anchor_targets": [],
+      "search_opens_lean": true,
+      "mobile_document_width": 390,
+      "javascript_errors": [],
+      "external_requests": [],
+      "status": "passed"
+    }
+  ]
+}

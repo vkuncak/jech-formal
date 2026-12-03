@@ -1,0 +1,213 @@
+{
+  "title": "Combinatorial Set Theory",
+  "subtitle": "Chapter 9 · Infinite colorings and regular-cardinal partition relations · Work in progress",
+  "chapter": "9",
+  "expected_exercises": [
+    "9.1(i)",
+    "9.1(ii)",
+    "9.3",
+    "9.4",
+    "9.5",
+    "9.6",
+    "9.7",
+    "9.9",
+    "9.10",
+    "9.11",
+    "9.12",
+    "9.13"
+  ],
+  "modules": [
+    {
+      "path": "Jech/Chapter09/FiniteSubsets.lean",
+      "title": "Finite subsets and increasing enumerations"
+    },
+    {
+      "path": "Jech/Chapter09/PartitionRelations.lean",
+      "title": "Colorings, arrow relations, and pigeonhole"
+    },
+    {
+      "path": "Jech/Chapter09/ColoringPartitions.lean",
+      "title": "Partitions and their colorings"
+    },
+    {
+      "path": "Jech/Chapter09/Ramsey.lean",
+      "title": "Ramsey’s theorem"
+    },
+    {
+      "path": "Jech/Chapter09/OrderRamsey.lean",
+      "title": "Infinite chains, antichains, and monotone sequences"
+    },
+    {
+      "path": "Jech/Chapter09/PairFibres.lean",
+      "title": "A pair coloring that detects fibres"
+    },
+    {
+      "path": "Jech/Chapter09/UltrafilterColorings.lean",
+      "title": "Large homogeneous sets and the easy implication"
+    },
+    {
+      "path": "Jech/Chapter09/RamseySparse.lean",
+      "title": "Sparse large sets without additional Choice"
+    },
+    {
+      "path": "Jech/Chapter09/RamseyDiagonal.lean",
+      "title": "The exact diagonal sequence"
+    },
+    {
+      "path": "Jech/Chapter09/RamseyUltrafilters.lean",
+      "title": "The full Ramsey-ultrafilter equivalence"
+    },
+    {
+      "path": "Jech/Chapter09/BinaryColorings.lean",
+      "title": "Least differences and lexicographic order"
+    },
+    {
+      "path": "Jech/Chapter09/BinaryLexBounds.lean",
+      "title": "Bounds on monotone binary sequences"
+    },
+    {
+      "path": "Jech/Chapter09/SierpinskiPartition.lean",
+      "title": "The two-color obstruction at a binary power"
+    },
+    {
+      "path": "Jech/Chapter09/PartitionCardinals.lean",
+      "title": "Weakly compact and Ramsey cardinal predicates"
+    },
+    {
+      "path": "Jech/Chapter09/WeakCompactInaccessible.lean",
+      "title": "Weak compactness implies inaccessibility"
+    },
+    {
+      "path": "Jech/Chapter09/Trees.lean",
+      "title": "Trees, levels, branches, and rank"
+    },
+    {
+      "path": "Jech/Chapter09/FiniteArityColoring.lean",
+      "title": "Failure of simultaneous homogeneity on omega"
+    },
+    {
+      "path": "Jech/Chapter09/TreeBranches.lean",
+      "title": "Maximal branches and predecessor histories"
+    },
+    {
+      "path": "Jech/Chapter09/TreeKonig.lean",
+      "title": "Finite levels and König’s lemma"
+    },
+    {
+      "path": "Jech/Chapter09/SpecialTrees.lean",
+      "title": "Suslin, normal, Aronszajn, and Kurepa trees"
+    },
+    {
+      "path": "Jech/Chapter09/NormalTreeBranches.lean",
+      "title": "Branches force antichains in a normal tree"
+    },
+    {
+      "path": "Jech/Chapter09/TreeHistories.lean",
+      "title": "Ancestors and transport of tree structure"
+    },
+    {
+      "path": "Jech/Chapter09/NormalTreeRepresentation.lean",
+      "title": "Normal trees as trees of ordinal sequences"
+    },
+    {
+      "path": "Jech/Chapter09/AlmostDisjoint.lean",
+      "title": "Almost disjoint sets and carrier transport"
+    },
+    {
+      "path": "Jech/Chapter09/BinaryPrefixFamilies.lean",
+      "title": "Large almost disjoint families from binary histories"
+    },
+    {
+      "path": "Jech/Chapter09/AlmostDisjointFunctions.lean",
+      "title": "Almost disjoint functions and eventual disagreement"
+    },
+    {
+      "path": "Jech/Chapter09/DiagonalFamilies.lean",
+      "title": "A successor-sized family of almost disjoint functions"
+    },
+    {
+      "path": "Jech/Chapter09/StationaryAlmostDisjoint.lean",
+      "title": "Stationary fibres and the corrected almost-disjoint exercise"
+    },
+    {
+      "path": "Jech/Chapter09/KurepaFunctions.lean",
+      "title": "Coding long branches by countable levels"
+    },
+    {
+      "path": "Jech/Chapter09/OrdinalPrefixTrees.lean",
+      "title": "Trees and maximal branches of ordinal prefixes"
+    },
+    {
+      "path": "Jech/Chapter09/KurepaTraceTrees.lean",
+      "title": "A Kurepa tree from small initial traces"
+    },
+    {
+      "path": "Jech/Chapter09/KurepaTraceFamilies.lean",
+      "title": "The full Kurepa trace characterization"
+    },
+    {
+      "path": "Jech/Chapter09/DeltaSystems.lean",
+      "title": "Delta systems and their common root"
+    },
+    {
+      "path": "Jech/Chapter09/DeltaBounds.lean",
+      "title": "Cardinal bounds for the generalized delta lemma"
+    },
+    {
+      "path": "Jech/Chapter09/DeltaClosure.lean",
+      "title": "Closure points for a sequence of small sets"
+    },
+    {
+      "path": "Jech/Chapter09/DeltaStationary.lean",
+      "title": "Pressing down the initial traces"
+    },
+    {
+      "path": "Jech/Chapter09/GeneralizedDeltaLemma.lean",
+      "title": "The generalized delta lemma"
+    },
+    {
+      "path": "Jech/Chapter09/FiniteDeltaLemma.lean",
+      "title": "The uncountable finite-set delta lemma"
+    },
+    {
+      "path": "Jech/Chapter09/SpecializingTrees.lean",
+      "title": "Special trees and countable antichain covers"
+    },
+    {
+      "path": "Jech/Chapter09/FiniteSequenceChanges.lean",
+      "title": "Finite changes and exact disagreement counts"
+    },
+    {
+      "path": "Jech/Chapter09/InfiniteConfigurations.lean",
+      "title": "Increasing configurations of ordinal length"
+    },
+    {
+      "path": "Jech/Chapter09/InfiniteArityColoring.lean",
+      "title": "Why the infinite-arity Ramsey conclusion fails"
+    },
+    {
+      "path": "Jech/Chapter09/PairCliques.lean",
+      "title": "Maximal monochromatic predecessor cliques"
+    },
+    {
+      "path": "Jech/Chapter09/OrdinalPairTargets.lean",
+      "title": "Exact ordinal targets for pair colorings"
+    },
+    {
+      "path": "Jech/Chapter09/OmegaOnePairs.lean",
+      "title": "The stronger asymmetric relation on omega one"
+    },
+    {
+      "path": "Jech/Chapter09/ArityMonotonicity.lean",
+      "title": "Lowering the finite arity"
+    },
+    {
+      "path": "Jech/Chapter09/LargeForwardNeighbours.lean",
+      "title": "The large-neighborhood case of Dushnik–Miller"
+    },
+    {
+      "path": "Jech/Chapter09/RegularPairAvoidance.lean",
+      "title": "Avoiding small neighborhoods at a regular cardinal"
+    }
+  ]
+}

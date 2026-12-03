@@ -1,0 +1,113 @@
+{
+  "status": "passed",
+  "chapters": [
+    {
+      "chapter": 7,
+      "html_sha256": "e98fb1746b7157504fea9c371be90c595e944eb11fee241accd4213592c259c6",
+      "entry_mode": "file://, network offline",
+      "diagnostics": {
+        "mathErrors": [],
+        "mathCount": 631,
+        "expectedMathCount": 631,
+        "mathCoverageMatches": true,
+        "sourceFiles": 28,
+        "searchItems": 636,
+        "proofCount": 45,
+        "expectedProofCount": 45,
+        "solutionCount": 10
+      },
+      "proof_panels": 45,
+      "initially_open_proofs": 0,
+      "initially_open_formalizations": 0,
+      "exercise_headings": [
+        "Exercise 7.3: deciding a union",
+        "Exercise 7.1: restrict the carrier to a large set",
+        "Exercise 7.5: transport along a function",
+        "Exercise 7.4: an iterated ultrafilter on a product",
+        "Exercise 7.2: singleton requirements generate every finite requirement",
+        "Exercise 7.16: allowing fewer than kappa requirements",
+        "Exercise 7.6: a unique limit for every bounded real sequence",
+        "Exercise 7.7: the decreasing-sequence characterization",
+        "Exercise 7.9: constant or one-to-one on a large set",
+        "Exercise 7.26 \u2014 Sums alone characterize completeness"
+      ],
+      "heading_weights": [
+        "700"
+      ],
+      "missing_anchor_targets": [],
+      "search_opens_lean": true,
+      "mobile_document_width": 390,
+      "javascript_errors": [],
+      "external_requests": [],
+      "status": "passed"
+    },
+    {
+      "chapter": 8,
+      "html_sha256": "a08121c6e256f2f93000c2cfdae0b996cab21822bcd594f0729d2dd1e4cadd61",
+      "entry_mode": "file://, network offline",
+      "diagnostics": {
+        "mathErrors": [],
+        "mathCount": 388,
+        "expectedMathCount": 388,
+        "mathCoverageMatches": true,
+        "sourceFiles": 12,
+        "searchItems": 332,
+        "proofCount": 30,
+        "expectedProofCount": 30,
+        "solutionCount": 7
+      },
+      "proof_panels": 30,
+      "initially_open_proofs": 0,
+      "initially_open_formalizations": 0,
+      "exercise_headings": [
+        "Exercise 8.1: fixed points of a normal self-map",
+        "Exercise 8.2: closure under a function",
+        "Exercise 8.4: a regressive witness to nonstationarity",
+        "Exercise 8.3: retaining a club part",
+        "Exercise 8.8: normality is a positive-set pressing-down property",
+        "Exercise 8.9: normal filters on omega are principal",
+        "Exercise 8.10: the singular-cardinal obstruction"
+      ],
+      "heading_weights": [
+        "700"
+      ],
+      "missing_anchor_targets": [],
+      "search_opens_lean": true,
+      "mobile_document_width": 390,
+      "javascript_errors": [],
+      "external_requests": [],
+      "status": "passed"
+    },
+    {
+      "chapter": 9,
+      "html_sha256": "16599a890204c133f3ae0a4c7abde0b1e7b7dcb4c957f526d95816970b812235",
+      "entry_mode": "file://, network offline",
+      "diagnostics": {
+        "mathErrors": [],
+        "mathCount": 151,
+        "expectedMathCount": 151,
+        "mathCoverageMatches": true,
+        "sourceFiles": 7,
+        "searchItems": 171,
+        "proofCount": 11,
+        "expectedProofCount": 11,
+        "solutionCount": 1
+      },
+      "proof_panels": 11,
+      "initially_open_proofs": 0,
+      "initially_open_formalizations": 0,
+      "exercise_headings": [
+        "Exercise 9.13: the simultaneous relation fails on omega"
+      ],
+      "heading_weights": [
+        "700"
+      ],
+      "missing_anchor_targets": [],
+      "search_opens_lean": true,
+      "mobile_document_width": 390,
+      "javascript_errors": [],
+      "external_requests": [],
+      "status": "passed"
+    }
+  ]
+}

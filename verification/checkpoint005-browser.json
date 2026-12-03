@@ -1,0 +1,36 @@
+{
+  "status": "passed",
+  "chapters": [
+    {
+      "chapter": 4,
+      "html_sha256": "0d6ae6720157377ff444c7bccccd04775ce7929ac07de74d45374fd83f4eff13",
+      "entry_mode": "file://, network offline",
+      "diagnostics": {
+        "mathErrors": [],
+        "mathCount": 334,
+        "expectedMathCount": 334,
+        "mathCoverageMatches": true,
+        "sourceFiles": 10,
+        "searchItems": 556,
+        "proofCount": 35,
+        "expectedProofCount": 35,
+        "solutionCount": 1
+      },
+      "proof_panels": 35,
+      "initially_open_proofs": 0,
+      "initially_open_formalizations": 0,
+      "exercise_headings": [
+        "Exercise 4.15: continuous inverse images of Borel sets"
+      ],
+      "heading_weights": [
+        "700"
+      ],
+      "missing_anchor_targets": [],
+      "search_opens_lean": true,
+      "mobile_document_width": 390,
+      "javascript_errors": [],
+      "external_requests": [],
+      "status": "passed"
+    }
+  ]
+}

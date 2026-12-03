@@ -1,0 +1,14 @@
+{
+  "checkpoint": "stone-mahlo-ramsey-ultrafilters-015",
+  "archive_sha256": "78b48611cf7dff303d6b872a55f34a5f27b5cad42134871f05fa37cc56481b67",
+  "kind": "editorial numbering correction",
+  "correction": "The numbered Chapter8 coverage in checkpoint015 ends at8.11, not8.13. The Mahlo and weakly Mahlo definitions are unnumbered. Silver Theorems8.12–8.13 are not included in015. The mathematical Lean files and detailed Chapter8 source inventory state the correct results; the overview/umbrella/progress prose overstated the numbered range.",
+  "affected_files": [
+    "README.md",
+    "docs/CHECKPOINT_SCOPE.md",
+    "book/progress.json",
+    "Jech/Chapter08/Chapter08.lean"
+  ],
+  "lean_proofs_changed": false,
+  "original_archive_preserved": true
+}

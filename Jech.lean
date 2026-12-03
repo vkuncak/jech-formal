@@ -1,0 +1,20 @@
+import Jech.Chapter01.Chapter01
+import Jech.Chapter02.Chapter02
+import Jech.Chapter03.Chapter03
+import Jech.Chapter04.Chapter04
+import Jech.Chapter05.Chapter05
+import Jech.Chapter06.Chapter06
+import Jech.Chapter07.Chapter07
+import Jech.Chapter08.Chapter08
+import Jech.Chapter09.Chapter09
+import Jech.Chapter10.Chapter10
+
+/-! # SetTheory: cumulative checked development
+
+Chapters 1–4 and 6 have complete inventoried mathematical developments.
+Chapter 5 has all numbered results, equations and exercises, with named
+Zorn applications pending. Chapters 7–9 now include explicitly scoped
+filter/Boolean, stationary-set and partition developments. Chapters 10–11
+remain pending. The inventories and progress ledger state the exact
+boundary, with no admitted proofs or new set-theoretic axioms.
+-/

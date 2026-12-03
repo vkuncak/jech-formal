@@ -1,0 +1,102 @@
+{
+  "checked_at_utc": "2026-12-03T13:15:47.531136+00:00",
+  "html_sha256": "d5498f8f24c53717f0608db6457ca41bb06cfb99e99c210a18fecd2ea9ad1824",
+  "entry_mode": "file:// with browser network offline",
+  "browser": "Chromium 133.0.6943.0",
+  "diagnostics": {
+    "mathErrors": [],
+    "mathCount": 1419,
+    "expectedMathCount": 1419,
+    "mathCoverageMatches": true,
+    "sourceFiles": 19,
+    "searchItems": 682,
+    "proofCount": 81,
+    "expectedProofCount": 81,
+    "solutionCount": 17
+  },
+  "initial_open_formal_disclosures": 0,
+  "missing_internal_anchor_targets": [],
+  "duplicate_ids": [],
+  "search_opens_matching_proof": true,
+  "metadata_fields_have_distinct_paragraphs": true,
+  "read_prose_closes_formal_disclosures": true,
+  "declaration_anchor_opens_proof": true,
+  "source_download_matches_lean_bytes": true,
+  "mobile_widths": {
+    "viewport": 390,
+    "document": 390,
+    "body": 390
+  },
+  "mobile_contents_collapsed_initially": true,
+  "mobile_search_opens_proof": true,
+  "mobile_open_proof_width": 390,
+  "javascript_errors": [],
+  "network_requests": [],
+  "status": "passed",
+  "exercise_and_proof_revision": {
+    "diagnostics": {
+      "mathErrors": [],
+      "mathCount": 1419,
+      "expectedMathCount": 1419,
+      "mathCoverageMatches": true,
+      "sourceFiles": 19,
+      "searchItems": 682,
+      "proofCount": 81,
+      "expectedProofCount": 81,
+      "solutionCount": 17
+    },
+    "initial_open_natural_proofs": 0,
+    "initial_open_formal_groups": 0,
+    "heading_font_weights": [
+      "700"
+    ],
+    "all_exercise_headings_visible": true,
+    "exact_set_builder_math": [
+      {
+        "tex": "n=\\{m\\in\\omega:m<n\\}.",
+        "typeset": true,
+        "closedAncestor": false
+      },
+      {
+        "tex": "n=\\{m\\in\\omega:m<n\\}.",
+        "typeset": true,
+        "closedAncestor": true
+      }
+    ],
+    "leaked_display_delimiters": false,
+    "desktop_overflow": false,
+    "solution_search_result_kinds": [
+      "Solution \u00b7 Infinity and the natural numbers"
+    ],
+    "search_opens_matching_solution": true,
+    "read_prose_closes_natural_proofs": true,
+    "formal_control_leaves_natural_proofs_closed": true,
+    "formal_control_opens_lean": true,
+    "closed_solution_omitted_from_print": true,
+    "opened_solution_in_print": true,
+    "direct_solution_hash_opens": true,
+    "mobile_overflow_closed": false,
+    "keyboard_opens_solution": true,
+    "mobile_overflow_open_solution": false,
+    "mobile_overflow_all_natural_proofs_open": false,
+    "mobile_overflow_every_layer_open": false,
+    "mobile_diagnostics": {
+      "mathErrors": [],
+      "mathCount": 1419,
+      "expectedMathCount": 1419,
+      "mathCoverageMatches": true,
+      "sourceFiles": 19,
+      "searchItems": 682,
+      "proofCount": 81,
+      "expectedProofCount": 81,
+      "solutionCount": 17
+    },
+    "page_errors": [],
+    "external_requests": [],
+    "html_sha256": "d5498f8f24c53717f0608db6457ca41bb06cfb99e99c210a18fecd2ea9ad1824",
+    "html_path": "/workspace/scratch/939f5db6b405/tmp/textbook-renderer/ExerciseRevision.html",
+    "browser": "Chromium 133.0.6943.0; Playwright; file://; offline contexts",
+    "status": "passed"
+  },
+  "exercise_browser_html_identical_to_delivered_html": true
+}

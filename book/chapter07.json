@@ -1,0 +1,463 @@
+{
+  "title": "Filters, Ultrafilters and Boolean Algebras",
+  "subtitle": "Chapter 7 · Infinite generation, ultrafilter cardinality, and completion extensions · Work in progress",
+  "chapter": "7",
+  "expected_exercises": [
+    "7.1",
+    "7.2",
+    "7.3",
+    "7.4",
+    "7.5",
+    "7.6",
+    "7.7",
+    "7.8",
+    "7.9",
+    "7.10",
+    "7.11",
+    "7.12",
+    "7.13",
+    "7.14",
+    "7.15",
+    "7.16",
+    "7.17",
+    "7.18",
+    "7.19",
+    "7.20",
+    "7.21",
+    "7.23",
+    "7.24",
+    "7.25",
+    "7.26",
+    "7.27",
+    "7.29",
+    "7.30",
+    "7.31",
+    "7.33"
+  ],
+  "modules": [
+    {
+      "path": "Jech/Chapter07/Filters.lean",
+      "title": "Filters, ultrafilters, and Boolean algebras"
+    },
+    {
+      "path": "Jech/Chapter07/GeneratedFilters.lean",
+      "title": "Building a filter from requirements"
+    },
+    {
+      "path": "Jech/Chapter07/Ultrafilters.lean",
+      "title": "Making every subset decision"
+    },
+    {
+      "path": "Jech/Chapter07/UniformFilters.lean",
+      "title": "Uniform ultrafilters and co-small sets"
+    },
+    {
+      "path": "Jech/Chapter07/IndependentPatterns.lean",
+      "title": "Finite tests that realize independent patterns"
+    },
+    {
+      "path": "Jech/Chapter07/IndependentFamilies.lean",
+      "title": "Independent families of size two to the kappa"
+    },
+    {
+      "path": "Jech/Chapter07/UniformGenerators.lean",
+      "title": "Prescribing the decisions of a uniform ultrafilter"
+    },
+    {
+      "path": "Jech/Chapter07/UniformUltrafilterCount.lean",
+      "title": "The number of uniform ultrafilters"
+    },
+    {
+      "path": "Jech/Chapter07/FilterCompleteness.lean",
+      "title": "Intersecting more than finitely many large sets"
+    },
+    {
+      "path": "Jech/Chapter07/IndexedCompleteness.lean",
+      "title": "Indexed intersections and completeness"
+    },
+    {
+      "path": "Jech/Chapter07/FilterExamples.lean",
+      "title": "Principal filters and the cofinite filter"
+    },
+    {
+      "path": "Jech/Chapter07/DensityCounts.lean",
+      "title": "Counting a subset along the natural initial segments"
+    },
+    {
+      "path": "Jech/Chapter07/DensityZero.lean",
+      "title": "The ideal of sets of density zero"
+    },
+    {
+      "path": "Jech/Chapter07/DensityConvergence.lean",
+      "title": "The density limit as convergence of an internal real sequence"
+    },
+    {
+      "path": "Jech/Chapter07/FilterMaps.lean",
+      "title": "Restricting, transporting, and multiplying filters"
+    },
+    {
+      "path": "Jech/Chapter07/CompleteFilterExamples.lean",
+      "title": "What completeness forces"
+    },
+    {
+      "path": "Jech/Chapter07/TailFilters.lean",
+      "title": "Filters of eventual containment"
+    },
+    {
+      "path": "Jech/Chapter07/SingularIdeals.lean",
+      "title": "Principal ideals and singular carriers"
+    },
+    {
+      "path": "Jech/Chapter07/NullIdeals.lean",
+      "title": "The ideal of Lebesgue-null sets"
+    },
+    {
+      "path": "Jech/Chapter07/MeagerIdeals.lean",
+      "title": "The ideal of meager sets"
+    },
+    {
+      "path": "Jech/Chapter07/UltrafilterSelections.lean",
+      "title": "Selecting points from countable partitions"
+    },
+    {
+      "path": "Jech/Chapter07/FreeUltrafilters.lean",
+      "title": "What nonprincipality means for large sets"
+    },
+    {
+      "path": "Jech/Chapter07/UltrafilterLimits.lean",
+      "title": "Limits selected by an ultrafilter"
+    },
+    {
+      "path": "Jech/Chapter07/Pseudointersections.lean",
+      "title": "P-points and countable pseudointersections"
+    },
+    {
+      "path": "Jech/Chapter07/FinitePredecessorOrders.lean",
+      "title": "When a linear order has type omega"
+    },
+    {
+      "path": "Jech/Chapter07/PPointOrders.lean",
+      "title": "A monotone large set in a countable linear order"
+    },
+    {
+      "path": "Jech/Chapter07/CountablePseudointersections.lean",
+      "title": "Infinite pseudointersections of countable families"
+    },
+    {
+      "path": "Jech/Chapter07/AlmostTowers.lean",
+      "title": "Decreasing sequences up to finite error"
+    },
+    {
+      "path": "Jech/Chapter07/FunctionPartitions.lean",
+      "title": "Moving between functions and partitions"
+    },
+    {
+      "path": "Jech/Chapter07/SelectiveUltrafilters.lean",
+      "title": "Ramsey ultrafilters viewed through functions"
+    },
+    {
+      "path": "Jech/Chapter07/InfiniteThinning.lean",
+      "title": "Thinning an infinite set for one function"
+    },
+    {
+      "path": "Jech/Chapter07/SelectiveTowers.lean",
+      "title": "A transfinite sequence meeting every listed function"
+    },
+    {
+      "path": "Jech/Chapter07/AlmostTowerFilters.lean",
+      "title": "The filter carried by an almost decreasing sequence"
+    },
+    {
+      "path": "Jech/Chapter07/CHRamsey.lean",
+      "title": "Theorem 7.8: a Ramsey ultrafilter under CH"
+    },
+    {
+      "path": "Jech/Chapter07/NonPPointFilter.lean",
+      "title": "A filter whose ultrafilter extensions are not p-points"
+    },
+    {
+      "path": "Jech/Chapter07/RudinKeislerBasics.lean",
+      "title": "Comparing ultrafilters by maps"
+    },
+    {
+      "path": "Jech/Chapter07/NaturalDynamics.lean",
+      "title": "Finite iteration and the first exit from a run"
+    },
+    {
+      "path": "Jech/Chapter07/NaturalOrbitParity.lean",
+      "title": "Parity on infinite increasing orbits"
+    },
+    {
+      "path": "Jech/Chapter07/InvariantUltrafilters.lean",
+      "title": "A map preserving an ultrafilter fixes a large set"
+    },
+    {
+      "path": "Jech/Chapter07/CountableSplittings.lean",
+      "title": "Leaving room to extend a partial permutation"
+    },
+    {
+      "path": "Jech/Chapter07/PermutationExtensions.lean",
+      "title": "Extending an injective large restriction"
+    },
+    {
+      "path": "Jech/Chapter07/RudinKeislerEquivalence.lean",
+      "title": "When two reductions give the same ultrafilter type"
+    },
+    {
+      "path": "Jech/Chapter07/RudinKeislerOrder.lean",
+      "title": "The order on ultrafilter types"
+    },
+    {
+      "path": "Jech/Chapter07/RudinKeislerMinimality.lean",
+      "title": "Minimal nonprincipal ultrafilters"
+    },
+    {
+      "path": "Jech/Chapter07/BooleanAlgebras.lean",
+      "title": "Boolean algebras"
+    },
+    {
+      "path": "Jech/Chapter07/BooleanOrder.lean",
+      "title": "The order carried by a Boolean algebra"
+    },
+    {
+      "path": "Jech/Chapter07/BooleanSubalgebras.lean",
+      "title": "Subalgebras and generated subalgebras"
+    },
+    {
+      "path": "Jech/Chapter07/BooleanHomomorphisms.lean",
+      "title": "Maps preserving Boolean structure"
+    },
+    {
+      "path": "Jech/Chapter07/BooleanIdeals.lean",
+      "title": "Ideals and filters in a Boolean algebra"
+    },
+    {
+      "path": "Jech/Chapter07/BooleanDifferences.lean",
+      "title": "Controlling Boolean differences"
+    },
+    {
+      "path": "Jech/Chapter07/BooleanQuotientOperations.lean",
+      "title": "Operations on an actual quotient carrier"
+    },
+    {
+      "path": "Jech/Chapter07/BooleanIdealQuotients.lean",
+      "title": "The quotient by a Boolean ideal"
+    },
+    {
+      "path": "Jech/Chapter07/SetIdealQuotients.lean",
+      "title": "Sets modulo an ideal"
+    },
+    {
+      "path": "Jech/Chapter07/BooleanCompleteness.lean",
+      "title": "Infinite Boolean sums and products"
+    },
+    {
+      "path": "Jech/Chapter07/BooleanInfinitary.lean",
+      "title": "Computing with existing infinite sums"
+    },
+    {
+      "path": "Jech/Chapter07/BooleanSetCompleteness.lean",
+      "title": "Infinite sums in algebras of sets"
+    },
+    {
+      "path": "Jech/Chapter07/BooleanQuotientCompleteness.lean",
+      "title": "Completeness passes to a quotient"
+    },
+    {
+      "path": "Jech/Chapter07/SetQuotientCompleteness.lean",
+      "title": "Small unions and intersections modulo an ideal"
+    },
+    {
+      "path": "Jech/Chapter07/BooleanSums.lean",
+      "title": "Values of sums, products, and finite requirements"
+    },
+    {
+      "path": "Jech/Chapter07/BooleanIsomorphisms.lean",
+      "title": "The order determines all Boolean operations"
+    },
+    {
+      "path": "Jech/Chapter07/BooleanGeneratedFilters.lean",
+      "title": "Generating Boolean filters"
+    },
+    {
+      "path": "Jech/Chapter07/BooleanPrincipalFilters.lean",
+      "title": "Principal requirements and one more decision"
+    },
+    {
+      "path": "Jech/Chapter07/BooleanUltrafilters.lean",
+      "title": "Prime ideals and Boolean ultrafilters"
+    },
+    {
+      "path": "Jech/Chapter07/BooleanPrimeQuotients.lean",
+      "title": "A prime ideal leaves exactly two quotient classes"
+    },
+    {
+      "path": "Jech/Chapter07/StoneRepresentation.lean",
+      "title": "Stone's representation by sets of ultrafilters"
+    },
+    {
+      "path": "Jech/Chapter07/BooleanCuts.lean",
+      "title": "Positive cuts and regularization"
+    },
+    {
+      "path": "Jech/Chapter07/RegularCutAlgebra.lean",
+      "title": "The complete Boolean algebra of regular cuts"
+    },
+    {
+      "path": "Jech/Chapter07/BooleanCompletion.lean",
+      "title": "Embedding the original algebra densely"
+    },
+    {
+      "path": "Jech/Chapter07/BooleanDenseSubsets.lean",
+      "title": "A dense subalgebra determines every comparison"
+    },
+    {
+      "path": "Jech/Chapter07/BooleanCompletionUniqueness.lean",
+      "title": "Why the completion is unique"
+    },
+    {
+      "path": "Jech/Chapter07/CompleteSubalgebras.lean",
+      "title": "Complete subalgebras preserve the ambient bounds"
+    },
+    {
+      "path": "Jech/Chapter07/BooleanAntichains.lean",
+      "title": "Antichains, partitions, and dense refinements"
+    },
+    {
+      "path": "Jech/Chapter07/RegularSubalgebras.lean",
+      "title": "Regular subalgebras and open dense families"
+    },
+    {
+      "path": "Jech/Chapter07/BooleanInfinitaryLaws.lean",
+      "title": "The infinitary laws that every complete Boolean algebra satisfies"
+    },
+    {
+      "path": "Jech/Chapter07/RelativeBooleanAlgebras.lean",
+      "title": "A Boolean algebra below one positive element"
+    },
+    {
+      "path": "Jech/Chapter07/BooleanFirstIsomorphism.lean",
+      "title": "Factoring a homomorphism through its kernel"
+    },
+    {
+      "path": "Jech/Chapter07/BooleanAtoms.lean",
+      "title": "Atoms and atomless algebras"
+    },
+    {
+      "path": "Jech/Chapter07/FiniteAtomicAlgebras.lean",
+      "title": "Finite Boolean algebras are power-set algebras"
+    },
+    {
+      "path": "Jech/Chapter07/BooleanIndexedBounds.lean",
+      "title": "The two sides of indexed distributivity"
+    },
+    {
+      "path": "Jech/Chapter07/BooleanDistributivity.lean",
+      "title": "Distributivity, dense intersections, and common refinements"
+    },
+    {
+      "path": "Jech/Chapter07/BooleanDistributivityConverse.lean",
+      "title": "Completing the distributivity equivalence"
+    },
+    {
+      "path": "Jech/Chapter07/BooleanDistributivityArrays.lean",
+      "title": "The exact array form of the distributive law"
+    },
+    {
+      "path": "Jech/Chapter07/SetBooleanDistributivity.lean",
+      "title": "Distributivity in complete algebras of sets"
+    },
+    {
+      "path": "Jech/Chapter07/BooleanAdjoining.lean",
+      "title": "Adjoining a single Boolean element"
+    },
+    {
+      "path": "Jech/Chapter07/BooleanExtensionBounds.lean",
+      "title": "Choosing the image of a new Boolean element"
+    },
+    {
+      "path": "Jech/Chapter07/BooleanOneGeneratorExtension.lean",
+      "title": "Extending a homomorphism by one generator"
+    },
+    {
+      "path": "Jech/Chapter07/BooleanSikorski.lean",
+      "title": "Sikorski's extension theorem"
+    },
+    {
+      "path": "Jech/Chapter07/BooleanRing.lean",
+      "title": "A Boolean algebra as a ring"
+    },
+    {
+      "path": "Jech/Chapter07/BooleanNormalForms.lean",
+      "title": "Finite Boolean expressions and disjunctive normal form"
+    },
+    {
+      "path": "Jech/Chapter07/BooleanNormalFormSequences.lean",
+      "title": "Normal forms as internal finite sequences"
+    },
+    {
+      "path": "Jech/Chapter07/FiniteBooleanGeneration.lean",
+      "title": "How large can a finitely generated Boolean algebra be?"
+    },
+    {
+      "path": "Jech/Chapter07/BooleanSaturation.lean",
+      "title": "Saturation and the size of antichains"
+    },
+    {
+      "path": "Jech/Chapter07/BooleanSmallAntichains.lean",
+      "title": "Completeness from small antichains"
+    },
+    {
+      "path": "Jech/Chapter07/BooleanPartitions.lean",
+      "title": "Completing an antichain to a partition"
+    },
+    {
+      "path": "Jech/Chapter07/SetIdealSaturation.lean",
+      "title": "Saturation of an ideal and of its quotient"
+    },
+    {
+      "path": "Jech/Chapter07/CountableBooleanAntichains.lean",
+      "title": "Finding countably many incompatible pieces"
+    },
+    {
+      "path": "Jech/Chapter07/StableBooleanParts.lean",
+      "title": "Stable positive parts of a Boolean algebra"
+    },
+    {
+      "path": "Jech/Chapter07/BooleanAntichainRefinements.lean",
+      "title": "Counting refinements of a partition"
+    },
+    {
+      "path": "Jech/Chapter07/BooleanSaturationCofinality.lean",
+      "title": "Relative saturation values approach the global bound"
+    },
+    {
+      "path": "Jech/Chapter07/BooleanSaturationRegularity.lean",
+      "title": "The saturation cardinal is regular"
+    },
+    {
+      "path": "Jech/Chapter07/BooleanDescendingChains.lean",
+      "title": "Why saturation is called a chain condition"
+    },
+    {
+      "path": "Jech/Chapter07/InfiniteBooleanGeneration.lean",
+      "title": "InfiniteBooleanGeneration"
+    },
+    {
+      "path": "Jech/Chapter07/BooleanUltrafilterSeparation.lean",
+      "title": "BooleanUltrafilterSeparation"
+    },
+    {
+      "path": "Jech/Chapter07/BooleanUltrafilterCount.lean",
+      "title": "BooleanUltrafilterCount"
+    },
+    {
+      "path": "Jech/Chapter07/RegularBooleanEmbeddings.lean",
+      "title": "RegularBooleanEmbeddings"
+    },
+    {
+      "path": "Jech/Chapter07/BooleanCompletionExtensions.lean",
+      "title": "BooleanCompletionExtensions"
+    }
+  ]
+}

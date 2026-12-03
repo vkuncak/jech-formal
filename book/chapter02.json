@@ -1,0 +1,107 @@
+{
+  "title": "Ordinal Numbers",
+  "subtitle": "Chapter 2 · Complete chapter, including all fifteen exercises",
+  "chapter": "2",
+  "modules": [
+    {
+      "path": "Jech/Chapter02/Introduction.lean",
+      "title": "From natural numbers to ordinal positions"
+    },
+    {
+      "path": "Jech/Chapter02/Orders.lean",
+      "title": "Orders, extrema, and well-orders"
+    },
+    {
+      "path": "Jech/Chapter02/OrderIsomorphisms.lean",
+      "title": "Isomorphisms and the rigidity of well-orders"
+    },
+    {
+      "path": "Jech/Chapter02/WellOrderComparison.lean",
+      "title": "Comparing two well-orders"
+    },
+    {
+      "path": "Jech/Chapter02/Ordinals.lean",
+      "title": "Ordinals as sets of predecessors"
+    },
+    {
+      "path": "Jech/Chapter02/OrderTypes.lean",
+      "title": "Every well-order has a unique ordinal type"
+    },
+    {
+      "path": "Jech/Chapter02/Limits.lean",
+      "title": "Limits, the natural numbers, and induction"
+    },
+    {
+      "path": "Jech/Chapter02/Sequences.lean",
+      "title": "Finite ordinals and sequences"
+    },
+    {
+      "path": "Jech/Chapter02/Recursion.lean",
+      "title": "Transfinite recursion"
+    },
+    {
+      "path": "Jech/Chapter02/NormalFunctions.lean",
+      "title": "Limits, normal functions, and fixed points"
+    },
+    {
+      "path": "Jech/Chapter02/Arithmetic.lean",
+      "title": "Ordinal arithmetic, associativity, and division"
+    },
+    {
+      "path": "Jech/Chapter02/GeometricOrders.lean",
+      "title": "Order sums, products, and the meaning of arithmetic"
+    },
+    {
+      "path": "Jech/Chapter02/ArithmeticExercises.lean",
+      "title": "Exponent laws, examples, and the first epsilon number"
+    },
+    {
+      "path": "Jech/Chapter02/CantorNormalForm.lean",
+      "title": "Cantor normal form and indecomposable ordinals"
+    },
+    {
+      "path": "Jech/Chapter02/CantorNormalFormBridge.lean",
+      "title": "The normal form as internal finite sequences"
+    },
+    {
+      "path": "Jech/Chapter02/WellFounded.lean",
+      "title": "Well-founded recursion, rank, and height"
+    },
+    {
+      "path": "Jech/Chapter02/StageRanks.lean",
+      "title": "The increasing stages of the rank construction"
+    },
+    {
+      "path": "Jech/Foundations/FiniteFragment.lean",
+      "title": "The restricted axioms needed without Infinity"
+    },
+    {
+      "path": "Jech/Chapter02/InfinityEquivalences.lean",
+      "title": "Exercise 2.4: three equivalent forms of Infinity"
+    },
+    {
+      "path": "Jech/Chapter02/HistoricalNotes.lean",
+      "title": "Historical perspective and the next question"
+    }
+  ],
+  "expected_exercises": [
+    "2.1",
+    "2.2",
+    "2.3",
+    "2.4",
+    "2.5",
+    "2.6",
+    "2.7",
+    "2.8(i)",
+    "2.8(ii)",
+    "2.8(iii)",
+    "2.9(i)",
+    "2.9(ii)",
+    "2.10",
+    "2.11",
+    "2.12",
+    "2.13",
+    "2.14",
+    "2.15"
+  ]
+}

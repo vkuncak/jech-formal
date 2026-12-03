@@ -1,0 +1,130 @@
+{
+  "status": "passed",
+  "chapters": [
+    {
+      "chapter": 7,
+      "html_sha256": "a07e8952ff5299206081ddccdaabbfa9947556aff47ea29c26cf10d6fbf00465",
+      "entry_mode": "file://, network offline",
+      "diagnostics": {
+        "mathErrors": [],
+        "mathCount": 1271,
+        "expectedMathCount": 1271,
+        "mathCoverageMatches": true,
+        "sourceFiles": 64,
+        "searchItems": 1357,
+        "proofCount": 92,
+        "expectedProofCount": 92,
+        "solutionCount": 16
+      },
+      "proof_panels": 92,
+      "initially_open_proofs": 0,
+      "initially_open_formalizations": 0,
+      "exercise_headings": [
+        "Exercise 7.3: deciding a union",
+        "Exercise 7.1: restrict the carrier to a large set",
+        "Exercise 7.5: transport along a function",
+        "Exercise 7.4: an iterated ultrafilter on a product",
+        "Exercise 7.2: singleton requirements generate every finite requirement",
+        "Exercise 7.16: allowing fewer than kappa requirements",
+        "Exercise 7.13: a singular carrier forces principality",
+        "Exercise 7.14: measure zero as countable smallness",
+        "Exercise 7.15: category as countable smallness",
+        "Exercise 7.6: a unique limit for every bounded real sequence",
+        "Exercise 7.7: the decreasing-sequence characterization",
+        "Exercise 7.9: constant or one-to-one on a large set",
+        "Exercise 7.26 \u2014 Sums alone characterize completeness",
+        "Exercise 7.27 \u2014 Distributive and De Morgan identities",
+        "Exercise 7.23 \u2014 A relative algebra as an ideal quotient",
+        "Exercise 7.21 \u2014 Representation by the atoms"
+      ],
+      "heading_weights": [
+        "700"
+      ],
+      "missing_anchor_targets": [],
+      "search_opens_lean": true,
+      "mobile_document_width": 390,
+      "javascript_errors": [],
+      "external_requests": [],
+      "status": "passed"
+    },
+    {
+      "chapter": 8,
+      "html_sha256": "ba3d329ffcd4721e8b137d17c2eaba75c456a75ea18b14deb360032338c38e5d",
+      "entry_mode": "file://, network offline",
+      "diagnostics": {
+        "mathErrors": [],
+        "mathCount": 731,
+        "expectedMathCount": 731,
+        "mathCoverageMatches": true,
+        "sourceFiles": 27,
+        "searchItems": 700,
+        "proofCount": 55,
+        "expectedProofCount": 55,
+        "solutionCount": 10
+      },
+      "proof_panels": 55,
+      "initially_open_proofs": 0,
+      "initially_open_formalizations": 0,
+      "exercise_headings": [
+        "Exercise 8.1: fixed points of a normal self-map",
+        "Exercise 8.2: closure under a function",
+        "Exercise 8.4: a regressive witness to nonstationarity",
+        "Exercise 8.3: retaining a club part",
+        "Exercise 8.7: unbounded strong limits upgrade weak properties",
+        "Exercise 8.6: the first inaccessible equal to its own index",
+        "Exercise 8.8: normality is a positive-set pressing-down property",
+        "Exercise 8.9: normal filters on omega are principal",
+        "Exercise 8.10: the singular-cardinal obstruction",
+        "Exercise 8.11: the elementary trace laws"
+      ],
+      "heading_weights": [
+        "700"
+      ],
+      "missing_anchor_targets": [],
+      "search_opens_lean": true,
+      "mobile_document_width": 390,
+      "javascript_errors": [],
+      "external_requests": [],
+      "status": "passed"
+    },
+    {
+      "chapter": 9,
+      "html_sha256": "f370440b9cf4a52307b42cb1d56d485f00e10f8a2f8b9bfe11d3539a8986315a",
+      "entry_mode": "file://, network offline",
+      "diagnostics": {
+        "mathErrors": [],
+        "mathCount": 431,
+        "expectedMathCount": 431,
+        "mathCoverageMatches": true,
+        "sourceFiles": 23,
+        "searchItems": 494,
+        "proofCount": 33,
+        "expectedProofCount": 33,
+        "solutionCount": 6
+      },
+      "proof_panels": 33,
+      "initially_open_proofs": 0,
+      "initially_open_formalizations": 0,
+      "exercise_headings": [
+        "Exercise 9.1(i)",
+        "Exercise 9.1(ii)",
+        "Exercise 9.13: the simultaneous relation fails on omega",
+        "Exercise 9.5 \u2014 K\u00f6nig's lemma",
+        "Exercise 9.7",
+        "Exercise 9.6"
+      ],
+      "heading_weights": [
+        "700"
+      ],
+      "missing_anchor_targets": [],
+      "search_opens_lean": true,
+      "mobile_document_width": 390,
+      "javascript_errors": [],
+      "external_requests": [],
+      "status": "passed"
+    }
+  ],
+  "archive_sha256": "2f8d7460b63da29bfaf12d89396e8a50b6d99d54067e909112c5d952fbc147d9",
+  "checkpoint": "ch-ramsey-reflection-normal-trees-017",
+  "visual_inspection": "Chapter 7 desktop and Chapter 8 mobile visually inspected; bold hierarchy and folded formal layers display correctly."
+}

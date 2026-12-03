@@ -1,0 +1,54 @@
+Upstream integrity passed: 9 unchanged modules at f619b39396be03e2a51ee96aa9ff20f9df6f3b78; import closure and license verified.
+✔ [29/68] Built Jech.Chapter01.Introduction (226ms)
+✔ [31/68] Built Jech.Chapter01.Elementary (324ms)
+✔ [33/68] Built Jech.Foundations.ReplacementBridge (312ms)
+✔ [35/68] Built Jech.Chapter01.Relations (310ms)
+✔ [37/68] Built Jech.Foundations.ChoiceBridge (296ms)
+✔ [39/68] Built Jech.Chapter01.Naturals (419ms)
+✔ [41/68] Built Jech.Foundations.ZFBridge (249ms)
+✔ [43/68] Built Jech.Chapter01.Classes (295ms)
+✔ [45/68] Built Jech.Chapter01.Functions (407ms)
+✔ [47/68] Built Jech.Chapter01.Language (447ms)
+✔ [49/68] Built Jech.Chapter01.Finiteness (345ms)
+✔ [51/68] Built Jech.Chapter01.ClassRelations (408ms)
+✔ [53/68] Built Jech.Chapter01.Partitions (423ms)
+✔ [55/68] Built Jech.Chapter01.Axioms (294ms)
+✔ [57/68] Built Jech.Chapter01.Tuples (359ms)
+✔ [59/68] Built Jech.Chapter01.Exercises (226ms)
+✔ [61/68] Built Jech.Chapter01.Chapter01 (181ms)
+✔ [63/68] Built Jech (182ms)
+ℹ [66/68] Built Jech.Chapter01.Audit (4.7s)
+info: Jech/Chapter01/Audit.lean:14:0: Jech.Chapter01.ordered_pair_eq_iff.{u} {V : Type u} [ConLeche.SetTheory V] {a b c d : V} :
+  ConLeche.SetTheory.kpair a b = ConLeche.SetTheory.kpair c d ↔ a = c ∧ b = d
+info: Jech/Chapter01/Audit.lean:15:0: Jech.Chapter01.Formula : Nat → Type
+info: Jech/Chapter01/Audit.lean:16:0: Jech.Foundations.replacement_for_functional_relation.{u} {V : Type u} [ConLeche.SetTheory V] :
+  Jech.Foundations.PartialReplacement
+info: Jech/Chapter01/Audit.lean:17:0: Jech.Chapter01.choice_function_exists.{u} {V : Type u} [ConLeche.SetTheory V] (A : V)
+  (hA : ∀ (x : V), ConLeche.SetTheory.Mem x A → ∃ y, ConLeche.SetTheory.Mem y x) :
+  ∃ f,
+    Jech.Chapter01.IsFunction f ∧
+      Jech.Chapter01.dom f = A ∧
+        ∀ (x : V), ConLeche.SetTheory.Mem x A → ConLeche.SetTheory.Mem (Jech.Chapter01.value f x) x
+info: Jech/Chapter01/Audit.lean:18:0: Jech.Chapter01.quotient_isPartition.{u} {V : Type u} [ConLeche.SetTheory V] {R A : V}
+  (hR : Jech.Chapter01.IsEquivalenceOn R A) : Jech.Chapter01.IsPartition (Jech.Chapter01.quotient R A) A
+info: Jech/Chapter01/Audit.lean:19:0: Jech.Chapter01.finiteSet_iff_tFinite.{u} {V : Type u} [ConLeche.SetTheory V] {S : V} :
+  Jech.Chapter01.FiniteSet S ↔ Jech.Chapter01.TFinite S
+info: Jech/Chapter01/Audit.lean:21:0: 'Jech.Chapter01.russell_no_set' does not depend on any axioms
+info: Jech/Chapter01/Audit.lean:22:0: 'Jech.Chapter01.ordered_pair_eq_iff' depends on axioms: [propext]
+info: Jech/Chapter01/Audit.lean:23:0: 'Jech.Foundations.replacement_for_functional_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Jech/Chapter01/Audit.lean:24:0: 'Jech.Chapter01.choice_function_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Jech/Chapter01/Audit.lean:25:0: 'Jech.Chapter01.quotient_isPartition' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Jech/Chapter01/Audit.lean:26:0: 'Jech.Chapter01.omega_subset_has_minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Jech/Chapter01/Audit.lean:27:0: 'Jech.Chapter01.finiteSet_tFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Jech/Chapter01/Audit.lean:28:0: 'Jech.Chapter01.infiniteSet_not_tFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Jech/Chapter01/Audit.lean:29:0: 'Jech.Chapter01.separation_from_replacement' depends on axioms: [propext]
+info: Jech/Chapter01/Audit.lean:30:0: 'Jech.Chapter01.union_of_weak_union' depends on axioms: [propext]
+info: Jech/Chapter01/Audit.lean:31:0: 'Jech.Chapter01.power_of_weak_power' does not depend on any axioms
+info: Jech/Chapter01/Audit.lean:32:0: 'Jech.Chapter01.replacement_of_weak_replacement' depends on axioms: [propext]
+info: Jech/Chapter01/Audit.lean:34:0: Jech audit passed: 304 public mathematical declarations; kernel axioms [propext,
+ Classical.choice,
+ Quot.sound]; 178 retain documented universe-bootstrap paths; zero universe paths survive the bootstrap cut. Report: verification/audit-report.json
+Build completed successfully (68 jobs).
+Source audit passed: 22 files, 304 public declarations, no placeholders, direct chapter chain uses, missing documentation, or import cycles.
+Reports: audit-report.json and audit-report.md
+Verification complete. See verification/receipt.json and verification/audit-report.md.

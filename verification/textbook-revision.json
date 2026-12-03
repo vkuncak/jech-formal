@@ -1,0 +1,839 @@
+{
+  "edition": "Chapter 1 readable edition, revision 2",
+  "status": "passed",
+  "completed_at_utc": "2026-12-03T13:16:45.774913+00:00",
+  "changes": [
+    "Complete exercise statements visible in the main text",
+    "English proofs and solutions folded by default",
+    "Bold module, section, subsection, and exercise headings",
+    "Exact TeX protected before Markdown/HTML processing"
+  ],
+  "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "public_declarations": 304,
+  "exercise_count": 15,
+  "proof_disclosure_count": 81,
+  "solution_disclosure_count": 17,
+  "render": {
+    "renderer_version": "1.1.0",
+    "html_sha256": "d5498f8f24c53717f0608db6457ca41bb06cfb99e99c210a18fecd2ea9ad1824",
+    "html_bytes": 4931215,
+    "module_count": 19,
+    "source_bytes": 325728,
+    "source_coverage_exact": true,
+    "narrative_word_count": 19309,
+    "visible_narrative_word_count": 13579,
+    "folded_proof_word_count": 5730,
+    "compiled_audit_comparison": {
+      "status": "passed",
+      "audit_status": "passed",
+      "audit_declaration_count": 304,
+      "missing_from_reader": [],
+      "reader_only": []
+    }
+  },
+  "math_coverage": {
+    "status": "passed",
+    "all_source_math_accounted": true,
+    "scope": "Every rendered narrative and attached declaration-metadata Markdown comment; code and escaped/HTML literals are classified separately",
+    "source_expression_count": 1419,
+    "rendered_expression_count": 1419,
+    "source_dollar_accounting": {
+      "source": 3032,
+      "math": 3032,
+      "code": 0,
+      "html": 0,
+      "escaped": 0
+    },
+    "whole_source_dollar_accounting": {
+      "source": 3032,
+      "rendered_markdown": 3032,
+      "lean_source_or_plain_comments": 0,
+      "exact": true
+    }
+  },
+  "exercise_coverage": {
+    "status": "passed",
+    "expected": [
+      "1.1",
+      "1.2",
+      "1.3",
+      "1.4",
+      "1.5",
+      "1.6",
+      "1.7",
+      "1.8",
+      "1.9",
+      "1.10",
+      "1.11",
+      "1.12",
+      "1.13",
+      "1.14",
+      "1.15"
+    ],
+    "observed": [
+      "1.2",
+      "1.1",
+      "1.3",
+      "1.4",
+      "1.5",
+      "1.6",
+      "1.7",
+      "1.8",
+      "1.9",
+      "1.10",
+      "1.11",
+      "1.12",
+      "1.13",
+      "1.14",
+      "1.15"
+    ],
+    "missing": [],
+    "unexpected": [],
+    "duplicates": [],
+    "missing_visible_statement": [],
+    "missing_collapsed_solution": [],
+    "exercises": [
+      {
+        "number": "1.2",
+        "heading": "Exercise 1.2: a set cannot contain all its subsets",
+        "id": "heading-apter01-classes-280e13e5b9-exercise-1-2-a-set-cannot-contain-all-its-subsets-cb7f16d5f4",
+        "path": "Jech/Chapter01/Classes.lean",
+        "visible_statement_count": 1,
+        "solutions": [
+          "proof-module-jech-chapter01-classes-280e13e5b9-prose-7-1-4c46436509"
+        ],
+        "closed_by_default": true
+      },
+      {
+        "number": "1.1",
+        "heading": "Exercise 1.1: recovering both coordinates",
+        "id": "heading-ech-chapter01-elementary-35ad3c6184-exercise-1-1-recovering-both-coordinates-d63e2da52a",
+        "path": "Jech/Chapter01/Elementary.lean",
+        "visible_statement_count": 1,
+        "solutions": [
+          "proof-module-jech-chapter01-elementary-35ad3c6184-prose-2-1-2ba822c6ef"
+        ],
+        "closed_by_default": true
+      },
+      {
+        "number": "1.3",
+        "heading": "Exercise 1.3: the natural numbers form a transitive set",
+        "id": "heading-1-naturals-78194fee42-exercise-1-3-the-natural-numbers-form-a-transitive-set-3727c917a4",
+        "path": "Jech/Chapter01/Naturals.lean",
+        "visible_statement_count": 1,
+        "solutions": [
+          "proof-module-jech-chapter01-naturals-78194fee42-prose-4-1-17f5c80700"
+        ],
+        "closed_by_default": true
+      },
+      {
+        "number": "1.4",
+        "heading": "Exercise 1.4: every natural number is transitive",
+        "id": "heading-hapter01-naturals-78194fee42-exercise-1-4-every-natural-number-is-transitive-56d7b8762b",
+        "path": "Jech/Chapter01/Naturals.lean",
+        "visible_statement_count": 1,
+        "solutions": [
+          "proof-module-jech-chapter01-naturals-78194fee42-prose-5-1-c2e852ecd4"
+        ],
+        "closed_by_default": true
+      },
+      {
+        "number": "1.5",
+        "heading": "Exercise 1.5: a natural number is different from its successor",
+        "id": "heading-als-78194fee42-exercise-1-5-a-natural-number-is-different-from-its-successor-3eb479ff7e",
+        "path": "Jech/Chapter01/Naturals.lean",
+        "visible_statement_count": 1,
+        "solutions": [
+          "proof-module-jech-chapter01-naturals-78194fee42-prose-6-1-7bb6641e11"
+        ],
+        "closed_by_default": true
+      },
+      {
+        "number": "1.6",
+        "heading": "Exercise 1.6: membership-minimal elements below a natural",
+        "id": "heading-naturals-78194fee42-exercise-1-6-membership-minimal-elements-below-a-natural-79ffad83e8",
+        "path": "Jech/Chapter01/Naturals.lean",
+        "visible_statement_count": 1,
+        "solutions": [
+          "proof-module-jech-chapter01-naturals-78194fee42-prose-7-1-6379bf221f"
+        ],
+        "closed_by_default": true
+      },
+      {
+        "number": "1.7",
+        "heading": "Exercise 1.7: a membership-minimal element in a nonempty subset of the naturals",
+        "id": "heading-ercise-1-7-a-membership-minimal-element-in-a-nonempty-subset-of-the-naturals-26afd9acd4",
+        "path": "Jech/Chapter01/Naturals.lean",
+        "visible_statement_count": 1,
+        "solutions": [
+          "proof-module-jech-chapter01-naturals-78194fee42-prose-8-1-84d38cea38"
+        ],
+        "closed_by_default": true
+      },
+      {
+        "number": "1.8",
+        "heading": "Exercise 1.8: every nonzero natural has a predecessor",
+        "id": "heading-r01-naturals-78194fee42-exercise-1-8-every-nonzero-natural-has-a-predecessor-acec2f5d48",
+        "path": "Jech/Chapter01/Naturals.lean",
+        "visible_statement_count": 1,
+        "solutions": [
+          "proof-module-jech-chapter01-naturals-78194fee42-prose-9-1-91cbec52cb"
+        ],
+        "closed_by_default": true
+      },
+      {
+        "number": "1.9",
+        "heading": "Exercise 1.9: induction",
+        "id": "heading-module-jech-chapter01-naturals-78194fee42-exercise-1-9-induction-6dda165684",
+        "path": "Jech/Chapter01/Naturals.lean",
+        "visible_statement_count": 1,
+        "solutions": [
+          "proof-module-jech-chapter01-naturals-78194fee42-prose-10-1-e3e35e6791"
+        ],
+        "closed_by_default": true
+      },
+      {
+        "number": "1.10",
+        "heading": "Exercise 1.10: every natural number is Tarski finite",
+        "id": "heading-er01-naturals-78194fee42-exercise-1-10-every-natural-number-is-tarski-finite-8727857501",
+        "path": "Jech/Chapter01/Naturals.lean",
+        "visible_statement_count": 1,
+        "solutions": [
+          "proof-module-jech-chapter01-naturals-78194fee42-prose-13-1-367f16f332"
+        ],
+        "closed_by_default": true
+      },
+      {
+        "number": "1.11",
+        "heading": "Exercise 1.11: the natural numbers are Tarski infinite",
+        "id": "heading-01-naturals-78194fee42-exercise-1-11-the-natural-numbers-are-tarski-infinite-12780153e3",
+        "path": "Jech/Chapter01/Naturals.lean",
+        "visible_statement_count": 1,
+        "solutions": [
+          "proof-module-jech-chapter01-naturals-78194fee42-prose-14-1-395056e2d8"
+        ],
+        "closed_by_default": true
+      },
+      {
+        "number": "1.12",
+        "heading": "Exercise 1.12: transport through preimages",
+        "id": "heading-ch-chapter01-finiteness-9321179176-exercise-1-12-transport-through-preimages-00e3c9b39c",
+        "path": "Jech/Chapter01/Finiteness.lean",
+        "visible_statement_count": 1,
+        "solutions": [
+          "proof-module-jech-chapter01-finiteness-9321179176-prose-3-2-3ba0471c99"
+        ],
+        "closed_by_default": true
+      },
+      {
+        "number": "1.13",
+        "heading": "Exercise 1.13: the family of all finite subsets",
+        "id": "heading-apter01-finiteness-9321179176-exercise-1-13-the-family-of-all-finite-subsets-31dcbeea18",
+        "path": "Jech/Chapter01/Finiteness.lean",
+        "visible_statement_count": 1,
+        "solutions": [
+          "proof-module-jech-chapter01-finiteness-9321179176-prose-5-1-f77c2389ef"
+        ],
+        "closed_by_default": true
+      },
+      {
+        "number": "1.14",
+        "heading": "Exercise 1.14: Separation from partial Replacement",
+        "id": "heading-placementbridge-7b1432bc73-exercise-1-14-separation-from-partial-replacement-0255280dd5",
+        "path": "Jech/Foundations/ReplacementBridge.lean",
+        "visible_statement_count": 1,
+        "solutions": [
+          "proof-module-jech-foundations-replacementbridge-7b1432bc73-prose-3-1-535d0c4d71"
+        ],
+        "closed_by_default": true
+      },
+      {
+        "number": "1.15",
+        "heading": "Exercise 1.15: exact axioms from weak bounds",
+        "id": "heading-h-chapter01-exercises-4a1bd25103-exercise-1-15-exact-axioms-from-weak-bounds-d707a0bda6",
+        "path": "Jech/Chapter01/Exercises.lean",
+        "visible_statement_count": 1,
+        "solutions": [
+          "proof-module-jech-chapter01-exercises-4a1bd25103-prose-3-1-21a814f7c0",
+          "proof-module-jech-chapter01-exercises-4a1bd25103-prose-4-1-2b3ffbb440",
+          "proof-module-jech-chapter01-exercises-4a1bd25103-prose-5-1-cec60e7982"
+        ],
+        "closed_by_default": true
+      }
+    ]
+  },
+  "editorial_preservation": {
+    "schema_version": 1,
+    "scanner_version": "lean-editorial-atoms-v1",
+    "status": "passed",
+    "checked_at_utc": "2026-12-03T13:15:21.413031+00:00",
+    "baseline": {
+      "path": "/workspace/scratch/939f5db6b405/tmp/textbook-v2-release-jek3r30f/jech/verification/editorial-baseline.json",
+      "sha256": "9c4c352bbc514b346e0fcf57f61f0c8f483ceae4cfa4dcaf3243f940a96e1c88",
+      "original_archive": {
+        "archive_name": "Jech_Chapter01_Lean.zip",
+        "original_workspace_path": "/workspace/scratch/939f5db6b405/deliverables/Jech_Chapter01_Lean.zip",
+        "archive_sha256": "d6eabad8dcaa487c82350bbba62dd9a19c7eee7a80ab5cdb5634b18ec65c931e",
+        "archive_bytes": 179828,
+        "archive_prefix": "jech-chapter01/",
+        "baseline_source": "Each entry was scanned directly from the original delivered ZIP, not from the edited working tree or the older temporary mask-based baseline."
+      }
+    },
+    "comparison": {
+      "code": "SHA-256 of canonical UTF-8 JSON [kind, exact source spelling] atoms, with comments and outside-literal whitespace discarded; literal contents are never masked. The conservative atom boundaries can reject harmless code reformatting.",
+      "metadata": "Exact UTF-8 bytes of each original top-level /-- block, in order, at the same preceding-code-atom index after the authorized import normalization.",
+      "canonical_json": "json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode('utf-8')",
+      "interpolation": "The complete string spelling, including interpolation expressions and any comments inside them, is preserved conservatively.",
+      "limitations": "An editorial source comparison, not a Lean parser, a proof check, or a validation of the new mathematical prose; the versioned baseline is the trusted comparison input."
+    },
+    "summary": {
+      "original_files_checked": 22,
+      "original_files_passed": 22,
+      "original_noncomment_code_atoms": 15421,
+      "original_metadata_blocks": 314,
+      "missing_original_files": [],
+      "unexpected_new_project_lean_files": [],
+      "single_introduction_import_verified": true,
+      "prose_only_introduction_verified": true
+    },
+    "authorized_import_exception": {
+      "in": "Jech/Chapter01/Chapter01.lean",
+      "module": "Jech.Chapter01.Introduction",
+      "verified": true
+    },
+    "new_introduction": {
+      "path": "Jech/Chapter01/Introduction.lean",
+      "status": "passed",
+      "source_sha256": "1e6fec7bea7bc684d339f05afc325c4b0aaba125a58ee959883f6d5619ad0ee1",
+      "source_bytes": 8277,
+      "noncomment_code_atoms": 0,
+      "contains_no_noncomment_code": true
+    },
+    "files": {
+      "Jech.lean": {
+        "status": "passed",
+        "original_source_sha256": "3f03322cb9a77d69117adc5b71e3c939ecdd82941ac62d058ccdf19c558eeff1",
+        "current_source_sha256": "3f03322cb9a77d69117adc5b71e3c939ecdd82941ac62d058ccdf19c558eeff1",
+        "current_source_bytes": 257,
+        "noncomment_code_unchanged": true,
+        "original_code_atoms": 2,
+        "current_normalized_code_atoms": 2,
+        "original_noncomment_code_sha256": "7e3b85ed0b700653227dec7ed6c18772980cb1e1bc8476a758264be25c55ef79",
+        "current_normalized_noncomment_code_sha256": "7e3b85ed0b700653227dec7ed6c18772980cb1e1bc8476a758264be25c55ef79",
+        "metadata_content_and_order_unchanged": true,
+        "metadata_positions_unchanged": true,
+        "original_metadata_blocks": 0,
+        "current_metadata_blocks": 0,
+        "original_metadata_sequence_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "current_metadata_sequence_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "Jech/Chapter01/Audit.lean": {
+        "status": "passed",
+        "original_source_sha256": "eec801675a4971ccfaa4d39de93f293715f04a5ebfd992f19238239dcbd9cfcd",
+        "current_source_sha256": "eec801675a4971ccfaa4d39de93f293715f04a5ebfd992f19238239dcbd9cfcd",
+        "current_source_bytes": 1366,
+        "noncomment_code_unchanged": true,
+        "original_code_atoms": 56,
+        "current_normalized_code_atoms": 56,
+        "original_noncomment_code_sha256": "f31acc47e874e0bd5b6181f00841f43174b35b4820165b9afec89f9e4c1c9875",
+        "current_normalized_noncomment_code_sha256": "f31acc47e874e0bd5b6181f00841f43174b35b4820165b9afec89f9e4c1c9875",
+        "metadata_content_and_order_unchanged": true,
+        "metadata_positions_unchanged": true,
+        "original_metadata_blocks": 0,
+        "current_metadata_blocks": 0,
+        "original_metadata_sequence_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "current_metadata_sequence_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "Jech/Chapter01/Axioms.lean": {
+        "status": "passed",
+        "original_source_sha256": "0955db6d3d78276408acb376c505bdf2a9084acf9257af4f0e09d4370d9a17da",
+        "current_source_sha256": "fc4d33139ffe3ab7aa139720b9293ea9a1c70af1b6bed3e43b3888ea6b4d3735",
+        "current_source_bytes": 10451,
+        "noncomment_code_unchanged": true,
+        "original_code_atoms": 331,
+        "current_normalized_code_atoms": 331,
+        "original_noncomment_code_sha256": "7a95b601125554ea4673143a2620c9a49cfb895bd09d304a0b9d6018b7213ccd",
+        "current_normalized_noncomment_code_sha256": "7a95b601125554ea4673143a2620c9a49cfb895bd09d304a0b9d6018b7213ccd",
+        "metadata_content_and_order_unchanged": true,
+        "metadata_positions_unchanged": true,
+        "original_metadata_blocks": 3,
+        "current_metadata_blocks": 3,
+        "original_metadata_sequence_sha256": "fb9babac8f4a5ed3bacd0ddd2760b333fadd55c25e4d9d8590f55c7f37b1c56c",
+        "current_metadata_sequence_sha256": "fb9babac8f4a5ed3bacd0ddd2760b333fadd55c25e4d9d8590f55c7f37b1c56c"
+      },
+      "Jech/Chapter01/Chapter01.lean": {
+        "status": "passed",
+        "original_source_sha256": "65d500461bcf770b2f1d0f9971c644fe9645cf966518528a95eb1b1bc04c2b43",
+        "current_source_sha256": "24a51397bc7fb37b80efba9e378e9ed29881d654b7f0667d7333cf6c85876a19",
+        "current_source_bytes": 744,
+        "noncomment_code_unchanged": true,
+        "original_code_atoms": 24,
+        "current_normalized_code_atoms": 24,
+        "original_noncomment_code_sha256": "43e7604734f583f657384431f9a5af1ef3d189e06c2b3a04d36b770bcbceb36c",
+        "current_normalized_noncomment_code_sha256": "43e7604734f583f657384431f9a5af1ef3d189e06c2b3a04d36b770bcbceb36c",
+        "metadata_content_and_order_unchanged": true,
+        "metadata_positions_unchanged": true,
+        "original_metadata_blocks": 0,
+        "current_metadata_blocks": 0,
+        "original_metadata_sequence_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "current_metadata_sequence_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "Jech/Chapter01/ClassRelations.lean": {
+        "status": "passed",
+        "original_source_sha256": "1b7a3933f84c78d688f88e96b48a5835274f8c60933965b5ec33863f5b32a2b1",
+        "current_source_sha256": "9044d3a6d97378fdb0194b9ed840840f9511f75dd363968e30d14ee4a718dfae",
+        "current_source_bytes": 25228,
+        "noncomment_code_unchanged": true,
+        "original_code_atoms": 1158,
+        "current_normalized_code_atoms": 1158,
+        "original_noncomment_code_sha256": "817cebbe08a5f1fc67e65be0c8c3e1433c612056eb656605ecaab01978014033",
+        "current_normalized_noncomment_code_sha256": "817cebbe08a5f1fc67e65be0c8c3e1433c612056eb656605ecaab01978014033",
+        "metadata_content_and_order_unchanged": true,
+        "metadata_positions_unchanged": true,
+        "original_metadata_blocks": 34,
+        "current_metadata_blocks": 34,
+        "original_metadata_sequence_sha256": "ce363927b14c25d3ed0fd2d81719d46a411db0f55522be62b10b59007cbd8d68",
+        "current_metadata_sequence_sha256": "ce363927b14c25d3ed0fd2d81719d46a411db0f55522be62b10b59007cbd8d68"
+      },
+      "Jech/Chapter01/Classes.lean": {
+        "status": "passed",
+        "original_source_sha256": "56d5efe98dd8929e1cafb7268821a38a678e72a5c48196fe8a0e5a93ce1ec859",
+        "current_source_sha256": "f840c505c309acfec2f90fe549a933170bda73d91692776935e3f5564501aba0",
+        "current_source_bytes": 21960,
+        "noncomment_code_unchanged": true,
+        "original_code_atoms": 751,
+        "current_normalized_code_atoms": 751,
+        "original_noncomment_code_sha256": "c19941de0f3042c3960e233484d175b14b12af350ed79ba26010398d8819b7d8",
+        "current_normalized_noncomment_code_sha256": "c19941de0f3042c3960e233484d175b14b12af350ed79ba26010398d8819b7d8",
+        "metadata_content_and_order_unchanged": true,
+        "metadata_positions_unchanged": true,
+        "original_metadata_blocks": 27,
+        "current_metadata_blocks": 27,
+        "original_metadata_sequence_sha256": "37efe6d191f99f69b036699b8ac08e6e38542c00e87143d67925bc9d04d460c7",
+        "current_metadata_sequence_sha256": "37efe6d191f99f69b036699b8ac08e6e38542c00e87143d67925bc9d04d460c7"
+      },
+      "Jech/Chapter01/Elementary.lean": {
+        "status": "passed",
+        "original_source_sha256": "a03f123263e05f6e0938865c76005acf4a1e9e7e251ac95bb5576b5223b0f138",
+        "current_source_sha256": "30d478616dbccd6d1df904f9eab84c8916144d32c7aae5460dbcaa525b121617",
+        "current_source_bytes": 22298,
+        "noncomment_code_unchanged": true,
+        "original_code_atoms": 777,
+        "current_normalized_code_atoms": 777,
+        "original_noncomment_code_sha256": "bb49a3fd226fe53b98db7f5b7933f262a4c29236df9823ac8e96dc16949f639e",
+        "current_normalized_noncomment_code_sha256": "bb49a3fd226fe53b98db7f5b7933f262a4c29236df9823ac8e96dc16949f639e",
+        "metadata_content_and_order_unchanged": true,
+        "metadata_positions_unchanged": true,
+        "original_metadata_blocks": 24,
+        "current_metadata_blocks": 24,
+        "original_metadata_sequence_sha256": "ee9b52111e64ffed3c77d24fbfcbfec54e1db9690162d811a2d58337aebe137b",
+        "current_metadata_sequence_sha256": "ee9b52111e64ffed3c77d24fbfcbfec54e1db9690162d811a2d58337aebe137b"
+      },
+      "Jech/Chapter01/Exercises.lean": {
+        "status": "passed",
+        "original_source_sha256": "50145ba75bd09d2b148276413d49004ae5c52d41b8c3e68871ad83a707260b7f",
+        "current_source_sha256": "161a7c8447eb99542a7d987ba4600f5de7f385b25469a0f9aac5d3fd29148e2e",
+        "current_source_bytes": 11371,
+        "noncomment_code_unchanged": true,
+        "original_code_atoms": 446,
+        "current_normalized_code_atoms": 446,
+        "original_noncomment_code_sha256": "ff6ff1dc75da2e02ab3d4f0684c87508f216365c4ac8555a8b09d572bd261b39",
+        "current_normalized_noncomment_code_sha256": "ff6ff1dc75da2e02ab3d4f0684c87508f216365c4ac8555a8b09d572bd261b39",
+        "metadata_content_and_order_unchanged": true,
+        "metadata_positions_unchanged": true,
+        "original_metadata_blocks": 9,
+        "current_metadata_blocks": 9,
+        "original_metadata_sequence_sha256": "94d5299acfaa68fa5afc1fbbb7344f4da927817987b4a1d60f4cd53020505163",
+        "current_metadata_sequence_sha256": "94d5299acfaa68fa5afc1fbbb7344f4da927817987b4a1d60f4cd53020505163"
+      },
+      "Jech/Chapter01/Finiteness.lean": {
+        "status": "passed",
+        "original_source_sha256": "3b69635c1c3cda6e15a3840ea99d78783c9ae956873497786bf434d91ced263e",
+        "current_source_sha256": "f9620968900151453886c9fda48f7af26d5707b4bf93dbe4395e8df7ae829974",
+        "current_source_bytes": 24638,
+        "noncomment_code_unchanged": true,
+        "original_code_atoms": 1266,
+        "current_normalized_code_atoms": 1266,
+        "original_noncomment_code_sha256": "6c5b45648df058af6f9361e255ee69a13edd8f44d79f337d1b4c74cab16eabbb",
+        "current_normalized_noncomment_code_sha256": "6c5b45648df058af6f9361e255ee69a13edd8f44d79f337d1b4c74cab16eabbb",
+        "metadata_content_and_order_unchanged": true,
+        "metadata_positions_unchanged": true,
+        "original_metadata_blocks": 16,
+        "current_metadata_blocks": 16,
+        "original_metadata_sequence_sha256": "d8ad50ff2880c1c4776a6890b3ac72fc091cfd350969ff25ddeb362858bbe545",
+        "current_metadata_sequence_sha256": "d8ad50ff2880c1c4776a6890b3ac72fc091cfd350969ff25ddeb362858bbe545"
+      },
+      "Jech/Chapter01/Functions.lean": {
+        "status": "passed",
+        "original_source_sha256": "ba0941fd226b127f77732c3359bdae3e0285aabe52fee2784d39aa19a5247376",
+        "current_source_sha256": "d3aed1db7c6e5aeb0172b3787b84a3eda796349152c662a37cf63841cc24b96b",
+        "current_source_bytes": 43959,
+        "noncomment_code_unchanged": true,
+        "original_code_atoms": 2361,
+        "current_normalized_code_atoms": 2361,
+        "original_noncomment_code_sha256": "7c5270bf7adddfdc26320569dcefd76c061a6dd304e4fb4fe999844a518b35e6",
+        "current_normalized_noncomment_code_sha256": "7c5270bf7adddfdc26320569dcefd76c061a6dd304e4fb4fe999844a518b35e6",
+        "metadata_content_and_order_unchanged": true,
+        "metadata_positions_unchanged": true,
+        "original_metadata_blocks": 52,
+        "current_metadata_blocks": 52,
+        "original_metadata_sequence_sha256": "7a2decaa1550505b13f8df555ae5921a06ffd30dcaae63133712c80e6edcd4b5",
+        "current_metadata_sequence_sha256": "7a2decaa1550505b13f8df555ae5921a06ffd30dcaae63133712c80e6edcd4b5"
+      },
+      "Jech/Chapter01/Language.lean": {
+        "status": "passed",
+        "original_source_sha256": "a4f85e292f5bf27f223591b530cf47a206285d69a9b01e9ec03ef7e6b85f4ba9",
+        "current_source_sha256": "cfbef5b0f44b3111f44eff101d52e697311c89c50404a34f558bcb7761ef078e",
+        "current_source_bytes": 22123,
+        "noncomment_code_unchanged": true,
+        "original_code_atoms": 903,
+        "current_normalized_code_atoms": 903,
+        "original_noncomment_code_sha256": "8edcfbddaa38a5d46de06a2563d082c7fe7bd46bd05a6036b5a1298b372813b0",
+        "current_normalized_noncomment_code_sha256": "8edcfbddaa38a5d46de06a2563d082c7fe7bd46bd05a6036b5a1298b372813b0",
+        "metadata_content_and_order_unchanged": true,
+        "metadata_positions_unchanged": true,
+        "original_metadata_blocks": 31,
+        "current_metadata_blocks": 31,
+        "original_metadata_sequence_sha256": "50a306fbe7b8cfdd9c45bf528df0882e172a772420c2777a448a43b3e0e85e48",
+        "current_metadata_sequence_sha256": "50a306fbe7b8cfdd9c45bf528df0882e172a772420c2777a448a43b3e0e85e48"
+      },
+      "Jech/Chapter01/Naturals.lean": {
+        "status": "passed",
+        "original_source_sha256": "506ab6ff8543572fe7569ef40951e325524e1d970f04d72db52f90ba69bfd73c",
+        "current_source_sha256": "38957a2802bfc37bdf6eea4d144a68c1c9c56a4d65412e6620a3fb5f2a287d93",
+        "current_source_bytes": 41030,
+        "noncomment_code_unchanged": true,
+        "original_code_atoms": 1943,
+        "current_normalized_code_atoms": 1943,
+        "original_noncomment_code_sha256": "78807ae49e503ca41c6500ebeb7e261c1aaaa3ed3dbe872360d2dc9b267b4b88",
+        "current_normalized_noncomment_code_sha256": "78807ae49e503ca41c6500ebeb7e261c1aaaa3ed3dbe872360d2dc9b267b4b88",
+        "metadata_content_and_order_unchanged": true,
+        "metadata_positions_unchanged": true,
+        "original_metadata_blocks": 32,
+        "current_metadata_blocks": 32,
+        "original_metadata_sequence_sha256": "6cc29684d138b600b5520acfb48312cfe2fb19c665ff0ca8ae3d766b18c56e85",
+        "current_metadata_sequence_sha256": "6cc29684d138b600b5520acfb48312cfe2fb19c665ff0ca8ae3d766b18c56e85"
+      },
+      "Jech/Chapter01/Partitions.lean": {
+        "status": "passed",
+        "original_source_sha256": "81e86880e297d6c617a8728406df7a752a78f39fc79467c4e3ae342b431998e3",
+        "current_source_sha256": "3e58cf8692df7019c47432b523280258e972b295f9dcb92d4321f6ba625a5f0d",
+        "current_source_bytes": 24563,
+        "noncomment_code_unchanged": true,
+        "original_code_atoms": 1298,
+        "current_normalized_code_atoms": 1298,
+        "original_noncomment_code_sha256": "dc1495bb770b60cb2e3f49521d2254f49acd85c496b8d6b617eb5b64dc10a6d7",
+        "current_normalized_noncomment_code_sha256": "dc1495bb770b60cb2e3f49521d2254f49acd85c496b8d6b617eb5b64dc10a6d7",
+        "metadata_content_and_order_unchanged": true,
+        "metadata_positions_unchanged": true,
+        "original_metadata_blocks": 21,
+        "current_metadata_blocks": 21,
+        "original_metadata_sequence_sha256": "883e4610b7456f28ba247313d2458609f82dd562b2998210f5dbbb1144e227d5",
+        "current_metadata_sequence_sha256": "883e4610b7456f28ba247313d2458609f82dd562b2998210f5dbbb1144e227d5"
+      },
+      "Jech/Chapter01/Relations.lean": {
+        "status": "passed",
+        "original_source_sha256": "c395536cbea961298ce72376cbe6266b4742204332a616635d7be4c7b767620e",
+        "current_source_sha256": "1d2006e76ef1b5d488b69df6a30bb3e6745e2777b777347d8873e86ad006cff7",
+        "current_source_bytes": 16752,
+        "noncomment_code_unchanged": true,
+        "original_code_atoms": 709,
+        "current_normalized_code_atoms": 709,
+        "original_noncomment_code_sha256": "431a19408ff76db50c77d4f99e38bdb4f8744159c0b30472e9301b5868201e2e",
+        "current_normalized_noncomment_code_sha256": "431a19408ff76db50c77d4f99e38bdb4f8744159c0b30472e9301b5868201e2e",
+        "metadata_content_and_order_unchanged": true,
+        "metadata_positions_unchanged": true,
+        "original_metadata_blocks": 21,
+        "current_metadata_blocks": 21,
+        "original_metadata_sequence_sha256": "0e6e9111000d148aa07a9c778300f7efa52730c7c7af80593db971ed14f119fc",
+        "current_metadata_sequence_sha256": "0e6e9111000d148aa07a9c778300f7efa52730c7c7af80593db971ed14f119fc"
+      },
+      "Jech/Chapter01/Tuples.lean": {
+        "status": "passed",
+        "original_source_sha256": "204bf7e1ff54ab2e58a32d32311d75afd6184d971c455fac3e89b2a878831dd9",
+        "current_source_sha256": "955f8f396cf940c24335ae95d1af83d71565d926dcab300d4b5114369290f27f",
+        "current_source_bytes": 25147,
+        "noncomment_code_unchanged": true,
+        "original_code_atoms": 1227,
+        "current_normalized_code_atoms": 1227,
+        "original_noncomment_code_sha256": "725cecf7cd760fb76bfec4ac3447511c775bd9c529c65cea2517a2655d6160a7",
+        "current_normalized_noncomment_code_sha256": "725cecf7cd760fb76bfec4ac3447511c775bd9c529c65cea2517a2655d6160a7",
+        "metadata_content_and_order_unchanged": true,
+        "metadata_positions_unchanged": true,
+        "original_metadata_blocks": 25,
+        "current_metadata_blocks": 25,
+        "original_metadata_sequence_sha256": "d105dece097d191d7f210d97c376e5690ba97534edae1d400cbe149a41e184b2",
+        "current_metadata_sequence_sha256": "d105dece097d191d7f210d97c376e5690ba97534edae1d400cbe149a41e184b2"
+      },
+      "Jech/Foundations/AxiomAudit.lean": {
+        "status": "passed",
+        "original_source_sha256": "5611b60fb2926919a24e4d4ed7d1fc397b73e9f33a8f9a7f6f61f691d32297e6",
+        "current_source_sha256": "5611b60fb2926919a24e4d4ed7d1fc397b73e9f33a8f9a7f6f61f691d32297e6",
+        "current_source_bytes": 11726,
+        "noncomment_code_unchanged": true,
+        "original_code_atoms": 1045,
+        "current_normalized_code_atoms": 1045,
+        "original_noncomment_code_sha256": "4b305b1c21b78784c5ebbdb69682084d1153f49574f328ea856d249bdced5a7f",
+        "current_normalized_noncomment_code_sha256": "4b305b1c21b78784c5ebbdb69682084d1153f49574f328ea856d249bdced5a7f",
+        "metadata_content_and_order_unchanged": true,
+        "metadata_positions_unchanged": true,
+        "original_metadata_blocks": 1,
+        "current_metadata_blocks": 1,
+        "original_metadata_sequence_sha256": "17e2b87e147f687d46348429ad60ad451bd7c8b30370ad82ea7c23092516f098",
+        "current_metadata_sequence_sha256": "17e2b87e147f687d46348429ad60ad451bd7c8b30370ad82ea7c23092516f098"
+      },
+      "Jech/Foundations/ChoiceBridge.lean": {
+        "status": "passed",
+        "original_source_sha256": "511aff477d56b822f4b5beee516c8b3abe8a997908cbf71d2710c1fafeeb798c",
+        "current_source_sha256": "820e313184f63a47e39438bcad3091dbc18cc74cdb939d3b7cfa7724d6d7ba91",
+        "current_source_bytes": 3311,
+        "noncomment_code_unchanged": true,
+        "original_code_atoms": 257,
+        "current_normalized_code_atoms": 257,
+        "original_noncomment_code_sha256": "6bd3eede3c11b1bca456c95ab18375530a48e4c4911917f5554e861efec5697e",
+        "current_normalized_noncomment_code_sha256": "6bd3eede3c11b1bca456c95ab18375530a48e4c4911917f5554e861efec5697e",
+        "metadata_content_and_order_unchanged": true,
+        "metadata_positions_unchanged": true,
+        "original_metadata_blocks": 1,
+        "current_metadata_blocks": 1,
+        "original_metadata_sequence_sha256": "24877bd1e398817a6cd8e0da1d7b7a26f51e1eb2c5586480e341a8ae24b7b957",
+        "current_metadata_sequence_sha256": "24877bd1e398817a6cd8e0da1d7b7a26f51e1eb2c5586480e341a8ae24b7b957"
+      },
+      "Jech/Foundations/Core.lean": {
+        "status": "passed",
+        "original_source_sha256": "2e3e45f07e95f72a453038c950a12424cc4a07ec4b30d3f7bc08325e8c17b67a",
+        "current_source_sha256": "2ae67bdc186c7bf48cb6e5dd3e6dfcf16bdb1aa27254e7ee0995103e561942bd",
+        "current_source_bytes": 1443,
+        "noncomment_code_unchanged": true,
+        "original_code_atoms": 2,
+        "current_normalized_code_atoms": 2,
+        "original_noncomment_code_sha256": "4655c553338a0a2b32dc87ecd33c6999c06e2460bb78820889c02c5a30522d2c",
+        "current_normalized_noncomment_code_sha256": "4655c553338a0a2b32dc87ecd33c6999c06e2460bb78820889c02c5a30522d2c",
+        "metadata_content_and_order_unchanged": true,
+        "metadata_positions_unchanged": true,
+        "original_metadata_blocks": 0,
+        "current_metadata_blocks": 0,
+        "original_metadata_sequence_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "current_metadata_sequence_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "Jech/Foundations/InfinityBridge.lean": {
+        "status": "passed",
+        "original_source_sha256": "390809fecf07053f398417b0aa17fab315376376b783b382b1e8f04b2284444b",
+        "current_source_sha256": "a26af0bc697bca1ccedccb2c04a4e6c93ad203404cfd7acab66ae6cfcb4b3bae",
+        "current_source_bytes": 1830,
+        "noncomment_code_unchanged": true,
+        "original_code_atoms": 30,
+        "current_normalized_code_atoms": 30,
+        "original_noncomment_code_sha256": "478d9fb1675c549d20dc37d72d0da056ed538946be8dc3b60299f117be63a9c8",
+        "current_normalized_noncomment_code_sha256": "478d9fb1675c549d20dc37d72d0da056ed538946be8dc3b60299f117be63a9c8",
+        "metadata_content_and_order_unchanged": true,
+        "metadata_positions_unchanged": true,
+        "original_metadata_blocks": 1,
+        "current_metadata_blocks": 1,
+        "original_metadata_sequence_sha256": "f4ad969a504c0617d81d6414f103f05d7e9c4835b04e925eaaf3f9a4133889fa",
+        "current_metadata_sequence_sha256": "f4ad969a504c0617d81d6414f103f05d7e9c4835b04e925eaaf3f9a4133889fa"
+      },
+      "Jech/Foundations/ReplacementBridge.lean": {
+        "status": "passed",
+        "original_source_sha256": "d919b82fe682571991174ba4121bf3f8b2cc0676c8c82e80f47e58522f556ed7",
+        "current_source_sha256": "3cfa96416da7007ef83d35196bed3a7134aa10285dae7458333a405a55fc0e5f",
+        "current_source_bytes": 13890,
+        "noncomment_code_unchanged": true,
+        "original_code_atoms": 622,
+        "current_normalized_code_atoms": 622,
+        "original_noncomment_code_sha256": "c57135b0ca03248d5914f7da2de5d5cc96868fd4fa97c48140716513e373b779",
+        "current_normalized_noncomment_code_sha256": "c57135b0ca03248d5914f7da2de5d5cc96868fd4fa97c48140716513e373b779",
+        "metadata_content_and_order_unchanged": true,
+        "metadata_positions_unchanged": true,
+        "original_metadata_blocks": 9,
+        "current_metadata_blocks": 9,
+        "original_metadata_sequence_sha256": "ac020ad232c7682bf86792cbbb523e41dbcaf21ff06feb40fe9dd80f9ee5c6e3",
+        "current_metadata_sequence_sha256": "ac020ad232c7682bf86792cbbb523e41dbcaf21ff06feb40fe9dd80f9ee5c6e3"
+      },
+      "Jech/Foundations/UniverseFirewall.lean": {
+        "status": "passed",
+        "original_source_sha256": "4f9971ae44ae312e4e8f665956e731f0e350899ea57229afc3b217b44dc73bc0",
+        "current_source_sha256": "3cd69a27f4aa1f8a2d37058e309f12a0a935eeb569a155f4943b6a1b1c5dd516",
+        "current_source_bytes": 2662,
+        "noncomment_code_unchanged": true,
+        "original_code_atoms": 2,
+        "current_normalized_code_atoms": 2,
+        "original_noncomment_code_sha256": "f44bca0612fe561c69521b009d874d71208a911870348a4b1efc1ce8b1a8a1e8",
+        "current_normalized_noncomment_code_sha256": "f44bca0612fe561c69521b009d874d71208a911870348a4b1efc1ce8b1a8a1e8",
+        "metadata_content_and_order_unchanged": true,
+        "metadata_positions_unchanged": true,
+        "original_metadata_blocks": 0,
+        "current_metadata_blocks": 0,
+        "original_metadata_sequence_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "current_metadata_sequence_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "Jech/Foundations/ZFBridge.lean": {
+        "status": "passed",
+        "original_source_sha256": "79add378147c1ee4e40c13ce6b19c37e3d24e076d8f7924691e4aac55ab30bd3",
+        "current_source_sha256": "3fe1348071c0ebb23ed0c933eb5379e568ef5a429d903e60bf56578ed118de3d",
+        "current_source_bytes": 4795,
+        "noncomment_code_unchanged": true,
+        "original_code_atoms": 211,
+        "current_normalized_code_atoms": 211,
+        "original_noncomment_code_sha256": "6d5b0d9723418e770277b95d0ac19d382118d7cb81622457f8fbf8aa4d374662",
+        "current_normalized_noncomment_code_sha256": "6d5b0d9723418e770277b95d0ac19d382118d7cb81622457f8fbf8aa4d374662",
+        "metadata_content_and_order_unchanged": true,
+        "metadata_positions_unchanged": true,
+        "original_metadata_blocks": 7,
+        "current_metadata_blocks": 7,
+        "original_metadata_sequence_sha256": "1560d1cd5a9edb6d302ea757b24c09f000ab8e6e0ff537495eaa2df8f19400c6",
+        "current_metadata_sequence_sha256": "1560d1cd5a9edb6d302ea757b24c09f000ab8e6e0ff537495eaa2df8f19400c6"
+      }
+    },
+    "errors": [],
+    "scanner_self_tests_passed": 21
+  },
+  "clean_rebuild": {
+    "status": "passed",
+    "completed_at_utc": "2026-12-03T13:16:45.774913+00:00",
+    "clean_copy": "/workspace/scratch/939f5db6b405/tmp/textbook-v2-release-jek3r30f/jech",
+    "included_cached_lean_outputs": false,
+    "lean_build": "passed; 68 jobs",
+    "declaration_count": 304,
+    "renderer_version": "1.1.0",
+    "renderer_unit_tests": 37,
+    "editorial_preservation": "passed; 22 original files, 15421 code atoms, 314 exact metadata blocks; one authorized prose-only import",
+    "isolated_python_renderer": "python3 -I -S scripts/render_textbook.py --manifest book/chapter01.json --output book/Chapter01.html --strict",
+    "html_regeneration_byte_identical": true,
+    "browser_checked_exact_delivered_html": true,
+    "html_sha256": "d5498f8f24c53717f0608db6457ca41bb06cfb99e99c210a18fecd2ea9ad1824",
+    "html_bytes": 4931215,
+    "source_bytes_accounted": 325728,
+    "narrative_words": 19309,
+    "default_visible_narrative_words": 13579,
+    "folded_proof_words": 5730,
+    "exercise_statements_and_solutions": 15,
+    "closed_english_proof_panels": 81,
+    "closed_solution_panels": 17,
+    "exact_math_expressions": 1419,
+    "browser_report_sha256": "d4c0746ff8bf843f84be229010e0feb68e85722f2d7f78023098b43a49fc1cba",
+    "source_hashes": {
+      "Jech/Chapter01/Introduction.lean": "1e6fec7bea7bc684d339f05afc325c4b0aaba125a58ee959883f6d5619ad0ee1",
+      "Jech/Chapter01/Language.lean": "cfbef5b0f44b3111f44eff101d52e697311c89c50404a34f558bcb7761ef078e",
+      "Jech/Chapter01/Classes.lean": "f840c505c309acfec2f90fe549a933170bda73d91692776935e3f5564501aba0",
+      "Jech/Chapter01/Elementary.lean": "30d478616dbccd6d1df904f9eab84c8916144d32c7aae5460dbcaa525b121617",
+      "Jech/Chapter01/Relations.lean": "1d2006e76ef1b5d488b69df6a30bb3e6745e2777b777347d8873e86ad006cff7",
+      "Jech/Chapter01/Functions.lean": "d3aed1db7c6e5aeb0172b3787b84a3eda796349152c662a37cf63841cc24b96b",
+      "Jech/Chapter01/Partitions.lean": "3e58cf8692df7019c47432b523280258e972b295f9dcb92d4321f6ba625a5f0d",
+      "Jech/Chapter01/ClassRelations.lean": "9044d3a6d97378fdb0194b9ed840840f9511f75dd363968e30d14ee4a718dfae",
+      "Jech/Chapter01/Tuples.lean": "955f8f396cf940c24335ae95d1af83d71565d926dcab300d4b5114369290f27f",
+      "Jech/Chapter01/Naturals.lean": "38957a2802bfc37bdf6eea4d144a68c1c9c56a4d65412e6620a3fb5f2a287d93",
+      "Jech/Chapter01/Finiteness.lean": "f9620968900151453886c9fda48f7af26d5707b4bf93dbe4395e8df7ae829974",
+      "Jech/Foundations/ReplacementBridge.lean": "3cfa96416da7007ef83d35196bed3a7134aa10285dae7458333a405a55fc0e5f",
+      "Jech/Chapter01/Exercises.lean": "161a7c8447eb99542a7d987ba4600f5de7f385b25469a0f9aac5d3fd29148e2e",
+      "Jech/Chapter01/Axioms.lean": "fc4d33139ffe3ab7aa139720b9293ea9a1c70af1b6bed3e43b3888ea6b4d3735",
+      "Jech/Foundations/Core.lean": "2ae67bdc186c7bf48cb6e5dd3e6dfcf16bdb1aa27254e7ee0995103e561942bd",
+      "Jech/Foundations/ZFBridge.lean": "3fe1348071c0ebb23ed0c933eb5379e568ef5a429d903e60bf56578ed118de3d",
+      "Jech/Foundations/InfinityBridge.lean": "a26af0bc697bca1ccedccb2c04a4e6c93ad203404cfd7acab66ae6cfcb4b3bae",
+      "Jech/Foundations/ChoiceBridge.lean": "820e313184f63a47e39438bcad3091dbc18cc74cdb939d3b7cfa7724d6d7ba91",
+      "Jech/Foundations/UniverseFirewall.lean": "3cd69a27f4aa1f8a2d37058e309f12a0a935eeb569a155f4943b6a1b1c5dd516"
+    }
+  },
+  "browser": {
+    "checked_at_utc": "2026-12-03T13:15:47.531136+00:00",
+    "html_sha256": "d5498f8f24c53717f0608db6457ca41bb06cfb99e99c210a18fecd2ea9ad1824",
+    "entry_mode": "file:// with browser network offline",
+    "browser": "Chromium 133.0.6943.0",
+    "diagnostics": {
+      "mathErrors": [],
+      "mathCount": 1419,
+      "expectedMathCount": 1419,
+      "mathCoverageMatches": true,
+      "sourceFiles": 19,
+      "searchItems": 682,
+      "proofCount": 81,
+      "expectedProofCount": 81,
+      "solutionCount": 17
+    },
+    "initial_open_formal_disclosures": 0,
+    "missing_internal_anchor_targets": [],
+    "duplicate_ids": [],
+    "search_opens_matching_proof": true,
+    "metadata_fields_have_distinct_paragraphs": true,
+    "read_prose_closes_formal_disclosures": true,
+    "declaration_anchor_opens_proof": true,
+    "source_download_matches_lean_bytes": true,
+    "mobile_widths": {
+      "viewport": 390,
+      "document": 390,
+      "body": 390
+    },
+    "mobile_contents_collapsed_initially": true,
+    "mobile_search_opens_proof": true,
+    "mobile_open_proof_width": 390,
+    "javascript_errors": [],
+    "network_requests": [],
+    "status": "passed",
+    "exercise_and_proof_revision": {
+      "diagnostics": {
+        "mathErrors": [],
+        "mathCount": 1419,
+        "expectedMathCount": 1419,
+        "mathCoverageMatches": true,
+        "sourceFiles": 19,
+        "searchItems": 682,
+        "proofCount": 81,
+        "expectedProofCount": 81,
+        "solutionCount": 17
+      },
+      "initial_open_natural_proofs": 0,
+      "initial_open_formal_groups": 0,
+      "heading_font_weights": [
+        "700"
+      ],
+      "all_exercise_headings_visible": true,
+      "exact_set_builder_math": [
+        {
+          "tex": "n=\\{m\\in\\omega:m<n\\}.",
+          "typeset": true,
+          "closedAncestor": false
+        },
+        {
+          "tex": "n=\\{m\\in\\omega:m<n\\}.",
+          "typeset": true,
+          "closedAncestor": true
+        }
+      ],
+      "leaked_display_delimiters": false,
+      "desktop_overflow": false,
+      "solution_search_result_kinds": [
+        "Solution · Infinity and the natural numbers"
+      ],
+      "search_opens_matching_solution": true,
+      "read_prose_closes_natural_proofs": true,
+      "formal_control_leaves_natural_proofs_closed": true,
+      "formal_control_opens_lean": true,
+      "closed_solution_omitted_from_print": true,
+      "opened_solution_in_print": true,
+      "direct_solution_hash_opens": true,
+      "mobile_overflow_closed": false,
+      "keyboard_opens_solution": true,
+      "mobile_overflow_open_solution": false,
+      "mobile_overflow_all_natural_proofs_open": false,
+      "mobile_overflow_every_layer_open": false,
+      "mobile_diagnostics": {
+        "mathErrors": [],
+        "mathCount": 1419,
+        "expectedMathCount": 1419,
+        "mathCoverageMatches": true,
+        "sourceFiles": 19,
+        "searchItems": 682,
+        "proofCount": 81,
+        "expectedProofCount": 81,
+        "solutionCount": 17
+      },
+      "page_errors": [],
+      "external_requests": [],
+      "html_sha256": "d5498f8f24c53717f0608db6457ca41bb06cfb99e99c210a18fecd2ea9ad1824",
+      "html_path": "/workspace/scratch/939f5db6b405/tmp/textbook-renderer/ExerciseRevision.html",
+      "browser": "Chromium 133.0.6943.0; Playwright; file://; offline contexts",
+      "status": "passed"
+    },
+    "exercise_browser_html_identical_to_delivered_html": true
+  }
+}

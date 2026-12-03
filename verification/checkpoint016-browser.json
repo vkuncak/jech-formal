@@ -1,0 +1,124 @@
+{
+  "status": "passed",
+  "chapters": [
+    {
+      "chapter": 7,
+      "html_sha256": "be08981d09d144c2332a51fa3a8e6962b7ef0fac0d5bc27f479e9af75084781e",
+      "entry_mode": "file://, network offline",
+      "diagnostics": {
+        "mathErrors": [],
+        "mathCount": 1053,
+        "expectedMathCount": 1053,
+        "mathCoverageMatches": true,
+        "sourceFiles": 50,
+        "searchItems": 1107,
+        "proofCount": 73,
+        "expectedProofCount": 73,
+        "solutionCount": 13
+      },
+      "proof_panels": 73,
+      "initially_open_proofs": 0,
+      "initially_open_formalizations": 0,
+      "exercise_headings": [
+        "Exercise 7.3: deciding a union",
+        "Exercise 7.1: restrict the carrier to a large set",
+        "Exercise 7.5: transport along a function",
+        "Exercise 7.4: an iterated ultrafilter on a product",
+        "Exercise 7.2: singleton requirements generate every finite requirement",
+        "Exercise 7.16: allowing fewer than kappa requirements",
+        "Exercise 7.13: a singular carrier forces principality",
+        "Exercise 7.14: measure zero as countable smallness",
+        "Exercise 7.15: category as countable smallness",
+        "Exercise 7.6: a unique limit for every bounded real sequence",
+        "Exercise 7.7: the decreasing-sequence characterization",
+        "Exercise 7.9: constant or one-to-one on a large set",
+        "Exercise 7.26 \u2014 Sums alone characterize completeness"
+      ],
+      "heading_weights": [
+        "700"
+      ],
+      "missing_anchor_targets": [],
+      "search_opens_lean": true,
+      "mobile_document_width": 390,
+      "javascript_errors": [],
+      "external_requests": [],
+      "status": "passed"
+    },
+    {
+      "chapter": 8,
+      "html_sha256": "2e9892fda7c22b45df432da614be87df9faec9714203be76730bb1b24fe09e7b",
+      "entry_mode": "file://, network offline",
+      "diagnostics": {
+        "mathErrors": [],
+        "mathCount": 644,
+        "expectedMathCount": 644,
+        "mathCoverageMatches": true,
+        "sourceFiles": 22,
+        "searchItems": 593,
+        "proofCount": 50,
+        "expectedProofCount": 50,
+        "solutionCount": 9
+      },
+      "proof_panels": 50,
+      "initially_open_proofs": 0,
+      "initially_open_formalizations": 0,
+      "exercise_headings": [
+        "Exercise 8.1: fixed points of a normal self-map",
+        "Exercise 8.2: closure under a function",
+        "Exercise 8.4: a regressive witness to nonstationarity",
+        "Exercise 8.3: retaining a club part",
+        "Exercise 8.7: unbounded strong limits upgrade weak properties",
+        "Exercise 8.6: the first inaccessible equal to its own index",
+        "Exercise 8.8: normality is a positive-set pressing-down property",
+        "Exercise 8.9: normal filters on omega are principal",
+        "Exercise 8.10: the singular-cardinal obstruction"
+      ],
+      "heading_weights": [
+        "700"
+      ],
+      "missing_anchor_targets": [],
+      "search_opens_lean": true,
+      "mobile_document_width": 390,
+      "javascript_errors": [],
+      "external_requests": [],
+      "status": "passed"
+    },
+    {
+      "chapter": 9,
+      "html_sha256": "0591f31d8d0d6eb499c083a846c030e9f146f6d087f39849163b1bdf347ab110",
+      "entry_mode": "file://, network offline",
+      "diagnostics": {
+        "mathErrors": [],
+        "mathCount": 360,
+        "expectedMathCount": 360,
+        "mathCoverageMatches": true,
+        "sourceFiles": 19,
+        "searchItems": 400,
+        "proofCount": 28,
+        "expectedProofCount": 28,
+        "solutionCount": 4
+      },
+      "proof_panels": 28,
+      "initially_open_proofs": 0,
+      "initially_open_formalizations": 0,
+      "exercise_headings": [
+        "Exercise 9.1(i)",
+        "Exercise 9.1(ii)",
+        "Exercise 9.13: the simultaneous relation fails on omega",
+        "Exercise 9.5 \u2014 K\u00f6nig's lemma"
+      ],
+      "heading_weights": [
+        "700"
+      ],
+      "missing_anchor_targets": [],
+      "search_opens_lean": true,
+      "mobile_document_width": 390,
+      "javascript_errors": [],
+      "external_requests": [],
+      "status": "passed"
+    }
+  ],
+  "archive_sha256": "11cdf33d62a3ed76c02e9fd8d0dc97fc3035a499f0221f941e26d181319a2543",
+  "checkpoint": "uniform-ultrafilters-completions-silver-016",
+  "visual_inspection": "Chapter 8 desktop and Chapter 9 mobile inspected; headings, math and folded formal layers appear correctly."
+}

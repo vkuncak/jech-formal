@@ -1,0 +1,51 @@
+{
+  "status": "passed",
+  "completed_at_utc": "2026-12-03T20:29:11.812203+00:00",
+  "commands": [
+    "python3 scripts/check_upstream.py",
+    "lake build",
+    "lake env lean -DwarningAsError=true Jech/Chapter01/Audit.lean",
+    "python3 scripts/source_audit.py --entry Jech.Chapter01.Audit",
+    "lake env lean -DwarningAsError=true Jech/Audit.lean",
+    "python3 scripts/source_audit.py --report verification/overall-audit-report.json"
+  ],
+  "scope": "All implemented Jech mathematics; unfinished textbook scope is recorded separately in book/progress.json",
+  "overall_audit_report": "verification/overall-audit-report.json",
+  "finite_fragment_audit_report": "verification/finite-fragment-audit.json",
+  "finite_fragment_audit_sha256": "5b40dcecf9ff38518f27069d788f929756fd93e79151e10a14e4edd14969b259",
+  "finite_fragment_checked_roots": [
+    "Jech.Foundations.FiniteFragment.numeralFinite_iff_listFinite",
+    "Jech.Foundations.FiniteFragment.omegaClass_iff_numeral",
+    "Jech.Foundations.FiniteFragment.finiteSubsetSizes_represents",
+    "Jech.Foundations.FiniteFragment.infinity_equivalences_without_infinity"
+  ],
+  "chapter01_declaration_count": 304,
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lake": "Lake version 5.0.0-src+611c117 (Lean version 4.36.0)",
+  "upstream_commit": "f619b39396be03e2a51ee96aa9ff20f9df6f3b78",
+  "declaration_count": 6374,
+  "public_source_declaration_count": 6374,
+  "kernel_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "universe_paths_outside_bootstrap": 0,
+  "build_config_and_auditor_sha256": {
+    "lakefile.lean": "6fb737457ca3e70d0f42e6a7ec2f905ca0ad265c7ba586e6ad698973a1c49e06",
+    "lake-manifest.json": "dc5e0bea8adab514ecca84e7a37df1a275fa58838a0a01b38e9a7e37644770b5",
+    "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+    "scripts/check_chapter01_preservation.py": "b5b57cb1f9b1a6093bc9ad7317e25fdbde06f3049ffc44c64eee1ba9e68d99a2",
+    "scripts/check_editorial_preservation.py": "43923086a118ec8e0af9abf774c621afe9951288c46f90795bbb282342d911a6",
+    "scripts/check_upstream.py": "bea7bf485fc6bd75eff675d2e2646e7a9ef8c47719cc6f38ea91437e546deb59",
+    "scripts/create_checkpoint.py": "70c8626aa46818b356479301b36e4eb78bc2d546bfe6bc1b20d0d4fbee1a45d7",
+    "scripts/render_chapters.py": "b85b38f4166040ac250e0406f17f3b904a54c3ffa411ace93f4ca0a5786a0387",
+    "scripts/render_textbook.py": "4d14324261341c4e5c9dbec2946553e6101a7777ceb9bd28977a70ed1ed6716d",
+    "scripts/source_audit.py": "c63ff5bf0ef80655c72408f23d28d407eec9a82b2e73428c211ba69f1ea0a9b6",
+    "scripts/test_checkpoint_tools.py": "08e3bcb2077e0e614deabd3ae256639631992034a658cc74bfb19ce6a58d99db",
+    "scripts/test_render_textbook.py": "9f691948d35b25d95425165725b83b1d21cf22ded81750d7570e3e327785c4bf",
+    "scripts/verify.sh": "5c23db4d60c4d9882044307c152eade213c86bccda84216cb8dd36633b5dc753",
+    "Jech/Foundations/AxiomAudit.lean": "f56d7685be551da51982f728b481d80346f7d2155d51dca268419bdd3d3f348b",
+    "Jech/Audit.lean": "61d576d708a2510e5117bbbce01a2c72ab331feb9aed46d2300c7befd863e1ce"
+  }
+}

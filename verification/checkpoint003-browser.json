@@ -1,0 +1,83 @@
+{
+  "status": "passed",
+  "chapters": [
+    {
+      "chapter": 2,
+      "html_sha256": "f084197cfd6c069a9e020a49e4e095e90bfaab3f022b2dff93043199fad0db1f",
+      "entry_mode": "file://, network offline",
+      "diagnostics": {
+        "mathErrors": [],
+        "mathCount": 1366,
+        "expectedMathCount": 1366,
+        "mathCoverageMatches": true,
+        "sourceFiles": 20,
+        "searchItems": 1075,
+        "proofCount": 96,
+        "expectedProofCount": 96,
+        "solutionCount": 18
+      },
+      "proof_panels": 96,
+      "initially_open_proofs": 0,
+      "initially_open_formalizations": 0,
+      "exercise_headings": [
+        "Exercise 2.1: isomorphism is an equivalence relation",
+        "Exercise 2.2: recognizing a limit by successor closure",
+        "Exercise 2.3: inductive sets and the first limit",
+        "Exercise 2.6: there are arbitrarily large limit ordinals",
+        "Exercise 2.7: normal functions have arbitrarily large fixed points",
+        "Exercise 2.8(i): multiplication distributes over a sum on the right",
+        "Exercise 2.8(ii): a sum of exponents",
+        "Exercise 2.8(iii): a power raised to a power",
+        "Exercise 2.9(i): the other distributive law fails",
+        "Exercise 2.9(ii): powers of a product cannot be separated this way",
+        "Exercise 2.10: increasing the left argument",
+        "Exercise 2.11: equal results from unequal left arguments",
+        "Exercise 2.12: the first epsilon number",
+        "Exercise 2.13: indecomposable nonzero limits",
+        "Exercise 2.14: an infinite descent is impossible",
+        "Exercise 2.5: no descending sequence in a well-order",
+        "Exercise 2.15: recursion on an arbitrary well-founded relation",
+        "Exercise 2.4: three equivalent forms of Infinity",
+        "Exercise 2.4: three forms of Infinity"
+      ],
+      "heading_weights": [
+        "700"
+      ],
+      "missing_anchor_targets": [],
+      "search_opens_lean": true,
+      "mobile_document_width": 390,
+      "javascript_errors": [],
+      "external_requests": [],
+      "status": "passed"
+    },
+    {
+      "chapter": 3,
+      "html_sha256": "512a42d7500c49c0ac9dc3c4ca275a27fb8019b2bc4d196b746bf03fc9ae86a2",
+      "entry_mode": "file://, network offline",
+      "diagnostics": {
+        "mathErrors": [],
+        "mathCount": 366,
+        "expectedMathCount": 366,
+        "mathCoverageMatches": true,
+        "sourceFiles": 5,
+        "searchItems": 252,
+        "proofCount": 23,
+        "expectedProofCount": 23,
+        "solutionCount": 0
+      },
+      "proof_panels": 23,
+      "initially_open_proofs": 0,
+      "initially_open_formalizations": 0,
+      "exercise_headings": [],
+      "heading_weights": [
+        "700"
+      ],
+      "missing_anchor_targets": [],
+      "search_opens_lean": true,
+      "mobile_document_width": 390,
+      "javascript_errors": [],
+      "external_requests": [],
+      "status": "passed"
+    }
+  ]
+}

@@ -1,0 +1,220 @@
+import Jech.Chapter07.RudinKeislerBasics
+import Jech.Chapter07.NaturalOrbitParity
+
+/-!
+# A map preserving an ultrafilter fixes a large set
+
+## Exercise 7.10 — The fixed-point lemma
+
+**Statement.** If $D$ is an ultrafilter on $\omega$, $f:\omega\to\omega$,
+and $D=f_*(D)$, prove that
+$$\{n\in\omega:f(n)=n\}\in D.$$
+
+Invariance is a strong restriction: a set is large exactly when its
+inverse image is large. Consequently, a set containing no point together
+with its image cannot be large. Otherwise that set and its inverse image
+would be disjoint large sets.
+
+This observation also excludes a set that can be split into two such
+pieces. The orbit analysis gives these two-color splittings for each of
+the three possible kinds of nonfixed point: a downward-moving point,
+an upward-moving point whose increasing run eventually stops, and a
+point whose orbit increases forever.
+
+<details class="proof" markdown="1">
+<summary>Solution of Exercise 7.10</summary>
+
+For a downward-moving point, take the first exit from its descending
+run. Such an exit exists because natural numbers cannot decrease
+indefinitely. Label the point by the parity of its exit distance.
+Moving one step changes that distance by one, so each parity class
+contains no point together with its image.
+
+For an upward-moving point with a finite increasing run, the same first
+exit and parity argument applies. For an orbit increasing forever, use
+the common least orbit representative and the meeting-index parity
+proved in the preceding module. Again the point and its image have
+opposite labels. Thus none of the three classes can be large.
+
+If the fixed-point set were not large, its complement would be large.
+Intersect it with the three large complements just obtained. Every
+member of this intersection would be a nonfixed natural belonging to
+none of the three exhaustive cases, which is impossible. Properness
+of the ultrafilter gives the contradiction.
+
+All sets in this argument are bounded subsets of the internal omega.
+The numerical orbit calculations are transported through the proved
+natural-code identities. Representatives and exit indices are least
+natural witnesses, so no additional Choice hypothesis is needed.
+
+</details>
+-/
+
+namespace Jech.Chapter07
+
+open ConLeche ConLeche.SetTheory Jech.Chapter01 Jech.Chapter02 Jech.Chapter03
+open Jech.Chapter04
+
+universe u
+variable {V : Type u} [SetTheory V]
+
+/-- **Source:** Jech, Chapter 7, invariant-ultrafilter obstruction in Exercise 7.10, pp.86–87.
+**Statement:** An invariant ultrafilter cannot contain a set disjoint from its own inverse image.
+**Proof:** Invariance makes both sets large, while their intersection is empty.
+**Formalization:** The independence condition is stated pointwise for the actual internal function graph. -/
+theorem invariant_independent_not_mem {D S f A : V} (hD : IsUltrafilterOn D S)
+    (hf : IsFunctionFrom f S S) (he : D = pushforwardFilter f D S)
+    (hsep : ∀ x, x ∈ˢ A → ¬ value f x ∈ˢ A) : ¬ A ∈ˢ D := by
+  intro hA
+  have hpre : inverseImage f A ∈ˢ D := (mem_pushforwardFilter.mp (he ▸ hA)).2
+  have hi := hD.inter_mem hA hpre
+  have hempty : inter A (inverseImage f A) = empty := by
+    apply eq_empty
+    intro x hx
+    have hh := mem_inter.mp hx
+    exact hsep x hh.1 ((preimage_mem_iff hf).mp hh.2).2
+  exact hD.empty_not_mem (hempty ▸ hi)
+
+/-- **Source:** Jech, Chapter 7, the two parity pieces in Exercise 7.10, pp.86–87.
+**Statement:** A set with a two-color labeling separating every point from its image is not large in an invariant ultrafilter.
+**Proof:** Neither color class can be large; the ultrafilter decision and intersection with the original set would otherwise make the other class large.
+**Formalization:** Colors are auxiliary finite labels, while both classes and every filter operation are internal sets. -/
+theorem invariant_two_color_not_mem {D S f A : V} (hD : IsUltrafilterOn D S)
+    (hf : IsFunctionFrom f S S) (he : D = pushforwardFilter f D S)
+    (hAS : A ⊆ˢ S) (c : V → Nat) (hc : ∀ x, x ∈ˢ A → c x < 2)
+    (hedge : ∀ x, x ∈ˢ A → c (value f x) ≠ c x) : ¬ A ∈ˢ D := by
+  have hsmall : ∀ i : Nat, ¬ sep A (fun x => c x = i) ∈ˢ D := by
+    intro i
+    apply invariant_independent_not_mem hD hf he
+    intro x hx hnext
+    exact hedge x (mem_sep.mp hx).1 ((mem_sep.mp hnext).2.trans (mem_sep.mp hx).2.symm)
+  intro hA
+  let B := sep A (fun x => c x = 0)
+  have hBS : B ⊆ˢ S := Subset.trans sep_subset hAS
+  have hBc : diff S B ∈ˢ D := (hD.not_mem_iff_complement hBS).mp (hsmall 0)
+  apply hsmall 1
+  apply hD.upwards (hD.inter_mem hA hBc) (Subset.trans sep_subset hAS)
+  intro x hx
+  have hh := mem_inter.mp hx
+  have hn : ¬ c x = 0 := fun heq => (mem_diff.mp hh.2).2 (mem_sep.mpr ⟨hh.1,heq⟩)
+  have hr := hc x hh.1
+  exact mem_sep.mpr ⟨hh.1,by omega⟩
+
+/-- **Source:** Jech, Chapter 7, natural coding of the map in Exercise 7.10, pp.86–87.
+**Definition:** Read the value of an internal natural map at a numeral as a numerical natural.
+**Rationale:** This permits finite orbit arithmetic using the proved numeral correspondence.
+**Formalization:** The next theorem proves exact recovery of the internal evaluation under the function hypothesis. -/
+noncomputable def naturalMapValue (f : V) (n : Nat) : Nat := naturalValue (value f (vnat n))
+
+/-- **Source:** Jech, Chapter 7, fidelity of the natural-map reading, pp.86–87.
+**Statement:** Encoding the numerical map value recovers the actual internal function value.
+**Proof:** The function's codomain is omega, so the natural decoding/encoding identity applies.
+**Formalization:** This prevents the auxiliary arithmetic from changing the function under study. -/
+theorem naturalMapValue_code {f : V} (hf : IsFunctionFrom f omega omega) (n : Nat) :
+    (vnat (naturalMapValue f n) : V) = value f (vnat n) :=
+  vnat_naturalValue (function_value_mem hf (vnat_mem_omega n))
+
+/-- **Source:** Jech, Chapter 7, bounded orbit classes in Exercise 7.10, pp.86–87.
+**Definition:** A predicate on numerical natural readings determines its corresponding internal natural subset by Separation.
+**Rationale:** Orbit and parity classes must be actual sets on the ultrafilter's carrier.
+**Formalization:** The natural carrier bound excludes all off-domain decoding values. -/
+noncomputable def naturalSubsetOf (P : Nat → Prop) : V :=
+  sep omega (fun x => P (naturalValue x))
+
+/-- **Source:** Jech, Chapter 7, membership in the coded orbit classes, pp.86–87.
+**Statement:** A numeral belongs to the internal predicate subset exactly when its numerical index satisfies the predicate.
+**Proof:** Unpack Separation and the natural decoding identity.
+**Formalization:** This is the exact bridge used in the exhaustive fixed-point case split. -/
+theorem vnat_mem_naturalSubsetOf {P : Nat → Prop} {n : Nat} :
+    (vnat n : V) ∈ˢ naturalSubsetOf P ↔ P n := by
+  constructor
+  · intro h
+    simpa only [naturalValue_vnat] using (mem_sep.mp h).2
+  · intro h
+    exact mem_sep.mpr ⟨vnat_mem_omega n,by simpa only [naturalValue_vnat] using h⟩
+
+/-- **Source:** Jech, Chapter 7, transfer of parity obstructions to internal subsets, pp.86–87.
+**Statement:** A numerical two-color separation of an orbit class excludes its internal set from an invariant ultrafilter.
+**Proof:** Decode each internal natural, apply the numerical coloring, and use exact recovery of the graph value.
+**Formalization:** The resulting nonmembership concerns the actual internal ultrafilter family. -/
+theorem invariant_natural_coloring_not_mem {D f : V} (hD : IsUltrafilterOn D omega)
+    (hf : IsFunctionFrom f omega omega) (he : D = pushforwardFilter f D omega)
+    (P : Nat → Prop) (c : Nat → Nat) (hc : ∀ n, P n → c n < 2)
+    (hedge : ∀ n, P n → c (naturalMapValue f n) ≠ c n) :
+    ¬ (naturalSubsetOf P : V) ∈ˢ D := by
+  apply invariant_two_color_not_mem hD hf he sep_subset (fun x => c (naturalValue x))
+  · intro x hx
+    obtain ⟨n,rfl⟩ := mem_omega_iff.mp (mem_sep.mp hx).1
+    rw [naturalValue_vnat]
+    exact hc n (vnat_mem_naturalSubsetOf.mp hx)
+  · intro x hx
+    obtain ⟨n,rfl⟩ := mem_omega_iff.mp (mem_sep.mp hx).1
+    rw [naturalValue_vnat]
+    exact hedge n (vnat_mem_naturalSubsetOf.mp hx)
+
+/-- **Source:** Jech, Chapter 7, Exercise 7.10, pp.86–87.
+**Statement:** An ultrafilter fixed by pushforward under a natural map contains that map's fixed-point set.
+**Proof:** Exclude the two finite-run classes and the infinite increasing-run class by their checked parity colorings, then use the ultrafilter's complementary decisions.
+**Formalization:** The conclusion is membership of the exact internal fixed-point subset; no nonprincipality or Choice assumption is required. -/
+theorem exercise_7_10 {D f : V} (hD : IsUltrafilterOn D omega)
+    (hf : IsFunctionFrom f omega omega) (he : D = pushforwardFilter f D omega) :
+    sep omega (fun n => value f n = n) ∈ˢ D := by
+  classical
+  let F := naturalMapValue f
+  let Pdec := fun n => F n < n
+  let Pfin := fun n => n < F n ∧ ¬ HasIncreasingOrbit F n
+  let Pinf := HasIncreasingOrbit F
+  have hdec : ¬ (naturalSubsetOf Pdec : V) ∈ˢ D := by
+    apply invariant_natural_coloring_not_mem hD hf he Pdec (fun n => firstOrbitExit F Pdec n % 2)
+    · intro n _
+      exact Nat.mod_lt _ (by decide)
+    · intro n hn
+      have hh := firstOrbitExit_step (F := F) (P := Pdec) (n := n) hn (natural_decreasing_run_stops F n)
+      change firstOrbitExit F Pdec (F n) % 2 ≠ firstOrbitExit F Pdec n % 2
+      omega
+  have hfin : ¬ (naturalSubsetOf Pfin : V) ∈ˢ D := by
+    let Pup := fun n => n < F n
+    apply invariant_natural_coloring_not_mem hD hf he Pfin (fun n => firstOrbitExit F Pup n % 2)
+    · intro n _
+      exact Nat.mod_lt _ (by decide)
+    · intro n hn
+      have hstop : ∃ k, ¬ Pup (naturalIterate F k n) := by
+        apply Classical.byContradiction
+        intro hnot
+        apply hn.2
+        intro k
+        apply Classical.byContradiction
+        exact fun hk => hnot ⟨k,hk⟩
+      have hh := firstOrbitExit_step (F := F) (P := Pup) (n := n) hn.1 hstop
+      change firstOrbitExit F Pup (F n) % 2 ≠ firstOrbitExit F Pup n % 2
+      omega
+  have hinf : ¬ (naturalSubsetOf Pinf : V) ∈ˢ D := by
+    apply invariant_natural_coloring_not_mem hD hf he Pinf (increasingOrbitParity F)
+    · intro n _
+      exact Nat.mod_lt _ (by decide)
+    · intro n hn
+      exact increasingOrbitParity_step hn
+  let G := sep omega (fun n => value f n = n)
+  apply Classical.byContradiction
+  intro hG
+  have hg := (hD.not_mem_iff_complement (show G ⊆ˢ omega from sep_subset)).mp hG
+  have hd := (hD.not_mem_iff_complement (show (naturalSubsetOf Pdec : V) ⊆ˢ omega from sep_subset)).mp hdec
+  have hc := (hD.not_mem_iff_complement (show (naturalSubsetOf Pfin : V) ⊆ˢ omega from sep_subset)).mp hfin
+  have hi := (hD.not_mem_iff_complement (show (naturalSubsetOf Pinf : V) ⊆ˢ omega from sep_subset)).mp hinf
+  have hlarge := hD.inter_mem (hD.inter_mem (hD.inter_mem hg hd) hc) hi
+  obtain ⟨x,hx⟩ := nonempty_iff_ne_empty.mpr (hD.member_ne_empty hlarge)
+  have hxi := mem_diff.mp (mem_inter.mp hx).2
+  have hxc := mem_diff.mp (mem_inter.mp (mem_inter.mp hx).1).2
+  have hxd := mem_diff.mp (mem_inter.mp (mem_inter.mp (mem_inter.mp hx).1).1).2
+  have hxg := mem_diff.mp (mem_inter.mp (mem_inter.mp (mem_inter.mp hx).1).1).1
+  obtain ⟨n,rfl⟩ := mem_omega_iff.mp hxg.1
+  have hneq : F n ≠ n := by
+    intro hfn
+    apply hxg.2
+    exact mem_sep.mpr ⟨vnat_mem_omega n,(naturalMapValue_code hf n).symm.trans (congrArg vnat hfn)⟩
+  have hnotdec : ¬ F n < n := fun hn => hxd.2 (vnat_mem_naturalSubsetOf.mpr hn)
+  have hup : n < F n := by omega
+  have hnotinf : ¬ HasIncreasingOrbit F n := fun hn => hxi.2 (vnat_mem_naturalSubsetOf.mpr hn)
+  exact hxc.2 (vnat_mem_naturalSubsetOf.mpr ⟨hup,hnotinf⟩)
+
+end Jech.Chapter07

@@ -1,0 +1,55 @@
+{
+  "status": "passed",
+  "chapters": [
+    {
+      "chapter": 4,
+      "html_sha256": "db8ecc78a01c8796e71a5b76a90b17203f0029a5ad60170acff7b42ed073fa18",
+      "entry_mode": "file://, network offline",
+      "diagnostics": {
+        "mathErrors": [],
+        "mathCount": 1201,
+        "expectedMathCount": 1201,
+        "mathCoverageMatches": true,
+        "sourceFiles": 53,
+        "searchItems": 2344,
+        "proofCount": 148,
+        "expectedProofCount": 148,
+        "solutionCount": 20
+      },
+      "proof_panels": 148,
+      "initially_open_proofs": 0,
+      "initially_open_formalizations": 0,
+      "exercise_headings": [
+        "Exercise 4.14: the rationals are not a G delta set",
+        "Exercise 4.4 \u2014 deleting a countable subset",
+        "Exercise 4.3 \u2014 counting the algebraic real numbers",
+        "Exercise 4.5 \u2014 irrational and transcendental numbers",
+        "Exercise 4.6 \u2014 the number of open sets",
+        "Exercise 4.1 \u2014 continuous functions versus arbitrary functions",
+        "Exercise 4.2 \u2014 continuum many countable linear orders",
+        "Exercise 4.15: continuous inverse images of Borel sets",
+        "Exercise 4.18 \u2014 closed sets and trees without dead ends",
+        "Exercise 4.17(i) \u2014 interleaving two Baire points",
+        "Exercise 4.17(ii) \u2014 countably many Baire factors",
+        "Exercise 4.7 \u2014 the Cantor set is perfect",
+        "Exercise 4.19: A closed Cantor copy in a perfect Polish space",
+        "Exercise 4.8 \u2014 every open part of a perfect set is large",
+        "Exercise 4.9 \u2014 the difference between perfect sets",
+        "Exercise 4.10 \u2014 a perfect set consists of condensation points",
+        "Exercise 4.11 \u2014 perfect subsets survive condensation",
+        "Exercise 4.12 \u2014 condensation identifies the constructed kernel",
+        "Exercise 4.13 \u2014 uniqueness of the decomposition",
+        "Exercise 4.16 \u2014 the continuity set is G delta"
+      ],
+      "heading_weights": [
+        "700"
+      ],
+      "missing_anchor_targets": [],
+      "search_opens_lean": true,
+      "mobile_document_width": 390,
+      "javascript_errors": [],
+      "external_requests": [],
+      "status": "passed"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+Jech.Chapter01.ordered_pair_eq_iff.{u} {V : Type u} [ConLeche.SetTheory V] {a b c d : V} :
+  ConLeche.SetTheory.kpair a b = ConLeche.SetTheory.kpair c d ↔ a = c ∧ b = d
+Jech.Chapter01.Formula : Nat → Type
+Jech.Foundations.replacement_for_functional_relation.{u} {V : Type u} [ConLeche.SetTheory V] :
+  Jech.Foundations.PartialReplacement
+Jech.Chapter01.choice_function_exists.{u} {V : Type u} [ConLeche.SetTheory V] (A : V)
+  (hA : ∀ (x : V), ConLeche.SetTheory.Mem x A → ∃ y, ConLeche.SetTheory.Mem y x) :
+  ∃ f,
+    Jech.Chapter01.IsFunction f ∧
+      Jech.Chapter01.dom f = A ∧
+        ∀ (x : V), ConLeche.SetTheory.Mem x A → ConLeche.SetTheory.Mem (Jech.Chapter01.value f x) x
+Jech.Chapter01.quotient_isPartition.{u} {V : Type u} [ConLeche.SetTheory V] {R A : V}
+  (hR : Jech.Chapter01.IsEquivalenceOn R A) : Jech.Chapter01.IsPartition (Jech.Chapter01.quotient R A) A
+Jech.Chapter01.finiteSet_iff_tFinite.{u} {V : Type u} [ConLeche.SetTheory V] {S : V} :
+  Jech.Chapter01.FiniteSet S ↔ Jech.Chapter01.TFinite S
+'Jech.Chapter01.russell_no_set' does not depend on any axioms
+'Jech.Chapter01.ordered_pair_eq_iff' depends on axioms: [propext]
+'Jech.Foundations.replacement_for_functional_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jech.Chapter01.choice_function_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jech.Chapter01.quotient_isPartition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jech.Chapter01.omega_subset_has_minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jech.Chapter01.finiteSet_tFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jech.Chapter01.infiniteSet_not_tFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jech.Chapter01.separation_from_replacement' depends on axioms: [propext]
+'Jech.Chapter01.union_of_weak_union' depends on axioms: [propext]
+'Jech.Chapter01.power_of_weak_power' does not depend on any axioms
+'Jech.Chapter01.replacement_of_weak_replacement' depends on axioms: [propext]
+Jech audit passed: 304 public mathematical declarations; kernel axioms [propext,
+ Classical.choice,
+ Quot.sound]; 178 retain documented universe-bootstrap paths; zero universe paths survive the bootstrap cut. Report: verification/audit-report.json

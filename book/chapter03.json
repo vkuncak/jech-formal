@@ -1,0 +1,91 @@
+{
+  "title": "Cardinal Numbers",
+  "subtitle": "Chapter 3 · Complete checked development · All sixteen exercises",
+  "chapter": "3",
+  "modules": [
+    {
+      "path": "Jech/Chapter03/Introduction.lean",
+      "title": "From order to size"
+    },
+    {
+      "path": "Jech/Chapter03/CardinalRelations.lean",
+      "title": "Injections, Cantor, and Cantor–Bernstein"
+    },
+    {
+      "path": "Jech/Chapter03/CardinalOperations.lean",
+      "title": "Disjoint unions, products, and function spaces"
+    },
+    {
+      "path": "Jech/Chapter03/InitialOrdinals.lean",
+      "title": "The least ordinal representative of a size"
+    },
+    {
+      "path": "Jech/Chapter03/FiniteCardinals.lean",
+      "title": "Finite cardinals and the first infinite cardinal"
+    },
+    {
+      "path": "Jech/Chapter03/Hartogs.lean",
+      "title": "A cardinal beyond any given set"
+    },
+    {
+      "path": "Jech/Chapter03/Alephs.lean",
+      "title": "The enumeration of infinite cardinals"
+    },
+    {
+      "path": "Jech/Chapter03/CanonicalPairing.lean",
+      "title": "The canonical order of pairs and infinite arithmetic"
+    },
+    {
+      "path": "Jech/Chapter03/Countability.lean",
+      "title": "Countability and finite descriptions"
+    },
+    {
+      "path": "Jech/Chapter03/FiniteSequenceOrders.lean",
+      "title": "One order for all finite ordinal sequences"
+    },
+    {
+      "path": "Jech/Chapter03/OrdinalSelections.lean",
+      "title": "Least preimages and ordinal selections"
+    },
+    {
+      "path": "Jech/Chapter03/Cofinality.lean",
+      "title": "Cofinal sequences, regularity, and singularity"
+    },
+    {
+      "path": "Jech/Chapter03/CofinalityExamples.lean",
+      "title": "Alephs, fixed points, and cofinality examples"
+    },
+    {
+      "path": "Jech/Chapter03/Projections.lean",
+      "title": "Surjections, partitions, and power-set bounds"
+    },
+    {
+      "path": "Jech/Chapter03/Dedekind.lean",
+      "title": "Dedekind finiteness and the remaining exercises"
+    },
+    {
+      "path": "Jech/Chapter03/HistoricalNotes.lean",
+      "title": "Historical perspective and the continuum"
+    }
+  ],
+  "expected_exercises": [
+    "3.1",
+    "3.2",
+    "3.3",
+    "3.4",
+    "3.5",
+    "3.6",
+    "3.7",
+    "3.8",
+    "3.9",
+    "3.10",
+    "3.11",
+    "3.12",
+    "3.13",
+    "3.14",
+    "3.15(i)",
+    "3.15(ii)",
+    "3.15(iii)",
+    "3.16"
+  ]
+}

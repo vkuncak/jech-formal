@@ -1,0 +1,62 @@
+{
+  "repository": "https://github.com/leanprover/con-leche",
+  "commit": "f619b39396be03e2a51ee96aa9ff20f9df6f3b78",
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "retrieved_date": "2026-12-03",
+  "source_files": [
+    {
+      "path": "ConLeche/SetTheory/Core.lean",
+      "sha256": "52f54c7f8664a0d00ba04083d428ff81c2b89e7e68fbd6e24ffb349ef441f19a",
+      "bytes": 7488
+    },
+    {
+      "path": "ConLeche/SetTheory/Derive/Choice.lean",
+      "sha256": "b3f1a8da1d908cf50c4417f29bdde5e73cb918d9745935386b7880498ec4b70c",
+      "bytes": 1074
+    },
+    {
+      "path": "ConLeche/SetTheory/Derive/Empty.lean",
+      "sha256": "4f0fdeb14f0e5c5e0d0f76568f5b658e3c39d5f0e0efeb734e3cac9a6a81f510",
+      "bytes": 2330
+    },
+    {
+      "path": "ConLeche/SetTheory/Derive/Graphs.lean",
+      "sha256": "7bce69669bc783d4812573a1f9cac9085e7bde7f3df0ad8b071f80a68bd26794",
+      "bytes": 10368
+    },
+    {
+      "path": "ConLeche/SetTheory/Derive/Omega.lean",
+      "sha256": "c0b20ecd0cc88a74ff6091e5a88506269b587bbc6f1919f72cc63083d2f7e55a",
+      "bytes": 5078
+    },
+    {
+      "path": "ConLeche/SetTheory/Derive/Pair.lean",
+      "sha256": "0f1d0a0bbc8d0f35ce551d7dfe98a714473da5d8073e82163f960f1f27f7fe55",
+      "bytes": 4155
+    },
+    {
+      "path": "ConLeche/SetTheory/Derive/Pt.lean",
+      "sha256": "f56c0a7bf278d299a53bae27dc542f35afe07b3b050f2a790ea67d19dd9040c5",
+      "bytes": 8373
+    },
+    {
+      "path": "ConLeche/SetTheory/Derive/Sep.lean",
+      "sha256": "1fe549da676a4f398c6affb08ae33442c3b3f327534ecf006443a4abffb532f4",
+      "bytes": 1855
+    },
+    {
+      "path": "ConLeche/SetTheory/Derive/Universe.lean",
+      "sha256": "57a24b4144088ac14dabdb9b6f88c49cf251a0659f8d4c073aad6682baeb099d",
+      "bytes": 7075
+    }
+  ],
+  "license_sha256": "8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e",
+  "packaging_files": [
+    "lakefile.lean",
+    "lean-toolchain",
+    "ConLeche/SetTheory.lean",
+    "README.md",
+    "lake-manifest.json"
+  ],
+  "policy": "Listed mathematical sources are byte-identical to the pinned upstream commit. Packaging files are locally authored, not upstream mathematical changes."
+}

@@ -1,0 +1,303 @@
+--- JECH_SET_THEORY_FORMALIZATION_INSTRUCTIONS.md
++++ JECH_SET_THEORY_FORMALIZATION_INSTRUCTIONS_REFINED.md
+@@ -1,4 +1,6 @@
+-# Project Instructions: Formalizing Jech, *Set Theory*, Chapters 1–11 in Lean
++# Refined Project Instructions: Formalizing Jech, *Set Theory*, Chapters 1–11 in Lean
++
++**Revision:** 2026-12-03. This is a complete revised plan. The main changes are an honest bootstrap policy for the exact ConLeche API, exact partial Replacement, explicit first-order formula interpretation, reproducible dependencies, a stronger completion audit, and a source-based textbook narrative with generated HTML. See `docs/PLAN_REVIEW.md` for the reasons and Chapter 1 implementation evidence.
+ 
+ ## 0. Mission
+ 
+@@ -13,6 +15,8 @@
+ Do **not** replace this foundation with `Mathlib.SetTheory.ZFC.ZFSet`, `Set α`, a bespoke first-order model, or another primitive set universe. Mathlib may and should be used extensively for general mathematics, order theory, topology, Boolean algebras, cardinals, ordinals, filters, etc., but textbook sets themselves must be represented through the ConLeche-style `SetTheory V` interface unless a bridge is explicitly being constructed.
+ 
+ The development should remain as faithful as reasonably possible to Jech's definitions, theorem order, proof dependencies, and mathematical presentation, while adapting proofs to Lean and to the foundational differences described below.
++
++The Lean files are also the primary source of a readable textbook. Their English narrative must develop the mathematics sufficiently that a reader can follow the chapter without consulting the original book, opening declaration metadata, or reading Lean proofs. Definitions, result statements, motivation, examples, and complete exercise statements are visible by default. Natural-language proofs and exercise solutions are available in separately expandable panels, closed initially. Expand the dense source with original explanations and complete mathematical arguments. Generate the HTML reader from those same Lean files; do not maintain a separate copy of the mathematical exposition in HTML or Markdown.
+ 
+ The target chapters are:
+ 
+@@ -53,6 +57,15 @@
+ 
+ Use the exact upstream API when available. Do not duplicate definitions already provided by ConLeche unless a local wrapper is genuinely needed for textbook notation or dependency control.
+ 
++**Reproducible baseline for Chapter 1:**
++
++- Lean: `leanprover/lean4:v4.36.0`.
++- ConLeche: commit `f619b39396be03e2a51ee96aa9ff20f9df6f3b78`.
++- Pin an immutable Git revision and lockfile, or vendor byte-identical required source modules with their commit, SHA-256 manifest, and upstream license. The Chapter 1 deliverable uses the latter so source builds need no dependency network fetch.
++- Do not treat a moving `master` reference as a reproducibility pin.
++- Prefer narrow `Derive.Pair`, `Derive.Omega`, and `Derive.Choice` imports to the model-facing `Basic` umbrella. The latter includes tagged application and universe-model operations not appropriate as textbook function definitions.
++- At this pin, no external package dependencies are needed for Chapter 1. Add a compatible pinned mathlib when it benefits a concrete later task.
++
+ At the time these instructions were written, the core interface provides, in substance:
+ 
+ - membership;
+@@ -64,7 +77,7 @@
+ - Lean-level replacement/image for arbitrary functions `V → V`;
+ - an `ℕ`-indexed strictly increasing chain of Grothendieck universes.
+ 
+-ConLeche derives rather than assumes many ordinary set-theoretic constructions, including empty set, separation, infinity, ordered pairs, function graphs, and set-level choice principles. Prefer the derived ConLeche API where it matches the book.
++ConLeche derives rather than assumes many ordinary constructions, including empty set, separation, infinity, ordered pairs, and function graphs. Its Choice module supplies a global selector and its membership law; a local bridge must still construct and verify Jech’s set-coded choice function. Prefer the derived ConLeche API where it matches the book. Preserve an ordinary untagged graph/evaluation API in the textbook layer; a narrow graph wrapper is justified to avoid model-specific tagging dependencies.
+ 
+ ### 1.2 Treat the foundational mismatch as a first-class issue
+ 
+@@ -76,10 +89,9 @@
+ 2. **Choice is not a primitive class field.**  
+    ConLeche derives set-level choice using Lean's classical meta-logic plus replacement.
+ 
+-3. **Infinity is derived rather than primitive.**
+-
+-4. **The class includes an ω-chain of Grothendieck universes.**  
+-   This is stronger than ordinary ZFC and must not be used accidentally to prove textbook results that Jech proves in ZFC or weaker fragments.
++3. **Infinity and even the supplied empty set use the universe chain.** The class has no independent Infinity or nonempty-domain field. Its actual upstream empty-set proof uses a minimal member of an inhabited transitive universe. Its natural-number set is separated from an inductive universe. These are real inherited dependencies, not removable by renaming theorems.
++
++4. **The class includes an ω-chain of Grothendieck universes.** This ambient strength must not enter textbook proofs through new shortcuts. The checked empty/Infinity bootstraps are explicit exceptions, and their transitive dependencies must remain visible in the audit. Do not claim a chain-free or first-order-conservative formalization merely because later proofs use named bridges.
+ 
+ 5. **The ambient Lean logic is not the object theory.**  
+    Lean-level quantification and `Classical.choice` must not be silently confused with first-order definability inside ZFC.
+@@ -160,24 +172,20 @@
+ 
+ The exact statements must follow the PDF and the existing ConLeche API.
+ 
+-### 2.4 Universe firewall
+-
+-The existence of `univChain` must be treated as **off limits by default**.
+-
+-Ordinary results from Chapters 1–11 must not use:
+-
+-- `SetTheory.univChain`;
+-- `SetTheory.univChain_mem`;
+-- `SetTheory.univChain_tg`;
+-- consequences whose proof essentially depends on those fields;
+-
+-unless the textbook theorem itself assumes sufficient large-cardinal strength or the use is explicitly isolated as an implementation convenience and then eliminated from the public theorem's dependency path.
+-
+-Create `Foundations/UniverseFirewall.lean` with documentation explaining this rule.
+-
+-If feasible, structure imports so that most chapter files do not import modules exposing universe-chain lemmas except transitively through the unavoidable class definition.
+-
+-For every theorem whose mathematical strength matters, check that the proof does not exploit the Grothendieck-universe tower merely because it is present in the instance.
++### 2.4 Universe firewall with explicit bootstrap boundaries
++
++Retain the exact upstream `SetTheory` interface and derived objects. The universe chain is off limits to ordinary chapter arguments **except for the two documented foundational bootstraps**:
++
++1. the upstream empty-set witness and its laws;
++2. the upstream inductive-set / least-inductive-set witness and its laws.
++
++At the pinned revision, `empty_exists` uses `univChain_mem`, `univChain_tg`, transitivity, and Regularity; `sep` inherits that empty branch; `omega` and its characteristic law use an inductive universe. A blanket ban on every transitive chain dependency is therefore incompatible with mandatory upstream reuse. Infinity cannot be recovered from the remaining finite-set primitives alone: hereditarily finite sets satisfy those primitives and their arbitrary-function images but have no inductive set.
++
++Create `Foundations/UniverseFirewall.lean` documenting the policy. Name exported bootstrap statements conspicuously, for example `empty_exists_from_universe_chain` and `infinity_jech_from_universe_chain`. The implementation audit must name every upstream boundary constant it treats specially and retain the **raw uncut paths** to universe fields.
++
++Chapter source must not directly invoke `univChain`, `univChain_mem`, or `univChain_tg`, use universe closure as a size bound, or derive new large-cardinal conclusions. A passed audit means “no universe path outside the declared bootstrap boundaries”; it never means “no universe dependence.” Import hygiene is useful but does not prove this property by itself.
++
++A stronger future theorem about weak fragments requires a restricted, justified view of the same `V`, with explicit empty and inductive witnesses and a theorem connecting that view to ConLeche. This is separate work, not a claim made by the present milestone. The primitive universe must not be replaced.
+ 
+ ### 2.5 Choice hygiene
+ 
+@@ -192,7 +200,11 @@
+ 
+ ### 2.6 Replacement hygiene
+ 
+-When Jech uses Replacement only for a definable functional relation, expose and use a Jech-shaped theorem expressing exactly that consequence, even if its implementation uses ConLeche's stronger Lean-function image primitive.
++Jech’s equation (1.7) requires **single-valuedness only**, not totality. A partial class function may be undefined at some inputs. Expose an exact partial relational-image theorem and interpret its formula instances explicitly. A theorem requiring one output for every input is a useful special case but does not cover the printed schema.
++
++Implement the partial-image bridge without Separation: send a defined input to the singleton of its unique output, send an undefined input to the empty set, take the primitive image, and then take its union. This preserves a noncircular proof of Exercise 1.14. The unique-description step uses Lean classical choice, and the empty branch carries the declared bootstrap.
++
++When Jech uses Replacement for a definable functional relation, consume this Jech-shaped theorem rather than applying arbitrary Lean-function image throughout textbook arguments. Dedicated representation bridges, such as forming a graph from an external assignment, may use the primitive explicitly with an axiom note.
+ 
+ Do not let the stronger primitive leak into every later proof.
+ 
+@@ -221,6 +233,8 @@
+ For each chapter, perform the following sequence **before starting the next chapter**.
+ 
+ ### Phase A — inventory
++
++Record both printed pages and one-based PDF page numbers. Verify numbering and ambiguous symbols against rendered pages. Separate numbered axioms, equations, exercises, and actual numbered theorems; do not invent theorem names from memory.
+ 
+ Read the entire chapter and construct a chapter inventory containing:
+ 
+@@ -292,9 +306,13 @@
+ 
+ - `lake build` must succeed;
+ - no `sorry`, `admit`, or equivalent placeholder may remain in completed material;
+-- run `#print axioms` or an equivalent audit on representative major theorems;
++- run Lean’s axiom collector on every local public mathematical declaration, rejecting `sorryAx` and unexpected logical axioms; retain readable `#print axioms` output for representative results;
++- trace proof/definition-body dependencies and structure projections, record raw paths to foundation fields, and enforce the documented universe-bootstrap boundary policy;
++- distinguish checking that a statement compiles from demonstrating the intended weak assumptions in axiom-comparison exercises;
+ - check imports for accidental circularity;
+ - confirm every textbook result has a documentation comment;
++- read the continuous narrative with formal code, declaration notes, and natural-language proofs collapsed, checking that definitions, claims, hypotheses, complete exercise statements, and transitions remain understandable; then inspect the expanded proofs for completeness;
++- regenerate the HTML reader, verify declaration/source coverage against the compiled inventory, and check mathematics, navigation, search, and small-screen layout;
+ - update the chapter coverage table;
+ - list unresolved items explicitly.
+ 
+@@ -351,9 +369,7 @@
+ 
+ Adapt the depth to the PDF. Do not manufacture subsection levels that the book does not have merely for symmetry.
+ 
+-`ChapterNN.lean` should be the chapter umbrella import.
+-
+-`Jech.lean` should import all completed chapters.
++`ChapterNN.lean` should import the mathematical chapter modules, and `Jech.lean` should import completed chapter umbrellas. `Audit.lean` imports the chapter umbrella and audit tooling; the umbrella must not import its own audit. Build audit modules as separate default Lake targets so the chapter import graph stays acyclic.
+ 
+ ### 4.1 File sizing
+ 
+@@ -421,7 +437,7 @@
+ 
+ ## 6. Mandatory documentation standard
+ 
+-Every public formal result—definition, lemma, theorem, corollary, proposition, and solved exercise—must have a detailed doc comment.
++Documentation has two complementary layers: a continuous reader-facing narrative and declaration-specific reference notes. The narrative must stand on its own; the reference notes support closer inspection of a particular formal statement. Every public formal result—definition, lemma, theorem, corollary, proposition, and solved exercise—must still have a detailed doc comment.
+ 
+ At minimum:
+ 
+@@ -496,6 +512,49 @@
+ - Summarize proof ideas.
+ - Quote only very short fragments when exact wording is essential.
+ - Preserve mathematical content, theorem numbering, and attribution without reproducing substantial prose.
++
++### 6.5 Continuous textbook narrative in Lean
++
++Use ordinary `/-! ... -/` Markdown comments for the visible teaching narrative. Place them between coherent clusters of declarations, before the attached `/-- ... -/` notes. Never insert a narrative block between a declaration docstring and its declaration, or inside an `open ... in` / `omit ... in` command wrapper.
++
++Assume the reader leaves all structured Source, Statement, Proof, Formalization, and Axiom note entries closed and expands Lean only on demand. The main narrative and its independently expandable English proof panels must still:
++
++- introduce each mathematical object and explain the problem it solves;
++- state the substantive definitions and results, including their hypotheses and conventions;
++- explain the mathematical constructions and proof arguments, including the intermediate steps suppressed in the dense source, in natural-language Proof panels;
++- use small examples, edge cases, and counterexamples when they clarify why a hypothesis matters;
++- connect adjacent topics and distinguish a preview from an already established fact;
++- give a complete visible statement of every exercise, including all hypotheses, auxiliary claims, and requested conclusions, followed by a closed Solution panel with its full argument;
++- explain consequential differences between the textbook theory and the formal foundation when they affect interpretation.
++
++The narrative should read as a mathematical text, not as a sequence of repeated metadata templates or summaries of tactics. Keep most implementation details in the structured notes or the foundation appendices. Use original wording; expand and paraphrase rather than transcribe the book.
++
++Use ordinary Markdown with native HTML disclosures for natural-language proofs:
++
++```html
++<details class="proof" markdown="1">
++<summary>Solution</summary>
++
++The complete mathematical argument, using ordinary Markdown and LaTeX.
++
++</details>
++```
++
++Use `Proof` (or a descriptive `Proof of ...` label) for arguments outside exercises. Do not add `open`. Keep the definition or claim being proved outside the panel. Every exercise gets its own numbered heading and a complete visible `**Statement.**`; split combined exercise headings. A multi-part exercise may have separately folded solutions to its parts. Introductory remarks must not inadvertently reveal an exercise's solution before the statement. These are ordinary Lean comment contents, not new Lean syntax.
++
++Use standard Markdown headings, paragraphs, lists, and tables. Write inline mathematics as `$...$` and displayed mathematics as `$$...$$`. Link a formal declaration using its stable fully qualified anchor, for example `#decl-Jech.Chapter01.russell_no_set`. Keep the existing `/-- ... -/` Source, Statement/Definition, Proof/Rationale, Formalization, and relevant Axiom note fields immediately attached to their declarations.
++
++### 6.6 Generated HTML and authoring workflow
++
++Maintain a small manifest specifying the chapter's pedagogical reading order. This order may differ from the acyclic Lean import order when a definition is being previewed before its later proof. The manifest selects source files and titles; the mathematical prose stays in the Lean comments.
++
++The Chapter 1 renderer is `scripts/render_textbook.py`, using `book/chapter01.json`. It must produce a readable offline HTML file with visible narrative and exercise statements, rendered mathematics, navigation, search, closed English Proof/Solution panels, and collapsed formal groups. Declaration notes are separately expandable. Use clearly bold section, subsection, and exercise headings. Exact source access and source/declaration coverage reports must prevent silent omissions.
++
++Protect complete mathematical expressions before Markdown or HTML parsing: comparison signs such as `<` and `>` and alignment characters such as `&` are mathematical content inside delimiters. A zero KaTeX-error count alone is insufficient, because a formula discarded before typesetting would not register an error. Count source expressions and delimiter characters, require every protected expression to be emitted once with its exact TeX text, and inspect rendered output for residual delimiters outside code. The chapter manifest lists the expected exercise numbers so strict rendering can require a visible statement and a folded solution for each.
++
++Preserve a lightweight authoring convention: no custom Lean syntax and no mandatory migration to a larger documentation framework. Vendor the small rendering dependencies with their licenses and checksums where practical. Document any regeneration prerequisite; reading the produced HTML must not require a server or network connection.
++
++After an editorial-only revision, compare noncomment source tokens with the preceding verified version and rebuild Lean. A changed proof requires its own review and must not be reported as a comment-only edit. Parsing, source coverage, and browser checks complement kernel verification; they do not replace it.
+ 
+ ---
+ 
+@@ -578,13 +637,19 @@
+ 
+ - establish the Jech-facing ZF/ZFC vocabulary;
+ - derive ordinary elementary set operations from the ConLeche primitives;
+-- formalize classes as predicates when Jech uses informal class notation;
++- formalize external classes as predicates, and distinguish these from first-order-definable classes using an indexed formula syntax and interpretation over the same `V`;
+ - develop ordered pairs, Cartesian products, relations, functions, domain/range, restrictions, images/preimages;
+ - state and prove Jech-shaped Separation and Replacement bridges;
+-- establish set induction and other consequences available from Regularity as they occur;
++- record Regularity’s Chapter 1 axiom statement; do not count set induction as Chapter 1 content, since its development is deferred to Chapter 6;
+ - formalize all feasible Chapter 1 exercises.
+ 
+ This chapter must make later chapters pleasant to write. Invest in API design here.
++
++**Verified Chapter 1 scope:** printed pp.3–15 / PDF pp.13–25. The headings are unnumbered. Items 1.1–1.9 are axioms, 1.10 is false Comprehension, and 1.11 is Russell’s paradox. Equations (1.1)–(1.10) and Exercises 1.1–1.15 are distinct numbering systems. There is no “Lemma 1.1”: ordered-pair injectivity is equation (1.1) and Exercise 1.1.
++
++All fifteen exercises have definite statements and feasible proofs in this milestone. Preserve their full statements, including the auxiliary inductive subsets in 1.3–1.8. Exercises 1.5–1.7 should use the finite inductive/minimal-element arguments, rather than being marked solved by an unrelated appeal to global Regularity. For 1.14 and 1.15, prove explicit implications from the stated schema/bounding hypotheses and audit that the stronger ambient field is not doing the work.
++
++The language module may implement formula syntax, evaluation, finite parameters, and actual Separation/Replacement formula instances. This is not a complete first-order proof calculus, a syntactic parameter-elimination theorem, a model-existence theorem, or a conservativity proof. Record those boundaries precisely rather than conflating external predicates with definability.
+ 
+ Required foundational review:
+ 
+@@ -936,10 +1001,14 @@
+ 
+ > A theorem corresponding to a Jech theorem should depend only on the assumptions Jech uses, plus explicitly documented bridge principles required by the ConLeche representation.
+ 
+-Because `SetTheory` as a single class contains stronger fields, Lean's printed axiom dependencies may not alone reveal semantic use of `univChain`. Therefore perform both:
+-
+-1. mechanical axiom printing;
+-2. source/import review for universe-chain usage.
++Because `SetTheory` is a parameter carrying stronger fields, printed global axioms do not reveal which of its fields a proof uses. Perform all of:
++
++1. whole-project logical-axiom collection, rejecting placeholders and unexpected axioms;
++2. direct source/import checks, detailed-doc checks, and an import-DAG check;
++3. transitive traversal of declaration proof/definition bodies, including `Expr.proj`, with raw field-dependency paths;
++4. an additional report that cuts only the enumerated empty/Infinity bootstrap boundary constants, failing on any surviving universe-chain path.
++
++Do not count every field in the *type of the class* as a used field. Distinguish proof-body dependencies from dependencies in theorem statements and in the meanings of their defined objects. Keep the raw report: cutting a bootstrap path is classification, not elimination of the assumption. Standard logical axioms such as `propext`, `Classical.choice`, and `Quot.sound` are reported transparently; they do not by themselves classify mathematical uses of Choice.
+ 
+ Maintain a simple audit document:
+ 
+@@ -952,7 +1021,7 @@
+ ```markdown
+ | Result family | Jech assumptions | Lean/ConLeche bridge | Extra strength used? |
+ |---------------|------------------|----------------------|----------------------|
+-| Cantor theorem | ZF fragment | power/extensionality | no |
++| Cantor theorem | ZF fragment | Separation/Power Set/Extensionality | No new universe use; inherited bootstrap paths reported |
+ | Well-ordering | AC | ChoiceBridge | meta-choice behind bridge |
+ | ... | ... | ... | ... |
+ ```
+@@ -998,7 +1067,7 @@
+ 
+ ## 14. Handling inaccessible-universe strength
+ 
+-The existence of the ConLeche universe chain is an implementation-level ambient strength and must not distort Jech's theorem statements.
++The ConLeche universe chain is an ambient assumption of the formalization. Its empty/Infinity bootstraps are explicitly allowed under §2.4 and must not be described as eliminated. No further universe argument may distort Jech’s theorem statements.
+ 
+ In particular:
+ 
+@@ -1007,7 +1076,7 @@
+ - do not use the universe tower to settle large-cardinal existence questions;
+ - do not infer measurable cardinal existence from inaccessible cardinal data.
+ 
+-If universe-chain machinery is ever intentionally used, the declaration name and doc comment must say so clearly, and it should normally live outside the faithful textbook path, for example:
++Beyond the two foundational bootstraps, any intentionally requested universe extension must have an explicit name and strength note and live outside ordinary textbook mathematics, for example:
+ 
+ ```text
+ Jech/Extensions/GrothendieckUniverses/
+@@ -1096,20 +1165,25 @@
+ 
+ ## 17. Chapter completion checklist
+ 
+-A chapter is complete only if all of the following hold:
++A chapter is complete only if all of the following hold. Inventory completeness, checked mathematical content, checked exercises, and recorded exposition are separate claims; a merely listed deferred mathematical item does not count as formalized. The completion report must list any exclusions and their rationale:
+ 
+ - [ ] The chapter PDF has been inventoried.
+ - [ ] Section/subsection directory structure mirrors the book reasonably.
+ - [ ] Every mathematical definition is represented or explicitly marked expository.
+-- [ ] Every lemma/theorem/corollary is formalized or explicitly tracked as deferred.
+-- [ ] Every feasible exercise has been attempted.
++- [ ] Every lemma/theorem/corollary included in the completed scope has a checked proof; deferred material is explicitly excluded, and any unresolved required chapter content makes the milestone partial.
++- [ ] Every exercise included in the completed scope has a checked proof of its full statement; attempted but unsolved required exercises make the milestone partial.
+ - [ ] Every public result has a natural-language restatement.
+ - [ ] Every public result has a proof-idea summary or definition rationale.
++- [ ] A continuous original narrative explains the chapter with metadata and Lean code closed; every exercise statement is visible, while complete English proofs and solutions are independently expandable and closed initially.
++- [ ] The generated HTML is derived from the Lean sources, accounts for all formal declarations, and works offline with readable mathematics and navigation.
++- [ ] Mathematical expressions survive Markdown/HTML conversion exactly, and strict checks account for every expected exercise statement and solution.
++- [ ] Editorial-only changes preserve mathematical code tokens; the resulting sources are rebuilt and audited.
+ - [ ] Foundational discrepancies are documented.
+-- [ ] No accidental `univChain` dependency exists.
++- [ ] Raw universe-chain dependency paths are recorded, and no path outside the declared empty/Infinity bootstrap boundaries survives the audit.
++- [ ] No claim of first-order conservativity, model existence, or axiom independence has been inferred from compilation alone.
+ - [ ] Choice/Replacement uses go through documented bridges where foundationally relevant.
+ - [ ] Mathlib bridges are documented.
+-- [ ] `lake build` succeeds.
++- [ ] A pinned, reproducible `lake build` succeeds with warnings treated as errors, and the independent audit target succeeds.
+ - [ ] No `sorry`/`admit` remains in completed files.
+ - [ ] Major theorem axioms/dependencies have been audited.
+ - [ ] `README.md` coverage table is up to date.

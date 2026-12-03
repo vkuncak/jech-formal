@@ -1,0 +1,160 @@
+{
+  "status": "passed",
+  "chapters": [
+    {
+      "chapter": 5,
+      "html_sha256": "6b057b806f38c0a2bdedac937fc727a7e36fb400dd0f02f05860b2afb36388d6",
+      "entry_mode": "file://, network offline",
+      "diagnostics": {
+        "mathErrors": [],
+        "mathCount": 1246,
+        "expectedMathCount": 1246,
+        "mathCoverageMatches": true,
+        "sourceFiles": 44,
+        "searchItems": 948,
+        "proofCount": 92,
+        "expectedProofCount": 92,
+        "solutionCount": 29
+      },
+      "proof_panels": 92,
+      "initially_open_proofs": 0,
+      "initially_open_formalizations": 0,
+      "exercise_headings": [
+        "Exercise 5.2: counting finite subsets of an infinite set",
+        "Exercise 5.1: a continuum-sized set with no perfect subset",
+        "Exercise 5.1: protecting two selections at every stage",
+        "Exercise 5.3: how large can the whole order be?",
+        "Exercise 5.4: a linear order on a power set",
+        "Exercise 5.5: partial choice functions ordered by extension",
+        "Exercise 5.6: making finite witnesses simultaneous",
+        "Exercise 5.7: extending finite selections",
+        "Exercise 5.9: replacing disjoint fibres",
+        "Exercise 5.10: replacing product fibres",
+        "Exercise 5.11: a product of growing finite factors",
+        "Exercise 5.12: the first omega many alephs",
+        "Exercise 5.13: two consecutive countable blocks",
+        "Exercise 5.16: an uncountable block with a countable tail",
+        "Exercise 5.17: the exact indexed sum",
+        "Exercise 5.15: a uniform continuum offset is finite",
+        "Exercise 5.15: a uniform shift must be finite",
+        "Exercise 5.14",
+        "Exercise 5.21",
+        "Exercise 5.22",
+        "Exercise 5.23",
+        "Exercise 5.18",
+        "Exercise 5.19",
+        "Exercise 5.20",
+        "Exercise 5.24",
+        "Exercise 5.25",
+        "Exercise 5.26",
+        "Exercise 5.27",
+        "Exercise 5.28",
+        "Exercise 5.29",
+        "Exercise 5.8: the actual Milner\u2013Rado ordinal cover",
+        "Exercise 5.8: the Milner\u2013Rado paradox"
+      ],
+      "heading_weights": [
+        "700"
+      ],
+      "missing_anchor_targets": [],
+      "search_opens_lean": true,
+      "mobile_document_width": 390,
+      "javascript_errors": [],
+      "external_requests": [],
+      "status": "passed"
+    },
+    {
+      "chapter": 6,
+      "html_sha256": "c21763959f491d6970f62c75d54554c7b5d292f099673a3000071c0d87142b1b",
+      "entry_mode": "file://, network offline",
+      "diagnostics": {
+        "mathErrors": [],
+        "mathCount": 343,
+        "expectedMathCount": 343,
+        "mathCoverageMatches": true,
+        "sourceFiles": 14,
+        "searchItems": 320,
+        "proofCount": 18,
+        "expectedProofCount": 18,
+        "solutionCount": 3
+      },
+      "proof_panels": 18,
+      "initially_open_proofs": 0,
+      "initially_open_formalizations": 0,
+      "exercise_headings": [
+        "Exercise 6.1: the successor-supremum formula",
+        "Exercise 6.6(ii): the largest transitive subclass",
+        "Exercise 6.6(i): a closure criterion, with the convention corrected"
+      ],
+      "heading_weights": [
+        "700"
+      ],
+      "missing_anchor_targets": [],
+      "search_opens_lean": true,
+      "mobile_document_width": 390,
+      "javascript_errors": [],
+      "external_requests": [],
+      "status": "passed"
+    },
+    {
+      "chapter": 7,
+      "html_sha256": "c5e4cb9c8c400c26fc9a3795459e3caffe0430d7f57009015dc2964687132039",
+      "entry_mode": "file://, network offline",
+      "diagnostics": {
+        "mathErrors": [],
+        "mathCount": 134,
+        "expectedMathCount": 134,
+        "mathCoverageMatches": true,
+        "sourceFiles": 5,
+        "searchItems": 127,
+        "proofCount": 10,
+        "expectedProofCount": 10,
+        "solutionCount": 1
+      },
+      "proof_panels": 10,
+      "initially_open_proofs": 0,
+      "initially_open_formalizations": 0,
+      "exercise_headings": [
+        "Exercise 7.3: deciding a union"
+      ],
+      "heading_weights": [
+        "700"
+      ],
+      "missing_anchor_targets": [],
+      "search_opens_lean": true,
+      "mobile_document_width": 390,
+      "javascript_errors": [],
+      "external_requests": [],
+      "status": "passed"
+    },
+    {
+      "chapter": 8,
+      "html_sha256": "d28e39f5c698f22fdaee4bc079813e94531fe487d8bf821d529824c5de31916a",
+      "entry_mode": "file://, network offline",
+      "diagnostics": {
+        "mathErrors": [],
+        "mathCount": 85,
+        "expectedMathCount": 85,
+        "mathCoverageMatches": true,
+        "sourceFiles": 2,
+        "searchItems": 80,
+        "proofCount": 7,
+        "expectedProofCount": 7,
+        "solutionCount": 0
+      },
+      "proof_panels": 7,
+      "initially_open_proofs": 0,
+      "initially_open_formalizations": 0,
+      "exercise_headings": [],
+      "heading_weights": [
+        "700"
+      ],
+      "missing_anchor_targets": [],
+      "search_opens_lean": true,
+      "mobile_document_width": 390,
+      "javascript_errors": [],
+      "external_requests": [],
+      "status": "passed"
+    }
+  ]
+}

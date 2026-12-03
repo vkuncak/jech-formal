@@ -1,0 +1,214 @@
+{
+  "title": "The Axiom of Choice and Cardinal Arithmetic",
+  "subtitle": "Chapter 5 · Checkpoint: all numbered results, equations, and twenty-nine exercises · Applications in progress",
+  "chapter": "5",
+  "expected_exercises": [
+    "5.1",
+    "5.2",
+    "5.3",
+    "5.4",
+    "5.5",
+    "5.6",
+    "5.7",
+    "5.8",
+    "5.9",
+    "5.10",
+    "5.11",
+    "5.12",
+    "5.13",
+    "5.14",
+    "5.15",
+    "5.16",
+    "5.17",
+    "5.18",
+    "5.19",
+    "5.20",
+    "5.21",
+    "5.22",
+    "5.23",
+    "5.24",
+    "5.25",
+    "5.26",
+    "5.27",
+    "5.28",
+    "5.29"
+  ],
+  "modules": [
+    {
+      "path": "Jech/Chapter05/Introduction.lean",
+      "title": "Choice, well-ordering, and the arithmetic of sizes"
+    },
+    {
+      "path": "Jech/Chapter05/ChoicePrinciple.lean",
+      "title": "Simultaneous selections and specified alternatives"
+    },
+    {
+      "path": "Jech/Chapter05/FiniteLeast.lean",
+      "title": "Canonical least-member choices for finite ordered sets"
+    },
+    {
+      "path": "Jech/Chapter05/WellOrdering.lean",
+      "title": "Zermelo’s theorem and its converse"
+    },
+    {
+      "path": "Jech/Chapter05/Cardinality.lean",
+      "title": "Cardinal representatives for arbitrary sets"
+    },
+    {
+      "path": "Jech/Chapter05/EarlyChoiceConsequences.lean",
+      "title": "The cardinal class, the continuum, and finite subsets"
+    },
+    {
+      "path": "Jech/Chapter05/SmallAvoidance.lean",
+      "title": "Avoiding small histories without regularity"
+    },
+    {
+      "path": "Jech/Chapter05/Bernstein.lean",
+      "title": "Exercise 5.1: a continuum-sized set with no perfect subset"
+    },
+    {
+      "path": "Jech/Chapter05/InitialSegmentBounds.lean",
+      "title": "Bounding a linear order from all point-initial segments"
+    },
+    {
+      "path": "Jech/Chapter05/PowerSetOrder.lean",
+      "title": "Ordering subsets by their first difference"
+    },
+    {
+      "path": "Jech/Chapter05/UnionBounds.lean",
+      "title": "Bounding unions and proving successor regularity"
+    },
+    {
+      "path": "Jech/Chapter05/Zorn.lean",
+      "title": "Maximal members from chain upper bounds"
+    },
+    {
+      "path": "Jech/Chapter05/ZornConverse.lean",
+      "title": "Recovering Choice from maximality"
+    },
+    {
+      "path": "Jech/Chapter05/CountableChoiceConsequences.lean",
+      "title": "Countable families and their unions"
+    },
+    {
+      "path": "Jech/Chapter05/CountableChoiceReals.lean",
+      "title": "The real line and the regularity of aleph-one"
+    },
+    {
+      "path": "Jech/Chapter05/CountableChoiceBorel.lean",
+      "title": "Choosing closed decompositions of F sigma sets"
+    },
+    {
+      "path": "Jech/Chapter05/CountableSubsets.lean",
+      "title": "Countable subsets of infinite sets"
+    },
+    {
+      "path": "Jech/Chapter05/DependentChoice.lean",
+      "title": "Dependent choices and infinite descent"
+    },
+    {
+      "path": "Jech/Chapter05/DependentChoiceCountable.lean",
+      "title": "From dependent choices to countable Choice"
+    },
+    {
+      "path": "Jech/Chapter05/CardinalArithmetic.lean",
+      "title": "Addition, multiplication, and exponentiation of cardinal representatives"
+    },
+    {
+      "path": "Jech/Chapter05/CardinalArithmeticSubsets.lean",
+      "title": "Counting subsets of a fixed cardinality"
+    },
+    {
+      "path": "Jech/Chapter05/CardinalArithmeticSmallSubsets.lean",
+      "title": "Counting all subsets below a cardinal bound"
+    },
+    {
+      "path": "Jech/Chapter05/IndexedCardinals.lean",
+      "title": "Internal indexed sums and products"
+    },
+    {
+      "path": "Jech/Chapter05/IndexedCardinalLaws.lean",
+      "title": "Exponents and regrouped indexed products"
+    },
+    {
+      "path": "Jech/Chapter05/IndexedCardinalBounds.lean",
+      "title": "Infinite sums, monotone products, and canonical partitions"
+    },
+    {
+      "path": "Jech/Chapter05/SingularCardinalSums.lean",
+      "title": "Singularity as a short sum of smaller cardinals"
+    },
+    {
+      "path": "Jech/Chapter05/IndexedCardinalComparison.lean",
+      "title": "Comparing a sum with a product"
+    },
+    {
+      "path": "Jech/Chapter05/IndexedCardinalReindex.lean",
+      "title": "Relabeling and retaining product coordinates"
+    },
+    {
+      "path": "Jech/Chapter05/CardinalArithmeticExercises.lean",
+      "title": "Products of finite cardinals and alephs"
+    },
+    {
+      "path": "Jech/Chapter05/AlephProductExercises.lean",
+      "title": "Aleph products indexed by ordinal sums"
+    },
+    {
+      "path": "Jech/Chapter05/Konig.lean",
+      "title": "König’s diagonal theorem and cofinality consequences"
+    },
+    {
+      "path": "Jech/Chapter05/ContinuumFunction.lean",
+      "title": "The continuum function, GCH, and gimel"
+    },
+    {
+      "path": "Jech/Chapter05/Beths.lean",
+      "title": "The beth hierarchy and its comparison with alephs"
+    },
+    {
+      "path": "Jech/Chapter05/BoundedPowers.lean",
+      "title": "Bounded function ranges, GCH arithmetic, and Hausdorff’s formula"
+    },
+    {
+      "path": "Jech/Chapter05/ContinuumLimits.lean",
+      "title": "The continuum at limit cardinals"
+    },
+    {
+      "path": "Jech/Chapter05/ContinuumShiftExercise.lean",
+      "title": "Exercise 5.15: a uniform continuum offset is finite"
+    },
+    {
+      "path": "Jech/Chapter05/CardinalExponentiation.lean",
+      "title": "All cases of infinite cardinal exponentiation"
+    },
+    {
+      "path": "Jech/Chapter05/StrongLimits.lean",
+      "title": "Strong limits, inaccessibility, and closure properties"
+    },
+    {
+      "path": "Jech/Chapter05/SingularCardinalHypothesis.lean",
+      "title": "The exact conditional arithmetic of SCH"
+    },
+    {
+      "path": "Jech/Chapter05/AdvancedCardinalExercises.lean",
+      "title": "Regular and singular bounded-power exercises"
+    },
+    {
+      "path": "Jech/Chapter05/AlephPowerExercises.lean",
+      "title": "Aleph powers and the continuum comparisons"
+    },
+    {
+      "path": "Jech/Chapter05/GimelExercises.lean",
+      "title": "Comparing gimel values and locating the least base"
+    },
+    {
+      "path": "Jech/Chapter05/MilnerRado.lean",
+      "title": "Exercise 5.8: the actual Milner–Rado ordinal cover"
+    },
+    {
+      "path": "Jech/Chapter05/HistoricalNotes.lean",
+      "title": "Historical perspective and the transition to Regularity"
+    }
+  ]
+}

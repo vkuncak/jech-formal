@@ -1,0 +1,105 @@
+{
+  "title": "Axioms of Set Theory",
+  "subtitle": "Chapter 1 · A mathematical text with checked Lean proofs",
+  "chapter": "1",
+  "modules": [
+    {
+      "path": "Jech/Chapter01/Introduction.lean",
+      "title": "Beginning with sets"
+    },
+    {
+      "path": "Jech/Chapter01/Language.lean",
+      "title": "A language for set theory"
+    },
+    {
+      "path": "Jech/Chapter01/Classes.lean",
+      "title": "Classes, comprehension, and size"
+    },
+    {
+      "path": "Jech/Chapter01/Elementary.lean",
+      "title": "Building the first sets"
+    },
+    {
+      "path": "Jech/Chapter01/Relations.lean",
+      "title": "Products and relations"
+    },
+    {
+      "path": "Jech/Chapter01/Functions.lean",
+      "title": "Functions as sets of pairs"
+    },
+    {
+      "path": "Jech/Chapter01/Partitions.lean",
+      "title": "Equivalence and partitions"
+    },
+    {
+      "path": "Jech/Chapter01/ClassRelations.lean",
+      "title": "Relations beyond sets"
+    },
+    {
+      "path": "Jech/Chapter01/Tuples.lean",
+      "title": "Tuples and several inputs"
+    },
+    {
+      "path": "Jech/Chapter01/Naturals.lean",
+      "title": "Infinity and the natural numbers"
+    },
+    {
+      "path": "Jech/Chapter01/Finiteness.lean",
+      "title": "Two views of finiteness"
+    },
+    {
+      "path": "Jech/Foundations/ReplacementBridge.lean",
+      "title": "Replacement and partial functions"
+    },
+    {
+      "path": "Jech/Chapter01/Exercises.lean",
+      "title": "Recovering exact construction principles"
+    },
+    {
+      "path": "Jech/Chapter01/Axioms.lean",
+      "title": "The axioms assembled"
+    },
+    {
+      "path": "Jech/Foundations/Core.lean",
+      "title": "The ambient set universe",
+      "kind": "appendix"
+    },
+    {
+      "path": "Jech/Foundations/ZFBridge.lean",
+      "title": "Reading the primitive axioms",
+      "kind": "appendix"
+    },
+    {
+      "path": "Jech/Foundations/InfinityBridge.lean",
+      "title": "The source of Infinity",
+      "kind": "appendix"
+    },
+    {
+      "path": "Jech/Foundations/ChoiceBridge.lean",
+      "title": "The source of Choice",
+      "kind": "appendix"
+    },
+    {
+      "path": "Jech/Foundations/UniverseFirewall.lean",
+      "title": "What the dependency audit establishes",
+      "kind": "appendix"
+    }
+  ],
+  "expected_exercises": [
+    "1.1",
+    "1.2",
+    "1.3",
+    "1.4",
+    "1.5",
+    "1.6",
+    "1.7",
+    "1.8",
+    "1.9",
+    "1.10",
+    "1.11",
+    "1.12",
+    "1.13",
+    "1.14",
+    "1.15"
+  ]
+}

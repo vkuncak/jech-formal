@@ -1,0 +1,12 @@
+{
+  "status": "unreleased",
+  "frozen_source": "tmp/checkpoint-source-017/jech",
+  "archive_created": false,
+  "clean_build_jobs": 686,
+  "compiled_public_declarations": 5405,
+  "compiled_audit": "passed",
+  "tooling_tests": 46,
+  "reader_gate": "failed",
+  "reason": "Duplicate public declaration anchor Jech.Chapter07.booleanIdealClass_mem in BooleanQuotientCompleteness.lean and BooleanFirstIsomorphism.lean.",
+  "corrective_action": "Rename the newer helper, add source-audit duplicate-name rejection and regression coverage, then create a new fixed source snapshot and rerun all cumulative gates."
+}

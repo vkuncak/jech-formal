@@ -1,0 +1,38 @@
+{
+  "status": "passed",
+  "chapters": [
+    {
+      "chapter": 4,
+      "html_sha256": "0f8df16c6ad4b27096906cd6d85f86cf893fecd66ae48c36a6f2643bfabe968c",
+      "entry_mode": "file://, network offline",
+      "diagnostics": {
+        "mathErrors": [],
+        "mathCount": 685,
+        "expectedMathCount": 685,
+        "mathCoverageMatches": true,
+        "sourceFiles": 23,
+        "searchItems": 1226,
+        "proofCount": 80,
+        "expectedProofCount": 80,
+        "solutionCount": 3
+      },
+      "proof_panels": 80,
+      "initially_open_proofs": 0,
+      "initially_open_formalizations": 0,
+      "exercise_headings": [
+        "Exercise 4.14: the rationals are not a G delta set",
+        "Exercise 4.15: continuous inverse images of Borel sets",
+        "Exercise 4.18 \u2014 closed sets and trees without dead ends"
+      ],
+      "heading_weights": [
+        "700"
+      ],
+      "missing_anchor_targets": [],
+      "search_opens_lean": true,
+      "mobile_document_width": 390,
+      "javascript_errors": [],
+      "external_requests": [],
+      "status": "passed"
+    }
+  ]
+}

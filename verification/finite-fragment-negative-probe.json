@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "purpose": "A proof of True with a SetTheory premise only in its signature must be rejected by the full type-and-body fragment audit.",
+  "command": [
+    "/workspace/scratch/939f5db6b405/tooling/lean-4.36.0-linux/bin/lake",
+    "env",
+    "lean",
+    "-DwarningAsError=true",
+    "/workspace/scratch/939f5db6b405/tmp/finite_fragment_rejection_probe.lean"
+  ],
+  "probe_exit_code": 1,
+  "diagnostic": "/workspace/scratch/939f5db6b405/tmp/finite_fragment_rejection_probe.lean:8:0: error: Finite-fragment audit: forbidden full-foundation dependency:\nProbe.signature_only \u2192 ConLeche.SetTheory\n",
+  "probe_is_mathematical_source": false
+}

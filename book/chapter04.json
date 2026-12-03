@@ -1,0 +1,382 @@
+{
+  "title": "Real Numbers",
+  "subtitle": "Chapter 4 · Complete mathematical development and all twenty exercises",
+  "chapter": "4",
+  "modules": [
+    {
+      "path": "Jech/Chapter04/Introduction.lean",
+      "title": "From rational codes to the real line"
+    },
+    {
+      "path": "Jech/Chapter04/Integers.lean",
+      "title": "Integers as signed natural codes"
+    },
+    {
+      "path": "Jech/Chapter04/Rationals.lean",
+      "title": "Reduced rational codes and their ordered field"
+    },
+    {
+      "path": "Jech/Chapter04/DenseOrders.lean",
+      "title": "Dense orders, endpoints, and completeness"
+    },
+    {
+      "path": "Jech/Chapter04/BackAndForth.lean",
+      "title": "Cantor’s back-and-forth construction"
+    },
+    {
+      "path": "Jech/Chapter04/DedekindCompletion.lean",
+      "title": "Dedekind cuts and the unique complete order"
+    },
+    {
+      "path": "Jech/Chapter04/Reals.lean",
+      "title": "Addition and negation of real cuts"
+    },
+    {
+      "path": "Jech/Chapter04/RealMultiplication.lean",
+      "title": "Multiplication, reciprocals, and the complete ordered field"
+    },
+    {
+      "path": "Jech/Chapter04/OrderedFieldUniqueness.lean",
+      "title": "Why every complete ordered field is the real field"
+    },
+    {
+      "path": "Jech/Chapter04/Topology.lean",
+      "title": "Internal topologies and countable bases"
+    },
+    {
+      "path": "Jech/Chapter04/OrderTopology.lean",
+      "title": "Real intervals, separability, and the countable chain condition"
+    },
+    {
+      "path": "Jech/Chapter04/MetricSpaces.lean",
+      "title": "Real-valued metrics, convergence, and Polish-space definitions"
+    },
+    {
+      "path": "Jech/Chapter04/RealMetric.lean",
+      "title": "Absolute distance and completeness of the real line"
+    },
+    {
+      "path": "Jech/Chapter04/ClosedIntervals.lean",
+      "title": "Nested closed intervals and canonical suprema"
+    },
+    {
+      "path": "Jech/Chapter04/BaireCategory.lean",
+      "title": "Baire category and the rational G-delta obstruction"
+    },
+    {
+      "path": "Jech/Chapter04/TernaryCoding.lean",
+      "title": "Binary sequences and the middle-thirds coding"
+    },
+    {
+      "path": "Jech/Chapter04/Continuum.lean",
+      "title": "Uncountability and the exact continuum cardinality"
+    },
+    {
+      "path": "Jech/Chapter04/ContinuumHypothesis.lean",
+      "title": "The continuum hypothesis and its subset formulation"
+    },
+    {
+      "path": "Jech/Chapter04/ContinuumCardinals.lean",
+      "title": "Products, function spaces, and removing countable sets"
+    },
+    {
+      "path": "Jech/Chapter04/AlgebraicReals.lean",
+      "title": "Integer polynomials, algebraic roots, and transcendental reals"
+    },
+    {
+      "path": "Jech/Chapter04/TopologicalCardinals.lean",
+      "title": "Counting the open and closed real sets"
+    },
+    {
+      "path": "Jech/Chapter04/ContinuousCardinals.lean",
+      "title": "Counting continuous real functions"
+    },
+    {
+      "path": "Jech/Chapter04/CountableOrderCodes.lean",
+      "title": "Recovering binary digits from countable orders"
+    },
+    {
+      "path": "Jech/Chapter04/CountableOrderTypes.lean",
+      "title": "A bounded quotient of countable order types"
+    },
+    {
+      "path": "Jech/Chapter04/DescendingSets.lean",
+      "title": "Internal descending transfinite constructions"
+    },
+    {
+      "path": "Jech/Chapter04/CantorBendixson.lean",
+      "title": "Derived sets and the canonical perfect kernel"
+    },
+    {
+      "path": "Jech/Chapter04/RealPerfectSets.lean",
+      "title": "Cantor–Bendixson on the real line"
+    },
+    {
+      "path": "Jech/Chapter04/Borel.lean",
+      "title": "Algebras, sigma-algebras, and Borel sets"
+    },
+    {
+      "path": "Jech/Chapter04/RealBorel.lean",
+      "title": "Borel sets on the constructed real line"
+    },
+    {
+      "path": "Jech/Chapter04/MeasureChoice.lean",
+      "title": "The explicit countable-choice hypothesis for measures"
+    },
+    {
+      "path": "Jech/Chapter04/ExtendedNonnegative.lean",
+      "title": "Nonnegative extended values and their complete order"
+    },
+    {
+      "path": "Jech/Chapter04/NonnegativeSeries.lean",
+      "title": "Actual internal sums of nonnegative series"
+    },
+    {
+      "path": "Jech/Chapter04/SeriesReindexing.lean",
+      "title": "Rearrangement, partitions, and double series"
+    },
+    {
+      "path": "Jech/Chapter04/SeriesApproximation.lean",
+      "title": "Summable errors in approximating covers"
+    },
+    {
+      "path": "Jech/Chapter04/IntervalCompactness.lean",
+      "title": "Finite subcovers of closed real intervals"
+    },
+    {
+      "path": "Jech/Chapter04/OuterMeasure.lean",
+      "title": "The actual cover-infimum outer measure"
+    },
+    {
+      "path": "Jech/Chapter04/MeasureSequences.lean",
+      "title": "Finite unions and disjointifying countable families"
+    },
+    {
+      "path": "Jech/Chapter04/Caratheodory.lean",
+      "title": "A complete countably additive measure from outer measure"
+    },
+    {
+      "path": "Jech/Chapter04/MeasureOperations.lean",
+      "title": "Null sets, complete measures, and pushforwards"
+    },
+    {
+      "path": "Jech/Chapter04/CoverMeasurability.lean",
+      "title": "Measurability from splitting the cover generators"
+    },
+    {
+      "path": "Jech/Chapter04/LebesgueIntervals.lean",
+      "title": "The interval-cover construction and Borel measurability"
+    },
+    {
+      "path": "Jech/Chapter04/IntervalCoverLength.lean",
+      "title": "Finite interval covers cannot reduce length"
+    },
+    {
+      "path": "Jech/Chapter04/CompactCovers.lean",
+      "title": "Reducing countable open covers to finite prefixes"
+    },
+    {
+      "path": "Jech/Chapter04/LebesgueMeasure.lean",
+      "title": "The actual Lebesgue measure and exact interval lengths"
+    },
+    {
+      "path": "Jech/Chapter04/DyadicRadii.lean",
+      "title": "A cofinal sequence of positive metric radii"
+    },
+    {
+      "path": "Jech/Chapter04/MetricConstructions.lean",
+      "title": "Subspace metrics, compactness, and coded closed balls"
+    },
+    {
+      "path": "Jech/Chapter04/BoundedMetrics.lean",
+      "title": "Bounding a metric without changing completeness"
+    },
+    {
+      "path": "Jech/Chapter04/UnitInterval.lean",
+      "title": "The closed unit interval as a Polish space"
+    },
+    {
+      "path": "Jech/Chapter04/HilbertCube.lean",
+      "title": "The complete separable Hilbert cube"
+    },
+    {
+      "path": "Jech/Chapter04/CompactHomeomorphisms.lean",
+      "title": "Compact continuous injections and closed embeddings"
+    },
+    {
+      "path": "Jech/Chapter04/HomeomorphismTransport.lean",
+      "title": "Transporting open, closed, and perfect sets"
+    },
+    {
+      "path": "Jech/Chapter04/BaireSpace.lean",
+      "title": "Finite cylinders and the topology of Baire space"
+    },
+    {
+      "path": "Jech/Chapter04/BaireSpaceCategory.lean",
+      "title": "Baire category by least finite-prefix choices"
+    },
+    {
+      "path": "Jech/Chapter04/SequentialTrees.lean",
+      "title": "Closed sets, branches, and perfect trees"
+    },
+    {
+      "path": "Jech/Chapter04/TreeDerivatives.lean",
+      "title": "Countable splitting ranks and the Baire perfect kernel"
+    },
+    {
+      "path": "Jech/Chapter04/BaireProducts.lean",
+      "title": "Interleaving finite and countable Baire products"
+    },
+    {
+      "path": "Jech/Chapter04/ContinuedFractionIntervals.lean",
+      "title": "Continuants and shrinking rational intervals"
+    },
+    {
+      "path": "Jech/Chapter04/ContinuedFractions.lean",
+      "title": "Convergence of the continued-fraction graph"
+    },
+    {
+      "path": "Jech/Chapter04/ContinuedFractionInverse.lean",
+      "title": "Recovering the unique infinite digit sequence"
+    },
+    {
+      "path": "Jech/Chapter04/ContinuedFractionTopology.lean",
+      "title": "Continued fractions as a homeomorphism"
+    },
+    {
+      "path": "Jech/Chapter04/BaireHeadTail.lean",
+      "title": "Integer codes and the head and tail of a Baire point"
+    },
+    {
+      "path": "Jech/Chapter04/IrrationalHomeomorphism.lean",
+      "title": "The whole irrational line as Baire space"
+    },
+    {
+      "path": "Jech/Chapter04/BaireMetric.lean",
+      "title": "The complete first-disagreement metric"
+    },
+    {
+      "path": "Jech/Chapter04/CantorSpace.lean",
+      "title": "Binary cylinders and compactness of Cantor space"
+    },
+    {
+      "path": "Jech/Chapter04/UnaryCodingArithmetic.lean",
+      "title": "Unary blocks, separators, and their exact inverse"
+    },
+    {
+      "path": "Jech/Chapter04/BaireUnaryCoding.lean",
+      "title": "An internal bijection onto binary paths with infinitely many ones"
+    },
+    {
+      "path": "Jech/Chapter04/BaireUnaryCylinders.lean",
+      "title": "Finite unary codes and exact cylinder identities"
+    },
+    {
+      "path": "Jech/Chapter04/BaireUnaryTopology.lean",
+      "title": "Unary homeomorphism and the countable exceptional set"
+    },
+    {
+      "path": "Jech/Chapter04/CantorCoverWeights.lean",
+      "title": "Fair binary cylinder weights and genuine covering bounds"
+    },
+    {
+      "path": "Jech/Chapter04/CantorProbability.lean",
+      "title": "The complete fair binary probability measure"
+    },
+    {
+      "path": "Jech/Chapter04/BaireProbability.lean",
+      "title": "The complete probability measure on Baire space"
+    },
+    {
+      "path": "Jech/Chapter04/BaireProductFormula.lean",
+      "title": "The exact finite product of cylinder probabilities"
+    },
+    {
+      "path": "Jech/Chapter04/NaturalProbability.lean",
+      "title": "The geometric probability measure on the natural numbers"
+    },
+    {
+      "path": "Jech/Chapter04/CantorMetric.lean",
+      "title": "The compatible complete Cantor metric"
+    },
+    {
+      "path": "Jech/Chapter04/CantorPerfect.lean",
+      "title": "Why no binary sequence is isolated"
+    },
+    {
+      "path": "Jech/Chapter04/TernaryGeometry.lean",
+      "title": "Ternary series and shrinking interval geometry"
+    },
+    {
+      "path": "Jech/Chapter04/TernaryTopology.lean",
+      "title": "The middle-thirds Cantor homeomorphism"
+    },
+    {
+      "path": "Jech/Chapter04/PerfectMetricCantor.lean",
+      "title": "A closed Cantor copy inside a perfect Polish space"
+    },
+    {
+      "path": "Jech/Chapter04/Condensation.lean",
+      "title": "Condensation points and countable remainders"
+    },
+    {
+      "path": "Jech/Chapter04/RealPerfectCardinals.lean",
+      "title": "Continuum-sized perfect sets and the closed-set dichotomy"
+    },
+    {
+      "path": "Jech/Chapter04/RealCondensation.lean",
+      "title": "The intrinsic and unique perfect kernel"
+    },
+    {
+      "path": "Jech/Chapter04/ContinuityPoints.lean",
+      "title": "Oscillation neighborhoods and continuity sets"
+    },
+    {
+      "path": "Jech/Chapter04/PolishBaireImage.lean",
+      "title": "Every nonempty Polish space is a continuous Baire image"
+    },
+    {
+      "path": "Jech/Chapter04/ClosedPolishSubspaces.lean",
+      "title": "Closed subspaces and specified dense families"
+    },
+    {
+      "path": "Jech/Chapter04/PolishEmbedding.lean",
+      "title": "Every Polish space as a G delta Hilbert-cube subspace"
+    },
+    {
+      "path": "Jech/Chapter04/ProductMetrics.lean",
+      "title": "Complete separable finite product metrics"
+    },
+    {
+      "path": "Jech/Chapter04/PolishExamples.lean",
+      "title": "The real plane and the literal unit circle"
+    },
+    {
+      "path": "Jech/Chapter04/HistoricalNotes.lean",
+      "title": "Historical perspective and the role of Choice"
+    }
+  ],
+  "expected_exercises": [
+    "4.1",
+    "4.2",
+    "4.3",
+    "4.4",
+    "4.5",
+    "4.6",
+    "4.7",
+    "4.8",
+    "4.9",
+    "4.10",
+    "4.11",
+    "4.12",
+    "4.13",
+    "4.14",
+    "4.15",
+    "4.16",
+    "4.18",
+    "4.19",
+    "4.20",
+    "4.17(i)",
+    "4.17(ii)"
+  ]
+}

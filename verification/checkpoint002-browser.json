@@ -1,0 +1,38 @@
+{
+  "html_sha256": "2bde5ae18971b237d9f49237d93870cf23b76bf4f4c965a46c8eb88b865a9e8f",
+  "entry_mode": "file://, network offline",
+  "diagnostics": {
+    "mathErrors": [],
+    "mathCount": 1097,
+    "expectedMathCount": 1097,
+    "mathCoverageMatches": true,
+    "sourceFiles": 15,
+    "searchItems": 751,
+    "proofCount": 73,
+    "expectedProofCount": 73,
+    "solutionCount": 9
+  },
+  "proof_panels": 73,
+  "initially_open_proofs": 0,
+  "initially_open_formalizations": 0,
+  "exercise_headings": [
+    "Exercise 2.1: isomorphism is an equivalence relation",
+    "Exercise 2.2: recognizing a limit by successor closure",
+    "Exercise 2.3: inductive sets and the first limit",
+    "Exercise 2.6: there are arbitrarily large limit ordinals",
+    "Exercise 2.7: normal functions have arbitrarily large fixed points",
+    "Exercise 2.8(i): multiplication distributes over a sum on the right",
+    "Exercise 2.14: an infinite descent is impossible",
+    "Exercise 2.5: no descending sequence in a well-order",
+    "Exercise 2.15: recursion on an arbitrary well-founded relation"
+  ],
+  "heading_weights": [
+    "700"
+  ],
+  "missing_anchor_targets": [],
+  "search_opens_lean": true,
+  "mobile_document_width": 390,
+  "javascript_errors": [],
+  "external_requests": [],
+  "status": "passed"
+}

@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "scope": "Every delivered Chapter01 Lean file and its rendered HTML, byte for byte",
+  "baseline_sha256": "11f2e8d66f11216b620f3a43db7ae2c63a1eb515a3bd5f438b5c4061e773612a",
+  "source_archive": "Jech_Chapter01_Textbook_Source_v2.zip",
+  "source_archive_sha256": "7087709e7354c7d1bfb04b7d116f97210dc9995980414bcead6244ec7d307a0c",
+  "lean_file_count": 15,
+  "html_preserved": true,
+  "files_sha256": {
+    "Jech/Chapter01/Audit.lean": "eec801675a4971ccfaa4d39de93f293715f04a5ebfd992f19238239dcbd9cfcd",
+    "Jech/Chapter01/Axioms.lean": "fc4d33139ffe3ab7aa139720b9293ea9a1c70af1b6bed3e43b3888ea6b4d3735",
+    "Jech/Chapter01/Chapter01.lean": "24a51397bc7fb37b80efba9e378e9ed29881d654b7f0667d7333cf6c85876a19",
+    "Jech/Chapter01/ClassRelations.lean": "9044d3a6d97378fdb0194b9ed840840f9511f75dd363968e30d14ee4a718dfae",
+    "Jech/Chapter01/Classes.lean": "f840c505c309acfec2f90fe549a933170bda73d91692776935e3f5564501aba0",
+    "Jech/Chapter01/Elementary.lean": "30d478616dbccd6d1df904f9eab84c8916144d32c7aae5460dbcaa525b121617",
+    "Jech/Chapter01/Exercises.lean": "161a7c8447eb99542a7d987ba4600f5de7f385b25469a0f9aac5d3fd29148e2e",
+    "Jech/Chapter01/Finiteness.lean": "f9620968900151453886c9fda48f7af26d5707b4bf93dbe4395e8df7ae829974",
+    "Jech/Chapter01/Functions.lean": "d3aed1db7c6e5aeb0172b3787b84a3eda796349152c662a37cf63841cc24b96b",
+    "Jech/Chapter01/Introduction.lean": "1e6fec7bea7bc684d339f05afc325c4b0aaba125a58ee959883f6d5619ad0ee1",
+    "Jech/Chapter01/Language.lean": "cfbef5b0f44b3111f44eff101d52e697311c89c50404a34f558bcb7761ef078e",
+    "Jech/Chapter01/Naturals.lean": "38957a2802bfc37bdf6eea4d144a68c1c9c56a4d65412e6620a3fb5f2a287d93",
+    "Jech/Chapter01/Partitions.lean": "3e58cf8692df7019c47432b523280258e972b295f9dcb92d4321f6ba625a5f0d",
+    "Jech/Chapter01/Relations.lean": "1d2006e76ef1b5d488b69df6a30bb3e6745e2777b777347d8873e86ad006cff7",
+    "Jech/Chapter01/Tuples.lean": "955f8f396cf940c24335ae95d1af83d71565d926dcab300d4b5114369290f27f",
+    "book/Chapter01.html": "d5498f8f24c53717f0608db6457ca41bb06cfb99e99c210a18fecd2ea9ad1824"
+  },
+  "excluded_evolution": [
+    "Root Jech.lean imports of later chapters",
+    "Jech/Foundations/AxiomAudit.lean and verification tooling",
+    "New later-chapter source and progress metadata"
+  ],
+  "failures": []
+}

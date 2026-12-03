@@ -1,0 +1,80 @@
+{
+  "title": "Measurable Cardinals",
+  "subtitle": "Chapter 10 · Atoms, normalized transport, and least measure carriers · Work in progress",
+  "chapter": "10",
+  "expected_exercises": [],
+  "modules": [
+    {
+      "path": "Jech/Chapter10/TotalMeasures.lean",
+      "title": "The Measure Problem"
+    },
+    {
+      "path": "Jech/Chapter10/MeasureArithmetic.lean",
+      "title": "Arithmetic of finite measures"
+    },
+    {
+      "path": "Jech/Chapter10/MeasureNullIdeals.lean",
+      "title": "Null sets and sets of full measure"
+    },
+    {
+      "path": "Jech/Chapter10/TwoValuedMeasures.lean",
+      "title": "Two-valued measures and countably complete ultrafilters"
+    },
+    {
+      "path": "Jech/Chapter10/MeasureRestrictions.lean",
+      "title": "Restricting a measure to part of its carrier"
+    },
+    {
+      "path": "Jech/Chapter10/MeasureAtoms.lean",
+      "title": "Atoms and positive splittings"
+    },
+    {
+      "path": "Jech/Chapter10/CompleteFilterTransport.lean",
+      "title": "Transporting completeness to a new carrier"
+    },
+    {
+      "path": "Jech/Chapter10/NonprincipalTransport.lean",
+      "title": "Injective transport preserves nonprincipality"
+    },
+    {
+      "path": "Jech/Chapter10/AtomUltrafilters.lean",
+      "title": "Concentrating a measure on an atom"
+    },
+    {
+      "path": "Jech/Chapter10/LeastMeasurable.lean",
+      "title": "The least countably complete ultrafilter cardinal"
+    },
+    {
+      "path": "Jech/Chapter10/CardinalMeasures.lean",
+      "title": "Measurability expressed by an ultrafilter"
+    },
+    {
+      "path": "Jech/Chapter10/MeasurableInaccessible.lean",
+      "title": "A measurable cardinal is inaccessible"
+    },
+    {
+      "path": "Jech/Chapter10/MeasurePushforwards.lean",
+      "title": "Moving a measure along a function"
+    },
+    {
+      "path": "Jech/Chapter10/PositiveSeriesScaling.lean",
+      "title": "Positive scaling of a finite nonnegative series"
+    },
+    {
+      "path": "Jech/Chapter10/MeasureNormalization.lean",
+      "title": "Normalizing a positive finite measure"
+    },
+    {
+      "path": "Jech/Chapter10/NormalizedPushforwards.lean",
+      "title": "The normalized pushforward in Lemma 10.5"
+    },
+    {
+      "path": "Jech/Chapter10/SmallIdealCovers.lean",
+      "title": "Turning a small cover into null fibres"
+    },
+    {
+      "path": "Jech/Chapter10/LeastMeasure.lean",
+      "title": "The null ideal on a least measure carrier"
+    }
+  ]
+}
