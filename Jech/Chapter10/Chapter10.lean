@@ -40,36 +40,29 @@ import Jech.Chapter10.TwoValuedAdditivity
 import Jech.Chapter10.UlamMatrices
 import Jech.Chapter10.UlamSaturation
 import Jech.Chapter10.UlamConsequences
+import Jech.Chapter10.RealTranslations
+import Jech.Chapter10.LebesgueTranslations
+import Jech.Chapter10.VitaliRepresentatives
+import Jech.Chapter10.VitaliTranslations
+import Jech.Chapter10.VitaliCoverBounds
+import Jech.Chapter10.MeasurableFamilySums
+import Jech.Chapter10.VitaliNonmeasurability
+import Jech.Chapter10.LocalTranslations
+import Jech.Chapter10.DyadicTranslateFamilies
+import Jech.Chapter10.InvariantNullSets
+import Jech.Chapter10.TranslationObstruction
 
 /-!
-# Chapter 10: measures and measurable cardinals
+# Chapter 10: Vitali sets and the translation-invariance obstruction
 
-The checked development constructs nontrivial measures, their null ideals
-and full-measure filters, both inverse two-valued measure/ultrafilter
-graphs, atoms and their actual ultrafilters, restriction, normalization,
-pushforward and least-cardinal completeness. It includes both parts of
-Lemma 10.5 and null-ideal sigma-saturation with explicit Countable Choice.
+The actual interval-cover construction proves translation invariance of Lebesgue outer measure and the measurable-set/measure graph. Zorn constructs maximal rationally separated unit subsets; bounded rational translates prove full Exercise 10.1 and existence of a non-Lebesgue-measurable unit subset. A separate local argument proves that no total probability on the unit interval can satisfy translation invariance: actual dyadic translates force separated sets to be null, and clipped rational translates form a countable null cover of the interval. This argument never evaluates a hypothetical unit measure outside its carrier and does not assume agreement with Lebesgue measure. Earlier additivity, Ulam matrix and weak-inaccessibility results remain included.
 
-Arbitrary nonnegative sums are actual suprema of finite subsums. Their
-reindexing and countable-series identities, finite positive-support bound,
-and measure-family bridges prove Lemma 10.6 and Corollary 10.7. Countable
-Choice is explicit where countable positive support is required. The
-converse from additivity to null-ideal completeness requires no Choice.
+## Remaining scope
 
-Real-valued measurable cardinals are defined with actual kappa-additive
-measure witnesses. Small sets are null, positive subsets have full
-cardinality, and the carrying cardinal is regular. Exercise 10.4 proves
-the exact equivalence for two-valued measures without additional Choice;
-the constructed indicator measure proves that every measurable cardinal
-is real-valued measurable.
-
-Actual Ulam matrices prove Lemmas 10.12 through 10.14, including the
-finite-predecessor boundary. Corollary 10.15 proves weak inaccessibility
-of real-valued measurable cardinals, with explicit AC for the selected
-function family and union-cardinality bound.
-
-The chapter remains in progress. The full measure problem, splitting
-and halving trees, scale arguments, normal measures,
-strong compactness, supercompactness, the remaining six exercises and
-historical exposition remain explicit obligations in the inventory.
+- Theorem 10.1, Lemma 10.9 and Corollary 10.10 with actual splitting trees, branch-null partitions and induced atomless measures.
+- Literal-disjoint sigma-saturation versus Boolean quotient antichains.
+- Exact halving trees, Lebesgue extension, scale matrix and Lemma 10.16/Corollary 10.17.
+- Measurable-tree, normal quotient, Mahlo and Ramsey results 10.18–10.22.
+- Strong compactness and supercompactness with fine normal measures 10.23–10.24 and stated consequences.
+- Exercises 10.2–10.3 and 10.5–10.7, remaining displayed constructions, continuity and historical exposition.
 -/

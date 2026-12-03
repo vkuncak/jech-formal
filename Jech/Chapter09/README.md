@@ -277,6 +277,34 @@ has zero forbidden universe paths. The leaf builds in **286 jobs**,
 and the source/reader gates report no duplicate qualified names or
 missing metadata. The later higher-finite-arity consequence remains
 pending.
+A twenty-sixth frozen batch adds `LocalTreeBounds.lean`,
+`LocallyBoundedColorings.lean`, `ConfigurationProfiles.lean`,
+`FiniteConfigurationEnds.lean`, `FiniteProfileReduction.lean`,
+`FiniteArityWeakCompact.lean`, `PointColorings.lean`,
+`PointPartitionBounds.lean`, `IncreasingSetClosure.lean`,
+`ReflectionPatterns.lean`, `ReflectionClosure.lean`,
+`ReflectedSequences.lean`, `ErdosRadoLifting.lean`, and `ErdosRado.lean`.
+It completes the higher-finite-arity consequence of Lemma 9.26,
+**Theorem 9.6**, **Exercise 9.2**, the exact arity-one cofinality
+criterion, the positive-arity too-many-colors obstruction, and the
+continuum threshold for an omega-one homogeneous pair set. Locally
+small color sets give end-homogeneous carriers by the verified tree
+construction; actual finite-configuration profiles then lower the arity.
+For Erdős–Rado, the reflected-pattern carrier is built by an internal
+successor-cardinal-length closure, with small supports absorbed at one
+earlier stage. A second internal recursion chooses fresh realizers with
+the prescribed profile, and the finite binary-power induction gives the
+full source theorem. All simultaneous internal selections use explicit
+AC. Fixed finite arities are kept separate from the stronger simultaneous
+Ramsey-cardinal definition. The eighty-one-module strict reader passes
+with **666 public declarations** and **1612 mathematical expressions**;
+the compiled audit of **3407** loaded roots has zero forbidden universe
+paths. Both final leaves build together in **322 jobs**. Source, reader,
+exercise-statement, folded-proof, exact coverage, and qualified-name
+uniqueness gates all pass. The remaining mathematical constructions are
+Suslin normalization and the line/tree equivalence (9.13–9.14), and the
+Aronszajn construction (9.16), its two extension equations, and Exercise
+9.8.
 All other items remain pending until their corresponding checked modules
 are handed off.
 No existence of a weakly compact, Ramsey, Suslin, or Kurepa object is assumed
@@ -308,7 +336,7 @@ simultaneous selection or arbitrary well-ordering is used.
 | Lemma 9.3 | 110 | Color pairs of distinct binary kappa-sequences by their least differing coordinate; no three distinct sequences are homogeneous, hence there is no infinite homogeneous set. Transport to the cardinal representative. | Checked in `BinaryColorings.lean` |
 | Lemma 9.4 | 110 | For infinite kappa, two colors on pairs of the cardinal 2^kappa can prevent a homogeneous set of cardinality kappa-successor. | Checked in `SierpinskiPartition.lean` |
 | Lemma 9.5 | 110 | Lexicographic order on binary kappa-sequences has no increasing or decreasing kappa-successor sequence, for infinite kappa. | Checked in `BinaryLexBounds.lean`; stronger eventual constancy for a larger regular index cardinal |
-| Theorem 9.6 | 111 | For every finite n, beth_n-successor arrows an omega_1-sized homogeneous set in arity n+1 with countably many colors; include the reflected-pattern closure construction and actual recursive selections. | Pending |
+| Theorem 9.6 | 111 | For every finite n, beth_n-successor arrows an omega_1-sized homogeneous set in arity n+1 with countably many colors; include the reflected-pattern closure construction and actual recursive selections. | Checked in `ReflectionPatterns.lean`, `ReflectionClosure.lean`, `ReflectedSequences.lean`, `ErdosRadoLifting.lean`, and `ErdosRado.lean`, using `IncreasingSetClosure.lean`; actual bounded closure, exact reflected profiles, fresh recursive sequence, and finite binary-power induction with explicit AC |
 | Theorem 9.7 | 112–113 | Dushnik–Miller: every infinite cardinal kappa arrows (kappa,omega) in arity two, including the singular-cardinal case. | Checked in `DushnikMiller.lean`: large-neighborhood, regular-avoidance, and full singular-gluing cases; actual cofinal regular sequence, uniform blocks, separated indices, both small-union bounds, exact full size and ordinal target |
 | Definition 9.8 | 113 | A weakly compact cardinal is uncountable and satisfies kappa arrows kappa in arity two with two colors. | Checked in `PartitionCardinals.lean` |
 | Lemma 9.9 | 113 | Every weakly compact cardinal is regular and strong limit, hence inaccessible. | Checked in `WeakCompactInaccessible.lean`; regularity is choice-free, and the binary-power strong-limit conclusion has explicit AC |
@@ -356,14 +384,14 @@ simultaneous selection or arbitrary well-ordering is used.
 | --- | --- |
 | Infinite pigeonhole principle for a finite partition, and exact conversion between a coloring and its nonempty fibers. | Checked in `PartitionRelations.lean` and `ColoringPartitions.lean` |
 | Arrow monotonicity when increasing the source, decreasing the target size or number of colors, and decreasing finite arity. | Source, target, and color monotonicity are checked in `PartitionRelations.lean`; finite arity monotonicity for the source's infinite-cardinal target context is checked in `ArityMonotonicity.lean`, including zero arity and exact prefix preservation |
-| Failure with at least as many colors as source points for positive arity and infinite target; the arity-one characterization in terms of cardinal comparison and cofinality. | Pending |
-| The threshold kappa arrows omega_1 in pairs exactly above the continuum, combining 9.4 with 9.6. | Pending |
+| Failure with at least as many colors as source points for positive arity and infinite target; the arity-one characterization in terms of cardinal comparison and cofinality. | Checked in `PointColorings.lean` and `PointPartitionBounds.lean`: exact singleton/fibre bridge, positive-arity injective-color obstruction, choice-free full-target cofinality criterion, and explicit-AC smaller-target case |
+| The threshold kappa arrows omega_1 in pairs exactly above the continuum, combining 9.4 with 9.6. | Checked in `ErdosRado.lean`: `omegaOne_pair_partition_iff_above_continuum`, using the exact binary-color negative relation and the countable-color positive theorem |
 | Tree predecessors form initial segments; levels are antichains; chains are well-ordered; maximal-chain branches and their lengths are actual bounded sets. | Checked in `Trees.lean`; maximal extension and further branch structure being developed separately |
 | The general complete-line and dense-line formulations of Suslin's problem agree, preserving the corrected endpoint conventions from Chapter 4. | Pending |
 | The source Aronszajn tree admits a strictly increasing real-valued map, and special means such a map into the rationals; construct a special example if the refined construction is used. | Pending |
 | Almost disjoint function graphs give an almost disjoint family of kappa-successor many kappa-sized subsets of kappa, using the proved infinite cardinal square bijection. | Checked in `AlmostDisjointFunctions.lean` and `DiagonalFamilies.lean`, with exact cardinality and actual transported families |
 | Kurepa branches give aleph_2 almost disjoint functions from omega_1 into omega through chosen level enumerations. | Checked in `KurepaFunctions.lean`, with actual bounded level injections, canonical branch nodes, permanent separation, and exact cardinality |
-| Tree property on regular uncountable cardinals; the stated finite-arity strengthening for inaccessible cardinals with the tree property. | Tree-property definition and full pair characterization are checked in `TreeProperty.lean`, `TreePropertyPartition.lean`, and `WeakCompactTrees.lean`; the higher-finite-arity strengthening remains pending |
+| Tree property on regular uncountable cardinals; the stated finite-arity strengthening for inaccessible cardinals with the tree property. | Tree-property definition and full pair characterization are checked in `TreeProperty.lean`, `TreePropertyPartition.lean`, and `WeakCompactTrees.lean`; the higher-finite-arity strengthening is checked in `FiniteArityWeakCompact.lean`, with actual locally small coloring trees and finite-profile reduction for every fixed finite arity |
 | Ramsey-cardinal definition, implication to weak compactness, and the failure of the simultaneous relation on omega. | Checked in `PartitionCardinals.lean` and `FiniteArityColoring.lean` |
 | Baumgartner–Hajnal and the best-possible Erdős–Rado discussion; the consistency/independence/equiconsistency assertions about arrows, Suslin trees, special Aronszajn trees, and Kurepa trees. | Source context: no metatheoretic result will be claimed without a corresponding formal development |
 | The later-chapter assertion that a weakly compact cardinal is its own indexed inaccessible cardinal. | Forward reference, to be discharged in its assigned later chapter |
@@ -377,7 +405,7 @@ natural-language solution. A partial subpart does not complete its parent.
 | --- | --- | --- |
 | 9.1(i) | Every infinite partial order has an infinite chain or an infinite antichain. | Checked in `OrderRamsey.lean`, by the actual three-color pair graph and a countable internal range |
 | 9.1(ii) | Every infinite linear order has an infinite strictly increasing sequence or an infinite strictly decreasing sequence. | Checked in `OrderRamsey.lean`, with an actual injective omega-domain sequence |
-| 9.2 | For infinite kappa, iterated binary exponentiation exp_n(kappa) has successor arrows kappa-successor in arity n+1 with kappa colors; include the n=1 specialization. | Pending |
+| 9.2 | For infinite kappa, iterated binary exponentiation exp_n(kappa) has successor arrows kappa-successor in arity n+1 with kappa colors; include the n=1 specialization. | Checked in `ErdosRado.lean`: full general infinite-cardinal finite-tower theorem `exercise_9_2`, with its pair specialization `erdosRado_pairs` |
 | 9.3 | omega_1 arrows (omega_1,omega+1) in arity two, including the Fodor argument for finite maximal color-one sets. | Checked in `PairCliques.lean`, `OrdinalPairTargets.lean`, and `OmegaOnePairs.lean`; actual maximal clique selection, exact successor-type extraction, checked Fodor thinning, and the common-clique maximality contradiction |
 | 9.4 | Every infinite cardinal fails the two-color relation for infinite omega-sequences with an omega-sized homogeneous set; implement representatives modulo finite disagreement and parity. | Checked in `FiniteSequenceChanges.lean`, `InfiniteConfigurations.lean`, and `InfiniteArityColoring.lean`; actual classes, bounded AC representatives, exact finite counts, and the gap-preserving parity change are proved |
 | 9.5 | König's lemma for an internal height-omega tree with finite levels: existence of an infinite branch. | Checked in `TreeKonig.lean`, with actual finite-cone pruning, explicit AC-to-DC, and a maximal branch of exact length omega |

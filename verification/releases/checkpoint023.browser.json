@@ -1,0 +1,189 @@
+{
+  "status": "passed",
+  "chapters": [
+    {
+      "chapter": 7,
+      "html_sha256": "5ca5f7df237e9b84ff772375b7567e6af7dadebb6b464b8d71af4def5c3435e5",
+      "entry_mode": "file://, network offline",
+      "diagnostics": {
+        "mathErrors": [],
+        "mathCount": 2288,
+        "expectedMathCount": 2288,
+        "mathCoverageMatches": true,
+        "sourceFiles": 130,
+        "searchItems": 2550,
+        "proofCount": 165,
+        "expectedProofCount": 165,
+        "solutionCount": 33
+      },
+      "proof_panels": 165,
+      "initially_open_proofs": 0,
+      "initially_open_formalizations": 0,
+      "exercise_headings": [
+        "Exercise 7.3: deciding a union",
+        "Exercise 7.1: restrict the carrier to a large set",
+        "Exercise 7.5: transport along a function",
+        "Exercise 7.4: an iterated ultrafilter on a product",
+        "Exercise 7.2: singleton requirements generate every finite requirement",
+        "Exercise 7.16: allowing fewer than kappa requirements",
+        "Exercise 7.13: a singular carrier forces principality",
+        "Exercise 7.14: measure zero as countable smallness",
+        "Exercise 7.15: category as countable smallness",
+        "Exercise 7.6: a unique limit for every bounded real sequence",
+        "Exercise 7.7: the decreasing-sequence characterization",
+        "Exercise 7.8 \u2014 Order type omega or its reverse",
+        "Exercise 7.9: constant or one-to-one on a large set",
+        "Exercise 7.10 \u2014 The fixed-point lemma",
+        "Exercise 7.11: mutual reducibility",
+        "Exercise 7.12: minimality is the Ramsey property",
+        "Exercise 7.26 \u2014 Sums alone characterize completeness",
+        "Exercise 7.27 \u2014 Distributive and De Morgan identities",
+        "Exercise 7.23 \u2014 A relative algebra as an ideal quotient",
+        "Exercise 7.21 \u2014 Representation by the atoms",
+        "Exercise 7.19",
+        "Exercise 7.29",
+        "Exercise 7.30 \u2014 Sikorski's extension theorem",
+        "Exercise 7.17",
+        "Exercise 7.18",
+        "Exercise 7.20",
+        "Exercise 7.33 \u2014 Small sums suffice under saturation",
+        "Exercise 7.24",
+        "Exercise 7.25",
+        "Exercise 7.31",
+        "Exercise 7.28",
+        "The finite step in Exercise 7.22",
+        "Exercise 7.22 \u2014 Uniqueness up to isomorphism",
+        "Stability for Exercise 7.32",
+        "Making the finite factors in Exercise 7.32 explicit",
+        "Exercise 7.32 \u2014 The carrier absorbs countable sequences"
+      ],
+      "heading_weights": [
+        "700"
+      ],
+      "missing_anchor_targets": [],
+      "search_opens_lean": true,
+      "mobile_document_width": 390,
+      "javascript_errors": [],
+      "external_requests": [],
+      "status": "passed"
+    },
+    {
+      "chapter": 9,
+      "html_sha256": "ee153abc7f0cdd34f58a59aca48ec65c8f01038283c2e12622d6284a454c97b9",
+      "entry_mode": "file://, network offline",
+      "diagnostics": {
+        "mathErrors": [],
+        "mathCount": 1612,
+        "expectedMathCount": 1612,
+        "mathCoverageMatches": true,
+        "sourceFiles": 81,
+        "searchItems": 1477,
+        "proofCount": 106,
+        "expectedProofCount": 106,
+        "solutionCount": 13
+      },
+      "proof_panels": 106,
+      "initially_open_proofs": 0,
+      "initially_open_formalizations": 0,
+      "exercise_headings": [
+        "Exercise 9.1(i)",
+        "Exercise 9.1(ii)",
+        "Exercise 9.13: the simultaneous relation fails on omega",
+        "Exercise 9.5 \u2014 K\u00f6nig's lemma",
+        "Exercise 9.7",
+        "Exercise 9.6",
+        "Exercise 9.11",
+        "Exercise 9.12: the stationary almost-disjoint family",
+        "Exercise 9.10",
+        "Exercise 9.9",
+        "Exercise 9.4",
+        "Exercise 9.3",
+        "Exercise 9.2"
+      ],
+      "heading_weights": [
+        "700"
+      ],
+      "missing_anchor_targets": [],
+      "search_opens_lean": true,
+      "mobile_document_width": 390,
+      "javascript_errors": [],
+      "external_requests": [],
+      "status": "passed"
+    },
+    {
+      "chapter": 10,
+      "html_sha256": "d697c527efed49d8b60dd143f9853f580174572d710fe47d0afe9d4874f55064",
+      "entry_mode": "file://, network offline",
+      "diagnostics": {
+        "mathErrors": [],
+        "mathCount": 738,
+        "expectedMathCount": 738,
+        "mathCoverageMatches": true,
+        "sourceFiles": 53,
+        "searchItems": 768,
+        "proofCount": 53,
+        "expectedProofCount": 53,
+        "solutionCount": 2
+      },
+      "proof_panels": 53,
+      "initially_open_proofs": 0,
+      "initially_open_formalizations": 0,
+      "exercise_headings": [
+        "Exercise 10.4: two-valued measures and complete ultrafilters",
+        "Exercise 10.4 \u2014 The measure and ultrafilter forms agree",
+        "The set in Exercise 10.1",
+        "Assembling the family used in Exercise 10.1",
+        "Exercise 10.1: a Vitali set is not Lebesgue measurable",
+        "Exercise 10.1 \u2014 A Vitali set is not Lebesgue measurable"
+      ],
+      "heading_weights": [
+        "700"
+      ],
+      "missing_anchor_targets": [],
+      "search_opens_lean": true,
+      "mobile_document_width": 390,
+      "javascript_errors": [],
+      "external_requests": [],
+      "status": "passed"
+    },
+    {
+      "chapter": 11,
+      "html_sha256": "6871a1c9e079231d6018764b48df8f63025048471adf846d6998e935a62c21e4",
+      "entry_mode": "file://, network offline",
+      "diagnostics": {
+        "mathErrors": [],
+        "mathCount": 170,
+        "expectedMathCount": 170,
+        "mathCoverageMatches": true,
+        "sourceFiles": 14,
+        "searchItems": 362,
+        "proofCount": 17,
+        "expectedProofCount": 17,
+        "solutionCount": 0
+      },
+      "proof_panels": 17,
+      "initially_open_proofs": 0,
+      "initially_open_formalizations": 0,
+      "exercise_headings": [],
+      "heading_weights": [
+        "700"
+      ],
+      "missing_anchor_targets": [],
+      "search_opens_lean": true,
+      "mobile_document_width": 390,
+      "javascript_errors": [],
+      "external_requests": [],
+      "status": "passed"
+    }
+  ],
+  "archive_sha256": "7a248ab486db3e83f2e1549fa2608fe624bb569e6999ce61538a3b85f428b3f2",
+  "checkpoint_label": "boolean-complete-erdos-rado-vitali-023",
+  "visual_review": {
+    "status": "passed",
+    "screenshots": [
+      "chapter10-desktop.png",
+      "chapter11-mobile.png"
+    ],
+    "findings": "Readable bold headings, mathematical display, closed formal layer, and no clipping at the inspected widths."
+  }
+}

@@ -1,10 +1,11 @@
 {
   "title": "Combinatorial Set Theory",
-  "subtitle": "Chapter 9 · The weak-compactness and tree-property equivalence · Work in progress",
+  "subtitle": "Chapter 9 · Erdos–Rado and finite partition relations · Work in progress",
   "chapter": "9",
   "expected_exercises": [
     "9.1(i)",
     "9.1(ii)",
+    "9.2",
     "9.3",
     "9.4",
     "9.5",
@@ -284,6 +285,62 @@
     {
       "path": "Jech/Chapter09/WeakCompactTrees.lean",
       "title": "Weak compactness gives the tree property"
+    },
+    {
+      "path": "Jech/Chapter09/LocalTreeBounds.lean",
+      "title": "Small levels from local value bounds"
+    },
+    {
+      "path": "Jech/Chapter09/LocallyBoundedColorings.lean",
+      "title": "Pair colorings with a small range after each point"
+    },
+    {
+      "path": "Jech/Chapter09/ConfigurationProfiles.lean",
+      "title": "Encoding finite-configuration profiles as pair colors"
+    },
+    {
+      "path": "Jech/Chapter09/FiniteConfigurationEnds.lean",
+      "title": "The last point of a finite ordinal configuration"
+    },
+    {
+      "path": "Jech/Chapter09/FiniteProfileReduction.lean",
+      "title": "Lowering an arity on an end-homogeneous profile set"
+    },
+    {
+      "path": "Jech/Chapter09/FiniteArityWeakCompact.lean",
+      "title": "Every fixed finite arity at a weakly compact cardinal"
+    },
+    {
+      "path": "Jech/Chapter09/PointColorings.lean",
+      "title": "One-point colorings and their fibers"
+    },
+    {
+      "path": "Jech/Chapter09/PointPartitionBounds.lean",
+      "title": "The elementary boundaries of arrow notation"
+    },
+    {
+      "path": "Jech/Chapter09/IncreasingSetClosure.lean",
+      "title": "Transfinite closure under a bounded witness rule"
+    },
+    {
+      "path": "Jech/Chapter09/ReflectionPatterns.lean",
+      "title": "Counting the patterns that must be reflected"
+    },
+    {
+      "path": "Jech/Chapter09/ReflectionClosure.lean",
+      "title": "The reflected-pattern set in Erdős–Rado"
+    },
+    {
+      "path": "Jech/Chapter09/ReflectedSequences.lean",
+      "title": "A long sequence with one external comparison point"
+    },
+    {
+      "path": "Jech/Chapter09/ErdosRadoLifting.lean",
+      "title": "Raising the arity by one binary exponent"
+    },
+    {
+      "path": "Jech/Chapter09/ErdosRado.lean",
+      "title": "The Erdős–Rado theorem"
     }
   ]
 }

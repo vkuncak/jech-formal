@@ -77,6 +77,7 @@ import Jech.Chapter07.BooleanCompletionUniqueness
 import Jech.Chapter07.CompleteSubalgebras
 import Jech.Chapter07.BooleanAntichains
 import Jech.Chapter07.RegularSubalgebras
+import Jech.Chapter07.NonregularBooleanInclusions
 import Jech.Chapter07.BooleanInfinitaryLaws
 import Jech.Chapter07.BorelBooleanIdeals
 import Jech.Chapter07.BooleanCompletenessTerminology
@@ -129,12 +130,7 @@ import Jech.Chapter07.BooleanCountablePowers
 import Jech.Chapter07.HistoricalNotes
 
 /-!
-# Chapter 7: The Lindenbaum algebra and all thirty-three exercises
+# Chapter 7: Complete mathematical inventory, with explicit bibliographic boundaries
 
-The reader includes all thirty-three Chapter 7 exercises and all subparts. Two explicit counterexamples concerning complete subalgebras and ambient maximality remain pending after final source comparison. The final batches construct the partition-product and atomic/atomless decomposition for Exercise 7.32, the actual first-order syntax and finite proof codes, the Boolean algebra of provable-equivalence classes, and the exact Borel null/meager examples. Historical notes distinguish the cited Comfort–Hager sigma-complete strengthening from the exercise theorem actually formalized. The source retains explicit Choice assumptions and all internal carrier constructions.
-
-## Remaining scope
-
-- Explicit counterexample: an abstractly complete Boolean subalgebra need not preserve ambient suprema.
-- Explicit counterexample: an internally maximal antichain need not remain maximal in the ambient Boolean algebra; final source review after the shared example.
+The complete inventoried mathematical development contains all numbered definitions, results, displays, and all thirty-three exercises with their subparts. The final actual Stone-space counterexample proves both that an abstractly complete Boolean subalgebra need not preserve ambient suprema and that an internally maximal antichain need not be maximal in its ambient algebra. The arbitrary-language first-order Lindenbaum construction, Borel null/meager ideals, exact completeness terminology, and all earlier filter, ultrafilter and Boolean-algebra constructions are retained. Historical metatheoretic reports and the cited Comfort–Hager sigma-complete strengthening remain explicitly bibliographic; the complete-algebra Exercise 7.32 is proved.
 -/

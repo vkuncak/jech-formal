@@ -1,0 +1,19 @@
+{
+  "status": "ready_for_repository_publication",
+  "checkpoint": 23,
+  "label": "boolean-complete-erdos-rado-vitali-023",
+  "archive": {
+    "filename": "boolean-complete-erdos-rado-vitali-023.zip",
+    "bytes": 26064797,
+    "sha256": "7a248ab486db3e83f2e1549fa2608fe624bb569e6999ce61538a3b85f428b3f2",
+    "file_count": 1108
+  },
+  "build_jobs": 1126,
+  "public_declarations": 7243,
+  "tooling_tests": 48,
+  "rendered_chapters": 11,
+  "browser_status": "passed",
+  "chapter01_preservation": "passed",
+  "source_of_truth": "immutable checkpoint archive",
+  "persistence": "GitHub publication authorized; repository-backed sources do not require a duplicate Library upload"
+}

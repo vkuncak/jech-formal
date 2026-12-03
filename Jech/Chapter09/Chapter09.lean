@@ -65,16 +65,29 @@ import Jech.Chapter09.TreeLexicographic
 import Jech.Chapter09.OrderAgreementColoring
 import Jech.Chapter09.LargeTreeCones
 import Jech.Chapter09.WeakCompactTrees
+import Jech.Chapter09.LocalTreeBounds
+import Jech.Chapter09.LocallyBoundedColorings
+import Jech.Chapter09.ConfigurationProfiles
+import Jech.Chapter09.FiniteConfigurationEnds
+import Jech.Chapter09.FiniteProfileReduction
+import Jech.Chapter09.FiniteArityWeakCompact
+import Jech.Chapter09.PointColorings
+import Jech.Chapter09.PointPartitionBounds
+import Jech.Chapter09.IncreasingSetClosure
+import Jech.Chapter09.ReflectionPatterns
+import Jech.Chapter09.ReflectionClosure
+import Jech.Chapter09.ReflectedSequences
+import Jech.Chapter09.ErdosRadoLifting
+import Jech.Chapter09.ErdosRado
 
 /-!
-# Chapter 9: The weak-compactness and tree-property equivalence
+# Chapter 9: Erdos–Rado and finite partition relations
 
-Both directions of Lemma 9.26 and the exact equivalence of weak compactness with inaccessibility plus the tree property are now checked. The construction includes actual ordinal sequence trees, coloring trees, lexicographic orders, large cones, cofinal chains and full-size branches, with explicit AC. The full Dushnik–Miller theorem and earlier partition, tree and exercise developments remain included.
+The full finite-arity Erdos–Rado theorem is proved using actual reflection closures, reflected endpoint graphs, the lifting argument, and finite binary-power induction. Exercise 9.2, the exact continuum threshold for the uncountable pair relation, one-point/cofinality boundaries, and all higher finite-arity consequences of weak compactness are included. The full Dushnik–Miller theorem and both directions of the weak-compactness/tree-property equivalence remain included. All selection and cardinal-normalization hypotheses remain explicit.
 
 ## Remaining scope
 
-- Higher finite-arity consequences following Lemma 9.26 and remaining partition results including Erdos–Rado with all source hypotheses.
-- Suslin-line normalization and tree equivalence, Suslin/Aronszajn existence and all associated constructions.
-- Exercises 9.2 and 9.8 with every subpart.
-- Remaining source constructions and historical exposition.
+- Suslin-line normalization and the Suslin line/tree equivalence, the actual Aronszajn construction, and all associated source constructions.
+- Exercise 9.8 with every subpart and exact strict-upper-bound requirements.
+- Final comparison of every numbered display and unnumbered assertion, and remaining historical exposition.
 -/
