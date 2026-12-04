@@ -602,6 +602,8 @@ Jech/Common/Ordinal/
 
 The public textbook theorem should normally be stated at the internal level.
 
+Follow the [set-theoretic migration plan](docs/SET_THEORETIC_MIGRATION.md) when moving an existing development to the internal level. Keep the current APIs available during the transition and use comparison theorems to check each replacement.
+
 ---
 
 ## 8. Chapter-by-chapter objectives
