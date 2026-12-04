@@ -88,8 +88,8 @@ jobs:
           <meta charset="utf-8">
           <meta name="viewport" content="width=device-width, initial-scale=1">
           <meta http-equiv="refresh" content="0; url=book/">
-          <title>Jech set theory</title>
-          <p><a href="book/">Read the textbook</a></p>
+          <title>Jech Set Theory Formal Companion</title>
+          <p><a href="book/">Open the formal companion</a></p>
           </html>
           HTML
       - name: Upload the generated Pages site

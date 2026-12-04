@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "renderer_version": "1.2.0",
+  "renderer_version": "1.3.0",
   "manifest": "book/chapter05.json",
   "manifest_sha256": "648d4840f315e3a1de95fe31450ba233ac9c888eeadc78a229ff560a27865095",
   "html_generated": true,
@@ -93329,8 +93329,8 @@
       ]
     }
   ],
-  "html_bytes": 32613895,
-  "html_sha256": "376d56e0674c9073990a29994687547f4f49600b3b091f7c7e4cf43416f745f7",
+  "html_bytes": 32624147,
+  "html_sha256": "ad8d42f3134d8bdd9df8e2dead33050a20c2c3e976214a9275ad2d47b27c152d",
   "chapter_progress_status": "completed",
   "progress_ledger_sha256": "52825334d05b96080aebf3fc615bb73f41c3b9f5749ca1172c5f82bb875272e1"
 }

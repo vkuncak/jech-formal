@@ -27,6 +27,8 @@ class DataScript(HTMLParser):
         self.ids = []
         self.links = []
         self.copy_keys = []
+        self.preview_parts = []
+        self.lemma_links = []
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -34,11 +36,13 @@ class DataScript(HTMLParser):
             self.ids.append(attrs["id"])
         if tag == "a" and "href" in attrs:
             self.links.append(attrs["href"])
+            if "data-lemma" in attrs:
+                self.lemma_links.append((attrs["href"], attrs["data-lemma"]))
         if "data-copy" in attrs:
             self.copy_keys.append(attrs["data-copy"])
         if tag == "script":
             self.scripts.append(attrs)
-            self.active = attrs.get("id") == "reader-data"
+            self.active = attrs.get("id")
         if tag in {"script", "img", "iframe", "link"}:
             for key in {"src", "href"}:
                 if key in attrs:
@@ -49,8 +53,10 @@ class DataScript(HTMLParser):
             self.active = False
 
     def handle_data(self, data):
-        if self.active:
+        if self.active == "reader-data":
             self.parts.append(data)
+        if self.active == "lemma-previews":
+            self.preview_parts.append(data)
 
 
 class LexerTests(unittest.TestCase):
@@ -67,6 +73,46 @@ def one : Nat := 1
         self.assertEqual(sum(t.kind == "narrative" for t in module.tokens), 1)
         self.assertEqual(len(module.declarations), 1)
         self.assertEqual(len(module.declarations[0].docs), 1)
+
+    def test_proof_free_statements_preserve_exact_multiline_lean(self):
+        header = '''@[simp] theorem exact (h : (let s := ":="; s) = ":=") :
+    let n := 3
+    n = 3 /- := in comment -/'''
+        module = self.parse(header + ''' := by
+  rfl
+
+theorem structured : SomeStructure where
+  witness := proof
+''')
+        self.assertEqual(reader.lean_statement(module, module.declarations[0]), header)
+        self.assertEqual(reader.lean_statement(module, module.declarations[1]),
+                         "theorem structured : SomeStructure")
+
+    def test_lemma_metadata_uses_one_explicit_statement(self):
+        module = self.parse('''namespace Test
+/-- **Source:** Example. **Statement.** Preserve $x$ and the literal `**Proof:**`.
+**Proof idea:** Do not include the proof. -/
+theorem described : True := by trivial
+/-- **Source:** Example. **Proof:** Explanation only. -/
+theorem missing : True := by trivial
+/-- **Statement:** First. **Natural-language statement:** Second. -/
+theorem ambiguous : True := by trivial
+/-- **Definition:** A theorem documented using the definition label. -/
+theorem described_as_definition : True := by trivial
+private theorem helper : True := by trivial
+end Test
+''')
+        index = reader.ReferenceIndex([("Chapter01.html", [module])])
+        described = index.lemmas["decl-Test.described"]
+        self.assertEqual(described.statement, "Preserve $x$ and the literal `**Proof:**`.")
+        self.assertIn('data-tex="x"', described.statement_html)
+        self.assertIn("<code>**Proof:**</code>", described.statement_html)
+        for name in ("missing", "ambiguous"):
+            self.assertIsNone(index.lemmas[f"decl-Test.{name}"].statement)
+            self.assertEqual(index.lemmas[f"decl-Test.{name}"].lean, f"theorem {name} : True")
+        self.assertEqual(index.lemmas["decl-Test.described_as_definition"].statement,
+                         "A theorem documented using the definition label.")
+        self.assertNotIn("decl-Test.helper", index.lemmas)
 
     def test_apostrophes_and_character_literals(self):
         text = '''namespace Test
@@ -392,7 +438,7 @@ end Test
         for decl in module.declarations:
             self.assertEqual(data["code"][decl.anchor + "-code"], self.source[decl.start:decl.end])
         self.assertFalse(parser.external_resources)
-        self.assertEqual(len(parser.scripts), 4)
+        self.assertEqual(len(parser.scripts), 5)
         self.assertIn("\\u003c/script\\u003e", output.read_text())
 
     def test_identical_input_produces_identical_html(self):
@@ -493,9 +539,47 @@ end Next
         for page, (_, parser) in outputs.items():
             for link in parser.links:
                 path = urlsplit(link)
-                if not path.scheme:
+                if not path.scheme and path.path not in {"index.html", reader.LEMMA_INDEX_PAGE}:
                     ids = outputs[path.path or page][1].ids
                     self.assertEqual(ids.count(unquote(path.fragment)), 1, link)
+
+    def test_lemma_previews_keep_direct_and_numbered_cross_chapter_links(self):
+        source = reader.parse_module("Jech/Here.lean", "Here", '''namespace Here
+/-! See Lemma 2.1, `There.same`, `same`, and [the checked result](#decl-There.same).
+See [an external mention](https://example.com/#decl-There.same).
+<a href="#decl-Here.same" data-lemma="forged">the local result</a> -/
+/-- **Statement:** A local result. -/
+theorem same : True := by trivial
+theorem uses : True := There.same
+end Here
+''')
+        target = reader.parse_module("Jech/There.lean", "There", '''namespace There
+/-! **Lemma 2.1.** The result. -/
+/-- **Source:** Jech, Lemma 2.1. **Statement:** A **statement**, with $x$.
+**Proof:** Should never enter the preview. -/
+theorem same : True := by trivial
+end There
+''')
+        references = reader.ReferenceIndex([("Chapter01.html", [source]), ("Chapter02.html", [target])])
+        renderer = reader.BookRenderer([source], references, "Chapter01.html")
+        body = renderer.render_body()
+        book = reader.make_html({"title": "Here", "chapter": "1"}, renderer, body)
+        parsed = DataScript()
+        parsed.feed(book)
+        direct = "Chapter02.html#decl-There.same"
+        self.assertEqual(parsed.lemma_links.count((direct, "There.same")), 3)
+        numbered = next(href for href in parsed.links if href.startswith("Chapter02.html#result-"))
+        self.assertIn((numbered, "There.same"), parsed.lemma_links)
+        self.assertIn(("#decl-Here.same", "Here.same"), parsed.lemma_links)
+        self.assertNotIn("forged", {name for _, name in parsed.lemma_links})
+        self.assertIn("<code>same</code>", body)
+        previews = json.loads("".join(parsed.preview_parts))
+        self.assertEqual(set(previews), {"Here.same", "There.same"})
+        self.assertEqual(previews["There.same"]["statement"], "A **statement**, with $x$.")
+        self.assertEqual(previews["There.same"]["lean"], "theorem same : True")
+        self.assertIn("<strong>statement</strong>", previews["There.same"]["statementHtml"])
+        self.assertIn('data-tex="x"', previews["There.same"]["statementHtml"])
+        self.assertNotIn("Should never enter", json.dumps(previews))
 
     def test_check_mode_writes_no_html(self):
         output = self.root / "book/no.html"

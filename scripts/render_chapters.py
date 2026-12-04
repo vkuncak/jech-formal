@@ -145,15 +145,118 @@ def write_index(progress: dict, reports: dict[int, dict], output: Path) -> None:
                      f'<p>{esc(row.get("summary", "Formalization has not started."))}</p>{count}{"".join(inventory)}</section>')
     result = '''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jech set theory: chapter readers and progress</title><style>
+<title>''' + esc(reader.BOOK_TITLE) + '''</title><style>
 :root{color-scheme:light}*{box-sizing:border-box}body{max-width:960px;margin:0 auto;padding:48px 24px 80px;background:#fcfbf8;color:#26332c;font:18px/1.7 Georgia,serif}h1{font-size:2.5rem;line-height:1.2}h2{font-size:1.4rem;line-height:1.4;font-weight:700}a{color:#275f4b;text-underline-offset:.2em}.intro{color:#526056;max-width:75ch}section{border-top:1px solid #d9dfd8;padding:25px 0}.status{font:700 .72rem/1.5 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:#66746a}.completed{color:#236247}.in_progress{color:#8d5b18}.count{font-size:.9rem;color:#677367}details{margin:.6rem 0;font-size:.95rem}summary{cursor:pointer;font-weight:700}ul{padding-left:1.4rem}li{overflow-wrap:anywhere}footer{border-top:1px solid #d9dfd8;margin-top:2rem;padding-top:1rem;font-size:.9rem}@media(max-width:600px){body{padding:25px 18px}h1{font-size:2rem}}@media print{body{max-width:none;background:#fff}details{display:block}details>ul{display:block}}
-</style></head><body><h1>Set theory, chapter by chapter</h1>
+</style></head><body><h1>''' + esc(reader.BOOK_TITLE) + '''</h1>
+<nav aria-label="Book navigation"><a href="''' + reader.LEMMA_INDEX_PAGE + '''">Lemma index</a></nav>
 <p class="intro">The Lean files are the primary textbook source. Open a chapter to read its mathematical narrative, reveal English proofs, or inspect the checked Lean development.</p>
 <p class="intro"><strong>A compiled checkpoint can contain unfinished chapters.</strong> Compilation and the dependency audit cover the included formal declarations. The status and item lists below describe the remaining textbook scope; they are an editorial inventory, not a theorem of completeness.</p>
 ''' + "\n".join(cards) + '''
 <footer>See <a href="../docs/CHECKPOINTS.md">checkpoint instructions</a> and <a href="../docs/TEXTBOOK_RENDERER.md">the renderer guide</a>. Chapter coverage comes from <a href="progress.json">progress.json</a>.</footer></body></html>
 '''
     output.write_text(result, encoding="utf-8")
+
+
+def write_lemma_index(progress: dict, references: reader.ReferenceIndex, output: Path) -> None:
+    esc = html.escape
+    chapters = {f"Chapter{row['chapter']:02d}.html": f"{row['chapter']}. {row['title']}"
+                for row in progress["chapters"] if row["status"] != "pending"}
+    by_chapter: dict[str, list[reader.LemmaEntry]] = {}
+    for entry in sorted(references.lemmas.values(), key=lambda item: item.name.casefold()):
+        by_chapter.setdefault(entry.target.page, []).append(entry)
+    options = ['<option value="">All chapters</option>']
+    sections = []
+    for page, entries in sorted(by_chapter.items()):
+        options.append(f'<option value="{esc(page)}">{esc(chapters[page])}</option>')
+        articles = []
+        for entry in entries:
+            statement = (f'<div class="english-statement">{entry.statement_html}</div>' if entry.statement_html
+                         else '<p class="missing">No single English statement is recorded in the source metadata.</p>')
+            lean = (f'<pre><code>{esc(entry.lean)}</code></pre>' if entry.lean else
+                    '<p class="missing">The Lean statement is available in its chapter.</p>')
+            articles.append(f'<article id="{esc(entry.target.anchor)}" class="lemma-entry">'
+                            f'<h3><a class="lemma-name" href="{esc(entry.target.href(""))}">{esc(entry.name)}</a></h3>'
+                            f'{statement}{lean}</article>')
+        sections.append(f'<details class="lemma-chapter" data-chapter="{esc(page)}">'
+                        f'<summary>{esc(chapters[page])} <span>({len(entries)})</span></summary>'
+                        + "\n".join(articles) + '</details>')
+    index_js = r'''
+(() => {
+  const search = document.getElementById("lemma-filter");
+  const chapter = document.getElementById("lemma-chapter");
+  const status = document.getElementById("lemma-count");
+  const groups = Array.from(document.querySelectorAll(".lemma-chapter"), group => ({
+    group,
+    entries: Array.from(group.querySelectorAll(".lemma-entry"), entry => ({
+      entry,
+      name: entry.querySelector(".lemma-name").textContent.toLowerCase()
+    }))
+  }));
+  const typeset = group => {
+    for (const node of group.querySelectorAll("[data-tex]:not([data-index-typeset])")) {
+      if (!window.katex) break;
+      if (node.closest("[hidden]")) continue;
+      window.katex.render(node.dataset.tex, node, {displayMode: node.classList.contains("math-display"),
+        throwOnError: false, trust: false, output: "htmlAndMathml"});
+      node.dataset.indexTypeset = "";
+    }
+  };
+  const filter = () => {
+    const query = search.value.toLowerCase().trim();
+    let count = 0;
+    for (const {group, entries} of groups) {
+      const inChapter = !chapter.value || chapter.value === group.dataset.chapter;
+      let matches = 0;
+      for (const {entry, name} of entries) {
+        const visible = inChapter && name.includes(query);
+        entry.hidden = !visible;
+        if (visible) matches++;
+      }
+      group.hidden = !matches;
+      if (matches && (query || chapter.value)) group.open = true;
+      if (matches && group.open) typeset(group);
+      count += matches;
+    }
+    status.textContent = count + (count === 1 ? " statement" : " statements");
+  };
+  for (const {group} of groups) group.addEventListener("toggle", () => {
+    if (group.open) typeset(group);
+  });
+  const showTarget = () => {
+    if (!location.hash) return;
+    let id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+    const entry = document.getElementById(id);
+    if (!entry?.classList.contains("lemma-entry")) return;
+    search.value = chapter.value = "";
+    filter();
+    entry.closest("details").open = true;
+    typeset(entry);
+    entry.scrollIntoView();
+  };
+  search.addEventListener("input", filter);
+  chapter.addEventListener("change", filter);
+  window.addEventListener("hashchange", showTarget);
+  showTarget();
+})();
+'''
+    css = '''
+:root{color-scheme:light}*{box-sizing:border-box}body{max-width:1050px;margin:0 auto;padding:32px 24px 70px;background:#fcfbf8;color:#26332c;font:18px/1.6 Georgia,serif}a{color:#275f4b;text-underline-offset:.2em}h1{margin-bottom:.3rem}h3{margin:0;font-size:1.05rem;overflow-wrap:anywhere;font-family:monospace}.filters{display:flex;flex-wrap:wrap;align-items:end;gap:1rem;margin:1.25rem 0}.filters label{display:grid;font:600 .9rem/1.5 system-ui,sans-serif}.filters input,.filters select{font:inherit;padding:.45rem;border:1px solid #aab8af;border-radius:.25rem;max-width:100%}.filters input{width:min(28rem,80vw)}.lemma-chapter{border-top:1px solid #d9dfd8;padding:.7rem 0}.lemma-chapter summary{cursor:pointer;font-weight:700}.lemma-chapter summary span,#lemma-count,.missing{color:#526056}.lemma-entry{padding:1rem 0;border-bottom:1px solid #e7e9e3;scroll-margin-top:1rem}.lemma-entry:target{outline:2px solid #69917e;outline-offset:4px}.lemma-entry pre{font-size:.83rem;line-height:1.5;overflow:auto;padding:.6rem .8rem;background:#f0f1ec;border-radius:.25rem;margin:.5rem 0 0;tab-size:2}.english-statement p,.missing{margin:.45rem 0}.math-display{overflow:auto}[hidden]{display:none!important}@media(max-width:600px){body{padding:20px 18px}}
+'''
+    count = len(references.lemmas)
+    document = f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Lemma index · {reader.BOOK_TITLE}</title>
+<style>{reader.embedded_katex_css()}</style><style>{css}</style></head>
+<body><nav aria-label="Book navigation"><a href="index.html">{reader.BOOK_TITLE} contents</a></nav>
+<main><h1>Lemma index</h1><p>Browse the English and Lean statements by chapter. Select a Lean name to open the checked declaration.</p>
+<div class="filters"><label>Filter by Lean name <input id="lemma-filter" type="search" autocomplete="off"></label>
+<label>Chapter <select id="lemma-chapter">{"".join(options)}</select></label></div>
+<p id="lemma-count" role="status">{count} statements</p>{"".join(sections)}</main>
+<script>{reader.embedded_katex_js()}</script><script>{index_js}</script></body></html>
+'''
+    output.write_text(document, encoding="utf-8")
 
 
 def render_all(progress_path: Path, audit_path: Path, output_dir: Path,
@@ -191,6 +294,11 @@ def render_all(progress_path: Path, audit_path: Path, output_dir: Path,
     views.mkdir(parents=True, exist_ok=True)
     references = reader.ReferenceIndex([(f"Chapter{row['chapter']:02d}.html", modules)
                                         for row, _, _, (_, modules) in chapters])
+    expected_lemmas = {decl.qualified_name for _, _, _, (_, modules) in chapters
+                       for module in modules for decl in module.declarations
+                       if not decl.is_private and decl.kind in {"theorem", "lemma"}}
+    if {entry.name for entry in references.lemmas.values()} != expected_lemmas:
+        raise reader.RenderError("Lemma index does not cover the unique public theorems and lemmas")
     reports = {}
     for row, manifest_path, names, loaded in chapters:
         number = row["chapter"]
@@ -207,6 +315,7 @@ def render_all(progress_path: Path, audit_path: Path, output_dir: Path,
         print(f"Chapter {number}: {row['status']}; {report['public_declaration_count']} public declarations; exact source/math coverage")
     if not check:
         write_index(progress, reports, output_dir / "index.html")
+        write_lemma_index(progress, references, output_dir / reader.LEMMA_INDEX_PAGE)
         # The portable index retains its ledger even with a custom output folder.
         if (output_dir / "progress.json").resolve() != progress_path.resolve():
             (output_dir / "progress.json").write_bytes(progress_path.read_bytes())
@@ -216,6 +325,11 @@ def render_all(progress_path: Path, audit_path: Path, output_dir: Path,
                "compiled_audit": str(audit_path.relative_to(root)), "compiled_audit_sha256": digest(audit_path),
                "compiled_declaration_count": len(by_name), "reader_declaration_union_count": len(covered),
                "all_compiled_declarations_in_readers": True,
+               "lemma_index": {"page": reader.LEMMA_INDEX_PAGE, "count": len(expected_lemmas),
+                               "missing_english_statements": sorted(entry.name for entry in references.lemmas.values()
+                                                                    if not entry.statement),
+                               "missing_lean_statements": sorted(entry.name for entry in references.lemmas.values()
+                                                                 if not entry.lean)},
                "chapters": [{"chapter": number, "status": reports[number]["chapter_progress_status"],
                              "public_declarations": reports[number]["public_declaration_count"],
                              "html_sha256": reports[number].get("html_sha256"),
