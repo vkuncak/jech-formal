@@ -386,6 +386,18 @@ theorem ordinalPower_mem_omega {a b : V} (ha : a ∈ˢ (omega : V))
     rw [ordinalPower_succ a (ordinal_natural hc)]
     exact ordinalMul_mem_omega ih ha
 
+private theorem one_mem_omega : (vsucc empty : V) ∈ˢ omega :=
+  vsucc_mem_omega empty_mem_omega
+
+private theorem two_mem_omega : (vsucc (vsucc empty) : V) ∈ˢ omega :=
+  vsucc_mem_omega one_mem_omega
+
+private theorem three_mem_omega : (vsucc (vsucc (vsucc empty)) : V) ∈ˢ omega :=
+  vsucc_mem_omega two_mem_omega
+
+private theorem four_mem_omega : (vsucc (vsucc (vsucc (vsucc empty))) : V) ∈ˢ omega :=
+  vsucc_mem_omega three_mem_omega
+
 /-- **Source:** Jech, Chapter 2, noncommutativity examples, p.23,
 and Exercise 2.11(i), p.26. **Statement:** A finite ordinal added on the
 left of omega is absorbed. **Proof:** All finite-stage sums are finite,
@@ -458,9 +470,9 @@ inequalities, so they supply the claimed failures of commutativity.
 /-- **Source:** Jech, Chapter 2, noncommutativity examples, p.23.
 **Statement:** Multiplication by two is the sum of two copies of an ordinal.
 **Proof:** Apply the successor equation at one and the identity at one.
-**Formalization:** Two is the internal finite ordinal `vnat 2`. -/
+**Formalization:** Two is the second successor of the empty ordinal. -/
 theorem ordinalMul_two {a : V} (ha : IsOrdinal a) :
-    ordinalMul a (vnat 2) = ordinalAdd a a := by
+    ordinalMul a (vsucc (vsucc empty)) = ordinalAdd a a := by
   change ordinalMul a (vsucc (vsucc empty)) = ordinalAdd a a
   rw [ordinalMul_succ a ordinal_empty.succ, ordinalMul_one ha]
 
@@ -478,8 +490,8 @@ theorem one_add_omega_lt_omega_add_one :
 **Proof:** The first product is omega; the second is omega plus omega,
 which is strictly larger. **Formalization:** Uses internal two and omega. -/
 theorem two_mul_omega_lt_omega_mul_two :
-    ordinalMul (vnat 2 : V) omega ∈ˢ ordinalMul omega (vnat 2) := by
-  rw [ordinalMul_nat_omega (vnat_mem_omega 2) (vsucc_ne_empty (vsucc empty)),
+    ordinalMul (vsucc (vsucc empty) : V) omega ∈ˢ ordinalMul omega (vsucc (vsucc empty)) := by
+  rw [ordinalMul_nat_omega two_mem_omega (vsucc_ne_empty (vsucc empty)),
     ordinalMul_two ordinal_omega]
   exact ordinalAdd_lt_of_ne_zero ordinal_omega ordinal_omega omega_ne_zero
 
@@ -527,7 +539,7 @@ plus one. **Proof:** Expand multiplication by two, use the addition
 successor equation, and absorb the middle one before omega.
 **Formalization:** Records the exact value before proving inequality. -/
 theorem omega_succ_mul_two :
-    ordinalMul (vsucc (omega : V)) (vnat 2) = vsucc (ordinalMul omega (vnat 2)) := by
+    ordinalMul (vsucc (omega : V)) (vsucc (vsucc empty)) = vsucc (ordinalMul omega (vsucc (vsucc empty))) := by
   rw [ordinalMul_two ordinal_omega.succ, ordinalAdd_succ _ ordinal_omega,
     ordinalAdd_succ_left_omega ordinal_omega, ordinalMul_two ordinal_omega]
 
@@ -538,20 +550,20 @@ and strict increase in the final summand distinguishes them.
 **Formalization:** Demonstrates the failure of the unasserted distributive
 law with exact internal ordinal expressions. -/
 theorem exercise_2_9_i :
-    ordinalMul (ordinalAdd (omega : V) (vsucc empty)) (vnat 2) ≠
-      ordinalAdd (ordinalMul omega (vnat 2)) (ordinalMul (vsucc empty) (vnat 2)) := by
+    ordinalMul (ordinalAdd (omega : V) (vsucc empty)) (vsucc (vsucc empty)) ≠
+      ordinalAdd (ordinalMul omega (vsucc (vsucc empty))) (ordinalMul (vsucc empty) (vsucc (vsucc empty))) := by
   rw [ordinalAdd_one, omega_succ_mul_two,
-    ordinalMul_one_left (ordinal_natural (vnat_mem_omega 2))]
-  have hp : IsOrdinal (ordinalMul (omega : V) (vnat 2)) :=
-    ordinal_mul ordinal_omega (ordinal_natural (vnat_mem_omega 2))
-  have h := ordinalAdd_strictMono hp (ordinal_natural (vnat_mem_omega 2))
-    (vnat_mem_vnat_of_lt (by decide : 1 < 2))
-  change ordinalAdd (ordinalMul (omega : V) (vnat 2)) (vsucc empty) ∈ˢ
-    ordinalAdd (ordinalMul omega (vnat 2)) (vnat 2) at h
+    ordinalMul_one_left (ordinal_natural two_mem_omega)]
+  have hp : IsOrdinal (ordinalMul (omega : V) (vsucc (vsucc empty))) :=
+    ordinal_mul ordinal_omega (ordinal_natural two_mem_omega)
+  have h := ordinalAdd_strictMono hp (ordinal_natural two_mem_omega)
+    (self_mem_vsucc (vsucc empty))
+  change ordinalAdd (ordinalMul (omega : V) (vsucc (vsucc empty))) (vsucc empty) ∈ˢ
+    ordinalAdd (ordinalMul omega (vsucc (vsucc empty))) (vsucc (vsucc empty)) at h
   rw [ordinalAdd_one] at h
   intro he
   rw [he] at h
-  exact (ordinal_add hp (ordinal_natural (vnat_mem_omega 2))).not_mem_self h
+  exact (ordinal_add hp (ordinal_natural two_mem_omega)).not_mem_self h
 
 /-!
 ## Exercise 2.9(ii): powers of a product cannot be separated this way
@@ -582,7 +594,7 @@ two from multiplication by four.
 **Proof:** Apply the power successor equation at exponent one.
 **Formalization:** Includes zero and uses the internal finite ordinal two. -/
 theorem ordinalPower_two {a : V} (ha : IsOrdinal a) :
-    ordinalPower a (vnat 2) = ordinalMul a a := by
+    ordinalPower a (vsucc (vsucc empty)) = ordinalMul a a := by
   change ordinalPower a (vsucc (vsucc empty)) = ordinalMul a a
   rw [ordinalPower_succ a ordinal_empty.succ, ordinalPower_one ha]
 
@@ -591,23 +603,23 @@ theorem ordinalPower_two {a : V} (ha : IsOrdinal a) :
 **Proof:** Associate the four factors and absorb `2 * omega`.
 **Formalization:** Records the exact value of the left-hand expression. -/
 theorem omega_mul_two_square :
-    ordinalPower (ordinalMul (omega : V) (vnat 2)) (vnat 2) =
-      ordinalMul (ordinalPower omega (vnat 2)) (vnat 2) := by
-  have htwo := ordinal_natural (vnat_mem_omega 2 : (vnat 2 : V) ∈ˢ omega)
+    ordinalPower (ordinalMul (omega : V) (vsucc (vsucc empty))) (vsucc (vsucc empty)) =
+      ordinalMul (ordinalPower omega (vsucc (vsucc empty))) (vsucc (vsucc empty)) := by
+  have htwo := ordinal_natural (two_mem_omega (V := V))
   have hp := ordinal_mul ordinal_omega htwo
   calc
-    ordinalPower (ordinalMul omega (vnat 2)) (vnat 2) =
-        ordinalMul (ordinalMul omega (vnat 2)) (ordinalMul omega (vnat 2)) :=
+    ordinalPower (ordinalMul omega (vsucc (vsucc empty))) (vsucc (vsucc empty)) =
+        ordinalMul (ordinalMul omega (vsucc (vsucc empty))) (ordinalMul omega (vsucc (vsucc empty))) :=
       ordinalPower_two hp
-    _ = ordinalMul omega (ordinalMul (vnat 2) (ordinalMul omega (vnat 2))) :=
+    _ = ordinalMul omega (ordinalMul (vsucc (vsucc empty)) (ordinalMul omega (vsucc (vsucc empty)))) :=
       (ordinalMul_assoc ordinal_omega htwo hp).symm
-    _ = ordinalMul omega (ordinalMul (ordinalMul (vnat 2) omega) (vnat 2)) :=
+    _ = ordinalMul omega (ordinalMul (ordinalMul (vsucc (vsucc empty)) omega) (vsucc (vsucc empty))) :=
       congrArg (ordinalMul omega) (ordinalMul_assoc htwo ordinal_omega htwo)
-    _ = ordinalMul omega (ordinalMul omega (vnat 2)) := by
-      rw [ordinalMul_nat_omega (vnat_mem_omega 2) (vsucc_ne_empty (vsucc empty))]
-    _ = ordinalMul (ordinalMul omega omega) (vnat 2) :=
+    _ = ordinalMul omega (ordinalMul omega (vsucc (vsucc empty))) := by
+      rw [ordinalMul_nat_omega two_mem_omega (vsucc_ne_empty (vsucc empty))]
+    _ = ordinalMul (ordinalMul omega omega) (vsucc (vsucc empty)) :=
       ordinalMul_assoc ordinal_omega ordinal_omega htwo
-    _ = ordinalMul (ordinalPower omega (vnat 2)) (vnat 2) := by
+    _ = ordinalMul (ordinalPower omega (vsucc (vsucc empty))) (vsucc (vsucc empty)) := by
       rw [ordinalPower_two ordinal_omega]
 
 /-- **Source:** Jech, Chapter 2, Exercise 2.9(ii), p.26.
@@ -617,17 +629,18 @@ times two, whereas finite exponentiation makes the right side omega
 squared times four. **Formalization:** Strict multiplication monotonicity
 at the positive factor omega squared proves inequality. -/
 theorem exercise_2_9_ii :
-    ordinalPower (ordinalMul (omega : V) (vnat 2)) (vnat 2) ≠
-      ordinalMul (ordinalPower omega (vnat 2)) (ordinalPower (vnat 2) (vnat 2)) := by
-  rw [omega_mul_two_square, ordinalPower_vnat]
-  change ordinalMul (ordinalPower (omega : V) (vnat 2)) (vnat 2) ≠
-    ordinalMul (ordinalPower omega (vnat 2)) (vnat 4)
-  have htwo := ordinal_natural (vnat_mem_omega 2 : (vnat 2 : V) ∈ˢ omega)
-  have hfour := ordinal_natural (vnat_mem_omega 4 : (vnat 4 : V) ∈ˢ omega)
+    ordinalPower (ordinalMul (omega : V) (vsucc (vsucc empty))) (vsucc (vsucc empty)) ≠
+      ordinalMul (ordinalPower omega (vsucc (vsucc empty))) (ordinalPower (vsucc (vsucc empty)) (vsucc (vsucc empty))) := by
+  have htwo := ordinal_natural (two_mem_omega (V := V))
+  rw [omega_mul_two_square, ordinalPower_two htwo, ordinalMul_two htwo,
+    ordinalAdd_succ _ ordinal_empty.succ, ordinalAdd_one]
+  change ordinalMul (ordinalPower (omega : V) (vsucc (vsucc empty))) (vsucc (vsucc empty)) ≠
+    ordinalMul (ordinalPower omega (vsucc (vsucc empty))) (vsucc (vsucc (vsucc (vsucc empty))))
+  have hfour := ordinal_natural (four_mem_omega (V := V))
   have hp := ordinal_power ordinal_omega htwo
   have h := ordinalMul_strictMono hp
     (ordinalPower_ne_zero ordinal_omega omega_ne_zero htwo) hfour
-    (vnat_mem_vnat_of_lt (by decide : 2 < 4))
+    (mem_vsucc.mpr (Or.inl (self_mem_vsucc (vsucc (vsucc empty)))))
   intro he
   rw [he] at h
   exact (ordinal_mul hp hfour).not_mem_self h
@@ -740,20 +753,20 @@ identities and finite ordinal comparisons.
 **Formalization:** States all three witness equalities and their strict
 comparisons, retaining internal finite ordinals. -/
 theorem exercise_2_11 :
-    (vnat 1 : V) ∈ˢ vnat 2 ∧
-    ordinalAdd (vnat 1 : V) omega = ordinalAdd (vnat 2) omega ∧
-    ordinalMul (vnat 1 : V) omega = ordinalMul (vnat 2) omega ∧
-    (vnat 2 : V) ∈ˢ vnat 3 ∧
-    ordinalPower (vnat 2 : V) omega = ordinalPower (vnat 3) omega := by
-  refine ⟨vnat_mem_vnat_of_lt (by decide : 1 < 2), ?_, ?_,
-    vnat_mem_vnat_of_lt (by decide : 2 < 3), ?_⟩
-  · rw [ordinalAdd_nat_omega (vnat_mem_omega 1), ordinalAdd_nat_omega (vnat_mem_omega 2)]
-  · rw [ordinalMul_nat_omega (vnat_mem_omega 1) (vsucc_ne_empty empty),
-      ordinalMul_nat_omega (vnat_mem_omega 2) (vsucc_ne_empty (vsucc empty))]
-  · rw [ordinalPower_nat_omega (vnat_mem_omega 2)
-        (vnat_mem_vnat_of_lt (by decide : 1 < 2)),
-      ordinalPower_nat_omega (vnat_mem_omega 3)
-        (vnat_mem_vnat_of_lt (by decide : 1 < 3))]
+    (vsucc empty : V) ∈ˢ (vsucc (vsucc empty)) ∧
+    ordinalAdd (vsucc empty : V) omega = ordinalAdd (vsucc (vsucc empty)) omega ∧
+    ordinalMul (vsucc empty : V) omega = ordinalMul (vsucc (vsucc empty)) omega ∧
+    (vsucc (vsucc empty) : V) ∈ˢ (vsucc (vsucc (vsucc empty))) ∧
+    ordinalPower (vsucc (vsucc empty) : V) omega = ordinalPower (vsucc (vsucc (vsucc empty))) omega := by
+  refine ⟨self_mem_vsucc (vsucc empty), ?_, ?_,
+    self_mem_vsucc (vsucc (vsucc empty)), ?_⟩
+  · rw [ordinalAdd_nat_omega one_mem_omega, ordinalAdd_nat_omega two_mem_omega]
+  · rw [ordinalMul_nat_omega one_mem_omega (vsucc_ne_empty empty),
+      ordinalMul_nat_omega two_mem_omega (vsucc_ne_empty (vsucc empty))]
+  · rw [ordinalPower_nat_omega two_mem_omega
+        (self_mem_vsucc (vsucc empty)),
+      ordinalPower_nat_omega three_mem_omega
+        (mem_vsucc.mpr (Or.inl (self_mem_vsucc (vsucc empty))))]
 
 /-!
 ## Exercise 2.12: the first epsilon number

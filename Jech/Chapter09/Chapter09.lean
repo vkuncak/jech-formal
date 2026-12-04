@@ -91,6 +91,7 @@ import Jech.Chapter09.ReflectionClosure
 import Jech.Chapter09.ReflectedSequences
 import Jech.Chapter09.ErdosRadoLifting
 import Jech.Chapter09.ErdosRado
+import Jech.Chapter09.TreeRationalOrder
 
 /-!
 # Chapter 9: Rational-valued special Aronszajn trees

@@ -46,7 +46,7 @@ variable {V : Type u} [SetTheory V]
 **Rationale:** This extra invariant converts the already checked real-valued specialization into a rational-valued one.
 **Formalization:** Equality is through the proved rational-real embedding, not a literal identification of the two carriers. -/
 def HasRationalSupremum (s : V) : Prop :=
-  ∃ q, q ∈ˢ rationalSet ∧ rationalSequenceSup s = rationalReal q
+  ∃ q, q ∈ˢ rationalOrdinalSet ∧ rationalSequenceSup s = rationalOrdinalReal q
 
 /-- **Source:** Jech, Chapter 9, upper bounds in the refined Aronszajn limit construction.
 **Statement:** A positive pointwise rational upper bound is a non-strict upper bound of the node's real supremum.
@@ -54,15 +54,15 @@ def HasRationalSupremum (s : V) : Prop :=
 **Formalization:** The conclusion is literal inclusion of the actual real cuts. -/
 theorem rationalSequenceSup_le_upper {s a q : V}
     (hs : IsRationalTreeSequence s a) (hq : IsRationalSequenceUpper s q) :
-    rationalSequenceSup s ⊆ˢ rationalReal q := by
+    rationalSequenceSup s ⊆ˢ rationalOrdinalReal q := by
   intro x hx
   obtain ⟨y, hy, hxy⟩ := mem_sUnion.mp hx
   rcases mem_binUnion.mp hy with hy | hy
   · have he := mem_sing.mp hy
     subst y
-    exact ((rationalReal_lt_iff rational_orderedField.zero_mem hq.1).mpr hq.2.1).1 x hxy
+    exact ((treeRationalReal_lt_iff rationalOrdinalZero_mem hq.1).mpr hq.2.1).1 x hxy
   · obtain ⟨i, hi, rfl⟩ := mem_image.mp hy
-    exact ((rationalReal_lt_iff (function_value_mem hs.function (hs.function.2.1 ▸ hi)) hq.1).mpr
+    exact ((treeRationalReal_lt_iff (function_value_mem hs.function (hs.function.2.1 ▸ hi)) hq.1).mpr
       (hq.2.2 i hi)).1 x hxy
 
 /-- **Source:** Jech, Chapter 9, rational labels at successor levels in the special-Aronszajn refinement.
@@ -71,7 +71,7 @@ theorem rationalSequenceSup_le_upper {s a q : V}
 **Formalization:** This computes the supremum of the actual appended graph, including an append to the empty node. -/
 theorem rationalSequenceSup_append {s a q : V}
     (hs : IsRationalTreeSequence s a) (hq : HasRationalSequenceGap s q) :
-    rationalSequenceSup (sequenceAppend s a q) = rationalReal q := by
+    rationalSequenceSup (sequenceAppend s a q) = rationalOrdinalReal q := by
   have ht := hs.append hq
   apply Subset.antisymm
   · intro x hx
@@ -79,12 +79,12 @@ theorem rationalSequenceSup_append {s a q : V}
     rcases mem_binUnion.mp hy with hy | hy
     · have he := mem_sing.mp hy
       subst y
-      exact ((rationalReal_lt_iff rational_orderedField.zero_mem hq.1).mpr hq.upper.2.1).1 x hxy
+      exact ((treeRationalReal_lt_iff rationalOrdinalZero_mem hq.1).mpr hq.upper.2.1).1 x hxy
     · obtain ⟨i, hi, rfl⟩ := mem_image.mp hy
       have hia : i ∈ˢ vsucc a := ht.function.2.1 ▸ hi
       rcases mem_vsucc.mp hia with hi | rfl
       · rw [value_sequenceAppend_of_mem hs.sequence q hi] at hxy
-        exact ((rationalReal_lt_iff (function_value_mem hs.function hi) hq.1).mpr
+        exact ((treeRationalReal_lt_iff (function_value_mem hs.function hi) hq.1).mpr
           (hq.upper.2.2 i (hs.function.2.1.symm ▸ hi))).1 x hxy
       · rwa [value_sequenceAppend_last hs.sequence q] at hxy
   · have hlast : a ∈ˢ dom (sequenceAppend s a q) := ht.function.2.1.symm ▸ self_mem_vsucc a
@@ -96,7 +96,7 @@ theorem rationalSequenceSup_append {s a q : V}
 **Proof:** Apply the normalized empty-supremum identity.
 **Formalization:** The witness is the actual rational zero code. -/
 theorem empty_hasRationalSupremum : HasRationalSupremum (empty : V) :=
-  ⟨rationalZero, rational_orderedField.zero_mem, rationalSequenceSup_empty⟩
+  ⟨rationalOrdinalZero, rationalOrdinalZero_mem, rationalSequenceSup_empty⟩
 
 /-- **Source:** Jech, Chapter 9, successor nodes in the special-Aronszajn refinement.
 **Statement:** Every permitted append has a rational supremum, independently of whether the old node did.
@@ -113,30 +113,30 @@ theorem append_hasRationalSupremum {s a q : V}
 **Formalization:** The result gives the exact gap witnesses for the literal append and the scheduled strict comparison. -/
 theorem rational_append_above_below {s a p q : V}
     (hs : IsRationalTreeSequence s a) (hq : HasRationalSequenceGap s q)
-    (hp : p ∈ˢ rationalSet) (hpq : RationalLT p q) :
+    (hp : p ∈ˢ rationalOrdinalSet) (hpq : TreeRationalLT p q) :
     ∃ v, HasRationalSequenceGap s v ∧
-      HasRationalSequenceGap (sequenceAppend s a v) q ∧ RationalLT p v := by
+      HasRationalSequenceGap (sequenceAppend s a v) q ∧ TreeRationalLT p v := by
   obtain ⟨hqm, r, hr, hrq⟩ := hq
-  have hmid : ∃ v, v ∈ˢ rationalSet ∧ RationalLT r v ∧ RationalLT p v ∧ RationalLT v q := by
-    rcases rational_linearOrder.trichotomy hr.1 hp with hrp | he | hpr
-    · obtain ⟨v, hv, hpv, hvq⟩ := rational_between hp hqm hpq
-      exact ⟨v, hv, rational_linearOrder.trans hr.1 hp hv hrp hpv, hpv, hvq⟩
+  have hmid : ∃ v, v ∈ˢ rationalOrdinalSet ∧ TreeRationalLT r v ∧ TreeRationalLT p v ∧ TreeRationalLT v q := by
+    rcases treeRationalLinearOrder.trichotomy hr.1 hp with hrp | he | hpr
+    · obtain ⟨v, hv, hpv, hvq⟩ := treeRational_between hp hqm hpq
+      exact ⟨v, hv, treeRationalLinearOrder.trans hr.1 hp hv hrp hpv, hpv, hvq⟩
     · subst p
-      obtain ⟨v, hv, hrv, hvq⟩ := rational_between hr.1 hqm hrq
+      obtain ⟨v, hv, hrv, hvq⟩ := treeRational_between hr.1 hqm hrq
       exact ⟨v, hv, hrv, hrv, hvq⟩
-    · obtain ⟨v, hv, hrv, hvq⟩ := rational_between hr.1 hqm hrq
-      exact ⟨v, hv, hrv, rational_linearOrder.trans hp hr.1 hv hpr hrv, hvq⟩
+    · obtain ⟨v, hv, hrv, hvq⟩ := treeRational_between hr.1 hqm hrq
+      exact ⟨v, hv, hrv, treeRationalLinearOrder.trans hp hr.1 hv hpr hrv, hvq⟩
   obtain ⟨v, hv, hrv, hpv, hvq⟩ := hmid
-  obtain ⟨w, hw, hvw, hwq⟩ := rational_between hv hqm hvq
+  obtain ⟨w, hw, hvw, hwq⟩ := treeRational_between hv hqm hvq
   have hg : HasRationalSequenceGap s v := ⟨hv, r, hr, hrv⟩
   have ht := hs.append hg
   refine ⟨v, hg, ⟨hqm, w, ⟨hw, ?_, ?_⟩, hwq⟩, hpv⟩
-  · exact rational_linearOrder.trans rational_orderedField.zero_mem hv hw hg.upper.2.1 hvw
+  · exact treeRationalLinearOrder.trans rationalOrdinalZero_mem hv hw hg.upper.2.1 hvw
   · intro i hi
     have hia : i ∈ˢ vsucc a := ht.function.2.1 ▸ hi
     rcases mem_vsucc.mp hia with hi | rfl
     · rw [value_sequenceAppend_of_mem hs.sequence v hi]
-      exact rational_linearOrder.trans (function_value_mem hs.function hi) hv hw
+      exact treeRationalLinearOrder.trans (function_value_mem hs.function hi) hv hw
         (hg.upper.2.2 i (hs.function.2.1.symm ▸ hi)) hvw
     · rw [value_sequenceAppend_last hs.sequence v]
       exact hvw
@@ -146,24 +146,24 @@ theorem rational_append_above_below {s a p q : V}
 **Rationale:** When a rational supremum exists, injectivity makes the separated family a singleton.
 **Formalization:** This canonical internal operation consumes no additional Choice. -/
 noncomputable def rationalSupremumValue (s : V) : V :=
-  sUnion (sep rationalSet (fun q => rationalReal q = rationalSequenceSup s))
+  sUnion (sep rationalOrdinalSet (fun q => rationalOrdinalReal q = rationalSequenceSup s))
 
 /-- **Source:** Jech, Chapter 9, rational label recovery for the special-Aronszajn refinement.
 **Statement:** If a node has rational supremum, the recovered label is an actual rational and its real image equals that supremum.
 **Proof:** The separating family is the singleton containing the witnessed rational, by injectivity of the rational-real embedding.
 **Formalization:** The conclusion validates the specified internal label operation. -/
 theorem rationalSupremumValue_spec {s : V} (hs : HasRationalSupremum s) :
-    rationalSupremumValue s ∈ˢ rationalSet ∧
-      rationalSequenceSup s = rationalReal (rationalSupremumValue s) := by
+    rationalSupremumValue s ∈ˢ rationalOrdinalSet ∧
+      rationalSequenceSup s = rationalOrdinalReal (rationalSupremumValue s) := by
   obtain ⟨q, hq, he⟩ := hs
-  have hsing : sep rationalSet (fun r => rationalReal r = rationalSequenceSup s) = sing q := by
+  have hsing : sep rationalOrdinalSet (fun r => rationalOrdinalReal r = rationalSequenceSup s) = sing q := by
     apply ext
     intro r
     constructor
     · intro hr
       have h := mem_sep.mp hr
       apply mem_sing.mpr
-      exact principalCut_injective rational_linearOrder h.1 hq (h.2.trans he)
+      exact principalCut_injective rationalOrdinalLT_linearOrder h.1 hq (h.2.trans he)
     · intro hr
       have h := mem_sing.mp hr
       subst r

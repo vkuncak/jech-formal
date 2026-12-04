@@ -352,6 +352,262 @@
       "title": "The real plane and the literal unit circle"
     },
     {
+      "path": "Jech/Chapter04/IntegerOrdinalArithmetic.lean",
+      "title": "Integer arithmetic on tagged finite ordinals"
+    },
+    {
+      "path": "Jech/Chapter04/RationalOrdinalArithmetic.lean",
+      "title": "Reduced rational codes using finite ordinals"
+    },
+    {
+      "path": "Jech/Chapter04/FiniteOrdinalGCD.lean",
+      "title": "Common divisors of finite ordinals"
+    },
+    {
+      "path": "Jech/Chapter04/IntegerOrdinalScaling.lean",
+      "title": "Magnitudes of scaled integer codes"
+    },
+    {
+      "path": "Jech/Chapter04/RationalOrdinalNormalization.lean",
+      "title": "Normalization of an ordinal rational pair"
+    },
+    {
+      "path": "Jech/Chapter04/ContinuedFractionOrdinalMatrices.lean",
+      "title": "Internal continued-fraction matrices"
+    },
+    {
+      "path": "Jech/Chapter04/IntegerOrdinalRing.lean",
+      "title": "Ring laws for signed finite ordinals"
+    },
+    {
+      "path": "Jech/Chapter04/DyadicOrdinalRadii.lean",
+      "title": "Dyadic weights and radii on the internal naturals"
+    },
+    {
+      "path": "Jech/Chapter04/DyadicCylinderWeights.lean",
+      "title": "Ordinal dyadic weights for cylinder lengths"
+    },
+    {
+      "path": "Jech/Chapter04/IntegerOrdinalArithmeticBridge.lean",
+      "title": "Comparing the two integer arithmetic presentations"
+    },
+    {
+      "path": "Jech/Chapter04/RationalOrdinalArithmeticBridge.lean",
+      "title": "Comparing the reduced rational carriers"
+    },
+    {
+      "path": "Jech/Chapter04/DyadicOrdinalRadiiBridge.lean",
+      "title": "Comparing the ordinal dyadic and numeral constructions"
+    },
+    {
+      "path": "Jech/Chapter04/RationalOrdinalRing.lean",
+      "title": "Ring identities for normalized fractions"
+    },
+    {
+      "path": "Jech/Chapter04/RationalOrdinalOrder.lean",
+      "title": "The order of the ordinal rational field"
+    },
+    {
+      "path": "Jech/Chapter04/OrderedFieldGraphs.lean",
+      "title": "Ordered fields as sets"
+    },
+    {
+      "path": "Jech/Chapter04/RationalOrdinalNativeField.lean",
+      "title": "The ordered field of reduced ordinal fractions"
+    },
+    {
+      "path": "Jech/Chapter04/RationalOrdinalReciprocalBridge.lean",
+      "title": "Negation and reciprocal of ordinal rational codes"
+    },
+    {
+      "path": "Jech/Chapter04/RationalOrdinalOrderedField.lean",
+      "title": "The ordered field of ordinal rational codes"
+    },
+    {
+      "path": "Jech/Chapter04/DyadicCylinderWeightsBridge.lean",
+      "title": "Dyadic cylinder weights as real cuts"
+    },
+    {
+      "path": "Jech/Chapter04/OrderedNumberFieldGraphs.lean",
+      "title": "Graph codes for the ordered rational and real fields"
+    },
+    {
+      "path": "Jech/Chapter04/IntegerPolynomialGraphs.lean",
+      "title": "Integer coefficient graph evaluation"
+    },
+    {
+      "path": "Jech/Chapter04/OrderedFieldGraphUniqueness.lean",
+      "title": "Complete ordered field uniqueness for graph codes"
+    },
+    {
+      "path": "Jech/Chapter04/RationalOrdinalOrderOperations.lean",
+      "title": "Order of products and reciprocals of ordinal rationals"
+    },
+    {
+      "path": "Jech/Chapter04/RealOrdinalCuts.lean",
+      "title": "Real cuts over the ordinal rational field"
+    },
+    {
+      "path": "Jech/Chapter04/RationalOrdinalPrincipalCuts.lean",
+      "title": "Arithmetic of principal ordinal rational cuts"
+    },
+    {
+      "path": "Jech/Chapter04/RealOrdinalMultiplication.lean",
+      "title": "Multiplication and reciprocal of ordinal rational cuts"
+    },
+    {
+      "path": "Jech/Chapter04/RealOrdinalCutStep.lean",
+      "title": "A positive rational step across a cut"
+    },
+    {
+      "path": "Jech/Chapter04/RealOrdinalAdditiveLaws.lean",
+      "title": "Closure of ordinal cut addition and negation"
+    },
+    {
+      "path": "Jech/Chapter04/RealOrdinalPositiveProducts.lean",
+      "title": "Nonnegative products of ordinal rational cuts"
+    },
+    {
+      "path": "Jech/Chapter04/RealOrdinalSignedProducts.lean",
+      "title": "Signed multiplication of ordinal rational cuts"
+    },
+    {
+      "path": "Jech/Chapter04/RationalOrdinalPrincipalProducts.lean",
+      "title": "Products of principal ordinal rational cuts"
+    },
+    {
+      "path": "Jech/Chapter04/RealOrdinalCutsBridge.lean",
+      "title": "Comparing the two rational cut constructions"
+    },
+    {
+      "path": "Jech/Chapter04/RealOrdinalMultiplicationBridge.lean",
+      "title": "Comparison of products and reciprocals of real cuts"
+    },
+    {
+      "path": "Jech/Chapter04/RealOrdinalNaturalGraphs.lean",
+      "title": "The graph of natural numerals in the real field"
+    },
+    {
+      "path": "Jech/Chapter04/RealOrdinalOrderedField.lean",
+      "title": "Ordered field of ordinal rational cuts"
+    },
+    {
+      "path": "Jech/Chapter04/RealOrdinalPositiveReciprocal.lean",
+      "title": "Reciprocal of a positive ordinal rational cut"
+    },
+    {
+      "path": "Jech/Chapter04/RealOrdinalReciprocalCancellation.lean",
+      "title": "Cancellation of the positive reciprocal of a cut"
+    },
+    {
+      "path": "Jech/Chapter04/RealOrdinalReciprocalLaws.lean",
+      "title": "Reciprocals of signed ordinal real cuts"
+    },
+    {
+      "path": "Jech/Chapter04/UnaryOrdinalArithmetic.lean",
+      "title": "Unary block arithmetic on finite ordinals"
+    },
+    {
+      "path": "Jech/Chapter04/RationalOrdinalOrderBridge.lean",
+      "title": "Using ordinal order at the previous rational interface"
+    },
+    {
+      "path": "Jech/Chapter04/ExtendedOrdinalNonnegative.lean",
+      "title": "Extended nonnegative ordinal rational cuts"
+    },
+    {
+      "path": "Jech/Chapter04/ExtendedOrdinalNonnegativeBridge.lean",
+      "title": "Comparison of extended nonnegative cut operations"
+    },
+    {
+      "path": "Jech/Chapter04/OrdinalNonnegativeSeries.lean",
+      "title": "Nonnegative series of ordinal rational cuts"
+    },
+    {
+      "path": "Jech/Chapter04/OrderedFieldGraphNaturals.lean",
+      "title": "The natural numbers in a coded ordered field"
+    },
+    {
+      "path": "Jech/Chapter04/OrdinalNonnegativeSeriesBridge.lean",
+      "title": "Comparison of extended nonnegative series"
+    },
+    {
+      "path": "Jech/Chapter04/RealOrdinalMetric.lean",
+      "title": "The metric on ordinal rational real cuts"
+    },
+    {
+      "path": "Jech/Chapter04/RealOrdinalMetricCompleteness.lean",
+      "title": "Metric completeness of the ordinal real line"
+    },
+    {
+      "path": "Jech/Chapter04/OrderedFieldGraphRationals.lean",
+      "title": "The rational order in a coded ordered field"
+    },
+    {
+      "path": "Jech/Chapter04/RealOrdinalMetricBridge.lean",
+      "title": "Comparing the two real metric presentations"
+    },
+    {
+      "path": "Jech/Chapter04/OrderedFieldGraphCompletion.lean",
+      "title": "Canonical order identification of complete ordered field codes"
+    },
+    {
+      "path": "Jech/Chapter04/ContinuedFractionOrdinalAction.lean",
+      "title": "Continued-fraction action on ordinal rational cuts"
+    },
+    {
+      "path": "Jech/Chapter04/OrderedFieldGraphMorphisms.lean",
+      "title": "Morphisms of internal ordered fields"
+    },
+    {
+      "path": "Jech/Chapter04/OrderedFieldGraphRationalArithmetic.lean",
+      "title": "Rational arithmetic in a coded ordered field"
+    },
+    {
+      "path": "Jech/Chapter04/OrdinalMetricTopology.lean",
+      "title": "Topologies from native real-valued metric graphs"
+    },
+    {
+      "path": "Jech/Chapter04/RealOrdinalPolish.lean",
+      "title": "The ordinal real line is Polish"
+    },
+    {
+      "path": "Jech/Chapter04/RealOrdinalPolishBridge.lean",
+      "title": "Comparison of the Polish-space presentations"
+    },
+    {
+      "path": "Jech/Chapter04/TernaryOrdinalArithmetic.lean",
+      "title": "Trisecting rational interval codes"
+    },
+    {
+      "path": "Jech/Chapter04/OrderedFieldGraphDenseArithmetic.lean",
+      "title": "Arithmetic of an order isomorphism"
+    },
+    {
+      "path": "Jech/Chapter04/OrderedFieldGraphPrincipalRationals.lean",
+      "title": "The rational values of the real cut field"
+    },
+    {
+      "path": "Jech/Chapter04/OrderedFieldGraphNativeUniqueness.lean",
+      "title": "Uniqueness of the ordinal real field"
+    },
+    {
+      "path": "Jech/Chapter04/OrdinalIntervalCoverLength.lean",
+      "title": "Finite open interval covers on ordinal rational cuts"
+    },
+    {
+      "path": "Jech/Chapter04/OrdinalSeriesApproximation.lean",
+      "title": "Summable error budgets on ordinal real cuts"
+    },
+    {
+      "path": "Jech/Chapter04/OrdinalLebesgueCover.lean",
+      "title": "Lengths of countable covers of an interval"
+    },
+    {
+      "path": "Jech/Chapter04/OrdinalLebesgueCalibration.lean",
+      "title": "Calibration of ordinal real interval costs"
+    },
+    {
       "path": "Jech/Chapter04/HistoricalNotes.lean",
       "title": "Historical perspective and the role of Choice"
     }

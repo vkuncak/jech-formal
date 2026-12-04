@@ -19,22 +19,13 @@ and their family is an actual Replacement image. Selecting one member
 of each class is the precise point at which Choice enters. Once
 selected, equivalent sequences have the same representative.
 
-We also construct the exact number of differing coordinates. Count
-the differences before the least bound beyond which agreement is
-permanent. An internal finite-size bijection proves that this natural
-number counts the whole disagreement set, not just a convenient
-initial part of it.
+We also construct the exact number of differing coordinates. A bound
+on disagreement makes the separated disagreement set a subset of a
+finite ordinal. Its size is then the unique natural ordinal that admits
+a counting bijection with that set.
 
 <details class="proof" markdown="1">
 <summary>Counting finite changes</summary>
-
-At the next natural coordinate, the disagreement set either stays
-unchanged or acquires that one new coordinate. The corresponding
-count therefore stays unchanged or increases by one. Induction,
-using the previously proved bijection for adjoining a new point,
-identifies the count with the finite cardinality of the separated
-set of positions. Beyond an eventual-agreement bound there are no
-additional differences.
 
 If one changes a position where the old sequence agrees with its
 representative, and leaves every other position alone, exactly one
@@ -59,16 +50,36 @@ open scoped Classical
 /-- **Source:** Jech, Chapter 9, Exercise 9.4, p.122.
 **Definition:** Two omega-sequences eventually agree when all their values beyond one natural position coincide.
 **Rationale:** This is the bounded form of the source's finite-disagreement relation.
-**Formalization:** Values are evaluated at the actual natural codes; graph typing is supplied by applications. -/
+**Formalization:** The bound and every tested index are internal finite ordinals. -/
 def EventuallyEqualOmega (f g : V) : Prop :=
-  ∃ N : Nat, ∀ n : Nat, N ≤ n → value f (vnat n) = value g (vnat n)
+  ∃ N, N ∈ˢ omega ∧ ∀ n, n ∈ˢ omega → N ⊆ˢ n → value f n = value g n
+
+private theorem vnat_subset_iff_le {m n : Nat} : (vnat m : V) ⊆ˢ vnat n ↔ m ≤ n :=
+  (natural_cardinalLE_iff_subset (vnat_mem_omega m) (vnat_mem_omega n)).symm.trans
+    vnat_cardinalLE_iff
+
+/-- **Source:** Jech, Chapter 9, Exercise 9.4, p.122.
+**Statement:** Eventual agreement can also be tested at indices supplied by numerals.
+**Proof:** Translate ordinal inclusion into comparison of the two numeral indices.
+**Formalization:** This recovers the numeral formulation as a compatibility equivalence. -/
+theorem eventuallyEqualOmega_iff_numerals {f g : V} :
+    EventuallyEqualOmega f g ↔ ∃ N : Nat, ∀ n : Nat, N ≤ n → value f (vnat n) = value g (vnat n) := by
+  constructor
+  · rintro ⟨N, hN, h⟩
+    obtain ⟨m, rfl⟩ := mem_omega_iff.mp hN
+    exact ⟨m, fun n hn => h _ (vnat_mem_omega n) (vnat_subset_iff_le.mpr hn)⟩
+  · rintro ⟨m, hm⟩
+    refine ⟨vnat m, vnat_mem_omega m, ?_⟩
+    intro n hn hmn
+    obtain ⟨j, rfl⟩ := mem_omega_iff.mp hn
+    exact hm j (vnat_subset_iff_le.mp hmn)
 
 /-- **Source:** Jech, Chapter 9, Exercise 9.4, equivalence relation.
 **Statement:** Every sequence eventually agrees with itself.
 **Proof:** Zero is an agreement bound.
 **Formalization:** Requires no graph hypotheses or Choice. -/
 theorem EventuallyEqualOmega.refl (f : V) : EventuallyEqualOmega f f :=
-  ⟨0, fun _ _ => rfl⟩
+  ⟨empty, empty_mem_omega, fun _ _ _ => rfl⟩
 
 /-- **Source:** Jech, Chapter 9, Exercise 9.4, equivalence relation.
 **Statement:** Eventual agreement is symmetric.
@@ -76,8 +87,8 @@ theorem EventuallyEqualOmega.refl (f : V) : EventuallyEqualOmega f f :=
 **Formalization:** The original bound is retained. -/
 theorem EventuallyEqualOmega.symm {f g : V} (h : EventuallyEqualOmega f g) :
     EventuallyEqualOmega g f := by
-  obtain ⟨N, hN⟩ := h
-  exact ⟨N, fun n hn => (hN n hn).symm⟩
+  obtain ⟨N, hN, h⟩ := h
+  exact ⟨N, hN, fun n hn hNn => (h n hn hNn).symm⟩
 
 /-- **Source:** Jech, Chapter 9, Exercise 9.4, equivalence relation.
 **Statement:** Eventual agreement is transitive.
@@ -86,9 +97,11 @@ theorem EventuallyEqualOmega.symm {f g : V} (h : EventuallyEqualOmega f g) :
 theorem EventuallyEqualOmega.trans {f g h : V}
     (hfg : EventuallyEqualOmega f g) (hgh : EventuallyEqualOmega g h) :
     EventuallyEqualOmega f h := by
-  obtain ⟨N, hN⟩ := hfg
-  obtain ⟨M, hM⟩ := hgh
-  exact ⟨max N M, fun n hn => (hN n (by omega)).trans (hM n (by omega))⟩
+  obtain ⟨N, hN, hfg⟩ := hfg
+  obtain ⟨M, hM, hgh⟩ := hgh
+  rcases (ordinal_natural hN).subset_total (ordinal_natural hM) with hNM | hMN
+  · exact ⟨M, hM, fun n hn hMn => (hfg n hn (Subset.trans hNM hMn)).trans (hgh n hn hMn)⟩
+  · exact ⟨N, hN, fun n hn hNn => (hfg n hn hNn).trans (hgh n hn (Subset.trans hMN hNn))⟩
 
 /-- **Source:** Jech, Chapter 9, Exercise 9.4, finite disagreement positions.
 **Definition:** The disagreement set consists of the actual natural coordinates at which two graphs have unequal values.
@@ -104,186 +117,137 @@ noncomputable def omegaDisagreement (f g : V) : V :=
 theorem eventuallyEqualOmega_iff_finite {f g : V} :
     EventuallyEqualOmega f g ↔ FiniteSet (omegaDisagreement f g) := by
   constructor
-  · rintro ⟨N, hN⟩
-    apply finiteSet_subset (natural_finiteSet (vnat_mem_omega N))
-    intro x hx
-    obtain ⟨hxω, hne⟩ := mem_sep.mp hx
-    have hn : naturalValue x < N := by
-      apply Classical.byContradiction
-      intro hbad
-      have he := hN (naturalValue x) (by omega)
-      rw [vnat_naturalValue hxω] at he
-      exact hne he
-    exact (vnat_naturalValue hxω) ▸ vnat_mem_vnat_of_lt hn
+  · rintro ⟨N, hN, hAgree⟩
+    apply finiteSet_subset (natural_finiteSet hN)
+    intro n hn
+    obtain ⟨hnω, hne⟩ := mem_sep.mp hn
+    rcases (ordinal_natural hnω).trichotomy (ordinal_natural hN) with hlt | rfl | hlt
+    · exact hlt
+    · exact (hne (hAgree n hnω (Subset.refl _))).elim
+    · exact (hne (hAgree n hnω ((ordinal_natural hnω).subset_of_mem hlt))).elim
   · intro hfin
     obtain ⟨N, hN, hbound⟩ := finite_naturals_bounded hfin sep_subset
-    refine ⟨naturalValue N, ?_⟩
-    intro n hn
+    refine ⟨N, hN, ?_⟩
+    intro n hn hNn
     apply Classical.byContradiction
     intro hne
-    have hm := hbound (vnat n) (mem_sep.mpr ⟨vnat_mem_omega n, hne⟩)
-    rw [← vnat_naturalValue hN] at hm
-    have hlt := finiteOrdinal_mem_iff.mp hm
-    omega
+    exact (ordinal_natural hn).not_mem_self (hNn n (hbound n (mem_sep.mpr ⟨hn, hne⟩)))
 
 /-- **Source:** Jech, Chapter 9, Exercise 9.4, canonical counting bound.
-**Definition:** The least natural agreement bound is the least N after which all coordinate values agree.
+**Definition:** The least natural agreement bound is the least index from which all coordinate values agree.
 **Rationale:** Leastness avoids an arbitrary selection among bounds.
-**Formalization:** The value is totalized if there is no bound; specifications assume eventual agreement. -/
+**Formalization:** The value is totalized when no bound exists. -/
 noncomputable def omegaAgreementBound (f g : V) : V :=
-  ordinalLeast omega (fun N => ∀ n : Nat, naturalValue N ≤ n →
-    value f (vnat n) = value g (vnat n))
+  ordinalLeast omega (fun N => ∀ n, n ∈ˢ omega → N ⊆ˢ n → value f n = value g n)
 
 /-- **Source:** Jech, Chapter 9, Exercise 9.4, the finite-count bound.
-**Statement:** Eventual agreement gives a natural least bound and agreement at every later coded coordinate.
-**Proof:** Apply ordinal leastness to the nonempty separated set of natural bounds.
-**Formalization:** This is a unique least selection, with no set-theoretic Choice. -/
+**Statement:** Eventual agreement gives a natural least bound and agreement at every later position.
+**Proof:** Apply ordinal leastness to the inhabited predicate of natural bounds.
+**Formalization:** The comparison of indices is internal ordinal inclusion. -/
+theorem omegaAgreementBound_spec_internal {f g : V} (h : EventuallyEqualOmega f g) :
+    omegaAgreementBound f g ∈ˢ omega ∧
+      ∀ n, n ∈ˢ omega → omegaAgreementBound f g ⊆ˢ n → value f n = value g n :=
+  (ordinalLeast_spec ordinal_omega _ h).imp_right And.left
+
+/-- **Source:** Jech, Chapter 9, Exercise 9.4, the finite-count bound.
+**Statement:** Agreement after the least bound also holds at coordinates supplied by numerals.
+**Proof:** Compare the corresponding internal ordinals.
+**Formalization:** This is the numeral form of the internal least-bound specification. -/
 theorem omegaAgreementBound_spec {f g : V} (h : EventuallyEqualOmega f g) :
     omegaAgreementBound f g ∈ˢ omega ∧
       ∀ n : Nat, naturalValue (omegaAgreementBound f g) ≤ n →
         value f (vnat n) = value g (vnat n) := by
-  obtain ⟨N, hN⟩ := h
-  have hs := ordinalLeast_spec ordinal_omega
-    (fun b : V => ∀ n : Nat, naturalValue b ≤ n → value f (vnat n) = value g (vnat n))
-    ⟨vnat N, vnat_mem_omega N, by simpa only [naturalValue_vnat] using hN⟩
-  exact ⟨hs.1, hs.2.1⟩
-
-private noncomputable def differencePrefixCount (f g : V) (N : Nat) : Nat :=
-  Nat.rec 0 (fun n c => c + if value f (vnat n) = value g (vnat n) then 0 else 1) N
-
-private theorem differencePrefixCount_succ (f g : V) (N : Nat) :
-    differencePrefixCount f g (N + 1) = differencePrefixCount f g N +
-      (if value f (vnat N) = value g (vnat N) then 0 else 1) := rfl
-
-private theorem differencePrefixCount_size (f g : V) (N : Nat) :
-    HasSize (sep (vnat N) (fun n => value f n ≠ value g n))
-      (vnat (differencePrefixCount f g N)) := by
-  induction N with
-  | zero =>
-    have he : sep (vnat 0 : V) (fun n => value f n ≠ value g n) = empty := by
-      apply ext
-      intro x
-      constructor
-      · intro hx
-        exact (not_mem_empty x (mem_sep.mp hx).1).elim
-      · intro hx
-        exact (not_mem_empty x hx).elim
-    rw [he]
-    exact empty_hasSize_zero
-  | succ N ih =>
-    rw [differencePrefixCount_succ]
-    by_cases hv : value f (vnat N) = value g (vnat N)
-    · rw [ite_eq_left hv, Nat.add_zero]
-      have he : sep (vnat (N + 1) : V) (fun n => value f n ≠ value g n) =
-          sep (vnat N) (fun n => value f n ≠ value g n) := by
-        apply ext
-        intro x
-        change (x ∈ˢ sep (vsucc (vnat N)) _) ↔ _
-        simp only [mem_sep, mem_vsucc]
-        constructor
-        · rintro ⟨hx | he, hne⟩
-          · exact ⟨hx, hne⟩
-          · exact (hne (he ▸ hv)).elim
-        · rintro ⟨hx, hne⟩
-          exact ⟨Or.inl hx, hne⟩
-      exact he.symm ▸ ih
-    · rw [ite_eq_right hv]
-      have he : sep (vnat (N + 1) : V) (fun n => value f n ≠ value g n) =
-          binUnion (sep (vnat N) (fun n => value f n ≠ value g n)) (sing (vnat N)) := by
-        apply ext
-        intro x
-        change (x ∈ˢ sep (vsucc (vnat N)) _) ↔ _
-        simp only [mem_sep, mem_vsucc, mem_binUnion, mem_sing]
-        constructor
-        · rintro ⟨hx | he, hne⟩
-          · exact Or.inl ⟨hx, hne⟩
-          · exact Or.inr he
-        · rintro (⟨hx, hne⟩ | he)
-          · exact ⟨Or.inl hx, hne⟩
-          · exact ⟨Or.inr he, he ▸ hv⟩
-      rw [he]
-      exact hasSize_adjoin ih (vnat_mem_omega _) (fun h =>
-        natural_not_mem_self (vnat_mem_omega N) (mem_sep.mp h).1)
+  have ⟨hb, hagree⟩ := omegaAgreementBound_spec_internal h
+  refine ⟨hb, fun n hn => hagree _ (vnat_mem_omega n) ?_⟩
+  rw [← vnat_naturalValue hb]
+  exact vnat_subset_iff_le.mpr hn
 
 /-- **Source:** Jech, Chapter 9, Exercise 9.4, parity of finite disagreement.
-**Definition:** Count unequal coordinate values before the least permanent-agreement bound.
-**Rationale:** Every difference is included and no later coordinate contributes.
-**Formalization:** The next theorem identifies this arithmetic count with an actual internal finite-size witness. -/
-noncomputable def omegaDifferenceCount (f g : V) : Nat :=
-  differencePrefixCount f g (naturalValue (omegaAgreementBound f g))
+**Definition:** Take the canonical natural ordinal equinumerous with the disagreement set.
+**Rationale:** The counting ordinal provides an internal input for parity.
+**Formalization:** The least ordinal with a counting bijection is selected within omega. -/
+noncomputable def omegaDifferenceOrdinal (f g : V) : V :=
+  ordinalLeast omega (fun n => HasSize (omegaDisagreement f g) n)
+
+/-- **Source:** Jech, Chapter 9, Exercise 9.4, binary parity from a natural count.
+**Statement:** The chosen disagreement ordinal always belongs to omega.
+**Proof:** A successful selection belongs to omega and the default value is zero.
+**Formalization:** The count is total even when the differences are infinite. -/
+theorem omegaDifferenceOrdinal_mem (f g : V) : omegaDifferenceOrdinal f g ∈ˢ omega := by
+  classical
+  unfold omegaDifferenceOrdinal ordinalLeast
+  split
+  · next h => exact (Classical.choose_spec h).1
+  · exact empty_mem_omega
 
 /-- **Source:** Jech, Chapter 9, Exercise 9.4, exact finite disagreement count.
-**Statement:** For eventually equal graphs, the whole disagreement set has the stated coded natural size.
-**Proof:** The permanent-agreement bound identifies it with its finite prefix, whose size was proved by adjoining one new coordinate at a time.
-**Formalization:** This gives an actual internal bijection witnessing the count. -/
-theorem omegaDifferenceCount_size {f g : V} (h : EventuallyEqualOmega f g) :
-    HasSize (omegaDisagreement f g) (vnat (omegaDifferenceCount f g)) := by
-  let N := naturalValue (omegaAgreementBound f g)
-  have he : omegaDisagreement f g = sep (vnat N) (fun n => value f n ≠ value g n) := by
-    apply ext
-    intro x
-    constructor
-    · intro hx
-      obtain ⟨hxω, hne⟩ := mem_sep.mp hx
-      have hn : naturalValue x < N := by
-        apply Classical.byContradiction
-        intro hbad
-        have heq := (omegaAgreementBound_spec h).2 (naturalValue x) (by omega)
-        rw [vnat_naturalValue hxω] at heq
-        exact hne heq
-      exact mem_sep.mpr ⟨(vnat_naturalValue hxω) ▸ vnat_mem_vnat_of_lt hn, hne⟩
-    · intro hx
-      obtain ⟨hxN, hne⟩ := mem_sep.mp hx
-      exact mem_sep.mpr ⟨ordinal_omega.transitive _ _ (vnat_mem_omega N) hxN, hne⟩
-  rw [he]
-  exact differencePrefixCount_size f g N
+**Statement:** For eventually equal graphs, the whole disagreement set has the stated natural ordinal size.
+**Proof:** Eventual agreement gives a finite counting witness, and leastness selects one.
+**Formalization:** The selected size witnesses an actual internal bijection. -/
+theorem omegaDifferenceOrdinal_size {f g : V} (h : EventuallyEqualOmega f g) :
+    HasSize (omegaDisagreement f g) (omegaDifferenceOrdinal f g) :=
+  (ordinalLeast_spec ordinal_omega _ (eventuallyEqualOmega_iff_finite.mp h)).2.1
 
 /-- **Source:** Jech, Chapter 9, Exercise 9.4, the parity-changing step.
-**Statement:** Changing one position which formerly agreed with a reference adds exactly one to the finite disagreement count.
-**Proof:** The new disagreement set is the old one with that previously absent natural coordinate adjoined; uniqueness of finite size identifies the new count.
-**Formalization:** The comparison and the single changed coordinate are explicit, so the source's parity step has its necessary agreement hypothesis. -/
+**Statement:** Changing one agreeing coordinate increases the disagreement ordinal by one successor.
+**Proof:** The new disagreement set is the old set with the previously absent coordinate adjoined.
+**Formalization:** Uniqueness of the internal finite cardinality identifies the new ordinal. -/
+theorem omegaDifferenceOrdinal_single_change {f g r j : V}
+    (hfr : EventuallyEqualOmega f r) (hgr : EventuallyEqualOmega g r) (hj : j ∈ˢ omega)
+    (hagree : value f j = value r j) (hchange : value g j ≠ value r j)
+    (hother : ∀ n, n ∈ˢ omega → n ≠ j → value g n = value f n) :
+    omegaDifferenceOrdinal g r = vsucc (omegaDifferenceOrdinal f r) := by
+  have he : omegaDisagreement g r = binUnion (omegaDisagreement f r) (sing j) := by
+    apply ext
+    intro x
+    simp only [omegaDisagreement, mem_sep, mem_binUnion, mem_sing]
+    by_cases he : x = j
+    · subst x
+      simp [hj, hchange]
+    · simp only [he, or_false]
+      refine ⟨fun ⟨hx, hn⟩ => ⟨hx, ?_⟩, fun ⟨hx, hn⟩ => ⟨hx, ?_⟩⟩
+      · rw [hother x hx he] at hn
+        exact hn
+      · rwa [hother x hx he]
+  have hsize := hasSize_adjoin (omegaDifferenceOrdinal_size hfr) (omegaDifferenceOrdinal_mem f r)
+    (fun h => (mem_sep.mp h).2 hagree)
+  exact hasSize_unique (omegaDifferenceOrdinal_mem g r)
+    (vsucc_mem_omega (omegaDifferenceOrdinal_mem f r)) (omegaDifferenceOrdinal_size hgr) (he.symm ▸ hsize)
+
+/-- **Source:** Jech, Chapter 9, Exercise 9.4, parity of finite disagreement.
+**Definition:** Read the numeral of the internal disagreement ordinal.
+**Rationale:** This provides numeral-valued compatibility for the original counting API.
+**Formalization:** The internal ordinal is constructed before transporting to Lean naturals. -/
+noncomputable def omegaDifferenceCount (f g : V) : Nat := naturalValue (omegaDifferenceOrdinal f g)
+
+/-- **Source:** Jech, Chapter 9, Exercise 9.4, exact finite disagreement count.
+**Statement:** For eventually equal graphs, the whole disagreement set has the size coded by the numeral count.
+**Proof:** Recover the original internal counting ordinal from its numeral.
+**Formalization:** This is the numeral formulation of the internal counting theorem. -/
+theorem omegaDifferenceCount_size {f g : V} (h : EventuallyEqualOmega f g) :
+    HasSize (omegaDisagreement f g) (vnat (omegaDifferenceCount f g)) := by
+  rw [omegaDifferenceCount, vnat_naturalValue (omegaDifferenceOrdinal_mem f g)]
+  exact omegaDifferenceOrdinal_size h
+
+/-- **Source:** Jech, Chapter 9, Exercise 9.4, the parity-changing step.
+**Statement:** Changing one agreeing coordinate increments the numeral count.
+**Proof:** Apply the internal successor law and read the numeral of both sides.
+**Formalization:** This retains the numeral API for the single-coordinate comparison. -/
 theorem omegaDifferenceCount_single_change {f g r : V} {j : Nat}
     (hfr : EventuallyEqualOmega f r) (hgr : EventuallyEqualOmega g r)
     (hagree : value f (vnat j) = value r (vnat j))
     (hchange : value g (vnat j) ≠ value r (vnat j))
     (hother : ∀ n : Nat, n ≠ j → value g (vnat n) = value f (vnat n)) :
     omegaDifferenceCount g r = omegaDifferenceCount f r + 1 := by
-  have he : omegaDisagreement g r = binUnion (omegaDisagreement f r) (sing (vnat j)) := by
-    apply ext
-    intro x
-    constructor
-    · intro hx
-      obtain ⟨hxω, hxne⟩ := mem_sep.mp hx
-      by_cases hj : naturalValue x = j
-      · exact mem_binUnion.mpr (Or.inr (mem_sing.mpr
-          ((vnat_naturalValue hxω).symm.trans (congrArg vnat hj))))
-      · apply mem_binUnion.mpr
-        apply Or.inl
-        apply mem_sep.mpr
-        refine ⟨hxω, ?_⟩
-        have hh := hother (naturalValue x) hj
-        rw [vnat_naturalValue hxω] at hh
-        exact fun hbad => hxne (hh.trans hbad)
-    · intro hx
-      rcases mem_binUnion.mp hx with hx | hx
-      · obtain ⟨hxω, hxne⟩ := mem_sep.mp hx
-        have hj : naturalValue x ≠ j := by
-          intro heq
-          have hxx : x = vnat j := (vnat_naturalValue hxω).symm.trans (congrArg vnat heq)
-          exact hxne (hxx ▸ hagree)
-        have hh := hother (naturalValue x) hj
-        rw [vnat_naturalValue hxω] at hh
-        exact mem_sep.mpr ⟨hxω, fun hbad => hxne (hh.symm.trans hbad)⟩
-      · have heq := mem_sing.mp hx
-        exact heq ▸ mem_sep.mpr ⟨vnat_mem_omega j, hchange⟩
-  have hold := omegaDifferenceCount_size hfr
-  have hnew := hasSize_adjoin hold (vnat_mem_omega _)
-    (fun h => (mem_sep.mp h).2 hagree)
-  rw [← he] at hnew
-  have hcodes := hasSize_unique (vnat_mem_omega (omegaDifferenceCount g r))
-    (vnat_mem_omega (omegaDifferenceCount f r + 1)) (omegaDifferenceCount_size hgr) hnew
-  have hh := congrArg naturalValue hcodes
-  simpa only [naturalValue_vnat] using hh
+  have hAt (n : V) (hn : n ∈ˢ (omega : V)) (hne : n ≠ vnat j) : value g n = value f n := by
+    obtain ⟨k, rfl⟩ := mem_omega_iff.mp hn
+    exact hother k (fun h => hne (congrArg vnat h))
+  have h := omegaDifferenceOrdinal_single_change hfr hgr (vnat_mem_omega j) hagree hchange hAt
+  have hg : vnat (omegaDifferenceCount g r) = omegaDifferenceOrdinal g r :=
+    vnat_naturalValue (omegaDifferenceOrdinal_mem g r)
+  have hf : vnat (omegaDifferenceCount f r) = omegaDifferenceOrdinal f r :=
+    vnat_naturalValue (omegaDifferenceOrdinal_mem f r)
+  exact finiteOrdinal_eq_iff.mp (hg.trans (h.trans (congrArg vsucc hf.symm)))
 
 /-- **Source:** Jech, Chapter 9, Exercise 9.4, equivalence classes.
 **Definition:** A finite-change class contains exactly the members of the supplied carrier eventually equal to its specified sequence.

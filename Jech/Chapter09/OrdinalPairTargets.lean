@@ -129,7 +129,7 @@ theorem orderPreserving_append_top {a b K e : V}
 theorem infinite_apex_clique_omega_succ {f a i K : V}
     (ha : a ∈ˢ hartogs (omega : V)) (hK : IsApexClique f a i K) (hinf : InfiniteSet K) :
     ∃ H, H ⊆ˢ vsucc a ∧ OrderIsomorphic Mem Mem H (vsucc omega) ∧
-      IsMonochromaticOn f H (vnat 2) i := by
+      IsMonochromaticOn f H (vsucc (vsucc empty)) i := by
   have haO := (hartogs_ordinal (omega : V)).mem ha
   have hcount : CountableSet K := by
     have hamc : AtMostCountable K := atMostCountable_iff_cardinalLE_omega.mpr

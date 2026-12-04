@@ -1,5 +1,7 @@
 import Jech.Chapter10.FiniteNonnegativeSums
-import Jech.Chapter04.RealMultiplication
+import Jech.Chapter04.DyadicOrdinalRadiiBridge
+import Jech.Chapter04.RationalOrdinalPrincipalCuts
+import Jech.Chapter04.RealOrdinalMultiplicationBridge
 
 /-!
 # A common lower bound controls the number of terms
@@ -12,22 +14,15 @@ many sets whose measure is bounded below by the same positive
 constant.
 
 The finite index cardinal $n$ is an internal natural ordinal. Its
-embedding into the constructed reals is used in the product $nc$.
-We verify that this internal size agrees with the length of any
-duplicate-free enumeration, so the finite-list calculation yields
-the intended cardinal statement.
+embedding into the constructed reals gives the product $nc$.
 
 <details class="proof" markdown="1">
 <summary>Proof of the finite counting estimate</summary>
 
-An internal bijection from $n$ to the index set gives an injection
-in each direction. The finite-enumeration length theorem applied
-to those two injections shows that every duplicate-free enumeration
-has length $n$. Induct along this enumeration. At length zero both
-sides are zero. Adding one term increases the lower bound from
-$nc$ to $(n+1)c=nc+c$, and the new term is at least $c$.
-Monotonicity of addition proves the successor comparison. No
-enumerations of an infinite family are selected.
+Induct on the finite index set. The empty set has internal size zero.
+Adjoining a fresh index increases the size from $n$ to $n^+$ and
+increases the lower bound from $nc$ to $nc+c$. The new value is at
+least $c$, so monotonicity of addition gives the successor estimate.
 
 </details>
 -/
@@ -55,40 +50,64 @@ theorem finite_enumeration_length_of_size {A : V} {n : Nat} {l : List V}
   rw [hklen] at hfor hback
   exact Nat.le_antisymm hback hfor
 
-private theorem list_sum_lower_constant {f c : V} (hc : c ∈ˢ (realSet : V)) (l : List V)
-    (hbound : ∀ x, x ∈ l → c ⊆ˢ value f x) :
-    realMul (realOfRat (l.length : Rat)) c ⊆ˢ
-      l.foldr (fun x s => ennAdd (value f x) s) realZero := by
-  induction l with
-  | nil =>
-    change realMul realZero c ⊆ˢ realZero
-    rw [realZero_mul hc]
+/-- **Source:** Jech, Chapter 10, the finite positive-mass bound behind (10.8), p.128.
+**Statement:** If each value on a set of ordinal size n is at least c, its finite sum is at least the real product n times c.
+**Proof:** Induct on the finite index set using the successor laws for the ordinal numeral and the finite sum.
+**Formalization:** The counting bijection has an internal ordinal domain, and its numeral is an ordinal rational cut. -/
+theorem ennFiniteSum_lower_ordinal_mul_constant {f A n c : V} (hn : n ∈ˢ omega)
+    (hs : HasSize A n) (hc : c ∈ˢ (realOrdinalSet : V))
+    (hbound : ∀ x, x ∈ˢ A → c ⊆ˢ value f x) :
+    realOrdinalMul (realOrdinalNat n) c ⊆ˢ ennFiniteSum f A := by
+  refine finiteIndexSet_induction (fun A => ∀ n, n ∈ˢ (omega : V) → HasSize A n →
+    (∀ x, x ∈ˢ A → c ⊆ˢ value f x) → realOrdinalMul (realOrdinalNat n) c ⊆ˢ ennFiniteSum f A)
+    ?_ ?_ (show FiniteSet A from ⟨n, hn, hs⟩) n hn hs hbound
+  · intro n hn hs _
+    have he : n = empty := (naturals_equinumerous_iff_eq hn empty_mem_omega).mp
+      (EquinumerousSets.trans hs (EquinumerousSets.symm empty_hasSize_zero))
+    rw [he, show realOrdinalNat (empty : V) = realOrdinalZero from rfl,
+      realOrdinalZero_mul hc, ennFiniteSum_ordinal_empty]
     exact Subset.refl _
-  | cons a l ih =>
-    change realMul (realOfRat ((l.length + 1 : Nat) : Rat)) c ⊆ˢ
-      ennAdd (value f a) (l.foldr (fun x s => ennAdd (value f x) s) realZero)
-    have hone : ((1 : Nat) : Rat) = (1 : Rat) := rfl
-    rw [Rat.natCast_add l.length 1, hone, ← realAdd_realOfRat]
-    change realMul (realAdd (realOfRat (l.length : Rat)) realOne) c ⊆ˢ _
-    rw [realMul_add_left (realOfRat_mem (l.length : Rat)) real_zero_one_mem.2 hc,
-      realMul_comm real_zero_one_mem.2 hc, realMul_one hc]
-    change ennAdd (realMul (realOfRat (l.length : Rat)) c) c ⊆ˢ _
-    rw [ennAdd_comm _ c]
-    exact ennAdd_mono (hbound a List.mem_cons_self)
-      (ih (fun x hx => hbound x (List.mem_cons_of_mem a hx)))
+  · intro A a hA ha ih n hn hs hb
+    obtain ⟨m, hm, hAm⟩ := hA
+    have he : n = vsucc m := (naturals_equinumerous_iff_eq hn (vsucc_mem_omega hm)).mp
+      (EquinumerousSets.trans hs (EquinumerousSets.symm (hasSize_adjoin hAm hm ha)))
+    have hboundA : realOrdinalMul (realOrdinalNat m) c ⊆ˢ ennFiniteSum f A :=
+      ih m hm hAm (fun x hx => hb x (mem_binUnion.mpr (Or.inl hx)))
+    have ha' : a ∈ˢ binUnion A (sing a) := mem_binUnion.mpr (Or.inr (mem_sing.mpr rfl))
+    have hnum : realOrdinalNat (vsucc m) = realOrdinalAdd (realOrdinalNat m) realOrdinalOne := by
+      change rationalOrdinalReal (rationalOrdinalNat (vsucc m)) = _
+      rw [rationalOrdinalNat_succ hm]
+      exact rationalOrdinalReal_add (rationalOrdinalNat_mem hm)
+        (rationalOrdinalNat_mem (vsucc_mem_omega empty_mem_omega))
+    have hreal : realOrdinalNat m ∈ˢ realOrdinalSet := rationalOrdinalReal_mem (rationalOrdinalNat_mem hm)
+    rw [he, hnum, realOrdinalMul_add_left hreal realOrdinalOne_mem hc,
+      realOrdinalMul_comm realOrdinalOne_mem hc, realOrdinalMul_one hc,
+      ennFiniteSum_ordinal_adjoin ⟨m, hm, hAm⟩ ha]
+    change ennOrdinalAdd (realOrdinalMul (realOrdinalNat m) c) c ⊆ˢ _
+    rw [ennOrdinalAdd_comm (realOrdinalMul (realOrdinalNat m) c) c]
+    exact ennOrdinalAdd_mono (hb a ha') hboundA
 
 /-- **Source:** Jech, Chapter 10, the finite positive-mass bound behind (10.8), p.128.
-**Statement:** If each value on a set of natural size n is at least c, its finite sum is at least the real product n times c.
-**Proof:** Use the exact enumeration-length bridge and inductive finite addition of the common lower bound.
-**Formalization:** The size and its real embedding are internal; the graph is evaluated only at members of the finite index set. -/
+**Statement:** A family of ordinal size n with a common lower value c has finite sum at least nc.
+**Proof:** Apply the internal cut estimate and compare the scalar carriers and multiplication.
+**Formalization:** This retains the original real operation notation for existing callers. -/
+theorem ennFiniteSum_lower_ordinal_constant {f A n c : V} (hn : n ∈ˢ omega)
+    (hs : HasSize A n) (hc : c ∈ˢ (realSet : V))
+    (hbound : ∀ x, x ∈ˢ A → c ⊆ˢ value f x) :
+    realMul (realOrdinalNat n) c ⊆ˢ ennFiniteSum f A := by
+  rw [← realOrdinalSet_eq_realSet] at hc
+  rw [← realOrdinalMul_eq]
+  exact ennFiniteSum_lower_ordinal_mul_constant hn hs hc hbound
+
+/-- **Source:** Jech, Chapter 10, the finite positive-mass bound behind (10.8), p.128.
+**Statement:** The finite lower bound also holds in the original numeral presentation.
+**Proof:** Compare the two real numerals and apply the ordinal finite-sum estimate.
+**Formalization:** The numeral comparison is equality of internal cuts. -/
 theorem ennFiniteSum_lower_constant {f A n c : V} (hn : n ∈ˢ omega)
     (hs : HasSize A n) (hc : c ∈ˢ (realSet : V))
     (hbound : ∀ x, x ∈ˢ A → c ⊆ˢ value f x) :
     realMul (realNat n) c ⊆ˢ ennFiniteSum f A := by
-  obtain ⟨N, rfl⟩ := mem_omega_iff.mp hn
-  obtain ⟨l, hl, he⟩ := finiteSet_iff_finite_list.mp (show FiniteSet A from ⟨vnat N, vnat_mem_omega N, hs⟩)
-  have hlen := finite_enumeration_length_of_size hs hl he
-  rw [realNat_vnat, ennFiniteSum_eq_list hl he, ← hlen]
-  exact list_sum_lower_constant hc l (fun x hx => hbound x ((he x).mpr hx))
+  rw [← realOrdinalNat_eq hn]
+  exact ennFiniteSum_lower_ordinal_constant hn hs hc hbound
 
 end Jech.Chapter10

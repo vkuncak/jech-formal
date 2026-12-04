@@ -48,99 +48,126 @@ variable {V : Type u} [SetTheory V]
 /-- **Source:** Jech, Chapter 4, common prefixes in ternary coding,
 pp.37,45. **Statement:** Binary sequences with a common length-n prefix reach
 the same nth ternary interval.
-**Proof:** Prefix graph inclusion gives equality of every retained value;
-the finite-prefix formula then identifies the endpoint codes.
+**Proof:** Prefix graph inclusion gives equality of each retained digit. Internal natural induction
+applies the same successor step to the same previous interval.
 **Formalization:** The prefix and both infinite sequences are internal graphs. -/
 theorem ternaryIntervalAt_eq_of_prefix {f g n : V}
     (hf : f ∈ˢ (cantorSpace : V)) (hg : g ∈ˢ (cantorSpace : V))
     (hn : n ∈ˢ (omega : V)) (hpre : bairePrefix f n ⊆ˢ g) :
     ternaryIntervalAt f n = ternaryIntervalAt g n := by
-  obtain ⟨N, rfl⟩ := mem_omega_iff.mp hn
-  have hp := cantorPrefix_function hf (vnat_mem_omega N)
-  have hagree : ∀ k, k < N → value f (vnat k) = value g (vnat k) := by
-    intro k hk
-    have hkN : (vnat k : V) ∈ˢ vnat N := finiteOrdinal_mem_iff.mpr hk
+  have hp := cantorPrefix_function hf hn
+  have hagree : ∀ i, i ∈ˢ n → value f i = value g i := by
+    intro i hi
     have hv := ((function_subset_iff hp.1 (mem_cantorSpace.mp hg).1).mp hpre).2
-      (vnat k) (hp.2.1.symm ▸ hkN)
-    rw [bairePrefix_value (cantor_subset_baire f hf) (vnat_mem_omega N) hkN] at hv
+      i (hp.2.1.symm ▸ hi)
+    rw [bairePrefix_value (cantor_subset_baire f hf) hn hi] at hv
     exact hv
-  rw [ternaryIntervalAt_prefix_code, ternaryIntervalAt_prefix_code,
-    ternaryPrefixValue_eq_of_agree N hagree]
+  apply natural_induction (fun n => (∀ i, i ∈ˢ n → value f i = value g i) →
+    ternaryIntervalAt f n = ternaryIntervalAt g n) ?_ ?_ hn hagree
+  · intro _
+    rw [ternaryIntervalAt_zero_native, ternaryIntervalAt_zero_native]
+  · intro k hk ih ha
+    have hprevious := ih (fun i hi => ha i (mem_vsucc.mpr (Or.inl hi)))
+    have hdigit := ha k (self_mem_vsucc k)
+    rw [ternaryIntervalAt_succ f hk, ternaryIntervalAt_succ g hk, hprevious, ternaryNext, ternaryNext, hdigit]
 
-/-- **Source:** Jech, Chapter 4, continuity estimate for ternary coding,
-pp.37,45. **Statement:** A common length-n binary prefix bounds the distance
-of the coded reals by the nth ternary scale.
-**Proof:** Both points lie in the same stage interval, whose exact diameter bound is known.
-**Formalization:** The bound uses the decoded internal natural length. -/
+/-- **Source:** Jech, Chapter 4, continuity estimate for ternary coding, pp. 37, 45.
+**Statement:** A common length-n binary prefix bounds the ordinal real distance by the corresponding ternary scale.
+**Proof:** The two points belong to the same stage interval.
+**Formalization:** The prefix, its length, and the distance and bound are all internal data. -/
+theorem ternary_prefix_ordinal_distance {f g n : V}
+    (hf : f ∈ˢ (cantorSpace : V)) (hg : g ∈ˢ (cantorSpace : V))
+    (hn : n ∈ˢ (omega : V)) (hpre : bairePrefix f n ⊆ˢ g) :
+    realOrdinalDistance (ternaryReal f) (ternaryReal g) ⊆ˢ rationalOrdinalReal (ternaryOrdinalScale n) := by
+  have he := ternaryIntervalAt_eq_of_prefix hf hg hn hpre
+  have hgI := (ternaryReal_native_spec g).2 n hn
+  rw [← he] at hgI
+  exact ternaryIntervalAt_ordinal_distance_bound f hn ((ternaryReal_native_spec f).2 n hn) hgI
+
+/-- **Source:** Jech, Chapter 4, continuity estimate for ternary coding, pp. 37, 45.
+**Statement:** A common prefix bounds the earlier real distance by the corresponding rational width cut.
+**Proof:** Compare the ordinal distance and width with the earlier metric and rational formula.
+**Formalization:** The decoded natural length appears in the comparison statement. -/
 theorem ternary_prefix_distance {f g n : V}
     (hf : f ∈ˢ (cantorSpace : V)) (hg : g ∈ˢ (cantorSpace : V))
     (hn : n ∈ˢ (omega : V)) (hpre : bairePrefix f n ⊆ˢ g) :
     realDistance (ternaryReal f) (ternaryReal g) ⊆ˢ realOfRat (ternaryScale (naturalValue n)) := by
-  have he := ternaryIntervalAt_eq_of_prefix hf hg hn hpre
-  have hgI := (ternaryReal_spec g).2 n hn
-  rw [← he] at hgI
+  have h := ternary_prefix_ordinal_distance hf hg hn hpre
   obtain ⟨N, rfl⟩ := mem_omega_iff.mp hn
   rw [naturalValue_vnat]
-  exact ternaryIntervalAt_distance_bound f N ((ternaryReal_spec f).2 _ (vnat_mem_omega N)) hgI
+  rwa [realOrdinalDistance_eq, ternaryOrdinalScale_code,
+    rationalOrdinalReal_eq_rationalReal (rationalCode_mem _)] at h
 
-/-- **Source:** Jech, Chapter 4, ternary Cantor parametrization, pp.37,45.
-**Definition:** The ternary map is the coding graph on the actual Cantor-space carrier.
-**Rationale:** The same map now receives a topological, as well as cardinal, interpretation.
-**Formalization:** Its graph agrees definitionally with the binary injection constructed earlier. -/
-noncomputable def ternaryMap : V := graph cantorSpace ternaryReal
+/-- **Source:** Jech, Chapter 4, ternary Cantor parametrization, pp. 37, 45.
+**Definition:** The ternary map is the graph of the coding on Cantor space.
+**Rationale:** The same map serves the cardinal and topological arguments.
+**Formalization:** The graph is bounded by Cantor space times the ordinal real carrier. -/
+noncomputable def ternaryMap : V := boundedGraph cantorSpace realOrdinalSet ternaryReal
 
-/-- **Source:** Jech, Chapter 4, injective Cantor parametrization, pp.37,45.
+/-- **Source:** Jech, Chapter 4, ternary Cantor parametrization, pp. 37, 45.
+**Statement:** The bounded graph equals the earlier coding graph on Cantor space.
+**Proof:** Every coded point belongs to the bound, so the pairs in the graphs coincide.
+**Formalization:** The comparison identifies the entire internal graphs. -/
+theorem ternaryMap_eq : (ternaryMap : V) = graph cantorSpace ternaryReal :=
+  boundedGraph_eq_graph (fun f _ => (ternaryReal_native_spec f).1)
+
+private theorem ternaryMap_value {f : V} (hf : f ∈ˢ (cantorSpace : V)) : value ternaryMap f = ternaryReal f :=
+  value_boundedGraph hf (ternaryReal_native_spec f).1
+
+/-- **Source:** Jech, Chapter 4, injective Cantor parametrization, pp. 37, 45.
 **Statement:** The ternary map is an injection from Cantor space into the real carrier.
 **Proof:** Reuse the digit-recovery theorem for the same binary function carrier.
-**Formalization:** The graph and its domain are unchanged by the topological presentation. -/
-theorem ternaryMap_injection : IsInjectionFrom (ternaryMap : V) cantorSpace realSet :=
-  ternaryReal_graph
+**Formalization:** The bounded graph equals the graph used for cardinal comparison. -/
+theorem ternaryMap_injection : IsInjectionFrom (ternaryMap : V) cantorSpace realSet := by
+  rw [ternaryMap_eq]
+  exact ternaryReal_graph
 
-/-- **Source:** Jech, Chapter 4, ternary Cantor image, pp.37,45.
+/-- **Source:** Jech, Chapter 4, ternary Cantor image, pp. 37, 45.
 **Statement:** The map's exact range is the earlier ternary Cantor carrier.
-**Proof:** The range of a graph is its defining Replacement image.
-**Formalization:** Identifies the topological range with the series-coding carrier. -/
+**Proof:** The range of the coding graph is the image of its assignment.
+**Formalization:** The result identifies the topological range and the series-coding carrier. -/
 theorem ternaryMap_range : ran (ternaryMap : V) = ternaryCantorSet := by
-  rw [ternaryMap, ran_graph_eq_image]
+  rw [ternaryMap_eq, ran_graph_eq_image]
   rfl
 
-/-- **Source:** Jech, Chapter 4, continuous ternary coding, pp.37,45.
-**Statement:** The ternary map is continuous from Cantor space to the real metric space.
-**Proof:** A sufficiently long prefix bounds all image distances by an interval
-length smaller than any prescribed target ball radius.
-**Formalization:** Supplies actual prefix cylinders as source neighborhoods. -/
-theorem ternaryMap_continuous_metric :
-    IsContinuousFrom (ternaryMap : V) cantorSpace cantorTopology realSet (metricTopology realMetric realSet) := by
-  have hF := (ternaryMap_injection (V := V)).1
-  have hv : ∀ f, f ∈ˢ (cantorSpace : V) → value ternaryMap f = ternaryReal f :=
-    fun _ hf => value_graph_on cantorSpace ternaryReal hf
+/-- **Source:** Jech, Chapter 4, continuous ternary coding, pp. 37, 45.
+**Statement:** The ternary map is continuous into the ordinal real metric topology.
+**Proof:** For an open metric ball, choose a ternary diameter smaller than its radius and use that length's prefix cylinder.
+**Formalization:** Prefix cylinders and metric balls are actual internal sets and the chosen length lies in omega. -/
+theorem ternaryMap_continuous_ordinal :
+    IsContinuousFrom (ternaryMap : V) cantorSpace cantorTopology realOrdinalSet realOrdinalMetricTopology := by
+  have hF : IsFunctionFrom (ternaryMap : V) cantorSpace realOrdinalSet :=
+    boundedGraph_isFunctionFrom (fun f _ => (ternaryReal_native_spec f).1)
   apply (continuous_iff_at cantor_isTopology).mpr
   refine ⟨hF, ?_⟩
   intro f hf
   refine ⟨hF, hf, ?_⟩
   intro U hU hfU
-  rw [hv f hf] at hfU
-  obtain ⟨e, he, hep, hball⟩ := (mem_metricTopology.mp hU).2 _ hfU
-  obtain ⟨N, hN, hsmall⟩ := dyadicRadius_small he hep
-  obtain ⟨k, rfl⟩ := mem_omega_iff.mp hN
-  let n : V := vnat (k+1)
-  have hn : n ∈ˢ (omega : V) := vnat_mem_omega _
+  rw [ternaryMap_value hf] at hfU
+  obtain ⟨e, he, hep, hball⟩ := (mem_realOrdinalMetricTopology.mp hU).2 _ hfU
+  obtain ⟨n, hn, hsmall⟩ := ternaryOrdinalScale_cut_small he hep
   refine ⟨cantorCylinder (bairePrefix f n), cantorCylinder_open (cantorPrefix_mem hf hn),
     cantorPrefix_self_mem hf, ?_⟩
   intro g hg
   obtain ⟨hgC, hpre⟩ := mem_cantorCylinder.mp hg
-  have hbound := ternary_prefix_distance hf hgC hn hpre
-  have hthird : RealLT (realOfRat (ternaryScale (naturalValue n)) : V) (dyadicRadius (vnat k)) := by
-    rw [show naturalValue n = k+1 from naturalValue_vnat _, dyadicRadius_vnat]
-    exact (realOfRat_lt_iff _ _).mpr (ternaryScale_lt_dyadic k)
+  have hbound := ternary_prefix_ordinal_distance hf hgC hn hpre
   apply (preimage_mem_iff hF).mpr
   refine ⟨hgC, ?_⟩
-  rw [hv g hgC]
+  rw [ternaryMap_value hgC]
   apply hball
-  apply mem_metricBall.mpr
-  refine ⟨(ternaryReal_spec g).1, ?_⟩
-  rw [metricDistance_realMetric (ternaryReal_spec f).1 (ternaryReal_spec g).1]
-  exact RealLT.of_subset_of_lt hbound (hthird.trans hsmall)
+  apply mem_sep.mpr
+  refine ⟨(ternaryReal_native_spec g).1, ?_⟩
+  rw [realOrdinalDistance_eval (ternaryReal_native_spec f).1 (ternaryReal_native_spec g).1]
+  exact CutLT.of_subset_of_lt hbound hsmall
+
+/-- **Source:** Jech, Chapter 4, continuous ternary coding, pp. 37, 45.
+**Statement:** The ternary map is continuous into the established real metric topology.
+**Proof:** Transfer ordinal metric continuity using equality of the real carriers and topologies.
+**Formalization:** The map and graph are identical in both presentations. -/
+theorem ternaryMap_continuous_metric :
+    IsContinuousFrom (ternaryMap : V) cantorSpace cantorTopology realSet (metricTopology realMetric realSet) := by
+  simpa only [realOrdinalSet_eq_realSet, realOrdinalMetricTopology_eq_metricTopology] using
+    (ternaryMap_continuous_ordinal (V := V))
 
 /-- **Source:** Jech, Chapter 4, continuous Cantor map into the real line,
 pp.37,45. **Statement:** Ternary coding is continuous for the real interval topology.
@@ -213,11 +240,11 @@ theorem exercise_4_7 : IsPerfectSet (realTopology : V) realSet ternaryCantorSet 
   have hF := (ternaryMap_injection (V := V)).1
   have hfpre : f ∈ˢ inverseImage ternaryMap U := by
     apply (preimage_mem_iff hF).mpr
-    exact ⟨hf, (value_graph_on cantorSpace ternaryReal hf).symm ▸ hxU⟩
+    exact ⟨hf, (ternaryMap_value hf).symm ▸ hxU⟩
   obtain ⟨g, hgpre, hg, hgf⟩ := (cantor_every_point_limit hf).2 _
     (ternaryMap_continuous.2 U hU) hfpre
   have hgU := ((preimage_mem_iff hF).mp hgpre).2
-  rw [show value ternaryMap g = ternaryReal g from value_graph_on cantorSpace ternaryReal hg] at hgU
+  rw [ternaryMap_value hg] at hgU
   refine ⟨ternaryReal g, hgU, mem_image.mpr ⟨g, hg, rfl⟩, ?_⟩
   intro he
   exact hgf (ternaryReal_injective (mem_cantorSpace.mp hg) (mem_cantorSpace.mp hf) he)

@@ -73,7 +73,7 @@ variable {V : Type u} [SetTheory V]
 **Proof:** Label each point by its least covering index; same-fibre homogeneity would put a full-size set in one small member, and different-fibre homogeneity would inject it into the smaller index ordinal.
 **Formalization:** The source's disjoint pieces are realized as fibres of a canonical actual graph, starting from the more general small-cover API. -/
 theorem pair_partition_excludes_small_cover {k l F : V} (hk : IsCardinal k)
-    (hpart : PartitionRelation k k (vnat 2) (vnat 2)) (hl : IsOrdinal l)
+    (hpart : PartitionRelation k k (vsucc (vsucc empty)) (vsucc (vsucc empty))) (hl : IsOrdinal l)
     (hlk : l ∈ˢ k) (hF : IsSmallCover F l k) : False := by
   let I : V → V := fun x => ordinalLeast l (fun i => x ∈ˢ value F i)
   have hI (x : V) (hx : x ∈ˢ k) : I x ∈ˢ l ∧ x ∈ˢ value F (I x) := by

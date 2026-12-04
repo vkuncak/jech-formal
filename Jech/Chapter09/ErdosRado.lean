@@ -202,10 +202,10 @@ theorem exercise_9_2 (hAC : AxiomOfChoice V) {k n : V}
 theorem erdosRado_pairs (hAC : AxiomOfChoice V) {k : V}
     (hk : IsCardinal k) (hω : (omega : V) ⊆ˢ k) :
     PartitionRelation (cardinalSuccessor (continuum hAC k))
-      (cardinalSuccessor k) (vnat 2) k := by
-  have h := erdosRado_iterated hAC hk hω (vnat_mem_omega 1)
+      (cardinalSuccessor k) (vsucc (vsucc empty)) k := by
+  have h := erdosRado_iterated hAC hk hω (vsucc_mem_omega empty_mem_omega)
   change PartitionRelation (cardinalSuccessor (binaryPowerTower hAC k (vsucc empty)))
-    (cardinalSuccessor k) (vnat 2) k at h
+    (cardinalSuccessor k) (vsucc (vsucc empty)) k at h
   rwa [binaryPowerTower_succ hAC k empty_mem_omega, binaryPowerTower_zero] at h
 
 /-!
@@ -236,7 +236,7 @@ the continuum would contradict the earlier binary-power obstruction.
 **Formalization:** Both directions use actual ordinal cardinal comparison and the existing internal partition relation; no continuum hypothesis is assumed. -/
 theorem omegaOne_pair_partition_iff_above_continuum (hAC : AxiomOfChoice V) {k : V}
     (hk : IsCardinal k) :
-    PartitionRelation k (cardinalSuccessor (omega : V)) (vnat 2) (vnat 2) ↔
+    PartitionRelation k (cardinalSuccessor (omega : V)) (vsucc (vsucc empty)) (vsucc (vsucc empty)) ↔
       continuum hAC omega ∈ˢ k := by
   constructor
   · intro hpart
@@ -248,7 +248,7 @@ theorem omegaOne_pair_partition_iff_above_continuum (hAC : AxiomOfChoice V) {k :
     · exact hgt
   · intro hgt
     have hp := (erdosRado_pairs hAC omega_isCardinal (Subset.refl omega)).mono_colors
-      (cardinalLE_of_subset (ordinal_omega.subset_of_mem (vnat_mem_omega 2)))
+      (cardinalLE_of_subset (ordinal_omega.subset_of_mem (vsucc_mem_omega (vsucc_mem_omega empty_mem_omega))))
     exact hp.mono_source_subset (cardinalSuccessor_minimal hk hgt)
 
 end Jech.Chapter09

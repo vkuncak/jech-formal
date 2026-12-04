@@ -1,6 +1,7 @@
 import Jech.Chapter10.IndexedNonnegativeSums
 import Jech.Chapter04.NonnegativeSeries
 import Jech.Chapter04.CompactCovers
+import Jech.Chapter04.OrdinalNonnegativeSeriesBridge
 
 /-!
 # Arbitrary sums agree with the earlier nonnegative series
@@ -56,35 +57,52 @@ variable {V : Type u} [SetTheory V]
 **Statement:** Summing over a natural ordinal gives exactly the corresponding previously defined partial sum.
 **Proof:** Natural induction identifies empty sums and the two one-term adjunction recurrences.
 **Formalization:** The finite index set is the internal natural ordinal itself. -/
-theorem ennFiniteSum_natural {f n : V} (hn : n ∈ˢ (omega : V)) :
-    ennFiniteSum f n = ennPartialSum f n := by
-  apply natural_induction (fun n => ennFiniteSum f n = ennPartialSum f n) _ _ hn
-  · rw [ennFiniteSum_empty, ennPartialSum_zero]
+theorem ennFiniteSum_ordinal_natural {f n : V} (hn : n ∈ˢ (omega : V)) :
+    ennFiniteSum f n = ennOrdinalPartialSum f n := by
+  apply natural_induction (fun n => ennFiniteSum f n = ennOrdinalPartialSum f n) _ _ hn
+  · rw [ennFiniteSum_ordinal_empty, ennOrdinalPartialSum_zero]
   · intro m hm ih
-    rw [ennPartialSum_succ f hm]
+    rw [ennOrdinalPartialSum_succ f hm]
     change ennFiniteSum f (binUnion m (sing m)) = _
-    rw [ennFiniteSum_adjoin (natural_finiteSet hm) (natural_not_mem_self hm), ih,
-      ennAdd_comm]
+    rw [ennFiniteSum_ordinal_adjoin (natural_finiteSet hm) (natural_not_mem_self hm), ih,
+      ennOrdinalAdd_comm]
 
 /-- **Source:** Jech, Chapter 10, countable-sum meaning of (10.10), p.129; Chapter 4, nonnegative series.
 **Statement:** On omega, the arbitrary indexed sum equals the established nonnegative series.
 **Proof:** Initial segments are finite subsets, and every finite subset is contained in an initial segment; compare the two suprema.
 **Formalization:** An exact equality connects the newly constructed value with the value used by countable measure additivity.
 **Axiom note:** No additional Choice or finite-total hypothesis is required. -/
-theorem ennIndexedSum_eq_series {f : V} (hf : IsFunctionFrom f omega ennrealSet) :
-    ennIndexedSum f omega = ennSum f := by
+theorem ennIndexedSum_eq_ordinalSeries {f : V} (hf : IsFunctionFrom f omega ennOrdinalSet) :
+    ennIndexedSum f omega = ennOrdinalSum f := by
   apply Subset.antisymm
-  · apply (ennIndexedSum_subset_iff (ennSum_mem hf)).mpr
+  · apply (ennIndexedSum_ordinal_subset_iff (ennOrdinalSum_mem hf)).mpr
     intro E hEω hE
     obtain ⟨n, hn, hEn⟩ := finite_naturals_bounded hE hEω
-    have hcompare := ennFiniteSum_mono (natural_finiteSet hn) hEn
+    have hcompare := ennFiniteSum_ordinal_mono (natural_finiteSet hn) hEn
       (fun i hi => function_value_mem hf (omega_transitive n i hn hi))
-    rw [ennFiniteSum_natural hn] at hcompare
-    exact Subset.trans hcompare (ennPartialSum_subset_sum hn)
-  · apply (ennSum_subset_iff (ennIndexedSum_mem (fun i hi => function_value_mem hf hi))).mpr
+    rw [ennFiniteSum_ordinal_natural hn] at hcompare
+    exact Subset.trans hcompare (ennOrdinalPartialSum_subset_sum hn)
+  · apply (ennOrdinalSum_subset_iff (ennIndexedSum_ordinal_mem (fun i hi => function_value_mem hf hi))).mpr
     intro n hn
-    rw [← ennFiniteSum_natural hn]
+    rw [← ennFiniteSum_ordinal_natural hn]
     exact ennFiniteSum_subset_indexedSum (natural_finiteSet hn)
       (fun i hi => omega_transitive n i hn hi)
+
+
+/-- **Source:** Jech, Chapter 10, finite subsums in (10.10), p.129.
+**Statement:** The finite sum at a natural index agrees with the earlier partial sum.
+**Proof:** Compare the two partial-sum graphs at that index.
+**Formalization:** The original series API is retained. -/
+theorem ennFiniteSum_natural {f n : V} (hn : n ∈ˢ (omega : V)) :
+    ennFiniteSum f n = ennPartialSum f n :=
+  (ennFiniteSum_ordinal_natural hn).trans (ennOrdinalPartialSum_eq f n)
+
+/-- **Source:** Jech, Chapter 10, countable-sum meaning of (10.10), p.129.
+**Statement:** On omega the arbitrary sum agrees with the earlier nonnegative series.
+**Proof:** Apply the ordinal series identification and compare the two series values.
+**Formalization:** Gives the exact compatibility theorem for countable measure additivity. -/
+theorem ennIndexedSum_eq_series {f : V} (hf : IsFunctionFrom f omega ennrealSet) :
+    ennIndexedSum f omega = ennSum f :=
+  (ennIndexedSum_eq_ordinalSeries ((ennOrdinalSet_eq (V := V)).symm ▸ hf)).trans (ennOrdinalSum_eq f)
 
 end Jech.Chapter10

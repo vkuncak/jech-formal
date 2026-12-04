@@ -60,14 +60,14 @@ variable {V : Type u} [SetTheory V]
 **Rationale:** Supplies the single cardinal containing all earlier continuum values.
 **Formalization:** Uses the existing bounded cardinal-power construction, including finite exponents. -/
 noncomputable def continuumBelow (hAC : AxiomOfChoice V) (k : V) : V :=
-  cardinalPowBelow hAC (vnat 2) k
+  cardinalPowBelow hAC (vsucc (vsucc empty)) k
 
 /-- **Source:** Jech, Chapter 5, bounded-continuum supremum, p.56.
 **Statement:** Bounded continuum is a cardinal.
 **Proof:** It is a supremum of cardinal powers.
 **Formalization:** Includes the empty-bound case. -/
 theorem continuumBelow_isCardinal (hAC : AxiomOfChoice V) (k : V) :
-    IsCardinal (continuumBelow hAC k) := cardinalPowBelow_isCardinal hAC (vnat 2) k
+    IsCardinal (continuumBelow hAC k) := cardinalPowBelow_isCardinal hAC (vsucc (vsucc empty)) k
 
 /-- **Source:** Jech, Chapter 5, bounded-continuum upper bound on earlier values, p.56.
 **Statement:** Every continuum value at a smaller cardinal is included in bounded continuum.
@@ -153,8 +153,8 @@ theorem continuum_cofinality_equation (hAC : AxiomOfChoice V) {k : V} (hk : IsCa
   · obtain ⟨F, hF⟩ := (cofinality_spec hlim hne).1
     have hsum := cofinalMap_indexedSum_cardinality hAC hk hω hF.1
       (cardinalLE_of_subset hcf.2.2)
-    change cardinalPow hAC (vnat 2) k ⊆ˢ _
-    have he := cardinalPow_indexedSum hAC (vnat 2) (cofinality k) F
+    change cardinalPow hAC (vsucc (vsucc empty)) k ⊆ˢ _
+    have he := cardinalPow_indexedSum hAC (vsucc (vsucc empty)) (cofinality k) F
     rw [hsum] at he
     rw [he]
     rw [← indexedCardinalProduct_constant hAC (cofinality k) (continuumBelow hAC k)]
@@ -164,7 +164,7 @@ theorem continuum_cofinality_equation (hAC : AxiomOfChoice V) {k : V} (hk : IsCa
     rw [value_graph_on _ _ hi, value_graph_on _ _ hi]
     have hb := continuum_le_below hAC (cardinality_isCardinal hAC (value F i))
       (cardinality_ordinal_lt hAC hk.ordinal (function_value_mem hF.1.1 hi))
-    change cardinalPow hAC (vnat 2) (cardinality hAC (value F i)) ⊆ˢ _ at hb
+    change cardinalPow hAC (vsucc (vsucc empty)) (cardinality hAC (value F i)) ⊆ˢ _ at hb
     rwa [cardinalPow_cardinality_exponent] at hb
   · have h := cardinalPow_mono_base hAC (cofinality k)
       (cardinalLE_of_subset (continuumBelow_le_continuum hAC hk.ordinal))
@@ -238,7 +238,7 @@ theorem continuumBelow_eq_of_eventual (hAC : AxiomOfChoice V) {m k : V} (hm : Is
     intro n hn hnk
     rcases hn.ordinal.subset_total hm.ordinal with hnm | hmn
     · exact continuum_mono hAC hnm
-    · rw [show cardinalPow hAC (vnat 2) n = continuum hAC m from he n hn hnk hmn]
+    · rw [show cardinalPow hAC (vsucc (vsucc empty)) n = continuum hAC m from he n hn hnk hmn]
       exact Subset.refl _
   · exact continuum_le_below hAC hm hmk
 

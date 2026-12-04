@@ -1,4 +1,6 @@
 import Jech.Chapter04.ClosedPolishSubspaces
+import Jech.Chapter04.RealOrdinalPolishBridge
+import Jech.Chapter11.OrdinalPolishPreliminaries
 import Jech.Chapter04.PolishEmbedding
 
 /-!
@@ -47,8 +49,9 @@ which gives the required limit in $X$.
 <details class="proof" markdown="1">
 <summary>Proof of the transported metric facts</summary>
 
-Form the graph of the displayed distance assignment on $X\times X$.
-Evaluation of that graph gives the distance equation exactly. Its ball
+Separate the graph of the displayed assignment from the product of
+$X\times X$ with the ordinal real carrier. Evaluation of that graph
+gives the distance equation exactly. Its ball
 around $x$ is the inverse image of the corresponding ball around $f(x)$.
 This proves one implication of the topology comparison by continuity.
 For the other implication, map an open neighborhood forward through the
@@ -278,12 +281,12 @@ transport its countable dense set with the inverse map.
 theorem polish_complete_metric {T X : V} (hP : IsPolishSpace T X) :
     ∃ d, IsCompleteMetric d X ∧ IsSeparable (metricTopology d X) X ∧
       metricTopology d X = T := by
-  obtain ⟨hT, Y, d, f, hd, hs, hf⟩ := hP
-  have ht := pullbackMetric_topology hT hd.1 hf
-  refine ⟨pullbackMetric d f X, pullbackMetric_complete hd hf.1, ?_, ht⟩
-  rw [ht]
-  have hi := inverse_isBijectionFrom hf.1
-  exact hs.continuous_image hT ⟨hi.1, hi.2.2⟩ hf.2.2
+  obtain ⟨d, hd, hs, ht⟩ := ordinalPolish_complete_metric (isRealOrdinalPolishSpace_iff.mpr hP)
+  refine ⟨d, isCompleteRealOrdinalMetric_iff.mp hd, ?_, ?_⟩
+  · rw [← ordinalMetricTopology_eq_metricTopology]
+    exact hs
+  · rw [← ordinalMetricTopology_eq_metricTopology]
+    exact ht
 
 /-- **Source:** Jech, Chapter 11, Polish countable bases, p.139.
 **Statement:** Every Polish space has a countable basis.
@@ -291,24 +294,21 @@ theorem polish_complete_metric {T X : V} (hP : IsPolishSpace T X) :
 **Formalization:** No additional basis or enumeration premise is assumed. -/
 theorem polish_secondCountable {T X : V} (hP : IsPolishSpace T X) :
     IsSecondCountable T X := by
-  obtain ⟨d, hd, hs, ht⟩ := polish_complete_metric hP
-  exact ht ▸ separable_metric_secondCountable hd.1 hs
+  exact ordinalPolish_secondCountable (isRealOrdinalPolishSpace_iff.mpr hP)
 
 /-- **Source:** Jech, Chapter 11, separation properties of Polish spaces, p.139.
 **Statement:** Singletons in a Polish space are closed.
 **Proof:** Use the compatible metric's T1 property.
 **Formalization:** The conclusion refers to the original topology and carrier. -/
 theorem polish_t1 {T X : V} (hP : IsPolishSpace T X) : IsT1Space T X := by
-  obtain ⟨d, hd, _, ht⟩ := polish_complete_metric hP
-  exact ht ▸ metricTopology_t1 hd.1
+  exact ordinalPolish_t1 (isRealOrdinalPolishSpace_iff.mpr hP)
 
 /-- **Source:** Jech, Chapter 11, Hausdorff Polish spaces, p.139.
 **Statement:** A Polish space is Hausdorff.
 **Proof:** Transfer the separation by disjoint metric balls along topology equality.
 **Formalization:** Supplies the hypothesis needed for closed graphs and compact images. -/
 theorem polish_hausdorff {T X : V} (hP : IsPolishSpace T X) : IsHausdorffSpace T X := by
-  obtain ⟨d, hd, _, ht⟩ := polish_complete_metric hP
-  exact ht ▸ metricTopology_hausdorff hd.1
+  exact ordinalPolish_hausdorff (isRealOrdinalPolishSpace_iff.mpr hP)
 
 /-!
 ## Closed subspaces remain Polish

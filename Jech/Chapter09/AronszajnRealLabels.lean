@@ -69,7 +69,7 @@ noncomputable def aronszajnRealMap (hAC : AxiomOfChoice V) : V :=
 **Proof:** Boundedness makes each supremum a real cut; the first new position in a proper graph extension strictly separates the old supremum from the new one.
 **Formalization:** Both function typing and order preservation are proved for the internal graph. -/
 theorem aronszajnRealMap_orderPreserving (hAC : AxiomOfChoice V) :
-    OrderPreserving TreeSequenceLT RealLT (aronszajnTree hAC) realSet (aronszajnRealMap hAC) := by
+    OrderPreserving TreeSequenceLT CutLT (aronszajnTree hAC) realOrdinalSet (aronszajnRealMap hAC) := by
   refine ⟨graph_isFunctionFrom ?_, ?_⟩
   · intro s hs
     obtain ⟨hseq, q, hq⟩ := mem_rationalTreeSequences.mp (aronszajnTree_node hAC hs).2
@@ -87,15 +87,24 @@ theorem aronszajnRealMap_orderPreserving (hAC : AxiomOfChoice V) :
 **Proof:** Use the specified supremum graph and its verified order-preserving property.
 **Formalization:** This is a map on the exact tree constructed in Theorem 9.16, not on a newly chosen existential witness. -/
 theorem exercise_9_8 (hAC : AxiomOfChoice V) :
-    ∃ f : V, OrderPreserving TreeSequenceLT RealLT (aronszajnTree hAC) realSet f :=
+    ∃ f : V, OrderPreserving TreeSequenceLT CutLT (aronszajnTree hAC) realOrdinalSet f :=
   ⟨aronszajnRealMap hAC, aronszajnRealMap_orderPreserving hAC⟩
+
+/-- **Source:** Jech, Chapter 9, Exercise 9.8, p.122.
+**Statement:** The label graph also gives the real-valued map in the earlier real presentation.
+**Proof:** The two real carriers coincide and both orders are proper inclusion.
+**Formalization:** The compatibility theorem keeps the same graph and tree. -/
+theorem exercise_9_8_legacy (hAC : AxiomOfChoice V) :
+    ∃ f : V, OrderPreserving TreeSequenceLT RealLT (aronszajnTree hAC) realSet f := by
+  rw [← realOrdinalSet_eq_realSet]
+  exact exercise_9_8 hAC
 
 /-- **Source:** Jech, Chapter 9, the root case in Exercise 9.8.
 **Statement:** The empty node belongs to the constructed tree and its specified real label is zero.
 **Proof:** The zero level is the singleton empty node; evaluation of the label graph then uses the normalized empty-supremum identity.
 **Formalization:** This verifies the exceptional empty-prefix case explicitly. -/
 theorem aronszajnRealMap_root (hAC : AxiomOfChoice V) :
-    (empty : V) ∈ˢ aronszajnTree hAC ∧ value (aronszajnRealMap hAC) empty = realZero := by
+    (empty : V) ∈ˢ aronszajnTree hAC ∧ value (aronszajnRealMap hAC) empty = realOrdinalZero := by
   have hzero : (empty : V) ∈ˢ hartogs omega :=
     (hartogs_ordinal omega).transitive omega empty (cardinalSuccessor_gt ordinal_omega) empty_mem_omega
   have hnode : (empty : V) ∈ˢ aronszajnLevel (aronszajnChoice hAC) empty := by

@@ -1,3 +1,4 @@
+import Jech.Chapter02.BoundedGraphs
 import Jech.Chapter11.BorelSeparation
 import Jech.Chapter11.BairePrefixLimits
 
@@ -213,7 +214,7 @@ theorem separationStage_extends (hCC : CountableChoice V) {T X f g n : V}
 **Statement:** Inseparable Baire-function ranges yield two actual Baire points whose corresponding prefix images are inseparable at every length.
 **Proof:** Take the two prefix-family limits; their restrictions recover
 the verified bad stage prefixes exactly.
-**Formalization:** All branch graphs are formed by Replacement and Union from a deterministic internal recursion.
+**Formalization:** Take unions of the ranges of the two bounded graphs of prefixes.
 **Axiom note:** No Dependent Choice is used; CountableChoice is confined to the countable separator-array argument. -/
 theorem inseparable_baire_branches (hCC : CountableChoice V) {T X f g : V}
     (hf : IsFunctionFrom f baireSpace X) (hg : IsFunctionFrom g baireSpace X)
@@ -222,20 +223,39 @@ theorem inseparable_baire_branches (hCC : CountableChoice V) {T X f g : V}
       ∀ n, n ∈ˢ (omega : V) → ¬ IsBorelSeparated T X
         (value (baireImageScheme f) (bairePrefix a n))
         (value (baireImageScheme g) (bairePrefix b n)) := by
-  let L := fun n => pairFirst (separationStage T X f g n)
-  let R := fun n => pairSecond (separationStage T X f g n)
-  have hL : ∀ n, n ∈ˢ (omega : V) → IsFunctionFrom (L n) n omega :=
-    fun _ hn => (separationStage_spec hCC hf hg hbad hn).1
-  have hR : ∀ n, n ∈ˢ (omega : V) → IsFunctionFrom (R n) n omega :=
-    fun _ hn => (separationStage_spec hCC hf hg hbad hn).2.1
-  have hLs : ∀ n, n ∈ˢ (omega : V) → L n ⊆ˢ L (vsucc n) :=
-    fun _ hn => (separationStage_extends hCC hf hg hbad hn).1
-  have hRs : ∀ n, n ∈ˢ (omega : V) → R n ⊆ˢ R (vsucc n) :=
-    fun _ hn => (separationStage_extends hCC hf hg hbad hn).2
-  refine ⟨finitePrefixLimit L, finitePrefixLimit_baire L hL hLs,
-    finitePrefixLimit R, finitePrefixLimit_baire R hR hRs, ?_⟩
+  let L := boundedGraph omega (finiteSequences omega) (fun n => pairFirst (separationStage T X f g n))
+  let R := boundedGraph omega (finiteSequences omega) (fun n => pairSecond (separationStage T X f g n))
+  have hLm (n : V) (hn : n ∈ˢ (omega : V)) :
+      pairFirst (separationStage T X f g n) ∈ˢ finiteSequences omega :=
+    mem_finiteSequences.mpr ⟨n, hn, (separationStage_spec hCC hf hg hbad hn).1⟩
+  have hRm (n : V) (hn : n ∈ˢ (omega : V)) :
+      pairSecond (separationStage T X f g n) ∈ˢ finiteSequences omega :=
+    mem_finiteSequences.mpr ⟨n, hn, (separationStage_spec hCC hf hg hbad hn).2.1⟩
+  have hLf := boundedGraph_isFunctionFrom hLm
+  have hRf := boundedGraph_isFunctionFrom hRm
+  have hLseq : IsSequence L (omega : V) := ⟨ordinal_omega, hLf.1, hLf.2.1⟩
+  have hRseq : IsSequence R (omega : V) := ⟨ordinal_omega, hRf.1, hRf.2.1⟩
+  have hLv (n : V) (hn : n ∈ˢ (omega : V)) :
+      value L n = pairFirst (separationStage T X f g n) := value_boundedGraph hn (hLm n hn)
+  have hRv (n : V) (hn : n ∈ˢ (omega : V)) :
+      value R n = pairSecond (separationStage T X f g n) := value_boundedGraph hn (hRm n hn)
+  have hL (n : V) (hn : n ∈ˢ (omega : V)) : IsFunctionFrom (value L n) n omega := by
+    rw [hLv n hn]
+    exact (separationStage_spec hCC hf hg hbad hn).1
+  have hR (n : V) (hn : n ∈ˢ (omega : V)) : IsFunctionFrom (value R n) n omega := by
+    rw [hRv n hn]
+    exact (separationStage_spec hCC hf hg hbad hn).2.1
+  have hLs (n : V) (hn : n ∈ˢ (omega : V)) : value L n ⊆ˢ value L (vsucc n) := by
+    rw [hLv n hn, hLv (vsucc n) (vsucc_mem_omega hn)]
+    exact (separationStage_extends hCC hf hg hbad hn).1
+  have hRs (n : V) (hn : n ∈ˢ (omega : V)) : value R n ⊆ˢ value R (vsucc n) := by
+    rw [hRv n hn, hRv (vsucc n) (vsucc_mem_omega hn)]
+    exact (separationStage_extends hCC hf hg hbad hn).2
+  refine ⟨finitePrefixLimit L, finitePrefixLimit_baire hLseq hL hLs,
+    finitePrefixLimit R, finitePrefixLimit_baire hRseq hR hRs, ?_⟩
   intro n hn
-  rw [finitePrefixLimit_prefix L hL hLs hn, finitePrefixLimit_prefix R hR hRs hn]
+  rw [finitePrefixLimit_prefix hLseq hL hLs hn, finitePrefixLimit_prefix hRseq hR hRs hn,
+    hLv n hn, hRv n hn]
   exact (separationStage_spec hCC hf hg hbad hn).2.2
 
 end Jech.Chapter11

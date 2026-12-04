@@ -89,7 +89,7 @@ def IsEndHomogeneousPairOn (f H : V) : Prop :=
 **Proof:** Branch comparison leaves three cases; equality contradicts injectivity and reverse extension contradicts the proved strict order of construction labels.
 **Formalization:** This uses the exact recursive nodes and retains the supplied branch rather than imposing an unrelated order on its labels. -/
 theorem coloringBranchLabels_prefix {k J f z B a b : V} (hk : IsOrdinal k)
-    (hf : IsColoring f k (vnat 2) J) (hz : z ∈ˢ J)
+    (hf : IsColoring f k (vsucc (vsucc empty)) J) (hz : z ∈ˢ J)
     (hB : IsBranchOn TreeSequenceLT (coloringTreeCarrier k f z) B)
     (ha : a ∈ˢ coloringBranchLabels k f z B) (hb : b ∈ˢ coloringBranchLabels k f z B)
     (hab : a ∈ˢ b) : TreeSequenceLT (coloringTreeValue f z a) (coloringTreeValue f z b) := by
@@ -107,7 +107,7 @@ theorem coloringBranchLabels_prefix {k J f z B a b : V} (hk : IsOrdinal k)
 **Proof:** Each fixed earlier node has a next value on the branch; every longer branch node retains that value, which the recursive equation identifies with its pair color.
 **Formalization:** Works for arbitrary actual color carriers, without assuming they are smaller than the height. -/
 theorem coloringBranchLabels_endHomogeneous {k J f z B : V} (hk : IsLimitOrdinal k)
-    (hf : IsColoring f k (vnat 2) J) (hz : z ∈ˢ J)
+    (hf : IsColoring f k (vsucc (vsucc empty)) J) (hz : z ∈ˢ J)
     (hB : IsBranchOn TreeSequenceLT (coloringTreeCarrier k f z) B)
     (hfull : branchLength TreeSequenceLT B = k) :
     IsEndHomogeneousPairOn f (coloringBranchLabels k f z B) := by
@@ -129,7 +129,7 @@ theorem coloringBranchLabels_endHomogeneous {k J f z B : V} (hk : IsLimitOrdinal
 **Proof:** Decode each prefix's unique stage through the inverse stage graph, bound its next entries by that label's later-color set, apply the local-value level theorem, and use full carrier cardinality to establish height.
 **Formalization:** The large common color carrier remains an actual set; both stage coding and decoding are actual internal bijections. -/
 theorem coloringTreeCarrier_local_height (hAC : AxiomOfChoice V) {k J f z : V}
-    (hk : IsInaccessibleCardinal hAC k) (hf : IsColoring f k (vnat 2) J) (hz : z ∈ˢ J)
+    (hk : IsInaccessibleCardinal hAC k) (hf : IsColoring f k (vsucc (vsucc empty)) J) (hz : z ∈ˢ J)
     (hlocal : ∀ b, b ∈ˢ k → CardinalLT (pairLaterColors k f b) k) :
     treeHeight TreeSequenceLT (coloringTreeCarrier k f z) = k ∧
       ∀ a, a ∈ˢ k → CardinalLT (treeLevel TreeSequenceLT (coloringTreeCarrier k f z) a) k := by
@@ -186,7 +186,7 @@ theorem coloringTreeCarrier_local_height (hAC : AxiomOfChoice V) {k J f z : V}
 **Formalization:** The color carrier itself may be large. The theorem constructs an actual internal subset and cardinality witness; all cardinal estimates use explicit AC. -/
 theorem treeProperty_locally_small_pair_coloring (hAC : AxiomOfChoice V) {k J f : V}
     (hk : IsInaccessibleCardinal hAC k) (htree : HasTreeProperty k)
-    (hf : IsColoring f k (vnat 2) J)
+    (hf : IsColoring f k (vsucc (vsucc empty)) J)
     (hlocal : ∀ b, b ∈ˢ k → CardinalLT (pairLaterColors k f b) k) :
     ∃ H, H ⊆ˢ k ∧ EquinumerousSets H k ∧ IsEndHomogeneousPairOn f H := by
   let z := value f (upair empty (vsucc empty))

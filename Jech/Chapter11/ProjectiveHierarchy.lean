@@ -1,3 +1,4 @@
+import Jech.Chapter02.BoundedGraphs
 import Jech.Chapter11.AnalyticPreimages
 
 /-!
@@ -25,24 +26,23 @@ the notation in Lean, because the same carrier can support different
 topologies. Level zero is assigned the empty family solely to make the
 definition total; the book's hierarchy begins at level one.
 
-The level parameter is an element of the existing internal $\omega$.
-A private natural-number recursion implements the finite construction.
-The proved numeral bridge identifies each internal natural with its
-unique finite index, and the public equations below are stated entirely
-with internal natural ordinals. No new set universe or assumed
-pointclass-recursion principle is introduced.
+The level parameter belongs to the internal $\omega$. Starting with
+the given space, an internal sequence records successive products with
+Baire space. Its range contains the original space and is closed under
+taking the next product. A second internal sequence records the
+projective levels simultaneously at all spaces in this range.
 
 <details class="proof" markdown="1">
 <summary>Why the recursion constructs sets with the stated equations</summary>
 
 At level one, Separation from the power set supplies the analytic
-family. Complementing a family and projecting all its members are
-Replacement images, so every later level is also a set. A projection
-is bounded by its first carrier regardless of the relation projected;
-thus the construction always remains inside the corresponding power
-set. The uniqueness of finite ordinal codes identifies the zero, one,
-and successor equations of the finite recursion with the internal
-natural-number equations.
+family. A projection is bounded by its first carrier regardless of
+the relation projected, so Separation from the power set supplies
+the family at every successor too. The successor rule reads the
+previous level at the next product.
+Induction on the internal natural level shows that two product ranges
+give the same family at every space they share, since both contain the
+next product of any shared space.
 
 </details>
 -/
@@ -58,53 +58,112 @@ variable {V : Type u} [SetTheory V]
 /-- **Source:** Jech, the projection clause of equation (11.12), p.144.
 **Definition:** Project every member of a supplied relation family onto its first carrier.
 **Rationale:** One operation constructs the entire next projective level.
-**Formalization:** Replacement produces an actual family of actual projection sets. -/
+**Formalization:** Separation selects the projections from the power set of the first carrier. -/
 noncomputable def projectionFamily (X Y C : V) : V :=
-  image (firstProjectionSet X Y) C
+  sep (power X) (fun A => ∃ B, B ∈ˢ C ∧ A = firstProjectionSet X Y B)
 
 /-- **Source:** Jech, equation (11.12), p.144.
 **Statement:** A member of the projection family has a witnessing relation from the original family.
-**Proof:** Unfold the Replacement image.
+**Proof:** Unfold Separation and use the carrier bound for each projected set.
 **Formalization:** The witness retains an equality of internal sets. -/
 theorem mem_projectionFamily {X Y C A : V} :
     A ∈ˢ projectionFamily X Y C ↔
-      ∃ B, B ∈ˢ C ∧ A = firstProjectionSet X Y B := mem_image
+      ∃ B, B ∈ˢ C ∧ A = firstProjectionSet X Y B := by
+  constructor
+  · intro h
+    exact (mem_sep.mp h).2
+  · rintro ⟨B, hB, rfl⟩
+    exact mem_sep.mpr ⟨mem_power.mpr (firstProjectionSet_subset X Y B), B, hB, rfl⟩
 
 /-- **Source:** Jech, carrier bounds in equation (11.12), p.144.
 **Statement:** All members of a projection family are subsets of its first carrier.
 **Proof:** Every bounded projection is contained in that carrier.
 **Formalization:** No assumption on the original family is required. -/
-theorem projectionFamily_subset (X Y C : V) : projectionFamily X Y C ⊆ˢ power X := by
+theorem projectionFamily_subset (X Y C : V) : projectionFamily X Y C ⊆ˢ power X :=
+  sep_subset
+
+private noncomputable def nextProjectiveSpace (s : V) : V :=
+  kpair (productTopology (pairFirst s) (pairSecond s) baireTopology baireSpace)
+    (prod (pairSecond s) baireSpace)
+
+private noncomputable def projectiveSpaces (s : V) : V :=
+  ran (omegaIteration nextProjectiveSpace s)
+
+private theorem mem_projectiveSpaces_self (s : V) : s ∈ˢ projectiveSpaces s :=
+  (sequence_enumerates_range (omegaIteration_sequence _ _)).mpr
+    ⟨empty, empty_mem_omega, omegaIteration_zero _ _⟩
+
+private theorem next_mem_projectiveSpaces {s t : V} (ht : t ∈ˢ projectiveSpaces s) :
+    nextProjectiveSpace t ∈ˢ projectiveSpaces s := by
+  obtain ⟨n, hn, rfl⟩ := (sequence_enumerates_range (omegaIteration_sequence _ _)).mp ht
+  exact (sequence_enumerates_range (omegaIteration_sequence _ _)).mpr
+    ⟨vsucc n, vsucc_mem_omega hn, omegaIteration_succ _ _ hn⟩
+
+-- Every family in the level graph is a subset of the power set of its
+-- space, so two powers of the union of the carriers bound all outputs.
+private noncomputable def projectiveFamilyGraph (S : V) (F : V → V) : V :=
+  boundedGraph S (power (power (sUnion (image pairSecond S)))) F
+
+private theorem value_projectiveFamilyGraph {S s : V} {F : V → V}
+    (hs : s ∈ˢ S) (hF : F s ⊆ˢ power (pairSecond s)) :
+    value (projectiveFamilyGraph S F) s = F s := by
+  apply value_boundedGraph hs
+  apply mem_power.mpr
   intro A hA
-  obtain ⟨B, _, rfl⟩ := mem_projectionFamily.mp hA
-  exact mem_power.mpr (firstProjectionSet_subset X Y B)
+  apply mem_power.mpr
+  intro a ha
+  exact mem_sUnion.mpr ⟨pairSecond s, mem_image.mpr ⟨s, hs, rfl⟩,
+    mem_power.mp (hF A hA) a ha⟩
 
-private noncomputable def projectiveNaturalIndex (n : V) : Nat := by
-  classical
-  exact if h : ∃ k : Nat, n = vnat k then Classical.choose h else 0
+private noncomputable def nextProjectiveLevel (S G : V) : V :=
+  projectiveFamilyGraph S (fun s =>
+    projectionFamily (pairSecond s) baireSpace
+      (complementFamily (pairSecond (nextProjectiveSpace s))
+        (value G (nextProjectiveSpace s))))
 
-private theorem projectiveNaturalIndex_vnat (k : Nat) :
-    projectiveNaturalIndex (vnat k : V) = k := by
-  classical
-  have he : ∃ j : Nat, (vnat k : V) = vnat j := ⟨k, rfl⟩
-  rw [projectiveNaturalIndex, dite_eq_left he]
-  exact (finiteOrdinal_eq_iff.mp (Classical.choose_spec he)).symm
+private noncomputable def projectiveLevels (S : V) : V :=
+  omegaIteration (nextProjectiveLevel S)
+    (projectiveFamilyGraph S (fun s => analyticSets (pairFirst s) (pairSecond s)))
 
-private noncomputable def projectiveNumeralSigma : Nat → V → V → V
-  | 0, _, _ => empty
-  | 1, T, X => analyticSets T X
-  | k + 2, T, X => projectionFamily X baireSpace
-      (complementFamily (prod X baireSpace)
-        (projectiveNumeralSigma (k + 1)
-          (productTopology T X baireTopology baireSpace) (prod X baireSpace)))
+private noncomputable def positiveProjectiveLevel (S s n : V) : V :=
+  value (value (projectiveLevels S) n) s
+
+private theorem positiveProjectiveLevel_zero {S s : V} (hs : s ∈ˢ S) :
+    positiveProjectiveLevel S s empty = analyticSets (pairFirst s) (pairSecond s) := by
+  rw [positiveProjectiveLevel, projectiveLevels, omegaIteration_zero, value_projectiveFamilyGraph hs]
+  intro A hA
+  exact mem_power.mpr (mem_analyticSets.mp hA).1
+
+private theorem positiveProjectiveLevel_succ {S s n : V} (hs : s ∈ˢ S) (hn : n ∈ˢ (omega : V)) :
+    positiveProjectiveLevel S s (vsucc n) = projectionFamily (pairSecond s) baireSpace
+      (complementFamily (pairSecond (nextProjectiveSpace s))
+        (positiveProjectiveLevel S (nextProjectiveSpace s) n)) := by
+  rw [positiveProjectiveLevel, projectiveLevels, omegaIteration_succ _ _ hn, nextProjectiveLevel]
+  exact value_projectiveFamilyGraph hs (projectionFamily_subset (pairSecond s) baireSpace _)
+
+private theorem positiveProjectiveLevel_agree {S S' s n : V}
+    (hS : ∀ t, t ∈ˢ S → nextProjectiveSpace t ∈ˢ S)
+    (hS' : ∀ t, t ∈ˢ S' → nextProjectiveSpace t ∈ˢ S')
+    (hs : s ∈ˢ S) (hs' : s ∈ˢ S') (hn : n ∈ˢ (omega : V)) :
+    positiveProjectiveLevel S s n = positiveProjectiveLevel S' s n := by
+  refine natural_induction (fun n => ∀ t, t ∈ˢ S → t ∈ˢ S' →
+    positiveProjectiveLevel S t n = positiveProjectiveLevel S' t n) ?_ ?_ hn s hs hs'
+  · intro t ht ht'
+    rw [positiveProjectiveLevel_zero ht, positiveProjectiveLevel_zero ht']
+  · intro n hn ih t ht ht'
+    rw [positiveProjectiveLevel_succ ht hn, positiveProjectiveLevel_succ ht' hn,
+      ih _ (hS t ht) (hS' t ht')]
 
 /-- **Source:** Jech, the Sigma clauses of equation (11.12), p.144.
 **Definition:** The projective Sigma family at an internal natural level.
 **Rationale:** Alternating complement and Baire projection extends the analytic family.
-**Formalization:** A faithful finite-numeral recursion constructs actual V-valued families;
-zero and arguments outside omega have the harmless empty-family value. -/
-noncomputable def projectiveSigma (T X n : V) : V :=
-  projectiveNumeralSigma (projectiveNaturalIndex n) T X
+**Formalization:** Internal omega recursion constructs graphs of the positive-level families.
+Zero and arguments outside omega have the empty-family value. -/
+noncomputable def projectiveSigma (T X n : V) : V := by
+  classical
+  exact if n ∈ˢ (omega : V) ∧ n ≠ empty then
+    positiveProjectiveLevel (projectiveSpaces (kpair T X)) (kpair T X) (sUnion n)
+  else empty
 
 /-- **Source:** Jech, the Pi clause of equation (11.12), p.144.
 **Definition:** The complements of the corresponding projective Sigma sets.
@@ -120,62 +179,77 @@ noncomputable def projectivePi (T X n : V) : V :=
 noncomputable def projectiveDelta (T X n : V) : V :=
   inter (projectiveSigma T X n) (projectivePi T X n)
 
-private theorem projectiveSigma_vnat (T X : V) (k : Nat) :
-    projectiveSigma T X (vnat k) = projectiveNumeralSigma k T X := by
-  rw [projectiveSigma, projectiveNaturalIndex_vnat]
+private theorem projectiveSigma_at_successor (T X : V) {n : V} (hn : n ∈ˢ (omega : V)) :
+    projectiveSigma T X (vsucc n) =
+      positiveProjectiveLevel (projectiveSpaces (kpair T X)) (kpair T X) n := by
+  rw [projectiveSigma, ite_eq_left ⟨vsucc_mem_omega hn, ne_empty_of_mem (self_mem_vsucc n)⟩,
+    (ordinal_natural hn).union_succ]
 
 /-- **Source:** Jech, positive-level convention for equation (11.12), p.144.
 **Statement:** The auxiliary level zero has no members.
-**Proof:** It is the zero case of the faithful finite recursion.
+**Proof:** Zero fails the positivity condition.
 **Formalization:** The mathematical hierarchy remains indexed by positive naturals. -/
 theorem projectiveSigma_zero (T X : V) : projectiveSigma T X empty = empty := by
-  change projectiveSigma T X (vnat 0) = empty
-  rw [projectiveSigma_vnat]
-  rfl
+  rw [projectiveSigma, ite_eq_right (fun h => h.2 rfl)]
+
+/-- **Source:** Jech, positive-level convention for equation (11.12), p.144.
+**Statement:** An index outside omega gives the empty family.
+**Proof:** Such an index fails the natural-number condition.
+**Formalization:** This describes the total definition beyond its mathematical domain. -/
+theorem projectiveSigma_outside_omega {T X n : V} (hn : ¬ n ∈ˢ (omega : V)) :
+    projectiveSigma T X n = empty := by
+  rw [projectiveSigma, ite_eq_right (fun h => hn h.1)]
 
 /-- **Source:** Jech, the first clause of equation (11.12), p.144.
 **Statement:** Projective Sigma level one is exactly the analytic family.
-**Proof:** Evaluate the finite recursion at its first positive index.
-**Formalization:** Equality of the two actual families, not merely an informal identification. -/
+**Proof:** The initial internal level graph assigns the analytic family at every space.
+**Formalization:** The equation is equality of the two actual families. -/
 theorem projectiveSigma_one (T X : V) :
     projectiveSigma T X (vsucc empty) = analyticSets T X := by
-  change projectiveSigma T X (vnat 1) = analyticSets T X
-  rw [projectiveSigma_vnat]
-  rfl
+  rw [projectiveSigma_at_successor T X empty_mem_omega,
+    positiveProjectiveLevel_zero (mem_projectiveSpaces_self _), pairFirst_kpair, pairSecond_kpair]
 
 /-- **Source:** Jech, the successor clause of equation (11.12), p.144.
 **Statement:** The next positive Sigma family consists exactly of projections of the preceding Pi family.
-**Proof:** Decode the nonzero natural ordinal and evaluate the successor recursion.
+**Proof:** Apply the successor equation and compare the two product sequences at their shared product space.
 **Formalization:** The product carrier, topology, and level are the canonical internal objects. -/
 theorem projectiveSigma_succ {T X n : V} (hn : n ∈ˢ (omega : V)) (hn0 : n ≠ empty) :
     projectiveSigma T X (vsucc n) = projectionFamily X baireSpace
       (projectivePi (productTopology T X baireTopology baireSpace) (prod X baireSpace) n) := by
-  obtain ⟨k, rfl⟩ := mem_omega_iff.mp hn
-  cases k with
-  | zero => exact (hn0 rfl).elim
-  | succ k =>
-      change projectiveSigma T X (vnat (k + 2)) = projectionFamily X baireSpace
-        (complementFamily (prod X baireSpace)
-          (projectiveSigma (productTopology T X baireTopology baireSpace)
-            (prod X baireSpace) (vnat (k + 1))))
-      rw [projectiveSigma_vnat, projectiveSigma_vnat]
-      rfl
+  obtain ⟨m, hm, rfl⟩ := natural_is_successor hn hn0
+  let s := kpair T X
+  let t := nextProjectiveSpace s
+  have hs := mem_projectiveSpaces_self s
+  have ht : t ∈ˢ projectiveSpaces s := next_mem_projectiveSpaces hs
+  have he := positiveProjectiveLevel_agree
+    (fun _ h => next_mem_projectiveSpaces h) (fun _ h => next_mem_projectiveSpaces h)
+    ht (mem_projectiveSpaces_self t) hm
+  rw [projectiveSigma_at_successor T X hn,
+    positiveProjectiveLevel_succ hs hm]
+  change projectionFamily (pairSecond s) baireSpace
+      (complementFamily (pairSecond t) (positiveProjectiveLevel (projectiveSpaces s) t m)) = _
+  rw [he, projectivePi, projectiveSigma_at_successor _ _ hm]
+  simp only [t, s, nextProjectiveSpace, pairFirst_kpair, pairSecond_kpair]
 
 /-- **Source:** Jech, bounded families in equation (11.12), p.144.
 **Statement:** Every projective Sigma family consists of subsets of its carrier.
-**Proof:** Its finite recursion is empty, analytic, or a bounded projection family.
+**Proof:** The family is empty, analytic, or a bounded projection family.
 **Formalization:** The statement holds even at the auxiliary default levels. -/
 theorem projectiveSigma_subset (T X n : V) : projectiveSigma T X n ⊆ˢ power X := by
-  unfold projectiveSigma
-  generalize projectiveNaturalIndex n = k
-  cases k with
-  | zero => exact empty_subset _
-  | succ k =>
-      cases k with
-      | zero =>
-          intro A hA
-          exact mem_power.mpr (mem_analyticSets.mp hA).1
-      | succ k => exact projectionFamily_subset _ _ _
+  classical
+  by_cases hn : n ∈ˢ (omega : V)
+  · by_cases hz : n = empty
+    · rw [hz, projectiveSigma_zero]
+      exact empty_subset _
+    obtain ⟨m, hm, rfl⟩ := natural_is_successor hn hz
+    by_cases hm0 : m = empty
+    · rw [hm0, projectiveSigma_one]
+      intro A hA
+      exact mem_power.mpr (mem_analyticSets.mp hA).1
+    · rw [projectiveSigma_succ hm hm0]
+      exact projectionFamily_subset _ _ _
+  · rw [projectiveSigma_outside_omega hn]
+    exact empty_subset _
 
 /-- **Source:** Jech, complementary carrier bounds in equation (11.12), p.144.
 **Statement:** Each projective Pi set is a subset of its carrier.

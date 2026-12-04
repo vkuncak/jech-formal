@@ -1,5 +1,6 @@
 import Jech.Chapter07.RudinKeislerBasics
 import Jech.Chapter07.NaturalOrbitParity
+import Jech.Chapter07.NaturalOrdinalOrbitParity
 
 /-!
 # A map preserving an ultrafilter fixes a large set
@@ -43,9 +44,9 @@ none of the three exhaustive cases, which is impossible. Properness
 of the ultrafilter gives the contradiction.
 
 All sets in this argument are bounded subsets of the internal omega.
-The numerical orbit calculations are transported through the proved
-natural-code identities. Representatives and exit indices are least
-natural witnesses, so no additional Choice hypothesis is needed.
+The orbit sequences, their indices, and parity values are internal.
+Representatives and exit indices are least natural witnesses, so the
+argument needs no additional Choice hypothesis.
 
 </details>
 -/
@@ -114,6 +115,20 @@ theorem naturalMapValue_code {f : V} (hf : IsFunctionFrom f omega omega) (n : Na
     (vnat (naturalMapValue f n) : V) = value f (vnat n) :=
   vnat_naturalValue (function_value_mem hf (vnat_mem_omega n))
 
+/-- **Source:** Jech, Chapter 7, finite iteration in Exercise 7.10, pp.86–87.
+**Statement:** The ordinal iterate agrees with the numerical iterate at every numeral stage and numeral starting point.
+**Proof:** Induct on the numerical stage and use the exact graph value comparison at each successor.
+**Formalization:** This identifies the native orbit graph values with the earlier numerical API at internal numeral codes. -/
+theorem naturalOrdinalIterate_vnat {f : V} (hf : IsFunctionFrom f omega omega) (k n : Nat) :
+    naturalOrdinalIterate f (vnat k) (vnat n) = vnat (naturalIterate (naturalMapValue f) k n) := by
+  induction k with
+  | zero => exact naturalOrdinalIterate_zero f (vnat n)
+  | succ k ih =>
+    change naturalOrdinalIterate f (vsucc (vnat k)) (vnat n) =
+      vnat (naturalMapValue f (naturalIterate (naturalMapValue f) k n))
+    rw [naturalOrdinalIterate_succ _ _ (vnat_mem_omega k), ih]
+    exact (naturalMapValue_code hf _).symm
+
 /-- **Source:** Jech, Chapter 7, bounded orbit classes in Exercise 7.10, pp.86–87.
 **Definition:** A predicate on numerical natural readings determines its corresponding internal natural subset by Separation.
 **Rationale:** Orbit and parity classes must be actual sets on the ultrafilter's carrier.
@@ -152,69 +167,101 @@ theorem invariant_natural_coloring_not_mem {D f : V} (hD : IsUltrafilterOn D ome
     rw [naturalValue_vnat]
     exact hedge n (vnat_mem_naturalSubsetOf.mp hx)
 
+/-- **Source:** Jech, Chapter 7, the two parity pieces in Exercise 7.10, pp.86–87.
+**Statement:** A coloring by the two internal ordinal colors that separates each point from its image rules out ultrafilter membership.
+**Proof:** Each color class is independent. If the whole set were large, the complement of the first color would force the second color to be large.
+**Formalization:** The labels are internal ordinals and the color classes are formed by Separation. -/
+theorem invariant_ordinal_two_color_not_mem {D S f A : V} (hD : IsUltrafilterOn D S)
+    (hf : IsFunctionFrom f S S) (he : D = pushforwardFilter f D S)
+    (hAS : A ⊆ˢ S) (c : V → V) (hc : ∀ x, x ∈ˢ A → c x ∈ˢ vsucc (vsucc empty))
+    (hedge : ∀ x, x ∈ˢ A → c (value f x) ≠ c x) : ¬ A ∈ˢ D := by
+  have hsmall (i : V) : ¬ sep A (fun x => c x = i) ∈ˢ D := by
+    apply invariant_independent_not_mem hD hf he
+    intro x hx hnext
+    exact hedge x (mem_sep.mp hx).1 ((mem_sep.mp hnext).2.trans (mem_sep.mp hx).2.symm)
+  intro hA
+  let B := sep A (fun x => c x = empty)
+  have hBc : diff S B ∈ˢ D := (hD.not_mem_iff_complement (Subset.trans sep_subset hAS)).mp (hsmall empty)
+  apply hsmall (vsucc empty)
+  apply hD.upwards (hD.inter_mem hA hBc) (Subset.trans sep_subset hAS)
+  intro x hx
+  obtain ⟨hxA, hxd⟩ := mem_inter.mp hx
+  have hne : c x ≠ empty := fun e => (mem_diff.mp hxd).2 (mem_sep.mpr ⟨hxA, e⟩)
+  rcases mem_vsucc.mp (hc x hxA) with h | h
+  · rcases mem_vsucc.mp h with h | h
+    · exact (not_mem_empty _ h).elim
+    · exact (hne h).elim
+  · exact mem_sep.mpr ⟨hxA, h⟩
+
 /-- **Source:** Jech, Chapter 7, Exercise 7.10, pp.86–87.
 **Statement:** An ultrafilter fixed by pushforward under a natural map contains that map's fixed-point set.
-**Proof:** Exclude the two finite-run classes and the infinite increasing-run class by their checked parity colorings, then use the ultrafilter's complementary decisions.
-**Formalization:** The conclusion is membership of the exact internal fixed-point subset; no nonprincipality or Choice assumption is required. -/
+**Proof:** Exclude the two finite-run classes and the infinite increasing-run class by internal parity. Their large complements leave only fixed points.
+**Formalization:** The map, orbit stages, parity values and all subsets are internal. No additional Choice assumption is required. -/
 theorem exercise_7_10 {D f : V} (hD : IsUltrafilterOn D omega)
     (hf : IsFunctionFrom f omega omega) (he : D = pushforwardFilter f D omega) :
     sep omega (fun n => value f n = n) ∈ˢ D := by
   classical
-  let F := naturalMapValue f
-  let Pdec := fun n => F n < n
-  let Pfin := fun n => n < F n ∧ ¬ HasIncreasingOrbit F n
-  let Pinf := HasIncreasingOrbit F
-  have hdec : ¬ (naturalSubsetOf Pdec : V) ∈ˢ D := by
-    apply invariant_natural_coloring_not_mem hD hf he Pdec (fun n => firstOrbitExit F Pdec n % 2)
-    · intro n _
-      exact Nat.mod_lt _ (by decide)
+  let Pdec := fun n => value f n ∈ˢ n
+  let Pup := fun n => n ∈ˢ value f n
+  let Pfin := fun n => Pup n ∧ ¬ HasIncreasingOrdinalOrbit f n
+  let Pinf := HasIncreasingOrdinalOrbit f
+  let A := sep omega Pdec
+  let B := sep omega Pfin
+  let C := sep omega Pinf
+  have hdec : ¬ A ∈ˢ D := by
+    apply invariant_ordinal_two_color_not_mem hD hf he sep_subset
+      (fun n => value omegaParity (naturalOrdinalExit f Pdec n))
     · intro n hn
-      have hh := firstOrbitExit_step (F := F) (P := Pdec) (n := n) hn (natural_decreasing_run_stops F n)
-      change firstOrbitExit F Pdec (F n) % 2 ≠ firstOrbitExit F Pdec n % 2
-      omega
-  have hfin : ¬ (naturalSubsetOf Pfin : V) ∈ˢ D := by
-    let Pup := fun n => n < F n
-    apply invariant_natural_coloring_not_mem hD hf he Pfin (fun n => firstOrbitExit F Pup n % 2)
-    · intro n _
-      exact Nat.mod_lt _ (by decide)
+      exact function_value_mem omegaParity_isFunctionFrom
+        (naturalOrdinalExit_spec (naturalOrdinal_decreasing_stops hf (mem_sep.mp hn).1)).1
     · intro n hn
-      have hstop : ∃ k, ¬ Pup (naturalIterate F k n) := by
-        apply Classical.byContradiction
-        intro hnot
-        apply hn.2
-        intro k
-        apply Classical.byContradiction
-        exact fun hk => hnot ⟨k,hk⟩
-      have hh := firstOrbitExit_step (F := F) (P := Pup) (n := n) hn.1 hstop
-      change firstOrbitExit F Pup (F n) % 2 ≠ firstOrbitExit F Pup n % 2
-      omega
-  have hinf : ¬ (naturalSubsetOf Pinf : V) ∈ˢ D := by
-    apply invariant_natural_coloring_not_mem hD hf he Pinf (increasingOrbitParity F)
-    · intro n _
-      exact Nat.mod_lt _ (by decide)
+      obtain ⟨hnω, hd⟩ := mem_sep.mp hn
+      obtain ⟨hsω, hs⟩ := naturalOrdinalExit_step (P := Pdec) hd (naturalOrdinal_decreasing_stops hf hnω)
+      intro h
+      exact omegaParity_succ_ne hsω ((congrArg (value omegaParity) hs.symm).trans h.symm)
+  have finiteStops (n : V) (h : Pfin n) :
+      ∃ k, k ∈ˢ (omega : V) ∧ ¬ Pup (naturalOrdinalIterate f k n) := by
+    apply Classical.byContradiction
+    intro hnone
+    apply h.2
+    intro k hk
+    apply Classical.byContradiction
+    exact fun hk' => hnone ⟨k, hk, hk'⟩
+  have hfin : ¬ B ∈ˢ D := by
+    apply invariant_ordinal_two_color_not_mem hD hf he sep_subset
+      (fun n => value omegaParity (naturalOrdinalExit f Pup n))
     · intro n hn
-      exact increasingOrbitParity_step hn
+      exact function_value_mem omegaParity_isFunctionFrom (naturalOrdinalExit_spec (finiteStops n (mem_sep.mp hn).2)).1
+    · intro n hn
+      have hP := (mem_sep.mp hn).2
+      obtain ⟨hsω, hs⟩ := naturalOrdinalExit_step (P := Pup) hP.1 (finiteStops n hP)
+      intro h
+      exact omegaParity_succ_ne hsω ((congrArg (value omegaParity) hs.symm).trans h.symm)
+  have hinf : ¬ C ∈ˢ D := by
+    apply invariant_ordinal_two_color_not_mem hD hf he sep_subset (naturalOrdinalIncreasingParity f)
+    · intro n hn
+      exact naturalOrdinalIncreasingParity_mem (mem_sep.mp hn).1 (mem_sep.mp hn).2
+    · intro n hn
+      exact naturalOrdinalIncreasingParity_step hf (mem_sep.mp hn).1 (mem_sep.mp hn).2
   let G := sep omega (fun n => value f n = n)
   apply Classical.byContradiction
   intro hG
   have hg := (hD.not_mem_iff_complement (show G ⊆ˢ omega from sep_subset)).mp hG
-  have hd := (hD.not_mem_iff_complement (show (naturalSubsetOf Pdec : V) ⊆ˢ omega from sep_subset)).mp hdec
-  have hc := (hD.not_mem_iff_complement (show (naturalSubsetOf Pfin : V) ⊆ˢ omega from sep_subset)).mp hfin
-  have hi := (hD.not_mem_iff_complement (show (naturalSubsetOf Pinf : V) ⊆ˢ omega from sep_subset)).mp hinf
+  have hd := (hD.not_mem_iff_complement (show A ⊆ˢ omega from sep_subset)).mp hdec
+  have hc := (hD.not_mem_iff_complement (show B ⊆ˢ omega from sep_subset)).mp hfin
+  have hi := (hD.not_mem_iff_complement (show C ⊆ˢ omega from sep_subset)).mp hinf
   have hlarge := hD.inter_mem (hD.inter_mem (hD.inter_mem hg hd) hc) hi
-  obtain ⟨x,hx⟩ := nonempty_iff_ne_empty.mpr (hD.member_ne_empty hlarge)
+  obtain ⟨x, hx⟩ := nonempty_iff_ne_empty.mpr (hD.member_ne_empty hlarge)
   have hxi := mem_diff.mp (mem_inter.mp hx).2
   have hxc := mem_diff.mp (mem_inter.mp (mem_inter.mp hx).1).2
   have hxd := mem_diff.mp (mem_inter.mp (mem_inter.mp (mem_inter.mp hx).1).1).2
   have hxg := mem_diff.mp (mem_inter.mp (mem_inter.mp (mem_inter.mp hx).1).1).1
-  obtain ⟨n,rfl⟩ := mem_omega_iff.mp hxg.1
-  have hneq : F n ≠ n := by
-    intro hfn
-    apply hxg.2
-    exact mem_sep.mpr ⟨vnat_mem_omega n,(naturalMapValue_code hf n).symm.trans (congrArg vnat hfn)⟩
-  have hnotdec : ¬ F n < n := fun hn => hxd.2 (vnat_mem_naturalSubsetOf.mpr hn)
-  have hup : n < F n := by omega
-  have hnotinf : ¬ HasIncreasingOrbit F n := fun hn => hxi.2 (vnat_mem_naturalSubsetOf.mpr hn)
-  exact hxc.2 (vnat_mem_naturalSubsetOf.mpr ⟨hup,hnotinf⟩)
+  have hxω : x ∈ˢ (omega : V) := hxg.1
+  have hfxω := function_value_mem hf hxω
+  rcases (ordinal_natural hfxω).trichotomy (ordinal_natural hxω) with hdown | hfix | hup
+  · exact hxd.2 (mem_sep.mpr ⟨hxω, hdown⟩)
+  · exact hxg.2 (mem_sep.mpr ⟨hxω, hfix⟩)
+  · have hnotinf : ¬ HasIncreasingOrdinalOrbit f x := fun hx' => hxi.2 (mem_sep.mpr ⟨hxω, hx'⟩)
+    exact hxc.2 (mem_sep.mpr ⟨hxω, hup, hnotinf⟩)
 
 end Jech.Chapter07

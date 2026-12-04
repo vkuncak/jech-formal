@@ -78,17 +78,8 @@ variable {V : Type u} [SetTheory V]
 **Formalization:** Verifies the domain conditions needed when extracting uncountable-cofinality points from the displayed trace formula. -/
 theorem positive_limit_of_cofinality_ne_empty {a : V} (ha : IsOrdinal a)
     (hcf : cofinality a ≠ empty) : IsLimitOrdinal a ∧ a ≠ empty := by
-  classical
-  unfold cofinality at hcf
-  split at hcf
-  · rename_i hex
-    obtain ⟨f, hf⟩ := (Classical.choose_spec hex).1
-    have hlim : IsLimitOrdinal (sequenceSup f) := sequenceSup_limit_of_terms_below hf.1.1.1
-      (fun i hi => ha.mem (function_value_mem hf.1.1 (hf.1.1.2.1 ▸ hi)))
-      (fun i hi => hf.1.2.symm ▸ function_value_mem hf.1.1 (hf.1.1.2.1 ▸ hi))
-    obtain ⟨i, hi⟩ := nonempty_iff_ne_empty.mpr hf.2.2.1
-    exact ⟨hf.1.2 ▸ hlim, ne_empty_of_mem (function_value_mem hf.1.1 hi)⟩
-  · exact (hcf rfl).elim
+  obtain ⟨f, hf⟩ := cofinality_has_increasing_sequence hcf
+  exact increasingCofinalSequence_target_positiveLimit ha hf
 
 /-- **Source:** Jech, Chapter 8, Definition 8.17, p.99.
 **Definition:** The trace consists of positions of uncountable cofinality where the earlier part of the given set is stationary.

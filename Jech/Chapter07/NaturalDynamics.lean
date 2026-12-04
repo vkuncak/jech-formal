@@ -11,11 +11,9 @@ moves them down or up. A finite run has a first exit, and moving one step
 along the run changes that exit distance by one. Parity then separates
 a point from its image.
 
-This module proves the elementary iteration facts on the numerical
-readings of natural ordinals. Later modules apply them to the actual
-internal map, using the established exact numeral correspondence. No
-external orbit is treated as an internal set without a bounded graph
-or Separation construction.
+This module retains the numerical iteration lemmas. The proof for an
+actual internal map uses the orbit graphs and ordinal index calculations
+in the internal development.
 
 <details class="proof" markdown="1">
 <summary>Least exits and descending runs</summary>

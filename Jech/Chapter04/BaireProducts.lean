@@ -1,4 +1,6 @@
 import Jech.Chapter04.BaireSpace
+import Jech.Chapter02.BoundedGraphs
+import Jech.Chapter02.FiniteOrdinalMultiplication
 import Jech.Chapter04.Integers
 
 /-!
@@ -662,75 +664,182 @@ theorem bairePower_homeomorphisms {I e : V} (he : IsBijectionFrom e (prod I omeg
 /-!
 ## Two rows and even–odd indexing
 
-For two factors the coordinate code can be especially familiar:
-$(i,n)\mapsto 2n+i$ for $i\in\{0,1\}$. Decoding takes the remainder
-and quotient on division by two. These elementary natural identities
-are transferred through the already proved exact numeral bridge;
-the code and its inverse are still internal function graphs.
+For two factors use the coordinate code $(i,n)\mapsto 2n+i$
+for $i\in\{0,1\}$, using arithmetic on finite ordinals.
+Division by two gives a unique remainder and quotient in the specified
+carriers, so the preimage of a natural index under this code is a
+singleton. Its unique pair supplies the row and position.
 -/
+
+private noncomputable def parityNatural (x : V) : V := by
+  classical
+  exact if x ∈ˢ (omega : V) then x else empty
+
+private theorem parityNatural_mem (x : V) : parityNatural x ∈ˢ (omega : V) := by
+  classical
+  unfold parityNatural
+  split
+  · assumption
+  · exact empty_mem_omega
+
+private theorem parityNatural_eq {x : V} (hx : x ∈ˢ (omega : V)) : parityNatural x = x := by
+  classical
+  exact ite_eq_left hx
+
+private theorem parityTwo_mem : (vsucc (vsucc empty) : V) ∈ˢ (omega : V) :=
+  vsucc_mem_omega (vsucc_mem_omega empty_mem_omega)
+
+private theorem parityTwo_ne_empty : (vsucc (vsucc empty) : V) ≠ empty :=
+  ne_empty_of_mem (self_mem_vsucc (vsucc empty))
 
 /-- **Source:** Jech, Chapter 4, explicit coordinate coding for Exercise 4.17(i),
 p.45. **Definition:** Encode row i and position n as the natural 2n+i.
-**Rationale:** Row zero occupies even positions and row one odd positions.
-**Formalization:** The exact internal-natural/external-numeral bridge is reused. -/
+**Rationale:** Row zero occupies even positions and row one occupies odd positions.
+**Formalization:** Ordinal product and sum act on the internal coordinates, with zero as the default for a nonnatural coordinate. -/
 noncomputable def parityIndex (p : V) : V :=
-  vnat (2 * naturalValue (pairSecond p) + naturalValue (pairFirst p))
+  ordinalAdd (ordinalMul (vsucc (vsucc empty)) (parityNatural (pairSecond p)))
+    (parityNatural (pairFirst p))
+
+private theorem parityIndex_mem (p : V) : parityIndex p ∈ˢ (omega : V) :=
+  ordinalAdd_mem_omega (ordinalMul_mem_omega parityTwo_mem (parityNatural_mem _)) (parityNatural_mem _)
+
+private theorem parityIndex_kpair {i n : V} (hi : i ∈ˢ (vsucc (vsucc empty) : V))
+    (hn : n ∈ˢ (omega : V)) :
+    parityIndex (kpair i n) = ordinalAdd (ordinalMul (vsucc (vsucc empty)) n) i := by
+  rw [parityIndex, pairFirst_kpair, pairSecond_kpair, parityNatural_eq hn,
+    parityNatural_eq (omega_transitive _ _ parityTwo_mem hi)]
+
+private theorem parityIndex_injective {p q : V}
+    (hp : p ∈ˢ prod (vsucc (vsucc empty)) (omega : V))
+    (hq : q ∈ˢ prod (vsucc (vsucc empty)) (omega : V)) (he : parityIndex p = parityIndex q) :
+    p = q := by
+  obtain ⟨i, hi, n, hn, rfl⟩ := mem_prod.mp hp
+  obtain ⟨j, hj, m, hm, rfl⟩ := mem_prod.mp hq
+  obtain ⟨_, _, _, _, _, huniq⟩ :=
+    finiteOrdinal_division parityTwo_mem parityTwo_ne_empty (parityIndex_mem (kpair i n))
+  have h₁ := huniq n i hn hi (parityIndex_kpair hi hn)
+  have h₂ := huniq m j hm hj (he.trans (parityIndex_kpair hj hm))
+  rw [h₁.2.trans h₂.2.symm, h₁.1.trans h₂.1.symm]
+
+private theorem parityIndex_surjective {n : V} (hn : n ∈ˢ (omega : V)) :
+    ∃ p, p ∈ˢ prod (vsucc (vsucc empty)) (omega : V) ∧ parityIndex p = n := by
+  obtain ⟨q, i, hq, hi, he, _⟩ := finiteOrdinal_division parityTwo_mem parityTwo_ne_empty hn
+  exact ⟨kpair i q, kpair_mem_prod.mpr ⟨hi, hq⟩, (parityIndex_kpair hi hq).trans he.symm⟩
 
 /-- **Source:** Jech, Chapter 4, inverse coordinate coding for Exercise 4.17(i),
-p.45. **Definition:** Decode a natural index into its remainder and quotient modulo two.
-**Rationale:** These recover the row and position of the even–odd code.
-**Formalization:** Both decoded coordinates are re-encoded as actual natural ordinals. -/
-noncomputable def parityDecode (n : V) : V :=
-  kpair (vnat (naturalValue n % 2)) (vnat (naturalValue n / 2))
-
-/-- **Source:** Jech, Chapter 4, even–odd coordinate coding, p.45.
-**Statement:** The decoded index belongs to two times omega.
-**Proof:** A remainder modulo two is less than two; the quotient is natural.
-**Formalization:** The bound on the first coordinate is transferred to internal membership. -/
-theorem parityDecode_mem (n : V) : parityDecode n ∈ˢ prod (vnat 2) (omega : V) :=
-  kpair_mem_prod.mpr ⟨finiteOrdinal_mem_iff.mpr (Nat.mod_lt _ (by decide)), vnat_mem_omega _⟩
-
-/-- **Source:** Jech, Chapter 4, even–odd coordinate coding, p.45.
-**Statement:** Encoding a decoded natural index recovers it.
-**Proof:** Use the quotient-times-two-plus-remainder identity and the numeral bridge.
-**Formalization:** The original input is required to be an internal natural. -/
-theorem parityIndex_decode {n : V} (hn : n ∈ˢ (omega : V)) : parityIndex (parityDecode n) = n := by
-  unfold parityIndex parityDecode
-  rw [pairFirst_kpair, pairSecond_kpair, naturalValue_vnat, naturalValue_vnat, Nat.div_add_mod]
-  exact vnat_naturalValue hn
+p.45. **Definition:** Decode a natural index to the unique pair whose parity code has that index.
+**Rationale:** Its first coordinate is the remainder and its second the quotient on division by two.
+**Formalization:** Separate the fiber from the internal product and take its union, with the zero pair as the default outside omega. -/
+noncomputable def parityDecode (n : V) : V := by
+  classical
+  exact if n ∈ˢ (omega : V) then
+    sUnion (sep (prod (vsucc (vsucc empty)) omega) (fun p => parityIndex p = n))
+    else kpair empty empty
 
 /-- **Source:** Jech, Chapter 4, even–odd coordinate coding, p.45.
 **Statement:** Decoding the code of a two-by-natural pair recovers both coordinates.
-**Proof:** Its row is less than two, so the remainder is the row and the quotient is the position.
-**Formalization:** Pair equality follows from proved numeral and quotient/remainder equations. -/
-theorem parityDecode_index {p : V} (hp : p ∈ˢ prod (vnat 2) (omega : V)) :
+**Proof:** Uniqueness of quotient and remainder makes the fiber the singleton of the given pair.
+**Formalization:** The union of the singleton is that exact internal pair. -/
+theorem parityDecode_index {p : V} (hp : p ∈ˢ prod (vsucc (vsucc empty)) (omega : V)) :
     parityDecode (parityIndex p) = p := by
-  obtain ⟨i, hi, n, hn, rfl⟩ := mem_prod.mp hp
-  obtain ⟨r, hr, rfl⟩ := mem_finiteOrdinal_iff.mp hi
-  obtain ⟨m, rfl⟩ := mem_omega_iff.mp hn
-  unfold parityIndex parityDecode
-  rw [pairFirst_kpair, pairSecond_kpair, naturalValue_vnat, naturalValue_vnat, naturalValue_vnat,
-    Nat.mul_add_mod, Nat.mod_eq_of_lt hr, Nat.mul_add_div (by decide), Nat.div_eq_of_lt hr, Nat.add_zero]
+  classical
+  have he : sep (prod (vsucc (vsucc empty)) omega) (fun q => parityIndex q = parityIndex p) = sing p := by
+    apply ext
+    intro q
+    constructor
+    · intro hq
+      exact mem_sing.mpr (parityIndex_injective (mem_sep.mp hq).1 hp (mem_sep.mp hq).2)
+    · intro hq
+      obtain rfl := mem_sing.mp hq
+      exact mem_sep.mpr ⟨hp, rfl⟩
+  rw [parityDecode, ite_eq_left (parityIndex_mem p), he, sUnion_sing]
+
+/-- **Source:** Jech, Chapter 4, even–odd coordinate coding, p.45.
+**Statement:** The decoded index belongs to two times omega.
+**Proof:** The coded preimage of a natural belongs to the product and the zero pair also lies there.
+**Formalization:** The decoder retains the same codomain for its default value. -/
+theorem parityDecode_mem (n : V) : parityDecode n ∈ˢ prod (vsucc (vsucc empty)) (omega : V) := by
+  classical
+  by_cases hn : n ∈ˢ (omega : V)
+  · obtain ⟨p, hp, rfl⟩ := parityIndex_surjective hn
+    rwa [parityDecode_index hp]
+  · rw [parityDecode, ite_eq_right hn]
+    exact kpair_mem_prod.mpr ⟨mem_vsucc.mpr (Or.inl (self_mem_vsucc empty)), empty_mem_omega⟩
+
+/-- **Source:** Jech, Chapter 4, even–odd coordinate coding, p.45.
+**Statement:** Encoding a decoded natural index recovers it.
+**Proof:** Ordinal division gives a preimage pair and decoding recovers that pair.
+**Formalization:** The original input is required to be an internal natural. -/
+theorem parityIndex_decode {n : V} (hn : n ∈ˢ (omega : V)) : parityIndex (parityDecode n) = n := by
+  obtain ⟨p, hp, rfl⟩ := parityIndex_surjective hn
+  rw [parityDecode_index hp]
 
 /-- **Source:** Jech, Chapter 4, explicit index bijection for Exercise 4.17(i),
 p.45. **Definition:** The parity map is the graph of the even–odd coordinate code.
 **Rationale:** It indexes every position of both Baire factors exactly once.
-**Formalization:** Its source is the actual internal product of two and omega. -/
-noncomputable def parityIndexMap : V := graph (prod (vnat 2) omega) parityIndex
+**Formalization:** Separation bounds the graph by the product of its source and target carriers. -/
+noncomputable def parityIndexMap : V := boundedGraph (prod (vsucc (vsucc empty)) omega) omega parityIndex
 
 /-- **Source:** Jech, Chapter 4, explicit index bijection for Exercise 4.17(i),
 p.45. **Statement:** The even–odd code is an internal bijection from two times omega onto omega.
-**Proof:** The quotient/remainder decoder is inverse on the two carriers.
+**Proof:** Finite ordinal division gives one and only one pair for each natural index.
 **Formalization:** Supplies the precise graph used by the binary product homeomorphism. -/
-theorem parityIndexMap_bijection : IsBijectionFrom (parityIndexMap : V) (prod (vnat 2) omega) omega := by
-  apply graph_isBijectionFrom
-  · intro p _
-    exact vnat_mem_omega _
-  · intro p q hp hq he
-    have h := congrArg parityDecode he
-    rwa [parityDecode_index hp, parityDecode_index hq] at h
+theorem parityIndexMap_bijection : IsBijectionFrom (parityIndexMap : V) (prod (vsucc (vsucc empty)) omega) omega := by
+  have hf := boundedGraph_isFunctionFrom (A := prod (vsucc (vsucc empty)) (omega : V))
+    (fun p _ => parityIndex_mem p)
+  refine ⟨hf, ?_, Subset.antisymm hf.2.2 ?_⟩
+  · intro p q n hp hq
+    obtain ⟨hpA, _, hpN⟩ := kpair_mem_boundedGraph.mp hp
+    obtain ⟨hqA, _, hqN⟩ := kpair_mem_boundedGraph.mp hq
+    exact parityIndex_injective hpA hqA (hpN.symm.trans hqN)
   · intro n hn
-    exact ⟨parityDecode n, parityDecode_mem n, parityIndex_decode hn⟩
+    obtain ⟨p, hp, he⟩ := parityIndex_surjective hn
+    exact mem_ran.mpr ⟨p, kpair_mem_boundedGraph.mpr ⟨hp, hn, he.symm⟩⟩
+
+private theorem naturalValue_eq_zero_of_not_mem {n : V} (hn : ¬ n ∈ˢ (omega : V)) :
+    naturalValue n = 0 := by
+  classical
+  have he : ¬ ∃ k : Nat, n = vnat k := fun ⟨k, hk⟩ => hn (hk.symm ▸ vnat_mem_omega k)
+  rw [naturalValue, dite_eq_right he]
+
+private theorem parityNatural_eq_numeral (n : V) : parityNatural n = vnat (naturalValue n) := by
+  classical
+  by_cases hn : n ∈ˢ (omega : V)
+  · exact (parityNatural_eq hn).trans (vnat_naturalValue hn).symm
+  · rw [parityNatural, ite_eq_right hn, naturalValue_eq_zero_of_not_mem hn]
+    rfl
+
+/-- **Source:** Jech, Chapter 4, even–odd coordinate coding, p.45.
+**Statement:** The ordinal parity code agrees exactly with the numeral formula, including default coordinates.
+**Proof:** Interpret both coordinates as numerals and apply the product and sum comparison theorems.
+**Formalization:** Records equality with the earlier host-natural formula for every set input. -/
+theorem parityIndex_eq_numeral (p : V) :
+    parityIndex p = vnat (2 * naturalValue (pairSecond p) + naturalValue (pairFirst p)) := by
+  unfold parityIndex
+  rw [parityNatural_eq_numeral, parityNatural_eq_numeral]
+  change ordinalAdd (ordinalMul (vnat 2 : V) (vnat (naturalValue (pairSecond p))))
+    (vnat (naturalValue (pairFirst p))) = _
+  rw [ordinalMul_vnat, ordinalAdd_vnat]
+
+/-- **Source:** Jech, Chapter 4, even–odd coordinate coding, p.45.
+**Statement:** The ordinal decoder agrees exactly with remainder and quotient on numerals, including the zero default.
+**Proof:** The numeral pair is in the domain and re-encodes to the original natural by the division identity.
+**Formalization:** Records equality with the earlier host-natural decoder for every set input. -/
+theorem parityDecode_eq_numeral (n : V) :
+    parityDecode n = kpair (vnat (naturalValue n % 2)) (vnat (naturalValue n / 2)) := by
+  classical
+  by_cases hn : n ∈ˢ (omega : V)
+  · have hp : kpair (vnat (naturalValue n % 2)) (vnat (naturalValue n / 2)) ∈ˢ
+        prod (vsucc (vsucc empty)) (omega : V) :=
+      kpair_mem_prod.mpr ⟨finiteOrdinal_mem_iff.mpr (Nat.mod_lt _ (by decide)), vnat_mem_omega _⟩
+    have he : parityIndex (kpair (vnat (naturalValue n % 2))
+        (vnat (naturalValue n / 2))) = n := by
+      rw [parityIndex_eq_numeral, pairFirst_kpair, pairSecond_kpair, naturalValue_vnat,
+        naturalValue_vnat, Nat.div_add_mod]
+      exact vnat_naturalValue hn
+    exact (congrArg parityDecode he).symm.trans (parityDecode_index hp)
+  · rw [parityDecode, ite_eq_right hn, naturalValue_eq_zero_of_not_mem hn]
+    rfl
 
 /-- **Source:** Jech, Chapter 4, binary product in Exercise 4.17(i), p.45.
 **Definition:** Select the first Baire factor at tag zero and the second
@@ -771,7 +880,7 @@ conditions on the two Baire factors.
 **Rationale:** It is the binary instance of the finite-observation product construction.
 **Formalization:** The factorwise continuity theorem below identifies the standard product topology. -/
 noncomputable def baireSquareTopology : V :=
-  observationTopology (prod baireSpace baireSpace) (prod (vnat 2) omega) baireSquareObservation
+  observationTopology (prod baireSpace baireSpace) (prod (vsucc (vsucc empty)) omega) baireSquareObservation
 
 /-- **Source:** Jech, Chapter 4, binary-product topology, p.45.
 **Statement:** The square topology is a topology on the actual Cartesian product.
@@ -824,7 +933,7 @@ continuous exactly when its two factor maps are continuous.
 theorem continuous_to_baireSquare_iff {f Y TY : V} (hTY : IsTopologyOn TY Y)
     (hf : IsFunctionFrom f Y (prod baireSpace baireSpace)) :
     IsContinuousFrom f Y TY (prod baireSpace baireSpace) baireSquareTopology ↔
-      ∀ i, i ∈ˢ (vnat 2 : V) → IsContinuousFrom
+      ∀ i, i ∈ˢ (vsucc (vsucc empty) : V) → IsContinuousFrom
         (graph Y (fun y => baireSquareFactor (value f y) i)) Y TY baireSpace baireTopology := by
   constructor
   · intro h i hi
@@ -848,7 +957,7 @@ theorem continuous_to_baireSquare_iff {f Y TY : V} (hTY : IsTopologyOn TY Y)
 **Definition:** Turn an ordered pair of Baire points into a function on two.
 **Rationale:** This permits the same reshape/flatten construction as for arbitrary products.
 **Formalization:** The row family is an actual graph with domain the internal natural two. -/
-noncomputable def baireSquareRows (p : V) : V := graph (vnat 2) (baireSquareFactor p)
+noncomputable def baireSquareRows (p : V) : V := graph (vsucc (vsucc empty)) (baireSquareFactor p)
 
 /-- **Source:** Jech, Chapter 4, two-row families as ordered pairs, p.45.
 **Definition:** Recover the pair of rows at zero and one.
@@ -861,14 +970,14 @@ noncomputable def baireRowsSquare (F : V) : V := kpair (value F empty) (value F 
 **Proof:** Its selected factor is a Baire point at either tag.
 **Formalization:** Verifies the outer function-space carrier membership. -/
 theorem baireSquareRows_mem {p : V} (hp : p ∈ˢ prod (baireSpace : V) baireSpace) :
-    baireSquareRows p ∈ˢ bairePower (vnat 2) :=
+    baireSquareRows p ∈ˢ bairePower (vsucc (vsucc empty)) :=
   mem_functionSet.mpr (graph_isFunctionFrom (fun i _ => baireSquareFactor_mem hp i))
 
 /-- **Source:** Jech, Chapter 4, two-row representation, p.45.
 **Statement:** A two-indexed Baire family gives a pair of Baire points.
 **Proof:** Evaluate the family at zero and one.
 **Formalization:** Both factor indices are proved members of internal two. -/
-theorem baireRowsSquare_mem {F : V} (hF : F ∈ˢ bairePower (vnat 2)) :
+theorem baireRowsSquare_mem {F : V} (hF : F ∈ˢ bairePower (vsucc (vsucc empty))) :
     baireRowsSquare F ∈ˢ prod (baireSpace : V) baireSpace :=
   kpair_mem_prod.mpr ⟨function_value_mem (mem_functionSet.mp hF) (mem_two_iff.mpr (Or.inl rfl)),
     function_value_mem (mem_functionSet.mp hF) (mem_two_iff.mpr (Or.inr rfl))⟩
@@ -889,7 +998,7 @@ theorem baireRowsSquare_rows {p : V} (hp : p ∈ˢ prod (baireSpace : V) baireSp
 **Statement:** Re-forming the row family of a recovered pair returns the original two-row function.
 **Proof:** Compare its values at the two possible indices.
 **Formalization:** Function extensionality gives equality of the internal graphs. -/
-theorem baireSquareRows_square {F : V} (hF : F ∈ˢ bairePower (vnat 2)) :
+theorem baireSquareRows_square {F : V} (hF : F ∈ˢ bairePower (vsucc (vsucc empty))) :
     baireSquareRows (baireRowsSquare F) = F := by
   apply graph_eq_by_values (mem_functionSet.mp hF)
   intro i hi
@@ -901,7 +1010,7 @@ theorem baireSquareRows_square {F : V} (hF : F ∈ˢ bairePower (vnat 2)) :
 **Statement:** Forming the row family preserves each factor-position observation.
 **Proof:** Evaluate the graph at its factor index.
 **Formalization:** The paired index lies in two times omega. -/
-theorem bairePowerObservation_rows (p : V) {q : V} (hq : q ∈ˢ prod (vnat 2) (omega : V)) :
+theorem bairePowerObservation_rows (p : V) {q : V} (hq : q ∈ˢ prod (vsucc (vsucc empty)) (omega : V)) :
     bairePowerObservation (baireSquareRows p) q = baireSquareObservation p q := by
   obtain ⟨i, hi, j, _, rfl⟩ := mem_prod.mp hq
   unfold bairePowerObservation baireSquareObservation baireSquareRows
@@ -911,7 +1020,7 @@ theorem bairePowerObservation_rows (p : V) {q : V} (hq : q ∈ˢ prod (vnat 2) (
 **Statement:** Recovering the ordered pair preserves every row-column observation.
 **Proof:** Split the factor index into zero and one.
 **Formalization:** The identity holds without imposing values outside the two-row domain. -/
-theorem baireSquareObservation_square (F : V) {q : V} (hq : q ∈ˢ prod (vnat 2) (omega : V)) :
+theorem baireSquareObservation_square (F : V) {q : V} (hq : q ∈ˢ prod (vsucc (vsucc empty)) (omega : V)) :
     baireSquareObservation (baireRowsSquare F) q = bairePowerObservation F q := by
   obtain ⟨i, hi, j, _, rfl⟩ := mem_prod.mp hq
   unfold baireSquareObservation bairePowerObservation
@@ -952,14 +1061,14 @@ Thus every coordinate-cell preimage is open in both directions.
 **Rationale:** The first factor supplies even coordinates and the second supplies odd ones.
 **Formalization:** The output is an actual graph on omega. -/
 noncomputable def baireInterleave (p : V) : V :=
-  baireFlatten (vnat 2) parityIndexMap (baireSquareRows p)
+  baireFlatten (vsucc (vsucc empty)) parityIndexMap (baireSquareRows p)
 
 /-- **Source:** Jech, Chapter 4, inverse map in Exercise 4.17(i), p.45.
 **Definition:** Split a Baire point into the pair of its parity-indexed rows.
 **Rationale:** This recovers the even and odd subsequences.
 **Formalization:** Reshaping constructs the rows before forming their internal ordered pair. -/
 noncomputable def baireDeinterleave (f : V) : V :=
-  baireRowsSquare (baireReshape (vnat 2) parityIndexMap f)
+  baireRowsSquare (baireReshape (vsucc (vsucc empty)) parityIndexMap f)
 
 /-- **Source:** Jech, Chapter 4, explicit interleaving coordinate law,
 Exercise 4.17(i), p.45. **Statement:** At the code of row i and position n,
@@ -967,11 +1076,11 @@ the interleaved point reads precisely that factor's nth value.
 **Proof:** The inverse parity map decodes the encoded pair, then row evaluation returns the original value.
 **Formalization:** Together with parityIndex's definition this is the exact even–odd formula. -/
 theorem baireInterleave_coordinate (p : V) {i n : V}
-    (hi : i ∈ˢ (vnat 2 : V)) (hn : n ∈ˢ (omega : V)) :
+    (hi : i ∈ˢ (vsucc (vsucc empty) : V)) (hn : n ∈ˢ (omega : V)) :
     value (baireInterleave p) (parityIndex (kpair i n)) = value (baireSquareFactor p i) n := by
   have hp := kpair_mem_prod.mpr ⟨hi, hn⟩
   have hcode : value (parityIndexMap : V) (kpair i n) = parityIndex (kpair i n) :=
-    value_graph_on _ _ hp
+    value_boundedGraph hp (parityIndex_mem _)
   rw [baireInterleave, ← hcode,
     baireFlatten_value _ _ _ (function_value_mem (parityIndexMap_bijection (V := V)).1 hp),
     bijection_inverse_value (parityIndexMap_bijection (V := V)) hp,

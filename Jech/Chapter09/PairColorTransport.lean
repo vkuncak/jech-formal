@@ -119,9 +119,9 @@ theorem monochromatic_cardinal_suborder {A H k f n i : V}
 **Formalization:** Only cardinal sizes are asserted for the image blocks; no order preservation by the relabeling bijection is assumed. -/
 theorem regular_pair_coloring_dichotomy (hAC : AxiomOfChoice V) {k A B f : V}
     (hk : IsRegularCardinal k) (hAB : A ⊆ˢ B) (hsize : EquinumerousSets A k)
-    (hf : IsColoring f B (vnat 2) (vnat 2)) :
-    (∃ H, H ⊆ˢ A ∧ EquinumerousSets H k ∧ IsMonochromaticOn f H (vnat 2) empty) ∨
-      (∃ H, H ⊆ˢ A ∧ CountableSet H ∧ IsMonochromaticOn f H (vnat 2) (vsucc empty)) := by
+    (hf : IsColoring f B (vsucc (vsucc empty)) (vsucc (vsucc empty))) :
+    (∃ H, H ⊆ˢ A ∧ EquinumerousSets H k ∧ IsMonochromaticOn f H (vsucc (vsucc empty)) empty) ∨
+      (∃ H, H ⊆ˢ A ∧ CountableSet H ∧ IsMonochromaticOn f H (vsucc (vsucc empty)) (vsucc empty)) := by
   obtain ⟨e, he⟩ := hsize.symm
   have heI : IsInjectionFrom e k B :=
     ⟨⟨he.1.1, he.1.2.1, Subset.trans he.1.2.2 hAB⟩, he.2.1⟩
@@ -134,7 +134,7 @@ theorem regular_pair_coloring_dichotomy (hAC : AxiomOfChoice V) {k A B f : V}
       exact function_value_mem he.1 (hH a ha)
     · intro a ha b hb heq
       exact bijection_value_injective he (hH a ha) (hH b hb) heq
-  rcases dushnik_miller_regular hAC hk (pullbackConfigurationColoring f k e (vnat 2))
+  rcases dushnik_miller_regular hAC hk (pullbackConfigurationColoring f k e (vsucc (vsucc empty)))
       (pullbackConfigurationColoring_isColoring heI hf) with
       ⟨H, hH, ⟨q, hq⟩, hmono⟩ | ⟨H, hH, ⟨q, hq⟩, hmono⟩
   · exact Or.inl ⟨image (value e) H, (hpush H hH).1,
@@ -148,10 +148,10 @@ theorem regular_pair_coloring_dichotomy (hAC : AxiomOfChoice V) {k A B f : V}
 **Formalization:** The no-omega hypothesis refers to exact internal order-isomorphism witnesses, and the conclusion returns an actual full-sized subset. -/
 theorem regular_block_zero_of_no_omega (hAC : AxiomOfChoice V) {k A B f : V}
     (hk : IsRegularCardinal k) (hB : IsOrdinal B) (hAB : A ⊆ˢ B)
-    (hsize : EquinumerousSets A k) (hf : IsColoring f B (vnat 2) (vnat 2))
+    (hsize : EquinumerousSets A k) (hf : IsColoring f B (vsucc (vsucc empty)) (vsucc (vsucc empty)))
     (hno : ¬ ∃ H, H ⊆ˢ B ∧ OrderIsomorphic Mem Mem H omega ∧
-      IsMonochromaticOn f H (vnat 2) (vsucc empty)) :
-    ∃ H, H ⊆ˢ A ∧ EquinumerousSets H k ∧ IsMonochromaticOn f H (vnat 2) empty := by
+      IsMonochromaticOn f H (vsucc (vsucc empty)) (vsucc empty)) :
+    ∃ H, H ⊆ˢ A ∧ EquinumerousSets H k ∧ IsMonochromaticOn f H (vsucc (vsucc empty)) empty := by
   rcases regular_pair_coloring_dichotomy hAC hk hAB hsize hf with h | ⟨H, hHA, hc, hm⟩
   · exact h
   · obtain ⟨K, hKH, htype, hmono⟩ := monochromatic_cardinal_suborder hB

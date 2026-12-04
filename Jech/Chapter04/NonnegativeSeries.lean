@@ -11,9 +11,8 @@ unbounded series has the extended value infinity.
 The summands form an actual internal function on omega. A finite sum
 of length $n$ adds the values at indices strictly below $n$, so the
 length-zero sum is zero and the length-$n+1$ sum adds the value at $n$.
-The auxiliary recursion on Lean naturals is connected by the proved
-exact numeral bridge to every internal natural; it supplies proof
-machinery, without replacing the internal sequence or its index set.
+The ordinal recursion reads the previous partial sum from the actual
+history graph and adds the value of the next index in omega.
 
 The partial sums increase, since every added value is nonnegative.
 Their internally formed image family therefore has the expected
@@ -43,41 +42,39 @@ open ConLeche ConLeche.SetTheory Jech.Chapter01 Jech.Chapter02 Jech.Chapter03
 universe u
 variable {V : Type u} [SetTheory V]
 
-private noncomputable def partialSumAux (f : V) : Nat → V
-  | 0 => realZero
-  | n + 1 => ennAdd (partialSumAux f n) (value f (vnat n))
+private noncomputable def ennPartialSumRule (f h : V) : V := by
+  classical
+  exact if dom h = empty then realZero else
+    ennAdd (value h (sUnion (dom h))) (value f (sUnion (dom h)))
 
-/-- **Source:** Jech, Chapter 4, finite sums prerequisite to countable
-measure additivity, pp. 42, 44.
-**Definition:** The length-n partial sum adds the sequence values at all
-natural indices below n.
-**Rationale:** Nonnegative series are determined by these increasing finite sums.
-**Formalization:** Exact natural code/decode laws connect the auxiliary finite
-recursion to the internal natural domain. -/
-noncomputable def ennPartialSum (f n : V) : V := partialSumAux f (naturalValue n)
+/-- **Source:** Jech, Chapter 4, finite sums prerequisite to countable measure additivity, pp.42,44.
+**Definition:** Add the sequence values at the positions of an internal finite ordinal, using zero at a length outside omega.
+**Rationale:** Nonnegative series are determined by their finite partial sums.
+**Formalization:** Ordinal recursion reads the preceding state from its actual history graph. -/
+noncomputable def ennPartialSum (f n : V) : V := by
+  classical
+  exact if n ∈ˢ (omega : V) then ordinalRecursion (ennPartialSumRule f) n else realZero
 
-/-- **Source:** Jech, Chapter 4, the empty finite measure sum,
-pp. 42, 44. **Statement:** A partial sum of length zero is zero.
-**Proof:** Evaluate the initial recursion clause through the numeral bridge.
+/-- **Source:** Jech, Chapter 4, empty finite measure sums, pp.42,44.
+**Statement:** A partial sum of length zero is zero.
+**Proof:** Evaluate the recursion on the empty history.
 **Formalization:** The index is the internal empty ordinal. -/
 theorem ennPartialSum_zero (f : V) : ennPartialSum f empty = realZero := by
-  change partialSumAux f (naturalValue (vnat 0 : V)) = realZero
-  rw [naturalValue_vnat]
-  rfl
+  classical
+  rw [ennPartialSum, ite_eq_left empty_mem_omega, ordinalRecursion_equation _ ordinal_empty,
+    ennPartialSumRule, dom_graph, ite_eq_left rfl]
 
-/-- **Source:** Jech, Chapter 4, finite measure-sum recurrence,
-pp. 42, 44. **Statement:** The next partial sum adds the value at the
-previous length.
-**Proof:** Represent that natural length by its unique numeral and use
-the successor recursion clause.
-**Formalization:** This is the exact internal zero-successor specification. -/
+/-- **Source:** Jech, Chapter 4, finite measure-sum recurrence, pp.42,44.
+**Statement:** A successor partial sum adds the value at the previous length.
+**Proof:** The last history stage is the predecessor of the successor length.
+**Formalization:** All indices and values in the recurrence are internal sets. -/
 theorem ennPartialSum_succ (f : V) {n : V} (hn : n ∈ˢ (omega : V)) :
     ennPartialSum f (vsucc n) = ennAdd (ennPartialSum f n) (value f n) := by
-  obtain ⟨k, rfl⟩ := mem_omega_iff.mp hn
-  change partialSumAux f (naturalValue (vnat (k + 1) : V)) =
-    ennAdd (partialSumAux f (naturalValue (vnat k : V))) (value f (vnat k))
-  rw [naturalValue_vnat, naturalValue_vnat]
-  rfl
+  classical
+  have hO := ordinal_natural hn
+  rw [ennPartialSum, ite_eq_left (vsucc_mem_omega hn), ennPartialSum, ite_eq_left hn,
+    ordinalRecursion_equation (ennPartialSumRule f) hO.succ, ennPartialSumRule, dom_graph,
+    ite_eq_right (vsucc_ne_empty n), hO.union_succ, value_graph_on _ _ (self_mem_vsucc n)]
 
 /-- **Source:** Jech, Chapter 4, finite nonnegative sum closure,
 pp. 42, 44. **Statement:** Every natural-length partial sum of an internal

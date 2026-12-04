@@ -72,7 +72,7 @@ variable {V : Type u} [SetTheory V]
 **Formalization:** The exact singleton-configuration domain and the internal separated fiber are retained; AC is explicit in the cardinal fiber bound. -/
 theorem regular_partition_one (hAC : AxiomOfChoice V) {k I : V}
     (hk : IsRegularCardinal k) (hI : CardinalLT I k) :
-    PartitionRelation k k (vnat 1) I := by
+    PartitionRelation k k (vsucc empty) I := by
   intro f hf
   let g := graph k (fun x => value f (sing x))
   have hg : IsFunctionFrom g k I := by
@@ -83,7 +83,7 @@ theorem regular_partition_one (hAC : AxiomOfChoice V) {k I : V}
     exact mem_image.mpr ⟨x, hx, rfl⟩
   obtain ⟨i, _, hsize⟩ := regular_function_full_fibre hAC hk (EquinumerousSets.refl k) hg hI
   let H := sep k (fun x => value g x = i)
-  have hmono : IsMonochromaticOn f H (vnat 1) i := by
+  have hmono : IsMonochromaticOn f H (vsucc empty) i := by
     intro X hX
     obtain ⟨x, rfl⟩ := hasSize_one_iff.mp (mem_subsetsOfSize.mp hX).2
     have hx := mem_sep.mp ((mem_subsetsOfSize.mp hX).1 x (mem_sing.mpr rfl))

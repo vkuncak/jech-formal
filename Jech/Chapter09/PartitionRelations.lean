@@ -314,7 +314,7 @@ def OrdinalPartitionRelation (A a n I : V) : Prop :=
 **Rationale:** The two colors need not offer homogeneous subsets of the same order type.
 **Formalization:** The binary colors are the internal ordinals zero and one. -/
 def AsymmetricPartitionRelation (A a b n : V) : Prop :=
-  ∀ f, IsColoring f A n (vnat 2) →
+  ∀ f, IsColoring f A n (vsucc (vsucc empty)) →
     (∃ H, H ⊆ˢ A ∧
       OrderIsomorphic (fun x y : V => x ∈ˢ y) (fun x y : V => x ∈ˢ y) H a ∧
       IsMonochromaticOn f H n empty) ∨
@@ -398,9 +398,9 @@ theorem infinite_pigeonhole {f A I : V} (hf : IsFunctionFrom f A I)
 **Statement:** A finite coloring of singleton subsets of an infinite carrier has an infinite monochromatic subset.
 **Proof:** Apply infinite pigeonhole to the point map sending x to the color of its singleton.
 **Formalization:** The point coloring and the resulting fiber are internal graphs and sets. -/
-theorem ramsey_one_subset {f A I : V} (hf : IsColoring f A (vnat 1) I)
+theorem ramsey_one_subset {f A I : V} (hf : IsColoring f A (vsucc empty) I)
     (hA : InfiniteSet A) (hI : FiniteSet I) :
-    ∃ H, H ⊆ˢ A ∧ InfiniteSet H ∧ IsHomogeneousOn f H (vnat 1) := by
+    ∃ H, H ⊆ˢ A ∧ InfiniteSet H ∧ IsHomogeneousOn f H (vsucc empty) := by
   let g := graph A (fun x => value f (sing x))
   have hg : IsFunctionFrom g A I := by
     apply graph_isFunctionFrom
@@ -411,7 +411,7 @@ theorem ramsey_one_subset {f A I : V} (hf : IsColoring f A (vnat 1) I)
     exact (mem_sing.mp hy).symm ▸ hx
   obtain ⟨i, _, hInfinite⟩ := infinite_pigeonhole hg hA hI
   let H := sep A (fun x => value g x = i)
-  have hmono : IsMonochromaticOn f H (vnat 1) i := by
+  have hmono : IsMonochromaticOn f H (vsucc empty) i := by
     intro X hX
     obtain ⟨hXH, hsize⟩ := mem_subsetsOfSize.mp hX
     obtain ⟨x, rfl⟩ := hasSize_one_iff.mp hsize
@@ -425,7 +425,7 @@ theorem ramsey_one_subset {f A I : V} (hf : IsColoring f A (vnat 1) I)
 **Proof:** Infinite pigeonhole gives an infinite subset of omega, which is equinumerous with omega.
 **Formalization:** The countability conclusion uses the proved internal subset-enumeration theorem, without AC. -/
 theorem ramsey_one {I : V} (hI : FiniteSet I) :
-    PartitionRelation (omega : V) omega (vnat 1) I := by
+    PartitionRelation (omega : V) omega (vsucc empty) I := by
   intro f hf
   obtain ⟨H, hHω, hH, hhom⟩ := ramsey_one_subset hf omega_infiniteSet hI
   have hc : CountableSet H := countable_iff_atMostCountable_and_infinite.mpr

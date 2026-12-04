@@ -190,25 +190,31 @@ p. 70. **Statement:** A rank bounded by alpha+n for a finite n is
 strictly below alpha+omega.
 **Proof:** Ordinal addition is strictly increasing in its right argument;
 combine that comparison with the supplied non-strict rank bound.
-**Formalization:** n is externally indexed but encoded by the actual ordinal vnat n. -/
-theorem setRank_lt_add_omega_of_le_finite {x a : V} (ha : IsOrdinal a) (n : Nat)
-    (hx : setRank x ⊆ˢ ordinalAdd a (vnat n)) :
+**Formalization:** The finite overhead is a member of the internal omega. -/
+theorem setRank_lt_add_omega_of_le_natural {x a n : V} (ha : IsOrdinal a)
+    (hn : n ∈ˢ (omega : V)) (hx : setRank x ⊆ˢ ordinalAdd a n) :
     setRank x ∈ˢ ordinalAdd a omega := by
-  have hn := ordinal_natural (vnat_mem_omega (V := V) n)
-  have hlt := ordinalAdd_strictMono ha ordinal_omega (vnat_mem_omega (V := V) n)
-  rcases ((setRank_ordinal x).subset_iff (ordinal_add ha hn)).mp hx with he | hmem
+  have hlt := ordinalAdd_strictMono ha ordinal_omega hn
+  rcases ((setRank_ordinal x).subset_iff (ordinal_add ha (ordinal_natural hn))).mp hx with he | hmem
   · exact he.symm ▸ hlt
   · exact (ordinal_add ha ordinal_omega).transitive _ _ hlt hmem
 
+/-- **Source:** Jech, Chapter 6, finite-rank overhead in Exercise 6.4,
+p. 70. **Statement:** The bound for a finite overhead also applies
+when given a Lean numeral. **Proof:** Its von Neumann ordinal is a
+member of omega. **Formalization:** This is the numeral comparison
+form of the internal rank theorem. -/
+theorem setRank_lt_add_omega_of_le_finite {x a : V} (ha : IsOrdinal a) (n : Nat)
+    (hx : setRank x ⊆ˢ ordinalAdd a (vnat n)) : setRank x ∈ˢ ordinalAdd a omega :=
+  setRank_lt_add_omega_of_le_natural ha (vnat_mem_omega n) hx
+
 private theorem add_two (a : V) :
-    ordinalAdd a (vnat 2) = vsucc (vsucc a) := by
-  change ordinalAdd a (vsucc (vsucc empty)) = _
+    ordinalAdd a (vsucc (vsucc empty)) = vsucc (vsucc a) := by
   rw [ordinalAdd_succ a ordinal_empty.succ, ordinalAdd_succ a ordinal_empty,
     ordinalAdd_zero]
 
 private theorem add_three (a : V) :
-    ordinalAdd a (vnat 3) = vsucc (vsucc (vsucc a)) := by
-  change ordinalAdd a (vsucc (vsucc (vsucc empty))) = _
+    ordinalAdd a (vsucc (vsucc (vsucc empty))) = vsucc (vsucc (vsucc a)) := by
   rw [ordinalAdd_succ a ordinal_empty.succ.succ, ordinalAdd_succ a ordinal_empty.succ,
     ordinalAdd_succ a ordinal_empty, ordinalAdd_zero]
 
@@ -228,24 +234,23 @@ theorem rank_basic_operations_lt_add_omega {x y a : V} (ha : IsOrdinal a)
       setRank (power x) ∈ˢ ordinalAdd a omega ∧
       setRank (functionSet x y) ∈ˢ ordinalAdd a omega := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
-  · apply setRank_lt_add_omega_of_le_finite ha 1
-    change setRank (upair x y) ⊆ˢ ordinalAdd a (vsucc empty)
+  · apply setRank_lt_add_omega_of_le_natural ha (vsucc_mem_omega empty_mem_omega)
     rw [ordinalAdd_one]
     exact setRank_upair_le ha hx hy
-  · apply setRank_lt_add_omega_of_le_finite ha 2
+  · apply setRank_lt_add_omega_of_le_natural ha (vsucc_mem_omega (vsucc_mem_omega empty_mem_omega))
     rw [add_two]
     exact setRank_kpair_le ha hx hy
-  · apply setRank_lt_add_omega_of_le_finite ha 0
-    rw [vnat_zero, ordinalAdd_zero]
+  · apply setRank_lt_add_omega_of_le_natural ha empty_mem_omega
+    rw [ordinalAdd_zero]
     exact setRank_binUnion_le ha hx hy
-  · apply setRank_lt_add_omega_of_le_finite ha 0
-    rw [vnat_zero, ordinalAdd_zero]
+  · apply setRank_lt_add_omega_of_le_natural ha empty_mem_omega
+    rw [ordinalAdd_zero]
     exact fun z hz => hx z (setRank_sUnion_le x z hz)
-  · apply setRank_lt_add_omega_of_le_finite ha 1
-    change setRank (power x) ⊆ˢ ordinalAdd a (vsucc empty)
+  · apply setRank_lt_add_omega_of_le_natural ha (vsucc_mem_omega empty_mem_omega)
     rw [ordinalAdd_one]
     exact setRank_power_le ha hx
-  · apply setRank_lt_add_omega_of_le_finite ha 3
+  · apply setRank_lt_add_omega_of_le_natural ha
+      (vsucc_mem_omega (vsucc_mem_omega (vsucc_mem_omega empty_mem_omega)))
     rw [add_three]
     exact setRank_functionSet_le ha hx hy
 

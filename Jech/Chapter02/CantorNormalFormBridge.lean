@@ -1,13 +1,14 @@
 import Jech.Chapter02.CantorNormalForm
+import Jech.Chapter02.CantorNormalFormGraphs
 
 /-!
-# Cantor normal form as internal finite sequences
+# Comparing list and graph forms of Cantor normal form
 
 ## Returning from finite lists to set-coded sequences
 
-The preceding proof produced a unique finite list of exponent/coefficient
-pairs. The book writes two finite sequences with the same length. We now
-construct those sequences as actual sets of ordered pairs, and prove
+A list of exponent and coefficient pairs and two function graphs with a
+common finite domain can describe the same expansion. This comparison
+constructs those sets of ordered pairs from a list and proves
 that the two representations contain exactly the same information.
 
 The final theorem quantifies over an internal finite ordinal $n>0$ and
@@ -17,10 +18,9 @@ sums. Its zero value is zero and its successor rule is
 
 $$s(i+1)=s(i)+\omega^{B(i)}\cdot K(i)\qquad(i<n).$$
 
-The final value $s(n)$ is the represented ordinal. This makes the
-finite-sum equation explicit using internal sequences; existence of a
-list expansion is a theorem used to construct the witnesses, not a
-premise placed in the internal specification.
+The final value $s(n)$ is the represented ordinal. The finite-sum
+equation uses the same internal graph specification as the direct
+existence and uniqueness theorems.
 
 Our positions begin at zero, so $B(0)$ is the exponent denoted by
 $\beta_1$ in the book. There are still exactly $n$ terms, with the last
@@ -439,19 +439,6 @@ theorem decodeCantorTerms_coefficients {n : Nat} {B K : V}
     exact hi
   rw [cantorCoefficientSequence_value hil, decodeCantorTerms_get n B K hi]
 
-/-- **Source:** Jech, Chapter 2, finite sum in Theorem 2.26, p. 24.
-**Definition:** An internal finite sum is witnessed by a partial-sum
-function on the successor of the length, beginning at zero, adding the
-specified term at each successor, and ending at the stated value.
-**Rationale:** This expresses the displayed expansion wholly through
-internal sets and functions. **Formalization:** No external list occurs
-in this predicate. -/
-def IsFiniteCantorSum (a n B K : V) : Prop :=
-  ∃ s : V, IsSequence s (vsucc n) ∧ value s empty = empty ∧
-    (∀ i, i ∈ˢ n → value s (vsucc i) =
-      ordinalAdd (value s i) (ordinalMul (ordinalPower omega (value B i)) (value K i))) ∧
-    value s n = a
-
 /-- **Source:** Jech, Chapter 2, finite partial sums in Theorem 2.26, p. 24.
 **Definition:** The partial-sum graph records the value of each prefix,
 including the empty prefix and the whole list.
@@ -498,29 +485,6 @@ theorem cantorSequence_sum {ts : List (V × V)} (ht : IsCantorTerms ts) :
     exact cantorValue_take_succ ht hi
   · rw [cantorPartialSums_value ts (Nat.le_refl _), List.take_length]
 
-/-- **Source:** Jech, Chapter 2, value of a finite expansion in
-Theorem 2.26, p. 24. **Statement:** The internal partial-sum recurrence
-determines a unique final value for fixed finite exponent and coefficient
-sequences. **Proof:** Finite induction equates every partial sum, hence
-the final ones. **Formalization:** The result is independent of the chosen
-partial-sum witness and assumes no list representation. -/
-theorem finiteCantorSum_unique {a b n B K : V} (hn : n ∈ˢ omega)
-    (ha : IsFiniteCantorSum a n B K) (hb : IsFiniteCantorSum b n B K) : a = b := by
-  obtain ⟨N, rfl⟩ := mem_omega_iff.mp hn
-  obtain ⟨s, _, hs0, hsstep, hsN⟩ := ha
-  obtain ⟨t, _, ht0, htstep, htN⟩ := hb
-  have he : ∀ i : Nat, i ≤ N → value s (vnat i) = value t (vnat i) := by
-    intro i
-    induction i with
-    | zero => exact fun _ => hs0.trans ht0.symm
-    | succ i ih =>
-      intro hi
-      have hilt : i < N := Nat.lt_of_succ_le hi
-      change value s (vsucc (vnat i)) = value t (vsucc (vnat i))
-      rw [hsstep _ (vnat_mem_vnat_of_lt hilt), htstep _ (vnat_mem_vnat_of_lt hilt),
-        ih (Nat.le_of_lt hilt)]
-  exact hsN.symm.trans ((he N (Nat.le_refl N)).trans htN)
-
 /-!
 ## The internal normal-form specification
 
@@ -557,30 +521,6 @@ length makes the decoded list nonempty.
 
 </details>
 -/
-
-/-- **Source:** Jech, Chapter 2, Theorem 2.26, p. 24.
-**Definition:** An internal Cantor normal form has positive finite length,
-ordinal exponents, positive finite coefficients, decreasing exponents, and
-the stated internal finite-sum value.
-**Rationale:** These are exactly the textbook expansion requirements.
-**Formalization:** Every parameter is an internal set; the definition
-contains no lists and no assumption of a preexisting expansion. -/
-structure IsSetCantorNormalForm (a n B K : V) : Prop where
-  /-- The common sequence domain is a finite ordinal. -/
-  finite : n ∈ˢ omega
-  /-- There is at least one term. -/
-  positive : n ≠ empty
-  /-- The exponent graph has precisely that domain. -/
-  exponents : IsSequence B n
-  /-- The coefficient graph has precisely the same domain. -/
-  coefficients : IsSequence K n
-  /-- Each term has an ordinal exponent and a positive finite coefficient. -/
-  terms : ∀ i, i ∈ˢ n → IsOrdinal (value B i) ∧
-    value K i ∈ˢ omega ∧ value K i ≠ empty
-  /-- Every later exponent is strictly smaller than every earlier exponent. -/
-  decreasing : ∀ i, i ∈ˢ n → ∀ j, j ∈ˢ n → i ∈ˢ j → value B j ∈ˢ value B i
-  /-- An actual internal partial-sum graph witnesses the expansion equation. -/
-  sum : IsFiniteCantorSum a n B K
 
 /-- **Source:** Jech, Chapter 2, set-coded form of Theorem 2.26, p. 24.
 **Statement:** Encoding a nonempty normalized expansion gives an internal
@@ -673,93 +613,5 @@ theorem setCantorNormalForm_iff {a n B K : V} :
     rw [decodeCantorTerms_length]
   · rintro ⟨ts, ht, hne, rfl, rfl, rfl⟩
     exact cantorSequence_normalForm ht hne
-
-/-!
-## Theorem 2.26 with internal sequences
-
-**Theorem.** For every nonzero ordinal $\alpha$, there are a unique
-positive finite length $n$ and unique exponent and coefficient sequences
-$B,K$ with domain $n$ satisfying the internal normal-form specification.
-The leading exponent also satisfies $B(0)\leq\alpha$.
-
-Uniqueness means equality of the length and of both complete function
-graphs. It therefore includes equality of every exponent and coefficient.
-The partial-sum witness supplies the ordinary left-associated finite
-sum, while the concatenation law identifies it with the ordered finite
-sum used in the list proof.
-
-<details class="proof" markdown="1">
-<summary>Proof of the internal theorem</summary>
-
-The preceding module gives a nonempty normalized list for $\alpha$.
-Encode its two coordinates and its partial sums to obtain an internal
-normal form. The leading-power lower bound and
-$\beta\leq\omega^\beta$ prove that its first exponent is at most
-$\alpha$.
-
-For uniqueness, decode any two proposed internal forms. Both decoded
-lists are normalized and have value $\alpha$, so the list uniqueness
-theorem identifies them. Their equal lengths give equal internal domains,
-and re-encoding the equal lists identifies the two exponent graphs and
-the two coefficient graphs. This proves uniqueness directly for the
-set-coded textbook objects.
-
-</details>
--/
-
-/-- **Source:** Jech, Chapter 2, uniqueness in Theorem 2.26, p. 24.
-**Statement:** Two internal Cantor normal forms for the same ordinal have
-equal lengths, equal exponent graphs, and equal coefficient graphs.
-**Proof:** Decode both to normalized lists, apply list uniqueness, and
-use the exact reconstruction identities.
-**Formalization:** This is uniqueness of the internal textbook objects. -/
-theorem IsSetCantorNormalForm.unique {a n B K m C L : V}
-    (h : IsSetCantorNormalForm a n B K) (g : IsSetCantorNormalForm a m C L) :
-    n = m ∧ B = C ∧ K = L := by
-  obtain ⟨ts, ht, _, hn, hB, hK⟩ := setCantorNormalForm_iff.mp h
-  obtain ⟨us, hu, _, hm, hC, hL⟩ := setCantorNormalForm_iff.mp g
-  have he := cantor_expansion_unique ht.1 hu.1 (ht.2.trans hu.2.symm)
-  subst us
-  exact ⟨hn.trans hm.symm, hB.trans hC.symm, hK.trans hL.symm⟩
-
-/-- **Source:** Jech, Chapter 2, leading-exponent bound in Theorem 2.26,
-p. 24. **Statement:** The first exponent of an internal normal form is
-at most the ordinal represented.
-**Proof:** Decode the first term, use its leading-power lower bound, and
-apply extensivity of omega exponentiation.
-**Formalization:** The first internal position is zero, corresponding to
-the book's subscript one. -/
-theorem IsSetCantorNormalForm.leading_exponent_le {a n B K : V}
-    (h : IsSetCantorNormalForm a n B K) : value B empty ⊆ˢ a := by
-  obtain ⟨ts, ht, hne, _, hB, _⟩ := setCantorNormalForm_iff.mp h
-  cases ts with
-  | nil => exact (hne rfl).elim
-  | cons t ts =>
-    obtain ⟨b, k⟩ := t
-    rw [hB]
-    change value (cantorExponentSequence ((b, k) :: ts)) (vnat 0) ⊆ˢ a
-    rw [cantorExponentSequence_value (Nat.zero_lt_succ ts.length)]
-    change b ⊆ˢ a
-    have hbase := cantorValue_leading_power ht.1
-    rw [ht.2] at hbase
-    exact fun z hz => hbase z (omegaPower_extensive ht.1.1 z hz)
-
-/-- **Source:** Jech, Chapter 2, Theorem 2.26, p. 24.
-**Statement:** Every nonzero ordinal has a unique internal finite Cantor
-normal form, and its leading exponent is at most the ordinal.
-**Proof:** Encode the proved nonempty expansion, then apply the internal
-leading-exponent and uniqueness theorems.
-**Formalization:** The witnesses are a positive finite ordinal and two
-actual function graphs; an internal partial-sum graph witnesses their sum.
-No list or prior-expansion hypothesis appears in this theorem. -/
-theorem cantor_normal_form_set {a : V} (ha : IsOrdinal a) (hne : a ≠ empty) :
-    ∃ n B K : V, IsSetCantorNormalForm a n B K ∧ value B empty ⊆ˢ a ∧
-      ∀ m C L, IsSetCantorNormalForm a m C L → m = n ∧ C = B ∧ L = K := by
-  obtain ⟨b, k, ts, ht, _, _⟩ := cantor_normal_form ha hne
-  have hlist : (b, k) :: ts ≠ [] := fun he => nomatch he
-  have h := cantorSequence_normalForm ht hlist
-  exact ⟨vnat (((b, k) :: ts).length), cantorExponentSequence ((b, k) :: ts),
-    cantorCoefficientSequence ((b, k) :: ts), h, h.leading_exponent_le,
-    fun _ _ _ h' => h'.unique h⟩
 
 end Jech.Chapter02

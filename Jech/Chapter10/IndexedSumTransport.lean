@@ -56,32 +56,30 @@ variable {V : Type u} [SetTheory V]
 **Statement:** An injection preserving the values at corresponding indices gives a comparison of indexed sums.
 **Proof:** Each finite source subsum is the equal subsum on its finite target image.
 **Formalization:** The injection is an actual internal graph; neither a well-order nor a finite total is assumed. -/
-theorem ennIndexedSum_injection_le {f g p I J : V} (hp : IsInjectionFrom p I J)
-    (hg : ∀ j, j ∈ˢ J → value g j ∈ˢ (ennrealSet : V))
+theorem ennIndexedSum_ordinal_injection_le {f g p I J : V} (hp : IsInjectionFrom p I J)
+    (hg : ∀ j, j ∈ˢ J → value g j ∈ˢ (ennOrdinalSet : V))
     (hvalues : ∀ i, i ∈ˢ I → value g (value p i) = value f i) :
     ennIndexedSum f I ⊆ˢ ennIndexedSum g J := by
-  apply (ennIndexedSum_subset_iff (ennIndexedSum_mem hg)).mpr
+  apply (ennIndexedSum_ordinal_subset_iff (ennIndexedSum_ordinal_mem hg)).mpr
   intro E hEI hE
-  rw [← ennFiniteSum_injective_image (value p) hE
-    (fun x hx y hy he => hp.value_injective (hEI x hx) (hEI y hy) he)
-    (fun x hx => hvalues x (hEI x hx))]
-  apply ennFiniteSum_subset_indexedSum (finiteSet_image hE (value p))
+  rw [← ennFiniteSum_injective_directImage hp hE hEI (fun x hx => hvalues x (hEI x hx))]
+  apply ennFiniteSum_subset_indexedSum (finiteSet_directImage hp.1.1 hE)
   intro j hj
-  obtain ⟨i, hi, rfl⟩ := mem_image.mp hj
-  exact function_value_mem hp.1 (hEI i hi)
+  obtain ⟨i, _, hij⟩ := mem_directImage.mp hj
+  exact hp.1.2.2 j (mem_ran.mpr ⟨i, hij⟩)
 
 /-- **Source:** Jech, Chapter 10, enumeration independence for the indexed sums in Lemma 10.6, p.129.
 **Statement:** A bijection preserving values preserves the whole arbitrary indexed sum.
 **Proof:** Apply the injection comparison to the bijection and to its actual inverse graph.
 **Formalization:** Both directions use actual finite image sets and exact inverse evaluation, including empty carriers. -/
-theorem ennIndexedSum_bijection {f g p I J : V} (hp : IsBijectionFrom p I J)
-    (hf : ∀ i, i ∈ˢ I → value f i ∈ˢ (ennrealSet : V))
-    (hg : ∀ j, j ∈ˢ J → value g j ∈ˢ (ennrealSet : V))
+theorem ennIndexedSum_ordinal_bijection {f g p I J : V} (hp : IsBijectionFrom p I J)
+    (hf : ∀ i, i ∈ˢ I → value f i ∈ˢ (ennOrdinalSet : V))
+    (hg : ∀ j, j ∈ˢ J → value g j ∈ˢ (ennOrdinalSet : V))
     (hvalues : ∀ i, i ∈ˢ I → value g (value p i) = value f i) :
     ennIndexedSum f I = ennIndexedSum g J := by
-  apply Subset.antisymm (ennIndexedSum_injection_le ⟨hp.1, hp.2.1⟩ hg hvalues)
+  apply Subset.antisymm (ennIndexedSum_ordinal_injection_le ⟨hp.1, hp.2.1⟩ hg hvalues)
   have hi := inverse_isBijectionFrom hp
-  apply ennIndexedSum_injection_le ⟨hi.1, hi.2.1⟩ hf
+  apply ennIndexedSum_ordinal_injection_le ⟨hi.1, hi.2.1⟩ hf
   intro j hj
   obtain ⟨i, hiI, hij⟩ := surjection_value_surjective ⟨hp.1, hp.2.2⟩ hj
   have hinv := value_inverse_of_pair hp.2.1
@@ -93,17 +91,52 @@ theorem ennIndexedSum_bijection {f g p I J : V} (hp : IsBijectionFrom p I J)
 **Statement:** Restricting to a subset that contains every nonzero term preserves the indexed sum.
 **Proof:** Delete zero terms from each finite subsum and apply the supremum bound; inclusion gives the reverse inequality.
 **Formalization:** The original graph is used on both index sets, so no external summation convention is introduced. -/
-theorem ennIndexedSum_restrict_of_zero {f I J : V} (hJI : J ⊆ˢ I)
-    (hv : ∀ i, i ∈ˢ I → value f i ∈ˢ (ennrealSet : V))
-    (hz : ∀ i, i ∈ˢ I → ¬ i ∈ˢ J → value f i = realZero) :
+theorem ennIndexedSum_ordinal_restrict_of_zero {f I J : V} (hJI : J ⊆ˢ I)
+    (hv : ∀ i, i ∈ˢ I → value f i ∈ˢ (ennOrdinalSet : V))
+    (hz : ∀ i, i ∈ˢ I → ¬ i ∈ˢ J → value f i = realOrdinalZero) :
     ennIndexedSum f I = ennIndexedSum f J := by
   apply Subset.antisymm
-  · apply (ennIndexedSum_subset_iff (ennIndexedSum_mem (fun j hj => hv j (hJI j hj)))).mpr
+  · apply (ennIndexedSum_ordinal_subset_iff (ennIndexedSum_ordinal_mem (fun j hj => hv j (hJI j hj)))).mpr
     intro E hEI hE
-    rw [ennFiniteSum_inter_of_zero hE (fun i hi => hv i (hEI i hi))
+    rw [ennFiniteSum_ordinal_inter_of_zero hE (fun i hi => hv i (hEI i hi))
       (fun i hi hn => hz i (hEI i hi) hn)]
     exact ennFiniteSum_subset_indexedSum (finiteSet_subset hE (inter_subset_left E J))
       (inter_subset_right E J)
   · exact ennIndexedSum_mono hJI
+
+/-- **Source:** Jech, Chapter 10, reindexing the sums in (10.10)–(10.11), p.129.
+**Statement:** An injection preserving the values at corresponding indices gives a comparison of indexed sums.
+**Proof:** Compare the scalar carriers and apply the corresponding ordinal transport result.
+**Formalization:** The injection is an actual internal graph; neither a well-order nor a finite total is assumed. -/
+theorem ennIndexedSum_injection_le {f g p I J : V} (hp : IsInjectionFrom p I J)
+    (hg : ∀ j, j ∈ˢ J → value g j ∈ˢ (ennrealSet : V))
+    (hvalues : ∀ i, i ∈ˢ I → value g (value p i) = value f i) :
+    ennIndexedSum f I ⊆ˢ ennIndexedSum g J := by
+  rw [← ennOrdinalSet_eq] at hg
+  exact ennIndexedSum_ordinal_injection_le hp hg hvalues
+
+/-- **Source:** Jech, Chapter 10, enumeration independence for the indexed sums in Lemma 10.6, p.129.
+**Statement:** A bijection preserving values preserves the whole arbitrary indexed sum.
+**Proof:** Compare the scalar carriers and apply the corresponding ordinal transport result.
+**Formalization:** Both directions use actual finite image sets and exact inverse evaluation, including empty carriers. -/
+theorem ennIndexedSum_bijection {f g p I J : V} (hp : IsBijectionFrom p I J)
+    (hf : ∀ i, i ∈ˢ I → value f i ∈ˢ (ennrealSet : V))
+    (hg : ∀ j, j ∈ˢ J → value g j ∈ˢ (ennrealSet : V))
+    (hvalues : ∀ i, i ∈ˢ I → value g (value p i) = value f i) :
+    ennIndexedSum f I = ennIndexedSum g J := by
+  rw [← ennOrdinalSet_eq] at hf hg
+  exact ennIndexedSum_ordinal_bijection hp hf hg hvalues
+
+/-- **Source:** Jech, Chapter 10, restriction to the positive support in (10.10) and Lemma 10.6, p.129.
+**Statement:** Restricting to a subset that contains every nonzero term preserves the indexed sum.
+**Proof:** Compare the scalar carriers and apply the corresponding ordinal transport result.
+**Formalization:** The original graph is used on both index sets, so no external summation convention is introduced. -/
+theorem ennIndexedSum_restrict_of_zero {f I J : V} (hJI : J ⊆ˢ I)
+    (hv : ∀ i, i ∈ˢ I → value f i ∈ˢ (ennrealSet : V))
+    (hz : ∀ i, i ∈ˢ I → ¬ i ∈ˢ J → value f i = realZero) :
+    ennIndexedSum f I = ennIndexedSum f J := by
+  rw [← ennOrdinalSet_eq] at hv
+  rw [← realOrdinalZero_eq] at hz
+  exact ennIndexedSum_ordinal_restrict_of_zero hJI hv hz
 
 end Jech.Chapter10

@@ -43,61 +43,86 @@ open ConLeche ConLeche.SetTheory Jech.Chapter01 Jech.Chapter02 Jech.Chapter03
 universe u
 variable {V : Type u} [SetTheory V]
 
+/-- **Source:** Jech, Chapter 4, uniqueness of continued-fraction prefixes, p.42.
+**Statement:** Strict membership in a prefix interval forces equality of the ordinal digits at every smaller index.
+**Proof:** Use natural ordinal induction. Nesting recovers the common parent and sibling separation rules out a different next digit.
+**Formalization:** The comparisons are between actual cut endpoints and induction is over the internal length. -/
+theorem continuedFraction_interval_agreement_ordinal (f g : V) {n : V} (hn : n ∈ˢ omega)
+    (h : let I := value (continuedFractionEndpoints f) n
+      RealLT (pairFirst I) (continuedFractionReal g) ∧ RealLT (continuedFractionReal g) (pairSecond I)) :
+    ∀ i, i ∈ˢ n → continuedFractionOrdinalDigit f i = continuedFractionOrdinalDigit g i := by
+  let A := continuedFractionOrdinalDigit f
+  let B := continuedFractionOrdinalDigit g
+  let I := fun M : V => continuedFractionOrdinalEndpoints M
+  let X := continuedFractionReal g
+  have hA (i : V) (_ : i ∈ˢ (omega : V)) := continuedFractionOrdinalDigit_mem f i
+  have hB (i : V) (_ : i ∈ˢ (omega : V)) := continuedFractionOrdinalDigit_mem g i
+  dsimp only at h
+  rw [continuedFractionEndpoints, value_graph_on _ _ hn] at h
+  refine natural_induction (fun n =>
+    (CutLT (pairFirst (I (continuedFractionOrdinalMatrix A n))) X ∧
+      CutLT X (pairSecond (I (continuedFractionOrdinalMatrix A n)))) →
+      ∀ i, i ∈ˢ n → A i = B i) ?_ ?_ hn h
+  · intro _ i hi
+    exact (not_mem_empty i hi).elim
+  · intro n hn ih h
+    have hp := continuedFractionOrdinalEndpoints_nested hA hn
+    have hprev := ih ⟨CutLT.of_subset_of_lt hp.1 h.1, CutLT.of_lt_of_subset h.2 hp.2⟩
+    have hd : A n = B n := by
+      apply Classical.byContradiction
+      intro hne
+      have hs := continuedFractionOrdinalSibling_separated hA hB hn
+        (continuedFractionOrdinalMatrix_congr hn hprev) hne
+      have hn' := vsucc_mem_omega hn
+      have hg := continuedFractionReal_interior_ordinal g hn'
+      dsimp only at hg
+      rw [continuedFractionEndpoints, value_graph_on _ _ hn'] at hg
+      rcases hs with hs | hs
+      · exact (CutLT.trans (CutLT.of_lt_of_subset h.2 hs) hg.1).2 rfl
+      · exact (CutLT.trans (CutLT.of_lt_of_subset hg.2 hs) h.1).2 rfl
+    intro i hi
+    rcases mem_vsucc.mp hi with hi | hi
+    · exact hprev i hi
+    · rwa [hi]
+
 /-- **Source:** Jech, Chapter 4, uniqueness and continuity of the continued-fraction correspondence, p.42.
-**Statement:** A continued-fraction value inside a prefix interval has
-exactly that finite list of decoded digits.
-**Proof:** Induct on length and exclude distinct child intervals using their separated endpoints.
-**Formalization:** The statement concerns the actual decoded values; no arbitrary first-difference choice is used. -/
+**Statement:** A continued-fraction value inside a numeral prefix interval has exactly that finite list of decoded digits.
+**Proof:** Apply the ordinal prefix-agreement theorem at numeral indices.
+**Formalization:** The comparison preserves the numerical digits interface. -/
 theorem continuedFraction_interval_agreement (f g : V) (n : Nat)
     (h : RealLT (realOfRat (continuedFractionLeft
       (continuedFractionMatrix (continuedFractionDigits f) n))) (continuedFractionReal g) ∧
       RealLT (continuedFractionReal g) (realOfRat (continuedFractionRight
         (continuedFractionMatrix (continuedFractionDigits f) n)))) :
     ∀ k, k < n → continuedFractionDigits f k = continuedFractionDigits g k := by
-  induction n with
-  | zero => intro k hk; omega
-  | succ n ih =>
-    have hn := continuedFractionMatrix_nested (continuedFractionDigits f) n
-    have hp := ih ⟨RealLT.of_subset_of_lt (realOfRat_subset_of_le hn.1) h.1,
-      h.2.of_lt_of_subset (realOfRat_subset_of_le hn.2)⟩
-    have hm := continuedFractionMatrix_congr hp
-    have hd : continuedFractionDigits f n = continuedFractionDigits g n := by
-      apply Classical.byContradiction
-      intro hne
-      have hs := continuedFractionStep_separated
-        (continuedFractionMatrix_den_pos (continuedFractionDigits f) n)
-        (continuedFractionMatrix_determinant (continuedFractionDigits f) n) hne
-      have hg := continuedFractionReal_interior g (n + 1)
-      simp only [continuedFractionMatrix] at h hg
-      rw [← hm] at hg
-      rcases hs with hs | hs
-      · have hh := (h.2.of_lt_of_subset (realOfRat_subset_of_le hs)).trans hg.1
-        exact hh.2 rfl
-      · have hh := (hg.2.of_lt_of_subset (realOfRat_subset_of_le hs)).trans h.1
-        exact hh.2 rfl
-    intro k hk
-    by_cases hkn : k < n
-    · exact hp k hkn
-    · have he : k = n := by omega
-      exact he ▸ hd
+  have hI : let I := value (continuedFractionEndpoints f) (vnat n)
+      RealLT (pairFirst I) (continuedFractionReal g) ∧ RealLT (continuedFractionReal g) (pairSecond I) := by
+    dsimp only
+    rwa [continuedFractionEndpoints_value, pairFirst_kpair, pairSecond_kpair]
+  intro k hk
+  have h' := continuedFraction_interval_agreement_ordinal f g (vnat_mem_omega n) hI
+    (vnat k) (finiteOrdinal_mem_iff.mpr hk)
+  rw [continuedFractionOrdinalDigit_vnat, continuedFractionOrdinalDigit_vnat] at h'
+  exact vnat_inj h'
 
 /-- **Source:** Jech, Chapter 4, unique irrational expansion, p.42.
 **Statement:** Two Baire points with the same continued-fraction value are equal as internal graphs.
-**Proof:** Recover each finite prefix from the common value, decode its natural entries injectively, and use function extensionality.
-**Formalization:** Equality of external digit streams is converted back to equality of the original internal functions. -/
+**Proof:** Recover the digit at each ordinal coordinate from the common value and use function extensionality.
+**Formalization:** Baire digits are already in omega, so the totalized digit map simply reads the given graph. -/
 theorem continuedFractionReal_injective {f g : V}
     (hf : f ∈ˢ (baireSpace : V)) (hg : g ∈ˢ (baireSpace : V))
     (he : continuedFractionReal f = continuedFractionReal g) : f = g := by
+  classical
   have hF := mem_baireSpace.mp hf
   have hG := mem_baireSpace.mp hg
   apply function_ext hF.1 hG.1 (hF.2.1.trans hG.2.1.symm)
   intro i hi
-  obtain ⟨n, rfl⟩ := mem_omega_iff.mp (hF.2.1 ▸ hi)
-  have hn := continuedFractionReal_interior f (n + 1)
+  have hiw : i ∈ˢ (omega : V) := hF.2.1 ▸ hi
+  have hn := continuedFractionReal_interior_ordinal f (vsucc_mem_omega hiw)
   rw [he] at hn
-  exact naturalValue_injective (function_value_mem hF (vnat_mem_omega n))
-    (function_value_mem hG (vnat_mem_omega n))
-    (continuedFraction_interval_agreement f g (n + 1) hn n (by omega))
+  have h := continuedFraction_interval_agreement_ordinal f g (vsucc_mem_omega hiw) hn i (self_mem_vsucc i)
+  rwa [continuedFractionOrdinalDigit, ite_eq_left (function_value_mem hF hiw),
+    continuedFractionOrdinalDigit, ite_eq_left (function_value_mem hG hiw)] at h
 
 /-- **Source:** Jech, Chapter 4, continued-fraction bijection, p.42.
 **Statement:** The actual continued-fraction graph is a bijection from Baire space onto the irrational unit interval.
@@ -145,6 +170,45 @@ theorem continuedFraction_prefix_iff_digits {f g : V} (hf : f ∈ˢ (baireSpace 
       (function_value_mem (mem_baireSpace.mp hg) (vnat_mem_omega k))
       (h k (finiteOrdinal_mem_iff.mp hi))).symm
 
+/-- **Source:** Jech, Chapter 4, interval neighborhoods of continued-fraction prefixes, p.42.
+**Definition:** The open ordinal prefix interval lies strictly between the two cuts of the endpoint graph at the given length.
+**Rationale:** These are the real neighborhoods corresponding to prefix cylinders.
+**Formalization:** The given length is an internal ordinal and both endpoints are actual cuts. -/
+noncomputable def continuedFractionOrdinalOpenInterval (f n : V) : V :=
+  orderInterval RealLT realSet (pairFirst (value (continuedFractionEndpoints f) n))
+    (pairSecond (value (continuedFractionEndpoints f) n))
+
+/-- **Source:** Jech, Chapter 4, the continued-fraction correspondence is a homeomorphism, p.42.
+**Statement:** Extending a prefix of internal finite length is equivalent to lying strictly between the prefix's endpoint cuts.
+**Proof:** Agreement identifies the internal matrices. Conversely, sibling separation recovers every coordinate in the prefix.
+**Formalization:** The length, prefix function, and interval are all internal sets. -/
+theorem continuedFraction_cylinder_iff_interval_ordinal {f g n : V}
+    (hf : f ∈ˢ (baireSpace : V)) (hg : g ∈ˢ (baireSpace : V)) (hn : n ∈ˢ omega) :
+    g ∈ˢ baireCylinder (bairePrefix f n) ↔ continuedFractionReal g ∈ˢ continuedFractionOrdinalOpenInterval f n := by
+  classical
+  rw [mem_baireCylinder_iff_values (bairePrefix_function hf hn) hn,
+    continuedFractionOrdinalOpenInterval, mem_orderInterval]
+  constructor
+  · rintro ⟨_, h⟩
+    have he := continuedFractionOrdinalMatrix_congr (a := continuedFractionOrdinalDigit f)
+      (b := continuedFractionOrdinalDigit g) hn (by
+        intro i hi
+        have hval := (bairePrefix_value hf hn hi).symm.trans (h i hi).symm
+        rw [continuedFractionOrdinalDigit, continuedFractionOrdinalDigit, hval])
+    have h' := continuedFractionReal_interior_ordinal g hn
+    dsimp only at h'
+    rw [continuedFractionEndpoints, value_graph_on _ _ hn, ← he] at h'
+    rw [continuedFractionEndpoints, value_graph_on _ _ hn]
+    exact ⟨(continuedFractionReal_spec_ordinal g).1, h'⟩
+  · intro h
+    refine ⟨hg, fun i hi => ?_⟩
+    have hiw := ordinal_omega.transitive _ _ hn hi
+    have hval := continuedFraction_interval_agreement_ordinal f g hn h.2 i hi
+    simp only [continuedFractionOrdinalDigit, ite_eq_left (function_value_mem (mem_baireSpace.mp hf) hiw),
+      ite_eq_left (function_value_mem (mem_baireSpace.mp hg) hiw)] at hval
+    rw [bairePrefix_value hf hn hi]
+    exact hval.symm
+
 /-- **Source:** Jech, Chapter 4, the continued-fraction correspondence is a homeomorphism, p.42.
 **Statement:** A Baire point extends a given prefix exactly when its value lies strictly between that prefix's rational endpoints.
 **Proof:** Prefix agreement identifies continuant matrices; the converse is the interval-agreement theorem.
@@ -160,7 +224,7 @@ theorem continuedFraction_cylinder_iff_interval {f g : V}
   · intro h
     have he := continuedFractionMatrix_congr h
     rw [he]
-    exact ⟨(continuedFractionReal_spec g).1, continuedFractionReal_interior g n⟩
+    exact ⟨(continuedFractionReal_spec_ordinal g).1, continuedFractionReal_interior g n⟩
   · intro h
     exact continuedFraction_interval_agreement f g n h.2
 
@@ -249,28 +313,25 @@ theorem continuedFractionMap_continuous :
   have hvW := (mem_inter.mp hv).2
   rw [← realMetric_topology] at hW
   obtain ⟨e, he, hepos, hball⟩ := (mem_metricTopology.mp hW).2 _ hvW
-  obtain ⟨q, hq, hqe⟩ := real_positive_member he hepos
-  have hqr : RealLT (realOfRat q) e :=
-    (rationalReal_lt_real_iff (rationalCode_mem q) he).mpr hqe
-  obtain ⟨N, hN⟩ := continuedFractionMatrix_width_small hq
-  refine ⟨baireCylinder (bairePrefix f (vnat N)),
-    baireCylinder_open (bairePrefix_mem hf (vnat_mem_omega N)), bairePrefix_self_mem hf, ?_⟩
+  obtain ⟨N, hN, hsmall⟩ := continuedFractionOrdinalWidth_small_real he hepos
+  refine ⟨baireCylinder (bairePrefix f N),
+    baireCylinder_open (bairePrefix_mem hf hN), bairePrefix_self_mem hf, ?_⟩
   intro g hgC
-  have hg := (mem_baireCylinder.mp hgC).1
+  have hfg := (mem_baireCylinder_iff_values (bairePrefix_function hf hN) hN).mp hgC
+  have hsame := continuedFractionOrdinalInterval_congr (f := f) (g := g) hN (fun i hi =>
+    (bairePrefix_value hf hN hi).symm.trans (hfg.2 i hi).symm)
   apply (preimage_mem_iff continuedFractionMap_function).mpr
-  refine ⟨hg, ?_⟩
+  refine ⟨hfg.1, ?_⟩
   change value (graph baireSpace continuedFractionReal) g ∈ˢ _
-  rw [value_graph_on baireSpace continuedFractionReal hg]
+  rw [value_graph_on baireSpace continuedFractionReal hfg.1]
   refine mem_inter.mpr ⟨continuedFractionReal_mem_unit g, hball _ ?_⟩
-  have hgi := mem_orderInterval.mp ((continuedFraction_cylinder_iff_interval hf hg N).mp hgC)
-  have hbound := continuedFractionInterval_distance_bound f N
-    ((continuedFractionReal_spec f).2 N)
-    (mem_closedOrderInterval.mpr ⟨hgi.1, Or.inl hgi.2.1, Or.inl hgi.2.2⟩)
+  have hgi := continuedFractionReal_mem_ordinalInterval g hN
+  rw [← hsame] at hgi
+  have hbound := closedRealInterval_distance_bound (continuedFractionReal_mem_ordinalInterval f hN) hgi
   apply mem_metricBall.mpr
-  refine ⟨(continuedFractionReal_spec g).1, ?_⟩
-  rw [metricDistance_realMetric (continuedFractionReal_spec f).1 (continuedFractionReal_spec g).1]
-  exact RealLT.of_subset_of_lt hbound
-    (((realOfRat_lt_iff _ _).mpr (hN (continuedFractionDigits f) N (Nat.le_refl N))).trans hqr)
+  refine ⟨(continuedFractionReal_spec_ordinal g).1, ?_⟩
+  rw [metricDistance_realMetric (continuedFractionReal_spec_ordinal f).1 (continuedFractionReal_spec_ordinal g).1]
+  exact RealLT.of_subset_of_lt hbound (hsmall f N hN (Subset.refl _))
 
 /-- **Source:** Jech, Chapter 4, continuity of recovered continued-fraction digits, p.42.
 **Statement:** The inverse continued-fraction graph is continuous from the irrational unit interval to Baire space.
@@ -289,23 +350,24 @@ theorem continuedFractionMap_inverse_continuous :
   have hf : f ∈ˢ (baireSpace : V) := function_value_mem hinv hx
   have hfx : continuedFractionReal f = x := continuedFractionMap_inverse_value hx
   obtain ⟨n, hn, hC⟩ := baire_open_prefix hU hfU
-  obtain ⟨N, rfl⟩ := mem_omega_iff.mp hn
-  let I : V := orderInterval RealLT realSet
-    (realOfRat (continuedFractionLeft (continuedFractionMatrix (continuedFractionDigits f) N)))
-    (realOfRat (continuedFractionRight (continuedFractionMatrix (continuedFractionDigits f) N)))
-  have hI : I ∈ˢ (realTopology : V) :=
-    (intervals_basis_orderTopology real_dense real_noEndpoints).1 _
-      (mem_intervalBasis.mpr ⟨_, realOfRat_mem _, _, realOfRat_mem _, rfl⟩)
+  let I := continuedFractionOrdinalOpenInterval f n
+  have hI : I ∈ˢ (realTopology : V) := by
+    obtain ⟨a, ha, b, hb, he⟩ := mem_prod.mp (function_value_mem (continuedFractionEndpoints_function f) hn)
+    apply (intervals_basis_orderTopology real_dense real_noEndpoints).1
+    apply mem_intervalBasis.mpr
+    refine ⟨a, ha, b, hb, ?_⟩
+    unfold I continuedFractionOrdinalOpenInterval
+    rw [he, pairFirst_kpair, pairSecond_kpair]
   refine ⟨inter irrationalUnitInterval I, mem_subspaceTopology.mpr ⟨I, hI, rfl⟩,
     mem_inter.mpr ⟨hx, ?_⟩, ?_⟩
   · rw [← hfx]
-    exact mem_orderInterval.mpr ⟨(continuedFractionReal_spec f).1, continuedFractionReal_interior f N⟩
+    exact mem_orderInterval.mpr ⟨(continuedFractionReal_spec_ordinal f).1, continuedFractionReal_interior_ordinal f hn⟩
   · intro y hy
     obtain ⟨hy, hyI⟩ := mem_inter.mp hy
     apply (preimage_mem_iff hinv).mpr
     refine ⟨hy, hC _ ?_⟩
     have hg := function_value_mem hinv hy
-    apply (continuedFraction_cylinder_iff_interval hf hg N).mpr
+    apply (continuedFraction_cylinder_iff_interval_ordinal hf hg hn).mpr
     rw [continuedFractionMap_inverse_value hy]
     exact hyI
 

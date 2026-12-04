@@ -2,15 +2,15 @@
   "status": "passed",
   "renderer_version": "1.4.0",
   "manifest": "book/chapter11.json",
-  "manifest_sha256": "c49c36e77b9d7db7c9ab9cb8400580b1402b749ed6fe7e2155765322f2045551",
+  "manifest_sha256": "c6b821b4c0c3ebc41a515fb42f641f34082cec5dea2569ddfe4a5dfe3bcf9979",
   "html_generated": true,
-  "module_count": 44,
-  "narrative_word_count": 12842,
-  "visible_narrative_word_count": 8114,
-  "folded_proof_word_count": 4728,
+  "module_count": 45,
+  "narrative_word_count": 12898,
+  "visible_narrative_word_count": 8161,
+  "folded_proof_word_count": 4737,
   "word_count_method": "All narrative Unicode word tokens, excluding mathematical spans, code, and declaration metadata; default-visible text and folded proof text are also counted separately",
-  "narrative_block_count": 61,
-  "formal_group_count": 105,
+  "narrative_block_count": 62,
+  "formal_group_count": 107,
   "proof_disclosure_count": 50,
   "solution_disclosure_count": 3,
   "proof_disclosures": [
@@ -571,8 +571,8 @@
       }
     ]
   },
-  "public_declaration_count": 475,
-  "private_declaration_count": 20,
+  "public_declaration_count": 489,
+  "private_declaration_count": 37,
   "public_declarations": [
     "Jech.Chapter11.pullbackMetric",
     "Jech.Chapter11.metricDistance_pullback",
@@ -981,6 +981,7 @@
     "Jech.Chapter11.projectivePi",
     "Jech.Chapter11.projectiveDelta",
     "Jech.Chapter11.projectiveSigma_zero",
+    "Jech.Chapter11.projectiveSigma_outside_omega",
     "Jech.Chapter11.projectiveSigma_one",
     "Jech.Chapter11.projectiveSigma_succ",
     "Jech.Chapter11.projectiveSigma_subset",
@@ -1048,7 +1049,20 @@
     "Jech.Chapter11.IsProjective.exists_sigma",
     "Jech.Chapter11.projectiveSets_eq_sigmaUnion",
     "Jech.Chapter11.projective_strict_chains_baire",
-    "Jech.Chapter11.exists_analytic_nonanalytic_complement"
+    "Jech.Chapter11.exists_analytic_nonanalytic_complement",
+    "Jech.Chapter11.pullbackOrdinalMetric",
+    "Jech.Chapter11.ordinalMetricDistance_pullback",
+    "Jech.Chapter11.pullbackOrdinalMetric_isMetric",
+    "Jech.Chapter11.pullbackOrdinalMetric_ball",
+    "Jech.Chapter11.pullbackOrdinalMetric_topology",
+    "Jech.Chapter11.pullbackOrdinalMetric_complete",
+    "Jech.Chapter11.ordinalPolish_complete_metric",
+    "Jech.Chapter11.ordinalDenseMetricBasis",
+    "Jech.Chapter11.ordinalDenseMetricBasis_isBasis",
+    "Jech.Chapter11.ordinalDenseMetricBasis_atMostCountable",
+    "Jech.Chapter11.ordinalPolish_secondCountable",
+    "Jech.Chapter11.ordinalPolish_t1",
+    "Jech.Chapter11.ordinalPolish_hausdorff"
   ],
   "private_declarations": [
     "Jech.Chapter11.borelSigmaRule",
@@ -1062,20 +1076,37 @@
     "Jech.Chapter11.scheme_range_from_singletons",
     "Jech.Chapter11.separation_append_function",
     "Jech.Chapter11.separation_borel_difference",
-    "Jech.Chapter11.projectiveNaturalIndex",
-    "Jech.Chapter11.projectiveNaturalIndex_vnat",
-    "Jech.Chapter11.projectiveNumeralSigma",
-    "Jech.Chapter11.projectiveSigma_vnat",
+    "Jech.Chapter11.nextProjectiveSpace",
+    "Jech.Chapter11.projectiveSpaces",
+    "Jech.Chapter11.mem_projectiveSpaces_self",
+    "Jech.Chapter11.next_mem_projectiveSpaces",
+    "Jech.Chapter11.projectiveFamilyGraph",
+    "Jech.Chapter11.value_projectiveFamilyGraph",
+    "Jech.Chapter11.nextProjectiveLevel",
+    "Jech.Chapter11.projectiveLevels",
+    "Jech.Chapter11.positiveProjectiveLevel",
+    "Jech.Chapter11.positiveProjectiveLevel_zero",
+    "Jech.Chapter11.positiveProjectiveLevel_succ",
+    "Jech.Chapter11.positiveProjectiveLevel_agree",
+    "Jech.Chapter11.projectiveSigma_at_successor",
     "Jech.Chapter11.projective_coordinate_graph_eq",
     "Jech.Chapter11.projectivePi_union_from_sigma_intersection",
     "Jech.Chapter11.projectivePi_intersection_from_sigma_union",
     "Jech.Chapter11.projective_twoSetSequence_intersection",
-    "Jech.Chapter11.projective_finite_operations"
+    "Jech.Chapter11.projective_finite_operations",
+    "Jech.Chapter11.pulled_distance_mem",
+    "Jech.Chapter11.ordinal_sum_lt_sum",
+    "Jech.Chapter11.ordinal_rational_small_radius",
+    "Jech.Chapter11.positiveOrdinalRationalRadii",
+    "Jech.Chapter11.principal_radius_mem",
+    "Jech.Chapter11.ordinal_distance_positive",
+    "Jech.Chapter11.ordinalMetricTopology_t1",
+    "Jech.Chapter11.ordinalMetricTopology_hausdorff"
   ],
   "missing_attached_metadata": [],
   "source_coverage_exact": true,
-  "source_bytes": 527015,
-  "covered_bytes": 527015,
+  "source_bytes": 553338,
+  "covered_bytes": 553338,
   "source_accounting": "Contiguous, nonoverlapping spans reconstruct every source character exactly; complete original files and exact declaration spans are embedded for copy/download",
   "math_validation": "Complete TeX spans are protected before Markdown/HTML parsing; every source delimiter is accounted for and each exact expression must survive once; browser diagnostics additionally verify KaTeX errors and expected counts",
   "math_coverage": {
@@ -1110,7 +1141,7 @@
         "all_math_accounted": true,
         "expressions": [
           {
-            "id": "math-olishpreliminaries-5fedf14beb-prose-1-jechprotectedmathba246a93a9aaab95x0end-62399e77e1",
+            "id": "math-olishpreliminaries-5fedf14beb-prose-1-jechprotectedmath4dc77a6a430518e5x0end-3b3334f34e",
             "start": 1645,
             "end": 1655,
             "delimiter": "$",
@@ -1118,7 +1149,7 @@
             "tex": "f:X\\to Y"
           },
           {
-            "id": "math-olishpreliminaries-5fedf14beb-prose-1-jechprotectedmathba246a93a9aaab95x1end-6f73ddbb16",
+            "id": "math-olishpreliminaries-5fedf14beb-prose-1-jechprotectedmath4dc77a6a430518e5x1end-07457b10d2",
             "start": 1675,
             "end": 1678,
             "delimiter": "$",
@@ -1126,7 +1157,7 @@
             "tex": "d"
           },
           {
-            "id": "math-olishpreliminaries-5fedf14beb-prose-1-jechprotectedmathba246a93a9aaab95x2end-292e482280",
+            "id": "math-olishpreliminaries-5fedf14beb-prose-1-jechprotectedmath4dc77a6a430518e5x2end-0de0b26eb6",
             "start": 1694,
             "end": 1697,
             "delimiter": "$",
@@ -1134,7 +1165,7 @@
             "tex": "Y"
           },
           {
-            "id": "math-olishpreliminaries-5fedf14beb-prose-1-jechprotectedmathba246a93a9aaab95x3end-98dc16ed9c",
+            "id": "math-olishpreliminaries-5fedf14beb-prose-1-jechprotectedmath4dc77a6a430518e5x3end-9a615a1f53",
             "start": 1707,
             "end": 1735,
             "delimiter": "$$",
@@ -1142,7 +1173,7 @@
             "tex": "d_f(x,x')=d(f(x),f(x'))."
           },
           {
-            "id": "math-olishpreliminaries-5fedf14beb-prose-1-jechprotectedmathba246a93a9aaab95x4end-a731ba2222",
+            "id": "math-olishpreliminaries-5fedf14beb-prose-1-jechprotectedmath4dc77a6a430518e5x4end-6579ea09db",
             "start": 1840,
             "end": 1843,
             "delimiter": "$",
@@ -1150,7 +1181,7 @@
             "tex": "f"
           },
           {
-            "id": "math-olishpreliminaries-5fedf14beb-prose-1-jechprotectedmathba246a93a9aaab95x5end-7511f1f05e",
+            "id": "math-olishpreliminaries-5fedf14beb-prose-1-jechprotectedmath4dc77a6a430518e5x5end-c9e4c827a7",
             "start": 1922,
             "end": 1925,
             "delimiter": "$",
@@ -1158,7 +1189,7 @@
             "tex": "X"
           },
           {
-            "id": "math-olishpreliminaries-5fedf14beb-prose-1-jechprotectedmathba246a93a9aaab95x6end-e13d3d7c87",
+            "id": "math-olishpreliminaries-5fedf14beb-prose-1-jechprotectedmath4dc77a6a430518e5x6end-d0aa6540aa",
             "start": 1948,
             "end": 1951,
             "delimiter": "$",
@@ -1166,7 +1197,7 @@
             "tex": "X"
           },
           {
-            "id": "math-olishpreliminaries-5fedf14beb-prose-1-jechprotectedmathba246a93a9aaab95x7end-c511f65691",
+            "id": "math-olishpreliminaries-5fedf14beb-prose-1-jechprotectedmath4dc77a6a430518e5x7end-ef225b1ee6",
             "start": 1981,
             "end": 1984,
             "delimiter": "$",
@@ -1174,7 +1205,7 @@
             "tex": "Y"
           },
           {
-            "id": "math-olishpreliminaries-5fedf14beb-prose-1-jechprotectedmathba246a93a9aaab95x8end-41eb1549fc",
+            "id": "math-olishpreliminaries-5fedf14beb-prose-1-jechprotectedmath4dc77a6a430518e5x8end-cfaac745d0",
             "start": 2024,
             "end": 2027,
             "delimiter": "$",
@@ -1182,7 +1213,7 @@
             "tex": "f"
           },
           {
-            "id": "math-olishpreliminaries-5fedf14beb-prose-1-jechprotectedmathba246a93a9aaab95x9end-d9f30e248b",
+            "id": "math-olishpreliminaries-5fedf14beb-prose-1-jechprotectedmath4dc77a6a430518e5x9end-8db91b894d",
             "start": 2063,
             "end": 2066,
             "delimiter": "$",
@@ -1190,73 +1221,73 @@
             "tex": "X"
           },
           {
-            "id": "math-lishpreliminaries-5fedf14beb-prose-1-jechprotectedmathba246a93a9aaab95x10end-a64bd077ae",
-            "start": 2219,
-            "end": 2230,
+            "id": "math-lishpreliminaries-5fedf14beb-prose-1-jechprotectedmath4dc77a6a430518e5x10end-be3df39cc2",
+            "start": 2231,
+            "end": 2242,
             "delimiter": "$",
             "display": false,
             "tex": "X\\times X"
           },
           {
-            "id": "math-lishpreliminaries-5fedf14beb-prose-1-jechprotectedmathba246a93a9aaab95x11end-377013da5d",
-            "start": 2310,
-            "end": 2313,
+            "id": "math-lishpreliminaries-5fedf14beb-prose-1-jechprotectedmath4dc77a6a430518e5x11end-630f752f36",
+            "start": 2352,
+            "end": 2355,
             "delimiter": "$",
             "display": false,
             "tex": "x"
           },
           {
-            "id": "math-lishpreliminaries-5fedf14beb-prose-1-jechprotectedmathba246a93a9aaab95x12end-1b60c01653",
-            "start": 2368,
-            "end": 2374,
+            "id": "math-lishpreliminaries-5fedf14beb-prose-1-jechprotectedmath4dc77a6a430518e5x12end-7fdd7bbd88",
+            "start": 2410,
+            "end": 2416,
             "delimiter": "$",
             "display": false,
             "tex": "f(x)"
           },
           {
-            "id": "math-lishpreliminaries-5fedf14beb-prose-1-jechprotectedmathba246a93a9aaab95x13end-53d28c2e8e",
-            "start": 2726,
-            "end": 2729,
+            "id": "math-lishpreliminaries-5fedf14beb-prose-1-jechprotectedmath4dc77a6a430518e5x13end-9ae40b3c86",
+            "start": 2768,
+            "end": 2771,
             "delimiter": "$",
             "display": false,
             "tex": "f"
           },
           {
-            "id": "math-lishpreliminaries-5fedf14beb-prose-1-jechprotectedmathba246a93a9aaab95x14end-1d27ed2d00",
-            "start": 2800,
-            "end": 2803,
+            "id": "math-lishpreliminaries-5fedf14beb-prose-1-jechprotectedmath4dc77a6a430518e5x14end-559e6b5849",
+            "start": 2842,
+            "end": 2845,
             "delimiter": "$",
             "display": false,
             "tex": "Y"
           },
           {
-            "id": "math-lishpreliminaries-5fedf14beb-prose-1-jechprotectedmathba246a93a9aaab95x15end-3e2604430b",
-            "start": 2821,
-            "end": 2824,
+            "id": "math-lishpreliminaries-5fedf14beb-prose-1-jechprotectedmath4dc77a6a430518e5x15end-805d4bca5d",
+            "start": 2863,
+            "end": 2866,
             "delimiter": "$",
             "display": false,
             "tex": "y"
           },
           {
-            "id": "math-lishpreliminaries-5fedf14beb-prose-1-jechprotectedmathba246a93a9aaab95x16end-4a8d6d492f",
-            "start": 2852,
-            "end": 2855,
+            "id": "math-lishpreliminaries-5fedf14beb-prose-1-jechprotectedmath4dc77a6a430518e5x16end-22ee979c30",
+            "start": 2894,
+            "end": 2897,
             "delimiter": "$",
             "display": false,
             "tex": "x"
           },
           {
-            "id": "math-lishpreliminaries-5fedf14beb-prose-1-jechprotectedmathba246a93a9aaab95x17end-2042cf97ce",
-            "start": 2861,
-            "end": 2869,
+            "id": "math-lishpreliminaries-5fedf14beb-prose-1-jechprotectedmath4dc77a6a430518e5x17end-9be265de9b",
+            "start": 2903,
+            "end": 2911,
             "delimiter": "$",
             "display": false,
             "tex": "f(x)=y"
           },
           {
-            "id": "math-lishpreliminaries-5fedf14beb-prose-1-jechprotectedmathba246a93a9aaab95x18end-4ca9ae9986",
-            "start": 2920,
-            "end": 2923,
+            "id": "math-lishpreliminaries-5fedf14beb-prose-1-jechprotectedmath4dc77a6a430518e5x18end-e2399003e8",
+            "start": 2962,
+            "end": 2965,
             "delimiter": "$",
             "display": false,
             "tex": "x"
@@ -11103,7 +11134,7 @@
         "all_math_accounted": true,
         "expressions": [
           {
-            "id": "math--baireprefixlimits-ed2f033738-prose-1-jechprotectedmathf2dbcb950e69adb1x0end-68d2f3d98a",
+            "id": "math--baireprefixlimits-ed2f033738-prose-1-jechprotectedmath395d5738c277392ax0end-0f7d7db602",
             "start": 133,
             "end": 136,
             "delimiter": "$",
@@ -11111,7 +11142,7 @@
             "tex": "n"
           },
           {
-            "id": "math--baireprefixlimits-ed2f033738-prose-1-jechprotectedmathf2dbcb950e69adb1x1end-3f68348dbd",
+            "id": "math--baireprefixlimits-ed2f033738-prose-1-jechprotectedmath395d5738c277392ax1end-9ba48caf4e",
             "start": 168,
             "end": 171,
             "delimiter": "$",
@@ -11119,17 +11150,17 @@
             "tex": "n"
           },
           {
-            "id": "math--baireprefixlimits-ed2f033738-prose-1-jechprotectedmathf2dbcb950e69adb1x2end-da4b442661",
-            "start": 1002,
-            "end": 1005,
+            "id": "math--baireprefixlimits-ed2f033738-prose-1-jechprotectedmath395d5738c277392ax2end-d76d8a55f2",
+            "start": 999,
+            "end": 1002,
             "delimiter": "$",
             "display": false,
             "tex": "n"
           },
           {
-            "id": "math--baireprefixlimits-ed2f033738-prose-1-jechprotectedmathf2dbcb950e69adb1x3end-2d94c606de",
-            "start": 1045,
-            "end": 1050,
+            "id": "math--baireprefixlimits-ed2f033738-prose-1-jechprotectedmath395d5738c277392ax3end-7c2d320b10",
+            "start": 1042,
+            "end": 1047,
             "delimiter": "$",
             "display": false,
             "tex": "n+1"
@@ -12187,7 +12218,7 @@
         "all_math_accounted": true,
         "expressions": [
           {
-            "id": "math-rojectivehierarchy-42bbb44045-prose-1-jechprotectedmathb8c0bb2f8aeecec4x0end-3ea2554268",
+            "id": "math-rojectivehierarchy-42bbb44045-prose-1-jechprotectedmath210bb4f984830ce9x0end-75f8318a3d",
             "start": 458,
             "end": 461,
             "delimiter": "$",
@@ -12195,7 +12226,7 @@
             "tex": "n"
           },
           {
-            "id": "math-rojectivehierarchy-42bbb44045-prose-1-jechprotectedmathb8c0bb2f8aeecec4x1end-d394b03ba7",
+            "id": "math-rojectivehierarchy-42bbb44045-prose-1-jechprotectedmath210bb4f984830ce9x1end-d201297c0d",
             "start": 484,
             "end": 593,
             "delimiter": "$$",
@@ -12203,7 +12234,7 @@
             "tex": "\\Sigma^1_1(X)=\\{A\\subseteq X:A\\text{ is analytic}\\},\\qquad\n\\Pi^1_n(X)=\\{X\\setminus A:A\\in\\Sigma^1_n(X)\\},"
           },
           {
-            "id": "math-rojectivehierarchy-42bbb44045-prose-1-jechprotectedmathb8c0bb2f8aeecec4x2end-ebdc6186bc",
+            "id": "math-rojectivehierarchy-42bbb44045-prose-1-jechprotectedmath210bb4f984830ce9x2end-e3102b0511",
             "start": 595,
             "end": 728,
             "delimiter": "$$",
@@ -12211,9 +12242,9 @@
             "tex": "\\Sigma^1_{n+1}(X)=\n\\{\\operatorname{proj}_X(C):C\\in\\Pi^1_n(X\\times\\mathcal N)\\},\n\\qquad \\Delta^1_n(X)=\\Sigma^1_n(X)\\cap\\Pi^1_n(X)."
           },
           {
-            "id": "math-rojectivehierarchy-42bbb44045-prose-1-jechprotectedmathb8c0bb2f8aeecec4x3end-2d635c600e",
-            "start": 1131,
-            "end": 1139,
+            "id": "math-rojectivehierarchy-42bbb44045-prose-1-jechprotectedmath210bb4f984830ce9x3end-38fdc00576",
+            "start": 1116,
+            "end": 1124,
             "delimiter": "$",
             "display": false,
             "tex": "\\omega"
@@ -12331,6 +12362,24 @@
       {
         "path": "Jech/Chapter11/ProjectiveHierarchy.lean",
         "context": "decl-Jech.Chapter11.projectiveSigma_zero-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/ProjectiveHierarchy.lean",
+        "context": "decl-Jech.Chapter11.projectiveSigma_outside_omega-notes",
         "scope": "declaration metadata",
         "inline": 0,
         "display": 0,
@@ -14585,6 +14634,258 @@
         },
         "all_math_accounted": true,
         "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/OrdinalPolishPreliminaries.lean",
+        "context": "module-jech-chapter11-ordinalpolishpreliminaries-d4ac025b6e-prose-1",
+        "scope": "narrative",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/OrdinalPolishPreliminaries.lean",
+        "context": "decl-Jech.Chapter11.pullbackOrdinalMetric-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/OrdinalPolishPreliminaries.lean",
+        "context": "decl-Jech.Chapter11.ordinalMetricDistance_pullback-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/OrdinalPolishPreliminaries.lean",
+        "context": "decl-Jech.Chapter11.pullbackOrdinalMetric_isMetric-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/OrdinalPolishPreliminaries.lean",
+        "context": "decl-Jech.Chapter11.pullbackOrdinalMetric_ball-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/OrdinalPolishPreliminaries.lean",
+        "context": "decl-Jech.Chapter11.pullbackOrdinalMetric_topology-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/OrdinalPolishPreliminaries.lean",
+        "context": "decl-Jech.Chapter11.pullbackOrdinalMetric_complete-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/OrdinalPolishPreliminaries.lean",
+        "context": "decl-Jech.Chapter11.ordinalPolish_complete_metric-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/OrdinalPolishPreliminaries.lean",
+        "context": "decl-Jech.Chapter11.ordinalDenseMetricBasis-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/OrdinalPolishPreliminaries.lean",
+        "context": "decl-Jech.Chapter11.ordinalDenseMetricBasis_isBasis-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/OrdinalPolishPreliminaries.lean",
+        "context": "decl-Jech.Chapter11.ordinalDenseMetricBasis_atMostCountable-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/OrdinalPolishPreliminaries.lean",
+        "context": "decl-Jech.Chapter11.ordinalPolish_secondCountable-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/OrdinalPolishPreliminaries.lean",
+        "context": "decl-Jech.Chapter11.ordinalPolish_t1-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter11/OrdinalPolishPreliminaries.lean",
+        "context": "decl-Jech.Chapter11.ordinalPolish_hausdorff-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
       }
     ],
     "whole_source_dollar_accounting": {
@@ -14597,7 +14898,7 @@
   "compiled_audit_comparison": {
     "status": "passed",
     "audit_status": "passed",
-    "audit_declaration_count": 475,
+    "audit_declaration_count": 489,
     "missing_from_reader": [],
     "reader_only": []
   },
@@ -14615,16 +14916,16 @@
       "title": "Polish preliminaries",
       "kind": "main",
       "anchor": "module-jech-chapter11-polishpreliminaries-5fedf14beb",
-      "source_sha256": "e77065561196f4bd8e6988680fdb7c2f0911c3187ab48c336b66d9e498fc92ea",
-      "source_bytes": 20106,
-      "covered_bytes": 20106,
-      "source_characters": 19873,
-      "covered_characters": 19873,
+      "source_sha256": "a85ea39257d896ed8d204ebf02cd42d3c26bda8a7fb60a316f5344030308b865",
+      "source_bytes": 20160,
+      "covered_bytes": 20160,
+      "source_characters": 19943,
+      "covered_characters": 19943,
       "coverage_exact": true,
       "narrative_blocks": 4,
-      "narrative_word_count": 915,
+      "narrative_word_count": 922,
       "visible_narrative_word_count": 714,
-      "folded_proof_word_count": 201,
+      "folded_proof_word_count": 208,
       "proofs": [
         {
           "id": "proof-module-jech-chapter11-polishpreliminaries-5fedf14beb-prose-1-1-667562d4fc",
@@ -14658,9 +14959,9 @@
           "kind": "def",
           "anchor": "decl-Jech.Chapter11.pullbackMetric",
           "private": false,
-          "start": 3619,
-          "end": 3772,
-          "line": 80,
+          "start": 3756,
+          "end": 3909,
+          "line": 83,
           "metadata_comments": 1,
           "exact_code_sha256": "c777b14e1d34743d152a71fd21b880194bdd0264202d0ab6a001b7af243ec93a"
         },
@@ -14669,9 +14970,9 @@
           "kind": "theorem",
           "anchor": "decl-Jech.Chapter11.metricDistance_pullback",
           "private": false,
-          "start": 4064,
-          "end": 4371,
-          "line": 88,
+          "start": 4201,
+          "end": 4508,
+          "line": 91,
           "metadata_comments": 1,
           "exact_code_sha256": "05e46f13e013c86b11f5a2004122e0311ba7ea8751418819e2e537a38979ca7c"
         },
@@ -14680,9 +14981,9 @@
           "kind": "theorem",
           "anchor": "decl-Jech.Chapter11.pullbackMetric_isMetric",
           "private": false,
-          "start": 4715,
-          "end": 5906,
-          "line": 99,
+          "start": 4852,
+          "end": 6043,
+          "line": 102,
           "metadata_comments": 1,
           "exact_code_sha256": "5b1079cd43d70a9dee1fed714013ed86d4c38ffddae60c47c2d13fce1150ea9a"
         },
@@ -14691,9 +14992,9 @@
           "kind": "theorem",
           "anchor": "decl-Jech.Chapter11.pullbackMetric_ball",
           "private": false,
-          "start": 6220,
-          "end": 6854,
-          "line": 127,
+          "start": 6357,
+          "end": 6991,
+          "line": 130,
           "metadata_comments": 1,
           "exact_code_sha256": "993cf5cedc2edf73281a2822d418107ef20daeb2cd3968adb625ae2beddc61a7"
         },
@@ -14702,9 +15003,9 @@
           "kind": "theorem",
           "anchor": "decl-Jech.Chapter11.pullbackMetric_topology",
           "private": false,
-          "start": 7166,
-          "end": 8376,
-          "line": 150,
+          "start": 7303,
+          "end": 8513,
+          "line": 153,
           "metadata_comments": 1,
           "exact_code_sha256": "5bf6811be3dc42689b998c0eac050ab91ed0ba132b694386ce928478ed8c01d6"
         },
@@ -14713,9 +15014,9 @@
           "kind": "theorem",
           "anchor": "decl-Jech.Chapter11.pullbackMetric_complete",
           "private": false,
-          "start": 8769,
-          "end": 9808,
-          "line": 184,
+          "start": 8906,
+          "end": 9945,
+          "line": 187,
           "metadata_comments": 1,
           "exact_code_sha256": "04ba90189835ba1d862747bc12ade3cb88f8a2f7b744a3f745231c1c85d89cb3"
         },
@@ -14724,9 +15025,9 @@
           "kind": "def",
           "anchor": "decl-Jech.Chapter11.denseMetricBasis",
           "private": false,
-          "start": 10785,
-          "end": 10928,
-          "line": 230,
+          "start": 10922,
+          "end": 11065,
+          "line": 233,
           "metadata_comments": 1,
           "exact_code_sha256": "4f19b082c6a474baebb9d4568f0e9b5c3a60e1f212a4070f41453822c3877f2e"
         },
@@ -14735,9 +15036,9 @@
           "kind": "theorem",
           "anchor": "decl-Jech.Chapter11.denseMetricBasis_isBasis",
           "private": false,
-          "start": 11224,
-          "end": 11946,
-          "line": 237,
+          "start": 11361,
+          "end": 12083,
+          "line": 240,
           "metadata_comments": 1,
           "exact_code_sha256": "548036656ffd2f3aa9b858b9fcb4ae52c5b1a1bf5368440b8b8387cb98390737"
         },
@@ -14746,9 +15047,9 @@
           "kind": "theorem",
           "anchor": "decl-Jech.Chapter11.denseMetricBasis_atMostCountable",
           "private": false,
-          "start": 12245,
-          "end": 12436,
-          "line": 258,
+          "start": 12382,
+          "end": 12573,
+          "line": 261,
           "metadata_comments": 1,
           "exact_code_sha256": "108fb18b80da7d8c263d80e75e344b35b0bfa07135db7a1a42887f63d6eea915"
         },
@@ -14757,9 +15058,9 @@
           "kind": "theorem",
           "anchor": "decl-Jech.Chapter11.separable_metric_secondCountable",
           "private": false,
-          "start": 12710,
-          "end": 13018,
-          "line": 266,
+          "start": 12847,
+          "end": 13155,
+          "line": 269,
           "metadata_comments": 1,
           "exact_code_sha256": "ff1f2c71db5f29b323d0ae39e205db79f4e28948d1da139208b57d0174a480cf"
         },
@@ -14768,52 +15069,52 @@
           "kind": "theorem",
           "anchor": "decl-Jech.Chapter11.polish_complete_metric",
           "private": false,
-          "start": 13391,
-          "end": 13831,
-          "line": 278,
+          "start": 13528,
+          "end": 13985,
+          "line": 281,
           "metadata_comments": 1,
-          "exact_code_sha256": "ded83bcd082458876d4c9d345230ce5e3b3e708c85817d95528a17c1297e50a8"
+          "exact_code_sha256": "1aeac92918344acc612f990786de09e92ca4da24f09b688622eb7afd90cacfbb"
         },
         {
           "name": "Jech.Chapter11.polish_secondCountable",
           "kind": "theorem",
           "anchor": "decl-Jech.Chapter11.polish_secondCountable",
           "private": false,
-          "start": 14115,
-          "end": 14324,
-          "line": 292,
+          "start": 14269,
+          "end": 14446,
+          "line": 295,
           "metadata_comments": 1,
-          "exact_code_sha256": "c60b8d14ef3c6059b19ccbde403cde805d0af57f549ade3a4781ffa63753b59e"
+          "exact_code_sha256": "f5f72abe76cc8b7c9027c27a90564ce6465a3db3c906c7d74c9b90ce9e0823e3"
         },
         {
           "name": "Jech.Chapter11.polish_t1",
           "kind": "theorem",
           "anchor": "decl-Jech.Chapter11.polish_t1",
           "private": false,
-          "start": 14595,
-          "end": 14760,
-          "line": 301,
+          "start": 14717,
+          "end": 14856,
+          "line": 303,
           "metadata_comments": 1,
-          "exact_code_sha256": "720b3d29063534e3b0abd407e8a41560d3126b96a770617add1e0b1a3ec7b051"
+          "exact_code_sha256": "5d384a37a17a327a975da5d84b4e2623c47e543bc76d66468789cf4b87640dc3"
         },
         {
           "name": "Jech.Chapter11.polish_hausdorff",
           "kind": "theorem",
           "anchor": "decl-Jech.Chapter11.polish_hausdorff",
           "private": false,
-          "start": 15046,
-          "end": 15232,
-          "line": 309,
+          "start": 15142,
+          "end": 15302,
+          "line": 310,
           "metadata_comments": 1,
-          "exact_code_sha256": "4fce41d0efdcd36b8559fc21d69c817858c2c668be8dd2dd3b1f25dbae85c5f4"
+          "exact_code_sha256": "24eb3114c55a1898dcc6e0b4cab131c58125f9e82e032490c3e234826a11a782"
         },
         {
           "name": "Jech.Chapter11.polish_closed_subspace",
           "kind": "theorem",
           "anchor": "decl-Jech.Chapter11.polish_closed_subspace",
           "private": false,
-          "start": 16268,
-          "end": 16524,
+          "start": 16338,
+          "end": 16594,
           "line": 333,
           "metadata_comments": 1,
           "exact_code_sha256": "3f9c6f897dbaf0a10b24850f608dec64b322faa60743d8067ed42f0878d9baab"
@@ -14823,8 +15124,8 @@
           "kind": "theorem",
           "anchor": "decl-Jech.Chapter11.polish_separable",
           "private": false,
-          "start": 16812,
-          "end": 16966,
+          "start": 16882,
+          "end": 17036,
           "line": 343,
           "metadata_comments": 1,
           "exact_code_sha256": "49afad04ce7e6b4346f5210c62705cc399e688e6ca4e7ecbfc9f2dbcf53dc632"
@@ -14834,8 +15135,8 @@
           "kind": "theorem",
           "anchor": "decl-Jech.Chapter11.lemma_11_1",
           "private": false,
-          "start": 19130,
-          "end": 19325,
+          "start": 19200,
+          "end": 19395,
           "line": 388,
           "metadata_comments": 1,
           "exact_code_sha256": "9a1d6bb45bb2bd5ea8854728e02b7bd7612135e482243799386235645d43c56a"
@@ -14845,8 +15146,8 @@
           "kind": "theorem",
           "anchor": "decl-Jech.Chapter11.lemma_11_1_iff_nonempty",
           "private": false,
-          "start": 19637,
-          "end": 19854,
+          "start": 19707,
+          "end": 19924,
           "line": 396,
           "metadata_comments": 1,
           "exact_code_sha256": "c84043d1b96de5f7d05ab71965dea820fecf00caf4d219ebd8bee6858356a165"
@@ -14856,385 +15157,385 @@
         {
           "kind": "context",
           "start": 0,
-          "end": 83,
-          "bytes": 83
+          "end": 178,
+          "bytes": 178
         },
         {
           "kind": "narrative",
-          "start": 83,
-          "end": 3145,
-          "bytes": 3062
+          "start": 178,
+          "end": 3282,
+          "bytes": 3104
         },
         {
           "kind": "context",
-          "start": 3145,
-          "end": 3320,
+          "start": 3282,
+          "end": 3457,
           "bytes": 175
         },
         {
           "kind": "metadata",
-          "start": 3320,
-          "end": 3618,
+          "start": 3457,
+          "end": 3755,
           "bytes": 298
         },
         {
           "kind": "context",
-          "start": 3618,
-          "end": 3619,
+          "start": 3755,
+          "end": 3756,
           "bytes": 1
         },
         {
           "kind": "declaration",
-          "start": 3619,
-          "end": 3772,
+          "start": 3756,
+          "end": 3909,
           "bytes": 153
         },
         {
           "kind": "metadata",
-          "start": 3772,
-          "end": 4063,
+          "start": 3909,
+          "end": 4200,
           "bytes": 291
         },
         {
           "kind": "context",
-          "start": 4063,
-          "end": 4064,
+          "start": 4200,
+          "end": 4201,
           "bytes": 1
         },
         {
           "kind": "declaration",
-          "start": 4064,
-          "end": 4371,
+          "start": 4201,
+          "end": 4508,
           "bytes": 317
         },
         {
           "kind": "metadata",
-          "start": 4371,
-          "end": 4714,
+          "start": 4508,
+          "end": 4851,
           "bytes": 343
         },
         {
           "kind": "context",
-          "start": 4714,
-          "end": 4715,
+          "start": 4851,
+          "end": 4852,
           "bytes": 1
         },
         {
           "kind": "declaration",
-          "start": 4715,
-          "end": 5906,
+          "start": 4852,
+          "end": 6043,
           "bytes": 1208
         },
         {
           "kind": "metadata",
-          "start": 5906,
-          "end": 6219,
+          "start": 6043,
+          "end": 6356,
           "bytes": 313
         },
         {
           "kind": "context",
-          "start": 6219,
-          "end": 6220,
+          "start": 6356,
+          "end": 6357,
           "bytes": 1
         },
         {
           "kind": "declaration",
-          "start": 6220,
-          "end": 6854,
+          "start": 6357,
+          "end": 6991,
           "bytes": 659
         },
         {
           "kind": "metadata",
-          "start": 6854,
-          "end": 7165,
+          "start": 6991,
+          "end": 7302,
           "bytes": 311
         },
         {
           "kind": "context",
-          "start": 7165,
-          "end": 7166,
+          "start": 7302,
+          "end": 7303,
           "bytes": 1
         },
         {
           "kind": "declaration",
-          "start": 7166,
-          "end": 8376,
+          "start": 7303,
+          "end": 8513,
           "bytes": 1252
         },
         {
           "kind": "metadata",
-          "start": 8376,
-          "end": 8768,
+          "start": 8513,
+          "end": 8905,
           "bytes": 392
         },
         {
           "kind": "context",
-          "start": 8768,
-          "end": 8769,
+          "start": 8905,
+          "end": 8906,
           "bytes": 1
         },
         {
           "kind": "declaration",
-          "start": 8769,
-          "end": 9808,
+          "start": 8906,
+          "end": 9945,
           "bytes": 1079
         },
         {
           "kind": "narrative",
-          "start": 9808,
-          "end": 10493,
+          "start": 9945,
+          "end": 10630,
           "bytes": 685
         },
         {
           "kind": "context",
-          "start": 10493,
-          "end": 10495,
+          "start": 10630,
+          "end": 10632,
           "bytes": 2
         },
         {
           "kind": "metadata",
-          "start": 10495,
-          "end": 10784,
+          "start": 10632,
+          "end": 10921,
           "bytes": 289
         },
         {
           "kind": "context",
-          "start": 10784,
-          "end": 10785,
+          "start": 10921,
+          "end": 10922,
           "bytes": 1
         },
         {
           "kind": "declaration",
-          "start": 10785,
-          "end": 10928,
+          "start": 10922,
+          "end": 11065,
           "bytes": 143
         },
         {
           "kind": "metadata",
-          "start": 10928,
-          "end": 11223,
+          "start": 11065,
+          "end": 11360,
           "bytes": 295
         },
         {
           "kind": "context",
-          "start": 11223,
-          "end": 11224,
+          "start": 11360,
+          "end": 11361,
           "bytes": 1
         },
         {
           "kind": "declaration",
-          "start": 11224,
-          "end": 11946,
+          "start": 11361,
+          "end": 12083,
           "bytes": 749
         },
         {
           "kind": "metadata",
-          "start": 11946,
-          "end": 12244,
+          "start": 12083,
+          "end": 12381,
           "bytes": 298
         },
         {
           "kind": "context",
-          "start": 12244,
-          "end": 12245,
+          "start": 12381,
+          "end": 12382,
           "bytes": 1
         },
         {
           "kind": "declaration",
-          "start": 12245,
-          "end": 12436,
+          "start": 12382,
+          "end": 12573,
           "bytes": 191
         },
         {
           "kind": "metadata",
-          "start": 12436,
-          "end": 12709,
+          "start": 12573,
+          "end": 12846,
           "bytes": 273
         },
         {
           "kind": "context",
-          "start": 12709,
-          "end": 12710,
+          "start": 12846,
+          "end": 12847,
           "bytes": 1
         },
         {
           "kind": "declaration",
-          "start": 12710,
-          "end": 13018,
+          "start": 12847,
+          "end": 13155,
           "bytes": 316
         },
         {
           "kind": "metadata",
-          "start": 13018,
-          "end": 13390,
+          "start": 13155,
+          "end": 13527,
           "bytes": 372
         },
         {
           "kind": "context",
-          "start": 13390,
-          "end": 13391,
+          "start": 13527,
+          "end": 13528,
           "bytes": 1
         },
         {
           "kind": "declaration",
-          "start": 13391,
-          "end": 13831,
-          "bytes": 458
+          "start": 13528,
+          "end": 13985,
+          "bytes": 477
         },
         {
           "kind": "metadata",
-          "start": 13831,
-          "end": 14114,
+          "start": 13985,
+          "end": 14268,
           "bytes": 283
         },
         {
           "kind": "context",
-          "start": 14114,
-          "end": 14115,
+          "start": 14268,
+          "end": 14269,
           "bytes": 1
         },
         {
           "kind": "declaration",
-          "start": 14115,
-          "end": 14324,
-          "bytes": 215
+          "start": 14269,
+          "end": 14446,
+          "bytes": 177
         },
         {
           "kind": "metadata",
-          "start": 14324,
-          "end": 14594,
+          "start": 14446,
+          "end": 14716,
           "bytes": 270
         },
         {
           "kind": "context",
-          "start": 14594,
-          "end": 14595,
+          "start": 14716,
+          "end": 14717,
           "bytes": 1
         },
         {
           "kind": "declaration",
-          "start": 14595,
-          "end": 14760,
-          "bytes": 171
+          "start": 14717,
+          "end": 14856,
+          "bytes": 139
         },
         {
           "kind": "metadata",
-          "start": 14760,
-          "end": 15045,
+          "start": 14856,
+          "end": 15141,
           "bytes": 285
         },
         {
           "kind": "context",
-          "start": 15045,
-          "end": 15046,
+          "start": 15141,
+          "end": 15142,
           "bytes": 1
         },
         {
           "kind": "declaration",
-          "start": 15046,
-          "end": 15232,
-          "bytes": 192
-        },
-        {
-          "kind": "narrative",
-          "start": 15232,
-          "end": 15923,
-          "bytes": 691
-        },
-        {
-          "kind": "context",
-          "start": 15923,
-          "end": 15925,
-          "bytes": 2
-        },
-        {
-          "kind": "metadata",
-          "start": 15925,
-          "end": 16267,
-          "bytes": 342
-        },
-        {
-          "kind": "context",
-          "start": 16267,
-          "end": 16268,
-          "bytes": 1
-        },
-        {
-          "kind": "declaration",
-          "start": 16268,
-          "end": 16524,
-          "bytes": 264
-        },
-        {
-          "kind": "metadata",
-          "start": 16524,
-          "end": 16811,
-          "bytes": 287
-        },
-        {
-          "kind": "context",
-          "start": 16811,
-          "end": 16812,
-          "bytes": 1
-        },
-        {
-          "kind": "declaration",
-          "start": 16812,
-          "end": 16966,
+          "start": 15142,
+          "end": 15302,
           "bytes": 160
         },
         {
           "kind": "narrative",
-          "start": 16966,
-          "end": 18715,
-          "bytes": 1749
+          "start": 15302,
+          "end": 15993,
+          "bytes": 691
         },
         {
           "kind": "context",
-          "start": 18715,
-          "end": 18717,
+          "start": 15993,
+          "end": 15995,
           "bytes": 2
         },
         {
           "kind": "metadata",
-          "start": 18717,
-          "end": 19129,
+          "start": 15995,
+          "end": 16337,
+          "bytes": 342
+        },
+        {
+          "kind": "context",
+          "start": 16337,
+          "end": 16338,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 16338,
+          "end": 16594,
+          "bytes": 264
+        },
+        {
+          "kind": "metadata",
+          "start": 16594,
+          "end": 16881,
+          "bytes": 287
+        },
+        {
+          "kind": "context",
+          "start": 16881,
+          "end": 16882,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 16882,
+          "end": 17036,
+          "bytes": 160
+        },
+        {
+          "kind": "narrative",
+          "start": 17036,
+          "end": 18785,
+          "bytes": 1749
+        },
+        {
+          "kind": "context",
+          "start": 18785,
+          "end": 18787,
+          "bytes": 2
+        },
+        {
+          "kind": "metadata",
+          "start": 18787,
+          "end": 19199,
           "bytes": 412
         },
         {
           "kind": "context",
-          "start": 19129,
-          "end": 19130,
+          "start": 19199,
+          "end": 19200,
           "bytes": 1
         },
         {
           "kind": "declaration",
-          "start": 19130,
-          "end": 19325,
+          "start": 19200,
+          "end": 19395,
           "bytes": 201
         },
         {
           "kind": "metadata",
-          "start": 19325,
-          "end": 19636,
+          "start": 19395,
+          "end": 19706,
           "bytes": 311
         },
         {
           "kind": "context",
-          "start": 19636,
-          "end": 19637,
+          "start": 19706,
+          "end": 19707,
           "bytes": 1
         },
         {
           "kind": "declaration",
-          "start": 19637,
-          "end": 19854,
+          "start": 19707,
+          "end": 19924,
           "bytes": 225
         },
         {
           "kind": "context",
-          "start": 19854,
-          "end": 19873,
+          "start": 19924,
+          "end": 19943,
           "bytes": 19
         }
       ]
@@ -27539,15 +27840,15 @@
       "title": "Coherent finite prefixes and their limits",
       "kind": "main",
       "anchor": "module-jech-chapter11-baireprefixlimits-ed2f033738",
-      "source_sha256": "928db9426e8b5c370f50f2a3638a3e33595e3a5beb1dd49fbc66d57fa9c92b4f",
-      "source_bytes": 6823,
-      "covered_bytes": 6823,
-      "source_characters": 6628,
-      "covered_characters": 6628,
+      "source_sha256": "19e197b47a07ac3830613dd3640d0ee02eaee34730c232753ea2ff45807a1b1e",
+      "source_bytes": 7475,
+      "covered_bytes": 7475,
+      "source_characters": 7263,
+      "covered_characters": 7263,
       "coverage_exact": true,
       "narrative_blocks": 1,
-      "narrative_word_count": 183,
-      "visible_narrative_word_count": 91,
+      "narrative_word_count": 186,
+      "visible_narrative_word_count": 94,
       "folded_proof_word_count": 92,
       "proofs": [
         {
@@ -27572,64 +27873,64 @@
           "kind": "theorem",
           "anchor": "decl-Jech.Chapter11.naturalPrefixStage_mono",
           "private": false,
-          "start": 1874,
-          "end": 2307,
+          "start": 1862,
+          "end": 2659,
           "line": 45,
           "metadata_comments": 1,
-          "exact_code_sha256": "34e720fd36441117fc89b35df178cd34af848bebba97e7ac36f82852d236b77f"
+          "exact_code_sha256": "952b97378cb16a246413fc3fe5922241234b310db527d40ecebcea1fa6a704ce"
         },
         {
           "name": "Jech.Chapter11.finitePrefixLimit",
           "kind": "def",
           "anchor": "decl-Jech.Chapter11.finitePrefixLimit",
           "private": false,
-          "start": 2658,
-          "end": 2737,
-          "line": 62,
+          "start": 2990,
+          "end": 3057,
+          "line": 65,
           "metadata_comments": 1,
-          "exact_code_sha256": "5778a3590ea3159299531b27b5080f7b57adb51a9adacca56d1c0de868bed5a8"
+          "exact_code_sha256": "344ab3b4b696e0bcce8d94b79bf29617c4b9c26d5075074dc242997bb6d175be"
         },
         {
           "name": "Jech.Chapter11.mem_finitePrefixLimit",
           "kind": "theorem",
           "anchor": "decl-Jech.Chapter11.mem_finitePrefixLimit",
           "private": false,
-          "start": 3020,
-          "end": 3366,
-          "line": 68,
+          "start": 3387,
+          "end": 3809,
+          "line": 71,
           "metadata_comments": 1,
-          "exact_code_sha256": "f4c2bd40bb222347291c9598c91d7a2eea7fab209e3665af9c064a54750f542e"
+          "exact_code_sha256": "dabb38c27c93d622d3fe7a145b6c9c8719b8fb5cfa8aeb38ec2b4794ff3ac9f9"
         },
         {
           "name": "Jech.Chapter11.finitePrefixLimit_baire",
           "kind": "theorem",
           "anchor": "decl-Jech.Chapter11.finitePrefixLimit_baire",
           "private": false,
-          "start": 3808,
-          "end": 5272,
-          "line": 83,
+          "start": 4217,
+          "end": 5859,
+          "line": 86,
           "metadata_comments": 1,
-          "exact_code_sha256": "b8913a2fb7c0f0dea9dfb8c8496af5b97f96105a3064a6a5f4d207071b1f6bf2"
+          "exact_code_sha256": "4d480866f896d7a1f76512cbb087324ed7aa4cd8700e00d1ceb3a6d9817c1bd1"
         },
         {
           "name": "Jech.Chapter11.finitePrefixLimit_prefix",
           "kind": "theorem",
           "anchor": "decl-Jech.Chapter11.finitePrefixLimit_prefix",
           "private": false,
-          "start": 5659,
-          "end": 6046,
-          "line": 123,
+          "start": 6224,
+          "end": 6681,
+          "line": 125,
           "metadata_comments": 1,
-          "exact_code_sha256": "b967d2e8ed819784642a8f018b6951cc519d72de9e7262b48788049818eb198a"
+          "exact_code_sha256": "df4c615631010b8c875d2f0466bd47ede7824c1d9e5bdd23df3b58ff000a5edf"
         },
         {
           "name": "Jech.Chapter11.bairePrefix_length_mono",
           "kind": "theorem",
           "anchor": "decl-Jech.Chapter11.bairePrefix_length_mono",
           "private": false,
-          "start": 6390,
-          "end": 6609,
-          "line": 135,
+          "start": 7025,
+          "end": 7244,
+          "line": 137,
           "metadata_comments": 1,
           "exact_code_sha256": "c652cb852e211121499db69cd3d17458d8836d6a4546a7b66ba2682f7b896dec"
         }
@@ -27644,127 +27945,127 @@
         {
           "kind": "narrative",
           "start": 45,
-          "end": 1304,
-          "bytes": 1259
+          "end": 1301,
+          "bytes": 1256
         },
         {
           "kind": "context",
-          "start": 1304,
-          "end": 1479,
+          "start": 1301,
+          "end": 1476,
           "bytes": 175
         },
         {
           "kind": "metadata",
-          "start": 1479,
-          "end": 1873,
-          "bytes": 394
+          "start": 1476,
+          "end": 1861,
+          "bytes": 385
         },
         {
           "kind": "context",
-          "start": 1873,
-          "end": 1874,
+          "start": 1861,
+          "end": 1862,
           "bytes": 1
         },
         {
           "kind": "declaration",
-          "start": 1874,
-          "end": 2307,
-          "bytes": 452
+          "start": 1862,
+          "end": 2659,
+          "bytes": 848
         },
         {
           "kind": "metadata",
-          "start": 2307,
-          "end": 2657,
-          "bytes": 350
+          "start": 2659,
+          "end": 2989,
+          "bytes": 330
         },
         {
           "kind": "context",
-          "start": 2657,
-          "end": 2658,
+          "start": 2989,
+          "end": 2990,
           "bytes": 1
         },
         {
           "kind": "declaration",
-          "start": 2658,
-          "end": 2737,
-          "bytes": 81
+          "start": 2990,
+          "end": 3057,
+          "bytes": 67
         },
         {
           "kind": "metadata",
-          "start": 2737,
-          "end": 3019,
-          "bytes": 282
+          "start": 3057,
+          "end": 3386,
+          "bytes": 329
         },
         {
           "kind": "context",
-          "start": 3019,
-          "end": 3020,
+          "start": 3386,
+          "end": 3387,
           "bytes": 1
         },
         {
           "kind": "declaration",
-          "start": 3020,
-          "end": 3366,
-          "bytes": 389
+          "start": 3387,
+          "end": 3809,
+          "bytes": 463
         },
         {
           "kind": "metadata",
-          "start": 3366,
-          "end": 3807,
-          "bytes": 441
+          "start": 3809,
+          "end": 4216,
+          "bytes": 407
         },
         {
           "kind": "context",
-          "start": 3807,
-          "end": 3808,
+          "start": 4216,
+          "end": 4217,
           "bytes": 1
         },
         {
           "kind": "declaration",
-          "start": 3808,
-          "end": 5272,
-          "bytes": 1558
+          "start": 4217,
+          "end": 5859,
+          "bytes": 1727
         },
         {
           "kind": "metadata",
-          "start": 5272,
-          "end": 5658,
-          "bytes": 386
+          "start": 5859,
+          "end": 6223,
+          "bytes": 364
         },
         {
           "kind": "context",
-          "start": 5658,
-          "end": 5659,
+          "start": 6223,
+          "end": 6224,
           "bytes": 1
         },
         {
           "kind": "declaration",
-          "start": 5659,
-          "end": 6046,
-          "bytes": 413
+          "start": 6224,
+          "end": 6681,
+          "bytes": 481
         },
         {
           "kind": "metadata",
-          "start": 6046,
-          "end": 6389,
+          "start": 6681,
+          "end": 7024,
           "bytes": 343
         },
         {
           "kind": "context",
-          "start": 6389,
-          "end": 6390,
+          "start": 7024,
+          "end": 7025,
           "bytes": 1
         },
         {
           "kind": "declaration",
-          "start": 6390,
-          "end": 6609,
+          "start": 7025,
+          "end": 7244,
           "bytes": 230
         },
         {
           "kind": "context",
-          "start": 6609,
-          "end": 6628,
+          "start": 7244,
+          "end": 7263,
           "bytes": 19
         }
       ]
@@ -27774,11 +28075,11 @@
       "title": "Least inseparable continuations",
       "kind": "main",
       "anchor": "module-jech-chapter11-separationbranches-af3ff627fe",
-      "source_sha256": "74571063521a4a68db5e8c4d554537a0ab2b7d41df80018061704ab5d1cead91",
-      "source_bytes": 14307,
-      "covered_bytes": 14307,
-      "source_characters": 14109,
-      "covered_characters": 14109,
+      "source_sha256": "4cfb478073415aa1e78eef3c011ebb28155815cb7affcb733410feea27e5cdf2",
+      "source_bytes": 15575,
+      "covered_bytes": 15575,
+      "source_characters": 15359,
+      "covered_characters": 15359,
       "coverage_exact": true,
       "narrative_blocks": 1,
       "narrative_word_count": 249,
@@ -27807,9 +28108,9 @@
           "kind": "theorem",
           "anchor": "decl-Jech.Chapter11.inseparable_child_pair",
           "private": false,
-          "start": 2387,
-          "end": 3534,
-          "line": 54,
+          "start": 2423,
+          "end": 3570,
+          "line": 55,
           "metadata_comments": 1,
           "exact_code_sha256": "5fee9410c7a8e7324ca36b4a2f600279af2e20b462bf48df1e4f9dd814239b54"
         },
@@ -27818,9 +28119,9 @@
           "kind": "def",
           "anchor": "decl-Jech.Chapter11.separationNextLeft",
           "private": false,
-          "start": 3889,
-          "end": 4157,
-          "line": 80,
+          "start": 3925,
+          "end": 4193,
+          "line": 81,
           "metadata_comments": 1,
           "exact_code_sha256": "1ffde0c68faa142cedbbb9ae4f3ed6252ca8f44b969b6c1d182fb551bcc24b34"
         },
@@ -27829,9 +28130,9 @@
           "kind": "def",
           "anchor": "decl-Jech.Chapter11.separationNextRight",
           "private": false,
-          "start": 4508,
-          "end": 4790,
-          "line": 89,
+          "start": 4544,
+          "end": 4826,
+          "line": 90,
           "metadata_comments": 1,
           "exact_code_sha256": "23c3a2931c7b9b0f5f929662209e23d97405869591a9a67ecdc2eed75a82e67a"
         },
@@ -27840,9 +28141,9 @@
           "kind": "def",
           "anchor": "decl-Jech.Chapter11.separationNextPair",
           "private": false,
-          "start": 5152,
-          "end": 5462,
-          "line": 99,
+          "start": 5188,
+          "end": 5498,
+          "line": 100,
           "metadata_comments": 1,
           "exact_code_sha256": "2b06d1da0d3ab2a008415df50f7137d5e5a6404d1be2db6c056032bf2dc60400"
         },
@@ -27851,9 +28152,9 @@
           "kind": "theorem",
           "anchor": "decl-jech-chapter11-separationbranches-jech-chapter11-separation-append-function-7de9e4a02e",
           "private": true,
-          "start": 5462,
-          "end": 5977,
-          "line": 106,
+          "start": 5498,
+          "end": 6013,
+          "line": 107,
           "metadata_comments": 0,
           "exact_code_sha256": "a2508761f31fd4823bce6868be3aeb350cdfcd501eaf2fc357dbbbfa0bfc7e0a"
         },
@@ -27862,9 +28163,9 @@
           "kind": "theorem",
           "anchor": "decl-Jech.Chapter11.separationNextPair_spec",
           "private": false,
-          "start": 6442,
-          "end": 7865,
-          "line": 123,
+          "start": 6478,
+          "end": 7901,
+          "line": 124,
           "metadata_comments": 1,
           "exact_code_sha256": "29287527bc0566c5b9d3737d95008618f02e82a679481f6276b0eceb49e270be"
         },
@@ -27873,9 +28174,9 @@
           "kind": "def",
           "anchor": "decl-Jech.Chapter11.separationStage",
           "private": false,
-          "start": 8228,
-          "end": 8362,
-          "line": 149,
+          "start": 8264,
+          "end": 8398,
+          "line": 150,
           "metadata_comments": 1,
           "exact_code_sha256": "74ad5dc37c85ca3a5e467db6b2fcc3854745b1700ce2e4a30e74051383fff292"
         },
@@ -27884,9 +28185,9 @@
           "kind": "theorem",
           "anchor": "decl-Jech.Chapter11.separationStage_zero",
           "private": false,
-          "start": 8627,
-          "end": 8754,
-          "line": 156,
+          "start": 8663,
+          "end": 8790,
+          "line": 157,
           "metadata_comments": 1,
           "exact_code_sha256": "7a0c489ba40f6c4f67ba9db83190449001efb74981a8ce8de130c254135335e3"
         },
@@ -27895,9 +28196,9 @@
           "kind": "theorem",
           "anchor": "decl-Jech.Chapter11.separationStage_succ",
           "private": false,
-          "start": 9053,
-          "end": 9258,
-          "line": 163,
+          "start": 9089,
+          "end": 9294,
+          "line": 164,
           "metadata_comments": 1,
           "exact_code_sha256": "799ff273ee26ab663121482f9b615de0484924eba699f32bdf664a060088e850"
         },
@@ -27906,9 +28207,9 @@
           "kind": "theorem",
           "anchor": "decl-Jech.Chapter11.separationStage_spec",
           "private": false,
-          "start": 9672,
-          "end": 11217,
-          "line": 171,
+          "start": 9708,
+          "end": 11253,
+          "line": 172,
           "metadata_comments": 1,
           "exact_code_sha256": "63e6207700368a0c2fb8bb4a2d0f4434b490608195c6fb76d4a8e78b6970557b"
         },
@@ -27917,9 +28218,9 @@
           "kind": "theorem",
           "anchor": "decl-Jech.Chapter11.separationStage_extends",
           "private": false,
-          "start": 11567,
-          "end": 12192,
-          "line": 202,
+          "start": 11603,
+          "end": 12228,
+          "line": 203,
           "metadata_comments": 1,
           "exact_code_sha256": "9965f3181e14f6ae5b233aa83d28afa32f623d730fbf3f6e8dbd608ccf0641cd"
         },
@@ -27928,240 +28229,240 @@
           "kind": "theorem",
           "anchor": "decl-Jech.Chapter11.inseparable_baire_branches",
           "private": false,
-          "start": 12760,
-          "end": 14090,
-          "line": 218,
+          "start": 12766,
+          "end": 15340,
+          "line": 219,
           "metadata_comments": 1,
-          "exact_code_sha256": "d0a54f19bc20143ba4c8a3c720022032a8500e6c41e467094c518b859d144d42"
+          "exact_code_sha256": "02adcc237d15d209060f9b2cfa025d9158bcb2f0ad56b76fefe87cd92b0489ff"
         }
       ],
       "spans": [
         {
           "kind": "context",
           "start": 0,
-          "end": 79,
-          "bytes": 79
+          "end": 115,
+          "bytes": 115
         },
         {
           "kind": "narrative",
-          "start": 79,
-          "end": 1797,
+          "start": 115,
+          "end": 1833,
           "bytes": 1718
         },
         {
           "kind": "context",
-          "start": 1797,
-          "end": 1972,
+          "start": 1833,
+          "end": 2008,
           "bytes": 175
         },
         {
           "kind": "metadata",
-          "start": 1972,
-          "end": 2386,
+          "start": 2008,
+          "end": 2422,
           "bytes": 414
         },
         {
           "kind": "context",
-          "start": 2386,
-          "end": 2387,
+          "start": 2422,
+          "end": 2423,
           "bytes": 1
         },
         {
           "kind": "declaration",
-          "start": 2387,
-          "end": 3534,
+          "start": 2423,
+          "end": 3570,
           "bytes": 1173
         },
         {
           "kind": "metadata",
-          "start": 3534,
-          "end": 3888,
+          "start": 3570,
+          "end": 3924,
           "bytes": 354
         },
         {
           "kind": "context",
-          "start": 3888,
-          "end": 3889,
+          "start": 3924,
+          "end": 3925,
           "bytes": 1
         },
         {
           "kind": "declaration",
-          "start": 3889,
-          "end": 4157,
+          "start": 3925,
+          "end": 4193,
           "bytes": 276
         },
         {
           "kind": "metadata",
-          "start": 4157,
-          "end": 4507,
+          "start": 4193,
+          "end": 4543,
           "bytes": 350
         },
         {
           "kind": "context",
-          "start": 4507,
-          "end": 4508,
+          "start": 4543,
+          "end": 4544,
           "bytes": 1
         },
         {
           "kind": "declaration",
-          "start": 4508,
-          "end": 4790,
+          "start": 4544,
+          "end": 4826,
           "bytes": 283
         },
         {
           "kind": "metadata",
-          "start": 4790,
-          "end": 5151,
+          "start": 4826,
+          "end": 5187,
           "bytes": 361
         },
         {
           "kind": "context",
-          "start": 5151,
-          "end": 5152,
+          "start": 5187,
+          "end": 5188,
           "bytes": 1
         },
         {
           "kind": "declaration",
-          "start": 5152,
-          "end": 5462,
+          "start": 5188,
+          "end": 5498,
           "bytes": 310
         },
         {
           "kind": "declaration",
-          "start": 5462,
-          "end": 5977,
+          "start": 5498,
+          "end": 6013,
           "bytes": 543
         },
         {
           "kind": "metadata",
-          "start": 5977,
-          "end": 6441,
+          "start": 6013,
+          "end": 6477,
           "bytes": 464
         },
         {
           "kind": "context",
-          "start": 6441,
-          "end": 6442,
+          "start": 6477,
+          "end": 6478,
           "bytes": 1
         },
         {
           "kind": "declaration",
-          "start": 6442,
-          "end": 7865,
+          "start": 6478,
+          "end": 7901,
           "bytes": 1454
         },
         {
           "kind": "metadata",
-          "start": 7865,
-          "end": 8227,
+          "start": 7901,
+          "end": 8263,
           "bytes": 362
         },
         {
           "kind": "context",
-          "start": 8227,
-          "end": 8228,
+          "start": 8263,
+          "end": 8264,
           "bytes": 1
         },
         {
           "kind": "declaration",
-          "start": 8228,
-          "end": 8362,
+          "start": 8264,
+          "end": 8398,
           "bytes": 134
         },
         {
           "kind": "metadata",
-          "start": 8362,
-          "end": 8626,
+          "start": 8398,
+          "end": 8662,
           "bytes": 264
         },
         {
           "kind": "context",
-          "start": 8626,
-          "end": 8627,
+          "start": 8662,
+          "end": 8663,
           "bytes": 1
         },
         {
           "kind": "declaration",
-          "start": 8627,
-          "end": 8754,
+          "start": 8663,
+          "end": 8790,
           "bytes": 127
         },
         {
           "kind": "metadata",
-          "start": 8754,
-          "end": 9052,
+          "start": 8790,
+          "end": 9088,
           "bytes": 298
         },
         {
           "kind": "context",
-          "start": 9052,
-          "end": 9053,
+          "start": 9088,
+          "end": 9089,
           "bytes": 1
         },
         {
           "kind": "declaration",
-          "start": 9053,
-          "end": 9258,
+          "start": 9089,
+          "end": 9294,
           "bytes": 208
         },
         {
           "kind": "metadata",
-          "start": 9258,
-          "end": 9671,
+          "start": 9294,
+          "end": 9707,
           "bytes": 413
         },
         {
           "kind": "context",
-          "start": 9671,
-          "end": 9672,
+          "start": 9707,
+          "end": 9708,
           "bytes": 1
         },
         {
           "kind": "declaration",
-          "start": 9672,
-          "end": 11217,
+          "start": 9708,
+          "end": 11253,
           "bytes": 1569
         },
         {
           "kind": "metadata",
-          "start": 11217,
-          "end": 11566,
+          "start": 11253,
+          "end": 11602,
           "bytes": 349
         },
         {
           "kind": "context",
-          "start": 11566,
-          "end": 11567,
+          "start": 11602,
+          "end": 11603,
           "bytes": 1
         },
         {
           "kind": "declaration",
-          "start": 11567,
-          "end": 12192,
+          "start": 11603,
+          "end": 12228,
           "bytes": 641
         },
         {
           "kind": "metadata",
-          "start": 12192,
-          "end": 12759,
-          "bytes": 567
+          "start": 12228,
+          "end": 12765,
+          "bytes": 537
         },
         {
           "kind": "context",
-          "start": 12759,
-          "end": 12760,
+          "start": 12765,
+          "end": 12766,
           "bytes": 1
         },
         {
           "kind": "declaration",
-          "start": 12760,
-          "end": 14090,
-          "bytes": 1391
+          "start": 12766,
+          "end": 15340,
+          "bytes": 2653
         },
         {
           "kind": "context",
-          "start": 14090,
-          "end": 14109,
+          "start": 15340,
+          "end": 15359,
           "bytes": 19
         }
       ]
@@ -28768,16 +29069,16 @@
       "title": "Alternating projection and complement",
       "kind": "main",
       "anchor": "module-jech-chapter11-projectivehierarchy-42bbb44045",
-      "source_sha256": "74848a40d8ff9346f1fc98a95f720d36986fafb11590cc4fe5a9e9892370b89a",
-      "source_bytes": 12493,
-      "covered_bytes": 12493,
-      "source_characters": 12350,
-      "covered_characters": 12350,
+      "source_sha256": "a62198f7c414ee9ba8638128045cfea86a5387578f995b58db66b5d330ecca50",
+      "source_bytes": 16744,
+      "covered_bytes": 16744,
+      "source_characters": 16478,
+      "covered_characters": 16478,
       "coverage_exact": true,
       "narrative_blocks": 1,
-      "narrative_word_count": 258,
-      "visible_narrative_word_count": 172,
-      "folded_proof_word_count": 86,
+      "narrative_word_count": 255,
+      "visible_narrative_word_count": 167,
+      "folded_proof_word_count": 88,
       "proofs": [
         {
           "id": "proof-module-jech-chapter11-projectivehierarchy-42bbb44045-prose-1-1-19bc478d0d",
@@ -28801,86 +29102,185 @@
           "kind": "def",
           "anchor": "decl-Jech.Chapter11.projectionFamily",
           "private": false,
-          "start": 2638,
-          "end": 2728,
+          "start": 2605,
+          "end": 2730,
           "line": 62,
           "metadata_comments": 1,
-          "exact_code_sha256": "8d40c43a9f25f3148d9dcdd948e43a0c5bd923b66127df030b325bd971a80b95"
+          "exact_code_sha256": "a61d11ea17ba34f4cf95d68456c486a69fd605b3cb7e7bb7f575bfd86b5a3898"
         },
         {
           "name": "Jech.Chapter11.mem_projectionFamily",
           "kind": "theorem",
           "anchor": "decl-Jech.Chapter11.mem_projectionFamily",
           "private": false,
-          "start": 2989,
-          "end": 3131,
+          "start": 3029,
+          "end": 3325,
           "line": 69,
           "metadata_comments": 1,
-          "exact_code_sha256": "3f28787f38fabeb51e63e76e5cf80421efa6e31196e5b22a0953c426c06c45a8"
+          "exact_code_sha256": "7a65559544040717288e684795eadfa0a2ba8086101de83277590c459aa4f40d"
         },
         {
           "name": "Jech.Chapter11.projectionFamily_subset",
           "kind": "theorem",
           "anchor": "decl-Jech.Chapter11.projectionFamily_subset",
           "private": false,
-          "start": 3418,
-          "end": 3625,
-          "line": 77,
-          "metadata_comments": 1,
-          "exact_code_sha256": "af7615aa7b9af38fa0d0a2eef0e842621975feff121dd909d41be6a79d66adcc"
-        },
-        {
-          "name": "Jech.Chapter11.projectiveNaturalIndex",
-          "kind": "def",
-          "anchor": "decl-jech-chapter11-projectivehierarchy-jech-chapter11-projectivenaturalindex-3145264e47",
-          "private": true,
-          "start": 3625,
-          "end": 3775,
+          "start": 3612,
+          "end": 3709,
           "line": 82,
-          "metadata_comments": 0,
-          "exact_code_sha256": "288e51327a75e87852569fbe3685aba6a52b661b5c31f57e6407fc08604b0064"
+          "metadata_comments": 1,
+          "exact_code_sha256": "e0e198c08e83908aa98addde9d2c493d1b637c385a84d7ad18c9524117d40b5c"
         },
         {
-          "name": "Jech.Chapter11.projectiveNaturalIndex_vnat",
-          "kind": "theorem",
-          "anchor": "decl-ech-chapter11-projectivehierarchy-jech-chapter11-projectivenaturalindex-vnat-10ce31cf38",
-          "private": true,
-          "start": 3775,
-          "end": 4064,
-          "line": 86,
-          "metadata_comments": 0,
-          "exact_code_sha256": "93e219fbe3db4fa47914b364e21f3a59808e7d11cc9965dbaec0002e11ccbfc8"
-        },
-        {
-          "name": "Jech.Chapter11.projectiveNumeralSigma",
+          "name": "Jech.Chapter11.nextProjectiveSpace",
           "kind": "def",
-          "anchor": "decl-jech-chapter11-projectivehierarchy-jech-chapter11-projectivenumeralsigma-6962ee5a68",
+          "anchor": "decl-jech-chapter11-projectivehierarchy-jech-chapter11-nextprojectivespace-e5a17bd506",
           "private": true,
-          "start": 4064,
-          "end": 4397,
-          "line": 93,
+          "start": 3709,
+          "end": 3888,
+          "line": 85,
           "metadata_comments": 0,
-          "exact_code_sha256": "345c0b962e8723e90b9ebb5ca379447a252b6b3839dc7bf54580f775899ccac9"
+          "exact_code_sha256": "232fde5752a4f26f488097bb0e9e4d5d657d3b56dacfa8ae9e7f008ebd33dba9"
+        },
+        {
+          "name": "Jech.Chapter11.projectiveSpaces",
+          "kind": "def",
+          "anchor": "decl-jech-chapter11-projectivehierarchy-jech-chapter11-projectivespaces-8efab852e6",
+          "private": true,
+          "start": 3888,
+          "end": 3992,
+          "line": 89,
+          "metadata_comments": 0,
+          "exact_code_sha256": "78be60a45d2ba2b1630f0d26ebdec65efecbcaf977c873903fa735abd32970a2"
+        },
+        {
+          "name": "Jech.Chapter11.mem_projectiveSpaces_self",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter11-projectivehierarchy-jech-chapter11-mem-projectivespaces-self-5dfb706eb9",
+          "private": true,
+          "start": 3992,
+          "end": 4190,
+          "line": 92,
+          "metadata_comments": 0,
+          "exact_code_sha256": "b43ed70165048e21ba1104e60dfdd5b61a624ed43c54de228b9cda8409eb24ff"
+        },
+        {
+          "name": "Jech.Chapter11.next_mem_projectiveSpaces",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter11-projectivehierarchy-jech-chapter11-next-mem-projectivespaces-3f140a6b6f",
+          "private": true,
+          "start": 4190,
+          "end": 4694,
+          "line": 96,
+          "metadata_comments": 0,
+          "exact_code_sha256": "95ae57ecef96c2fe0c9f7c9e001005abc439e13fb72676ec80e936f78abc469d"
+        },
+        {
+          "name": "Jech.Chapter11.projectiveFamilyGraph",
+          "kind": "def",
+          "anchor": "decl-jech-chapter11-projectivehierarchy-jech-chapter11-projectivefamilygraph-d406571844",
+          "private": true,
+          "start": 4694,
+          "end": 4835,
+          "line": 104,
+          "metadata_comments": 0,
+          "exact_code_sha256": "21a95552aae0640cce586a40f876e10440500c6fc5b9fd8afc88b37a67491c6d"
+        },
+        {
+          "name": "Jech.Chapter11.value_projectiveFamilyGraph",
+          "kind": "theorem",
+          "anchor": "decl-ech-chapter11-projectivehierarchy-jech-chapter11-value-projectivefamilygraph-ace6673b06",
+          "private": true,
+          "start": 4835,
+          "end": 5208,
+          "line": 107,
+          "metadata_comments": 0,
+          "exact_code_sha256": "10623f68fa12c1b027dd9e1174929224d807582789913cdd376338f2f879f0e9"
+        },
+        {
+          "name": "Jech.Chapter11.nextProjectiveLevel",
+          "kind": "def",
+          "anchor": "decl-jech-chapter11-projectivehierarchy-jech-chapter11-nextprojectivelevel-35717299a8",
+          "private": true,
+          "start": 5208,
+          "end": 5460,
+          "line": 118,
+          "metadata_comments": 0,
+          "exact_code_sha256": "59b6f15a608474cdfb247e77093524f5665a4398c15bacb8529561c517789f99"
+        },
+        {
+          "name": "Jech.Chapter11.projectiveLevels",
+          "kind": "def",
+          "anchor": "decl-jech-chapter11-projectivehierarchy-jech-chapter11-projectivelevels-ddfdea1e00",
+          "private": true,
+          "start": 5460,
+          "end": 5643,
+          "line": 124,
+          "metadata_comments": 0,
+          "exact_code_sha256": "216866036f8852782a43f7c52460bcf82639c35de5303fba08b0bc3ff5037cac"
+        },
+        {
+          "name": "Jech.Chapter11.positiveProjectiveLevel",
+          "kind": "def",
+          "anchor": "decl-jech-chapter11-projectivehierarchy-jech-chapter11-positiveprojectivelevel-b9a29e8390",
+          "private": true,
+          "start": 5643,
+          "end": 5754,
+          "line": 128,
+          "metadata_comments": 0,
+          "exact_code_sha256": "78e00767dd32ca9fdc33a59b2b7681961778d722661a065901446308f68ae426"
+        },
+        {
+          "name": "Jech.Chapter11.positiveProjectiveLevel_zero",
+          "kind": "theorem",
+          "anchor": "decl-ch-chapter11-projectivehierarchy-jech-chapter11-positiveprojectivelevel-zero-5172b28ba5",
+          "private": true,
+          "start": 5754,
+          "end": 6078,
+          "line": 131,
+          "metadata_comments": 0,
+          "exact_code_sha256": "18ab8f2c1ff2860872164b702451c1c1082228c37e328f3a156dec9b5ebaf252"
+        },
+        {
+          "name": "Jech.Chapter11.positiveProjectiveLevel_succ",
+          "kind": "theorem",
+          "anchor": "decl-ch-chapter11-projectivehierarchy-jech-chapter11-positiveprojectivelevel-succ-4bff772205",
+          "private": true,
+          "start": 6078,
+          "end": 6584,
+          "line": 137,
+          "metadata_comments": 0,
+          "exact_code_sha256": "cc225f81971d1f40e4afd371608ef470904c24b81692e8b0ff53fd4d77627bdd"
+        },
+        {
+          "name": "Jech.Chapter11.positiveProjectiveLevel_agree",
+          "kind": "theorem",
+          "anchor": "decl-h-chapter11-projectivehierarchy-jech-chapter11-positiveprojectivelevel-agree-2f23a0ed60",
+          "private": true,
+          "start": 6584,
+          "end": 7269,
+          "line": 144,
+          "metadata_comments": 0,
+          "exact_code_sha256": "560fead66701f7dbcd4ca30edf08ceb10ca0c80e650ae1f2d6baf798b4e0d610"
         },
         {
           "name": "Jech.Chapter11.projectiveSigma",
           "kind": "def",
           "anchor": "decl-Jech.Chapter11.projectiveSigma",
           "private": false,
-          "start": 4793,
-          "end": 4903,
-          "line": 106,
+          "start": 7658,
+          "end": 7867,
+          "line": 162,
           "metadata_comments": 1,
-          "exact_code_sha256": "9af0b735b4c510c5ea7b4d8213231bb509f24b3e6cce3433be39abebdbbed190"
+          "exact_code_sha256": "57ddd09f0c6468fd40c522ef50940ab61c2c915b0daf12bd938340ba60f3cf6f"
         },
         {
           "name": "Jech.Chapter11.projectivePi",
           "kind": "def",
           "anchor": "decl-Jech.Chapter11.projectivePi",
           "private": false,
-          "start": 5194,
-          "end": 5290,
-          "line": 113,
+          "start": 8158,
+          "end": 8254,
+          "line": 172,
           "metadata_comments": 1,
           "exact_code_sha256": "38071c1e8705c5fd2a90300d430badd5ce271e4f1697df8445b97e76e723a346"
         },
@@ -28889,75 +29289,86 @@
           "kind": "def",
           "anchor": "decl-Jech.Chapter11.projectiveDelta",
           "private": false,
-          "start": 5602,
-          "end": 5709,
-          "line": 120,
+          "start": 8566,
+          "end": 8673,
+          "line": 179,
           "metadata_comments": 1,
           "exact_code_sha256": "5389393d7bad22796778d2bc1b31c48e5ca7f6c861128af61de2dd3b0176f486"
         },
         {
-          "name": "Jech.Chapter11.projectiveSigma_vnat",
+          "name": "Jech.Chapter11.projectiveSigma_at_successor",
           "kind": "theorem",
-          "anchor": "decl-jech-chapter11-projectivehierarchy-jech-chapter11-projectivesigma-vnat-b266fd2ef8",
+          "anchor": "decl-ch-chapter11-projectivehierarchy-jech-chapter11-projectivesigma-at-successor-2f75b8bead",
           "private": true,
-          "start": 5709,
-          "end": 5891,
-          "line": 123,
+          "start": 8673,
+          "end": 9010,
+          "line": 182,
           "metadata_comments": 0,
-          "exact_code_sha256": "a802df6b2a1909537c3958e2c07bac5cb751a60224de80976875756e5200dc9a"
+          "exact_code_sha256": "be7f51a9bcab52e0620bc6db262ffc6771a82659fb492b52b2ebaddc78f6e8d2"
         },
         {
           "name": "Jech.Chapter11.projectiveSigma_zero",
           "kind": "theorem",
           "anchor": "decl-Jech.Chapter11.projectiveSigma_zero",
           "private": false,
-          "start": 6176,
-          "end": 6338,
-          "line": 131,
+          "start": 9278,
+          "end": 9416,
+          "line": 192,
           "metadata_comments": 1,
-          "exact_code_sha256": "1aaae2cce81d338a0141052abd2acbd7d2ee67f3f1e08d67afc74b6b7f461ba9"
+          "exact_code_sha256": "8366b45ae91f3e8ed3cf4817229f4dee23125579bdfb2cbc59cf4575e2ee6fbc"
+        },
+        {
+          "name": "Jech.Chapter11.projectiveSigma_outside_omega",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.projectiveSigma_outside_omega",
+          "private": false,
+          "start": 9706,
+          "end": 9880,
+          "line": 199,
+          "metadata_comments": 1,
+          "exact_code_sha256": "790b08b4b3142eecfb86ca10e787bd5e7c48e3a277e2ab4b6db835644fd922f5"
         },
         {
           "name": "Jech.Chapter11.projectiveSigma_one",
           "kind": "theorem",
           "anchor": "decl-Jech.Chapter11.projectiveSigma_one",
           "private": false,
-          "start": 6647,
-          "end": 6842,
-          "line": 140,
+          "start": 10184,
+          "end": 10443,
+          "line": 207,
           "metadata_comments": 1,
-          "exact_code_sha256": "c9d5de36a13c8d39de21e43c3fca2c7fec8ab7d66ee62e69b04e4c2f2308871a"
+          "exact_code_sha256": "296f1b8da7df71e2f186a134fd01ffd1f85df85b13a814083e0c72deb086f636"
         },
         {
           "name": "Jech.Chapter11.projectiveSigma_succ",
           "kind": "theorem",
           "anchor": "decl-Jech.Chapter11.projectiveSigma_succ",
           "private": false,
-          "start": 7202,
-          "end": 7866,
-          "line": 150,
+          "start": 10828,
+          "end": 11827,
+          "line": 216,
           "metadata_comments": 1,
-          "exact_code_sha256": "712890267112d29e450db18167607cc5719e17e4e70eab039a5dc5e4f8662a60"
+          "exact_code_sha256": "77b09d4b8c5907ba5f322402c407a23e0ec7586826c9fd2f1643adc8045b1b8f"
         },
         {
           "name": "Jech.Chapter11.projectiveSigma_subset",
           "kind": "theorem",
           "anchor": "decl-Jech.Chapter11.projectiveSigma_subset",
           "private": false,
-          "start": 8178,
-          "end": 8559,
-          "line": 168,
+          "start": 12129,
+          "end": 12687,
+          "line": 238,
           "metadata_comments": 1,
-          "exact_code_sha256": "438ab08a43f9338f180a92ff29dcdecb6194fb623737055ab3e3476c209c2da8"
+          "exact_code_sha256": "c00208fcff4a7ba2e1440260a363e0de1f4dd0fd72ec99d953551197e67ffa66"
         },
         {
           "name": "Jech.Chapter11.projectivePi_subset",
           "kind": "theorem",
           "anchor": "decl-Jech.Chapter11.projectivePi_subset",
           "private": false,
-          "start": 8843,
-          "end": 8971,
-          "line": 184,
+          "start": 12971,
+          "end": 13099,
+          "line": 258,
           "metadata_comments": 1,
           "exact_code_sha256": "0e23559cb675a4f9c367c6b9e854ffad3923623b8bd703ad3eabbf134341fede"
         },
@@ -28966,9 +29377,9 @@
           "kind": "theorem",
           "anchor": "decl-Jech.Chapter11.projectiveSigma_complement",
           "private": false,
-          "start": 9296,
-          "end": 9458,
-          "line": 191,
+          "start": 13424,
+          "end": 13586,
+          "line": 265,
           "metadata_comments": 1,
           "exact_code_sha256": "bf9201871506b86a06ec2e15a47791bb876e3830a0d3557add62ca8a255a5b9a"
         },
@@ -28977,9 +29388,9 @@
           "kind": "theorem",
           "anchor": "decl-Jech.Chapter11.projectivePi_complement",
           "private": false,
-          "start": 9772,
-          "end": 10037,
-          "line": 198,
+          "start": 13900,
+          "end": 14165,
+          "line": 272,
           "metadata_comments": 1,
           "exact_code_sha256": "51b4933014825a82b64f785862aa0e05af26d55c7a3905f00322f43c95252153"
         },
@@ -28988,9 +29399,9 @@
           "kind": "theorem",
           "anchor": "decl-Jech.Chapter11.mem_projectivePi",
           "private": false,
-          "start": 10362,
-          "end": 10708,
-          "line": 207,
+          "start": 14490,
+          "end": 14836,
+          "line": 281,
           "metadata_comments": 1,
           "exact_code_sha256": "77b217ae1ace6129b07fedf14dad27ad8fa4307571696429ba28368e824e33a0"
         },
@@ -28999,9 +29410,9 @@
           "kind": "theorem",
           "anchor": "decl-Jech.Chapter11.mem_projectiveDelta",
           "private": false,
-          "start": 10992,
-          "end": 11136,
-          "line": 220,
+          "start": 15120,
+          "end": 15264,
+          "line": 294,
           "metadata_comments": 1,
           "exact_code_sha256": "22425a71b6ddfec54cf2fb0484110dbf1f178f1d862240ff83c3f827ba9a117c"
         },
@@ -29010,9 +29421,9 @@
           "kind": "theorem",
           "anchor": "decl-Jech.Chapter11.mem_projectivePi_one",
           "private": false,
-          "start": 11461,
-          "end": 11651,
-          "line": 227,
+          "start": 15589,
+          "end": 15779,
+          "line": 301,
           "metadata_comments": 1,
           "exact_code_sha256": "f0c6ade7ec93a98f0250f23d8c3dce399c9726921034e708d81a1dbb0461c2c1"
         },
@@ -29021,9 +29432,9 @@
           "kind": "theorem",
           "anchor": "decl-Jech.Chapter11.mem_projectiveDelta_one",
           "private": false,
-          "start": 11999,
-          "end": 12331,
-          "line": 235,
+          "start": 16127,
+          "end": 16459,
+          "line": 309,
           "metadata_comments": 1,
           "exact_code_sha256": "7b127dba00493e0495ac37006728b1d31ab074b35cd0fd48f29598795b8695bc"
         }
@@ -29032,355 +29443,427 @@
         {
           "kind": "context",
           "start": 0,
-          "end": 41,
-          "bytes": 41
+          "end": 77,
+          "bytes": 77
         },
         {
           "kind": "narrative",
-          "start": 41,
-          "end": 2139,
-          "bytes": 2098
+          "start": 77,
+          "end": 2095,
+          "bytes": 2018
         },
         {
           "kind": "context",
-          "start": 2139,
-          "end": 2314,
+          "start": 2095,
+          "end": 2270,
           "bytes": 175
         },
         {
           "kind": "metadata",
-          "start": 2314,
-          "end": 2637,
-          "bytes": 323
+          "start": 2270,
+          "end": 2604,
+          "bytes": 334
         },
         {
           "kind": "context",
-          "start": 2637,
-          "end": 2638,
+          "start": 2604,
+          "end": 2605,
           "bytes": 1
         },
         {
           "kind": "declaration",
-          "start": 2638,
-          "end": 2728,
-          "bytes": 90
+          "start": 2605,
+          "end": 2730,
+          "bytes": 132
         },
         {
           "kind": "metadata",
-          "start": 2728,
-          "end": 2988,
-          "bytes": 260
+          "start": 2730,
+          "end": 3028,
+          "bytes": 298
         },
         {
           "kind": "context",
-          "start": 2988,
-          "end": 2989,
+          "start": 3028,
+          "end": 3029,
           "bytes": 1
         },
         {
           "kind": "declaration",
-          "start": 2989,
-          "end": 3131,
-          "bytes": 154
+          "start": 3029,
+          "end": 3325,
+          "bytes": 318
         },
         {
           "kind": "metadata",
-          "start": 3131,
-          "end": 3417,
+          "start": 3325,
+          "end": 3611,
           "bytes": 286
         },
         {
           "kind": "context",
-          "start": 3417,
-          "end": 3418,
+          "start": 3611,
+          "end": 3612,
           "bytes": 1
         },
         {
           "kind": "declaration",
-          "start": 3418,
-          "end": 3625,
-          "bytes": 214
+          "start": 3612,
+          "end": 3709,
+          "bytes": 100
         },
         {
           "kind": "declaration",
-          "start": 3625,
-          "end": 3775,
-          "bytes": 152
+          "start": 3709,
+          "end": 3888,
+          "bytes": 179
         },
         {
           "kind": "declaration",
-          "start": 3775,
-          "end": 4064,
-          "bytes": 295
+          "start": 3888,
+          "end": 3992,
+          "bytes": 104
         },
         {
           "kind": "declaration",
-          "start": 4064,
-          "end": 4397,
-          "bytes": 339
+          "start": 3992,
+          "end": 4190,
+          "bytes": 205
+        },
+        {
+          "kind": "declaration",
+          "start": 4190,
+          "end": 4694,
+          "bytes": 518
+        },
+        {
+          "kind": "declaration",
+          "start": 4694,
+          "end": 4835,
+          "bytes": 143
+        },
+        {
+          "kind": "declaration",
+          "start": 4835,
+          "end": 5208,
+          "bytes": 389
+        },
+        {
+          "kind": "declaration",
+          "start": 5208,
+          "end": 5460,
+          "bytes": 252
+        },
+        {
+          "kind": "declaration",
+          "start": 5460,
+          "end": 5643,
+          "bytes": 183
+        },
+        {
+          "kind": "declaration",
+          "start": 5643,
+          "end": 5754,
+          "bytes": 111
+        },
+        {
+          "kind": "declaration",
+          "start": 5754,
+          "end": 6078,
+          "bytes": 327
+        },
+        {
+          "kind": "declaration",
+          "start": 6078,
+          "end": 6584,
+          "bytes": 512
+        },
+        {
+          "kind": "declaration",
+          "start": 6584,
+          "end": 7269,
+          "bytes": 728
         },
         {
           "kind": "metadata",
-          "start": 4397,
-          "end": 4792,
-          "bytes": 395
+          "start": 7269,
+          "end": 7657,
+          "bytes": 388
         },
         {
           "kind": "context",
-          "start": 4792,
-          "end": 4793,
+          "start": 7657,
+          "end": 7658,
           "bytes": 1
         },
         {
           "kind": "declaration",
-          "start": 4793,
-          "end": 4903,
-          "bytes": 110
+          "start": 7658,
+          "end": 7867,
+          "bytes": 216
         },
         {
           "kind": "metadata",
-          "start": 4903,
-          "end": 5193,
+          "start": 7867,
+          "end": 8157,
           "bytes": 290
         },
         {
           "kind": "context",
-          "start": 5193,
-          "end": 5194,
+          "start": 8157,
+          "end": 8158,
           "bytes": 1
         },
         {
           "kind": "declaration",
-          "start": 5194,
-          "end": 5290,
+          "start": 8158,
+          "end": 8254,
           "bytes": 96
         },
         {
           "kind": "metadata",
-          "start": 5290,
-          "end": 5601,
+          "start": 8254,
+          "end": 8565,
           "bytes": 311
         },
         {
           "kind": "context",
-          "start": 5601,
-          "end": 5602,
+          "start": 8565,
+          "end": 8566,
           "bytes": 1
         },
         {
           "kind": "declaration",
-          "start": 5602,
-          "end": 5709,
+          "start": 8566,
+          "end": 8673,
           "bytes": 107
         },
         {
           "kind": "declaration",
-          "start": 5709,
-          "end": 5891,
-          "bytes": 182
+          "start": 8673,
+          "end": 9010,
+          "bytes": 344
         },
         {
           "kind": "metadata",
-          "start": 5891,
-          "end": 6175,
-          "bytes": 284
+          "start": 9010,
+          "end": 9277,
+          "bytes": 267
         },
         {
           "kind": "context",
-          "start": 6175,
-          "end": 6176,
+          "start": 9277,
+          "end": 9278,
           "bytes": 1
         },
         {
           "kind": "declaration",
-          "start": 6176,
-          "end": 6338,
-          "bytes": 162
+          "start": 9278,
+          "end": 9416,
+          "bytes": 138
         },
         {
           "kind": "metadata",
-          "start": 6338,
-          "end": 6646,
-          "bytes": 308
+          "start": 9416,
+          "end": 9705,
+          "bytes": 289
         },
         {
           "kind": "context",
-          "start": 6646,
-          "end": 6647,
+          "start": 9705,
+          "end": 9706,
           "bytes": 1
         },
         {
           "kind": "declaration",
-          "start": 6647,
-          "end": 6842,
-          "bytes": 195
+          "start": 9706,
+          "end": 9880,
+          "bytes": 178
         },
         {
           "kind": "metadata",
-          "start": 6842,
-          "end": 7201,
-          "bytes": 359
+          "start": 9880,
+          "end": 10183,
+          "bytes": 303
         },
         {
           "kind": "context",
-          "start": 7201,
-          "end": 7202,
+          "start": 10183,
+          "end": 10184,
           "bytes": 1
         },
         {
           "kind": "declaration",
-          "start": 7202,
-          "end": 7866,
-          "bytes": 673
+          "start": 10184,
+          "end": 10443,
+          "bytes": 259
         },
         {
           "kind": "metadata",
-          "start": 7866,
-          "end": 8177,
-          "bytes": 311
-        },
-        {
-          "kind": "context",
-          "start": 8177,
-          "end": 8178,
-          "bytes": 1
-        },
-        {
-          "kind": "declaration",
-          "start": 8178,
-          "end": 8559,
+          "start": 10443,
+          "end": 10827,
           "bytes": 384
         },
         {
+          "kind": "context",
+          "start": 10827,
+          "end": 10828,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 10828,
+          "end": 11827,
+          "bytes": 1011
+        },
+        {
           "kind": "metadata",
-          "start": 8559,
-          "end": 8842,
+          "start": 11827,
+          "end": 12128,
+          "bytes": 301
+        },
+        {
+          "kind": "context",
+          "start": 12128,
+          "end": 12129,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 12129,
+          "end": 12687,
+          "bytes": 573
+        },
+        {
+          "kind": "metadata",
+          "start": 12687,
+          "end": 12970,
           "bytes": 283
         },
         {
           "kind": "context",
-          "start": 8842,
-          "end": 8843,
+          "start": 12970,
+          "end": 12971,
           "bytes": 1
         },
         {
           "kind": "declaration",
-          "start": 8843,
-          "end": 8971,
+          "start": 12971,
+          "end": 13099,
           "bytes": 131
         },
         {
           "kind": "metadata",
-          "start": 8971,
-          "end": 9295,
+          "start": 13099,
+          "end": 13423,
           "bytes": 326
         },
         {
           "kind": "context",
-          "start": 9295,
-          "end": 9296,
+          "start": 13423,
+          "end": 13424,
           "bytes": 1
         },
         {
           "kind": "declaration",
-          "start": 9296,
-          "end": 9458,
+          "start": 13424,
+          "end": 13586,
           "bytes": 172
         },
         {
           "kind": "metadata",
-          "start": 9458,
-          "end": 9771,
+          "start": 13586,
+          "end": 13899,
           "bytes": 315
         },
         {
           "kind": "context",
-          "start": 9771,
-          "end": 9772,
+          "start": 13899,
+          "end": 13900,
           "bytes": 1
         },
         {
           "kind": "declaration",
-          "start": 9772,
-          "end": 10037,
+          "start": 13900,
+          "end": 14165,
           "bytes": 275
         },
         {
           "kind": "metadata",
-          "start": 10037,
-          "end": 10361,
+          "start": 14165,
+          "end": 14489,
           "bytes": 324
         },
         {
           "kind": "context",
-          "start": 10361,
-          "end": 10362,
+          "start": 14489,
+          "end": 14490,
           "bytes": 1
         },
         {
           "kind": "declaration",
-          "start": 10362,
-          "end": 10708,
+          "start": 14490,
+          "end": 14836,
           "bytes": 369
         },
         {
           "kind": "metadata",
-          "start": 10708,
-          "end": 10991,
+          "start": 14836,
+          "end": 15119,
           "bytes": 283
         },
         {
           "kind": "context",
-          "start": 10991,
-          "end": 10992,
+          "start": 15119,
+          "end": 15120,
           "bytes": 1
         },
         {
           "kind": "declaration",
-          "start": 10992,
-          "end": 11136,
+          "start": 15120,
+          "end": 15264,
           "bytes": 157
         },
         {
           "kind": "metadata",
-          "start": 11136,
-          "end": 11460,
+          "start": 15264,
+          "end": 15588,
           "bytes": 324
         },
         {
           "kind": "context",
-          "start": 11460,
-          "end": 11461,
+          "start": 15588,
+          "end": 15589,
           "bytes": 1
         },
         {
           "kind": "declaration",
-          "start": 11461,
-          "end": 11651,
+          "start": 15589,
+          "end": 15779,
           "bytes": 200
         },
         {
           "kind": "metadata",
-          "start": 11651,
-          "end": 11998,
+          "start": 15779,
+          "end": 16126,
           "bytes": 347
         },
         {
           "kind": "context",
-          "start": 11998,
-          "end": 11999,
+          "start": 16126,
+          "end": 16127,
           "bytes": 1
         },
         {
           "kind": "declaration",
-          "start": 11999,
-          "end": 12331,
+          "start": 16127,
+          "end": 16459,
           "bytes": 357
         },
         {
           "kind": "context",
-          "start": 12331,
-          "end": 12350,
+          "start": 16459,
+          "end": 16478,
           "bytes": 19
         }
       ]
@@ -31710,10 +32193,573 @@
           "bytes": 19
         }
       ]
+    },
+    {
+      "path": "Jech/Chapter11/OrdinalPolishPreliminaries.lean",
+      "title": "Compatible complete metrics in the ordinal-real presentation",
+      "kind": "main",
+      "anchor": "module-jech-chapter11-ordinalpolishpreliminaries-d4ac025b6e",
+      "source_sha256": "fde3af38c641310b684d3271c9527070fda66b3b9ef137435fa331fb680242c7",
+      "source_bytes": 20098,
+      "covered_bytes": 20098,
+      "source_characters": 19640,
+      "covered_characters": 19640,
+      "coverage_exact": true,
+      "narrative_blocks": 1,
+      "narrative_word_count": 49,
+      "visible_narrative_word_count": 49,
+      "folded_proof_word_count": 0,
+      "proofs": [],
+      "exercises": [],
+      "narrative_math": {
+        "inline": 0,
+        "display": 0
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter11.pullbackOrdinalMetric",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter11.pullbackOrdinalMetric",
+          "private": false,
+          "start": 1015,
+          "end": 1204,
+          "line": 26,
+          "metadata_comments": 1,
+          "exact_code_sha256": "caf94385f6c4ed5ce7475065e2d089ed01919af8a78fd6dcf1b0099ab6811e84"
+        },
+        {
+          "name": "Jech.Chapter11.pulled_distance_mem",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter11-ordinalpolishpreliminaries-jech-chapter11-pulled-distance-mem-749d364e46",
+          "private": true,
+          "start": 1204,
+          "end": 1540,
+          "line": 30,
+          "metadata_comments": 0,
+          "exact_code_sha256": "20046c259915ec2671e3fd51cb1488460f5d4509406802e350f66f6198bb7272"
+        },
+        {
+          "name": "Jech.Chapter11.ordinalMetricDistance_pullback",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.ordinalMetricDistance_pullback",
+          "private": false,
+          "start": 1838,
+          "end": 2492,
+          "line": 39,
+          "metadata_comments": 1,
+          "exact_code_sha256": "05f1e68e193650cf088f24d87f391804180d5e43183650b2a1abbf4572d461da"
+        },
+        {
+          "name": "Jech.Chapter11.pullbackOrdinalMetric_isMetric",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.pullbackOrdinalMetric_isMetric",
+          "private": false,
+          "start": 2892,
+          "end": 4189,
+          "line": 55,
+          "metadata_comments": 1,
+          "exact_code_sha256": "1e5562c82283a7b0c45ecc63c1b516a7a77dd675aa248aca059bc5d8f3ba7f86"
+        },
+        {
+          "name": "Jech.Chapter11.pullbackOrdinalMetric_ball",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.pullbackOrdinalMetric_ball",
+          "private": false,
+          "start": 4530,
+          "end": 5263,
+          "line": 83,
+          "metadata_comments": 1,
+          "exact_code_sha256": "e8300dc7c845fc05cfa72b5859c9e3dde03600ff1852f45a2b5a9a8e6ac1da92"
+        },
+        {
+          "name": "Jech.Chapter11.pullbackOrdinalMetric_topology",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.pullbackOrdinalMetric_topology",
+          "private": false,
+          "start": 5688,
+          "end": 7011,
+          "line": 104,
+          "metadata_comments": 1,
+          "exact_code_sha256": "82f4c590a629f58d5463b754faa719004a77400209f603fa8af7c26427adc917"
+        },
+        {
+          "name": "Jech.Chapter11.pullbackOrdinalMetric_complete",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.pullbackOrdinalMetric_complete",
+          "private": false,
+          "start": 7423,
+          "end": 8540,
+          "line": 137,
+          "metadata_comments": 1,
+          "exact_code_sha256": "aecb9f3c421bc154bb7e015e553a99513808d8091b73dcd5c6d5d94c8746e922"
+        },
+        {
+          "name": "Jech.Chapter11.ordinalPolish_complete_metric",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.ordinalPolish_complete_metric",
+          "private": false,
+          "start": 8970,
+          "end": 9474,
+          "line": 166,
+          "metadata_comments": 1,
+          "exact_code_sha256": "150e271ca7a239afa6b7f2c517315583f9e6ff3208ded30d5b82d5f81738a24a"
+        },
+        {
+          "name": "Jech.Chapter11.ordinal_sum_lt_sum",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter11-ordinalpolishpreliminaries-jech-chapter11-ordinal-sum-lt-sum-ff6f820837",
+          "private": true,
+          "start": 9474,
+          "end": 9909,
+          "line": 176,
+          "metadata_comments": 0,
+          "exact_code_sha256": "737d99bf0232bc53de7bb5e3f770f0f95f82a797167db54ad9e453429f6e96c2"
+        },
+        {
+          "name": "Jech.Chapter11.ordinal_rational_small_radius",
+          "kind": "theorem",
+          "anchor": "decl-er11-ordinalpolishpreliminaries-jech-chapter11-ordinal-rational-small-radius-edc5198d7e",
+          "private": true,
+          "start": 9909,
+          "end": 11429,
+          "line": 183,
+          "metadata_comments": 0,
+          "exact_code_sha256": "5612e205e8d2ff407da03a72ab271acc2ed0602980542efdce7ddc07f9e7260a"
+        },
+        {
+          "name": "Jech.Chapter11.positiveOrdinalRationalRadii",
+          "kind": "def",
+          "anchor": "decl-ter11-ordinalpolishpreliminaries-jech-chapter11-positiveordinalrationalradii-561b5c2100",
+          "private": true,
+          "start": 11429,
+          "end": 11585,
+          "line": 210,
+          "metadata_comments": 0,
+          "exact_code_sha256": "1ba7da22b56cbbc5d34ecc124e8fe209517f0d241ea6a173f274d7c518506d5b"
+        },
+        {
+          "name": "Jech.Chapter11.ordinalDenseMetricBasis",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter11.ordinalDenseMetricBasis",
+          "private": false,
+          "start": 11932,
+          "end": 12106,
+          "line": 217,
+          "metadata_comments": 1,
+          "exact_code_sha256": "d93531bc55879469c15c3051453e65969815b2b75484d258c20c755dd3822aba"
+        },
+        {
+          "name": "Jech.Chapter11.principal_radius_mem",
+          "kind": "theorem",
+          "anchor": "decl-ech-chapter11-ordinalpolishpreliminaries-jech-chapter11-principal-radius-mem-112d5b3c9a",
+          "private": true,
+          "start": 12106,
+          "end": 12328,
+          "line": 221,
+          "metadata_comments": 0,
+          "exact_code_sha256": "941821047693783f03c00ed51cf3e56ef1e38fa2858685aba0ecb19618aaea8b"
+        },
+        {
+          "name": "Jech.Chapter11.ordinalDenseMetricBasis_isBasis",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.ordinalDenseMetricBasis_isBasis",
+          "private": false,
+          "start": 12812,
+          "end": 14781,
+          "line": 230,
+          "metadata_comments": 1,
+          "exact_code_sha256": "1da1564e49c7cf49786d4afc65e9b1ca3648e6d30c156aee250bb0928c099df5"
+        },
+        {
+          "name": "Jech.Chapter11.ordinalDenseMetricBasis_atMostCountable",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.ordinalDenseMetricBasis_atMostCountable",
+          "private": false,
+          "start": 15143,
+          "end": 15423,
+          "line": 271,
+          "metadata_comments": 1,
+          "exact_code_sha256": "c4b9618249416b9d14ae44d795dce9e6a402c45a48e030a001c380a49dcdc089"
+        },
+        {
+          "name": "Jech.Chapter11.ordinalPolish_secondCountable",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.ordinalPolish_secondCountable",
+          "private": false,
+          "start": 15774,
+          "end": 16114,
+          "line": 280,
+          "metadata_comments": 1,
+          "exact_code_sha256": "11cdb0bd89ff86638d8f901b03bdc49fce847cd37611b3916a93ed8d7da1a1e5"
+        },
+        {
+          "name": "Jech.Chapter11.ordinal_distance_positive",
+          "kind": "theorem",
+          "anchor": "decl-hapter11-ordinalpolishpreliminaries-jech-chapter11-ordinal-distance-positive-ea015f4491",
+          "private": true,
+          "start": 16114,
+          "end": 16390,
+          "line": 286,
+          "metadata_comments": 0,
+          "exact_code_sha256": "c5093c1cc138a4bae16427163710218df1a7792034925867cace74b15345f46b"
+        },
+        {
+          "name": "Jech.Chapter11.ordinalMetricTopology_t1",
+          "kind": "theorem",
+          "anchor": "decl-chapter11-ordinalpolishpreliminaries-jech-chapter11-ordinalmetrictopology-t1-5ddb077aca",
+          "private": true,
+          "start": 16390,
+          "end": 17184,
+          "line": 291,
+          "metadata_comments": 0,
+          "exact_code_sha256": "28f277492247e17a467c73867d564cb32a4bd049dd0f8e6b69b63487843f9ae0"
+        },
+        {
+          "name": "Jech.Chapter11.ordinalMetricTopology_hausdorff",
+          "kind": "theorem",
+          "anchor": "decl-11-ordinalpolishpreliminaries-jech-chapter11-ordinalmetrictopology-hausdorff-3fd914d258",
+          "private": true,
+          "start": 17184,
+          "end": 18471,
+          "line": 310,
+          "metadata_comments": 0,
+          "exact_code_sha256": "7d73ed50b10f0510db5f874be082cff8091da39fc494fdef0b66b7b80e8a616e"
+        },
+        {
+          "name": "Jech.Chapter11.ordinalPolish_t1",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.ordinalPolish_t1",
+          "private": false,
+          "start": 18810,
+          "end": 19007,
+          "line": 335,
+          "metadata_comments": 1,
+          "exact_code_sha256": "d64b85a049c55af3435d6fbb93b1986774d825073b360bd295f42c25bbd71ad4"
+        },
+        {
+          "name": "Jech.Chapter11.ordinalPolish_hausdorff",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter11.ordinalPolish_hausdorff",
+          "private": false,
+          "start": 19403,
+          "end": 19621,
+          "line": 343,
+          "metadata_comments": 1,
+          "exact_code_sha256": "f16406b3315b96e92ab08ec6c90490332cc385b3d490237d2600777900ac05f4"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 130,
+          "bytes": 130
+        },
+        {
+          "kind": "narrative",
+          "start": 130,
+          "end": 466,
+          "bytes": 336
+        },
+        {
+          "kind": "context",
+          "start": 466,
+          "end": 641,
+          "bytes": 175
+        },
+        {
+          "kind": "metadata",
+          "start": 641,
+          "end": 1014,
+          "bytes": 373
+        },
+        {
+          "kind": "context",
+          "start": 1014,
+          "end": 1015,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 1015,
+          "end": 1204,
+          "bytes": 189
+        },
+        {
+          "kind": "declaration",
+          "start": 1204,
+          "end": 1540,
+          "bytes": 349
+        },
+        {
+          "kind": "metadata",
+          "start": 1540,
+          "end": 1837,
+          "bytes": 297
+        },
+        {
+          "kind": "context",
+          "start": 1837,
+          "end": 1838,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 1838,
+          "end": 2492,
+          "bytes": 667
+        },
+        {
+          "kind": "metadata",
+          "start": 2492,
+          "end": 2891,
+          "bytes": 399
+        },
+        {
+          "kind": "context",
+          "start": 2891,
+          "end": 2892,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 2892,
+          "end": 4189,
+          "bytes": 1314
+        },
+        {
+          "kind": "metadata",
+          "start": 4189,
+          "end": 4529,
+          "bytes": 340
+        },
+        {
+          "kind": "context",
+          "start": 4529,
+          "end": 4530,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 4530,
+          "end": 5263,
+          "bytes": 758
+        },
+        {
+          "kind": "metadata",
+          "start": 5263,
+          "end": 5687,
+          "bytes": 424
+        },
+        {
+          "kind": "context",
+          "start": 5687,
+          "end": 5688,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 5688,
+          "end": 7011,
+          "bytes": 1365
+        },
+        {
+          "kind": "metadata",
+          "start": 7011,
+          "end": 7422,
+          "bytes": 411
+        },
+        {
+          "kind": "context",
+          "start": 7422,
+          "end": 7423,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 7423,
+          "end": 8540,
+          "bytes": 1157
+        },
+        {
+          "kind": "metadata",
+          "start": 8540,
+          "end": 8969,
+          "bytes": 429
+        },
+        {
+          "kind": "context",
+          "start": 8969,
+          "end": 8970,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 8970,
+          "end": 9474,
+          "bytes": 522
+        },
+        {
+          "kind": "declaration",
+          "start": 9474,
+          "end": 9909,
+          "bytes": 447
+        },
+        {
+          "kind": "declaration",
+          "start": 9909,
+          "end": 11429,
+          "bytes": 1586
+        },
+        {
+          "kind": "declaration",
+          "start": 11429,
+          "end": 11585,
+          "bytes": 156
+        },
+        {
+          "kind": "metadata",
+          "start": 11585,
+          "end": 11931,
+          "bytes": 346
+        },
+        {
+          "kind": "context",
+          "start": 11931,
+          "end": 11932,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 11932,
+          "end": 12106,
+          "bytes": 174
+        },
+        {
+          "kind": "declaration",
+          "start": 12106,
+          "end": 12328,
+          "bytes": 232
+        },
+        {
+          "kind": "metadata",
+          "start": 12328,
+          "end": 12811,
+          "bytes": 483
+        },
+        {
+          "kind": "context",
+          "start": 12811,
+          "end": 12812,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 12812,
+          "end": 14781,
+          "bytes": 2061
+        },
+        {
+          "kind": "metadata",
+          "start": 14781,
+          "end": 15142,
+          "bytes": 361
+        },
+        {
+          "kind": "context",
+          "start": 15142,
+          "end": 15143,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 15143,
+          "end": 15423,
+          "bytes": 280
+        },
+        {
+          "kind": "metadata",
+          "start": 15423,
+          "end": 15773,
+          "bytes": 350
+        },
+        {
+          "kind": "context",
+          "start": 15773,
+          "end": 15774,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 15774,
+          "end": 16114,
+          "bytes": 354
+        },
+        {
+          "kind": "declaration",
+          "start": 16114,
+          "end": 16390,
+          "bytes": 288
+        },
+        {
+          "kind": "declaration",
+          "start": 16390,
+          "end": 17184,
+          "bytes": 831
+        },
+        {
+          "kind": "declaration",
+          "start": 17184,
+          "end": 18471,
+          "bytes": 1322
+        },
+        {
+          "kind": "metadata",
+          "start": 18471,
+          "end": 18809,
+          "bytes": 338
+        },
+        {
+          "kind": "context",
+          "start": 18809,
+          "end": 18810,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 18810,
+          "end": 19007,
+          "bytes": 203
+        },
+        {
+          "kind": "metadata",
+          "start": 19007,
+          "end": 19402,
+          "bytes": 395
+        },
+        {
+          "kind": "context",
+          "start": 19402,
+          "end": 19403,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 19403,
+          "end": 19621,
+          "bytes": 224
+        },
+        {
+          "kind": "context",
+          "start": 19621,
+          "end": 19640,
+          "bytes": 19
+        }
+      ]
     }
   ],
-  "html_bytes": 9450487,
-  "html_sha256": "2a9558cd19a698f3a91d3edb92dafc5a687ccb5ab0321869df8fd05c74e1b6e6",
+  "html_bytes": 9987055,
+  "html_sha256": "2ccd5c45e4e03b0b884103e0e639eeedbd46f402760b60c2d80cf82adbb8ee47",
   "chapter_progress_status": "in_progress",
   "progress_ledger_sha256": "52825334d05b96080aebf3fc615bb73f41c3b9f5749ca1172c5f82bb875272e1"
 }

@@ -235,7 +235,7 @@ theorem kurepa_almostDisjoint_function_family (hAC : AxiomOfChoice V)
     {r : V → V → Prop} {T : V} (hT : IsKurepaTreeOn r T) :
     ∃ F, F ⊆ˢ functionSet (hartogs omega) omega ∧
       IsAlmostDisjointFunctionFamily (hartogs omega) F ∧
-      cardinality hAC F = aleph (vnat 2) := by
+      cardinality hAC F = aleph (vsucc (vsucc empty)) := by
   obtain ⟨E, _, hE⟩ := countable_tree_level_injections hAC (fun a _ => hT.levels a)
   obtain ⟨e, he⟩ := hT.many_branches
   let G := ran e
@@ -256,10 +256,10 @@ theorem kurepa_almostDisjoint_function_family (hAC : AxiomOfChoice V)
     · intro f hf
       obtain ⟨B, hB, hcode⟩ := mem_image.mp hf
       exact ⟨B, hB, hcode.symm⟩
-  have hsize : EquinumerousSets (image C G) (aleph (vnat 2)) :=
+  have hsize : EquinumerousSets (image C G) (aleph (vsucc (vsucc empty))) :=
     hmap.symm.trans (EquinumerousSets.symm ⟨e, he.toRange⟩)
   refine ⟨image C G, ?_, ⟨?_, ?_⟩,
-    cardinality_eq_of_cardinal hAC (aleph_cardinal (ordinal_natural (vnat_mem_omega 2))) hsize⟩
+    cardinality_eq_of_cardinal hAC (aleph_cardinal (ordinal_natural (vsucc_mem_omega (vsucc_mem_omega empty_mem_omega)))) hsize⟩
   · intro f hf
     obtain ⟨B, hB, rfl⟩ := mem_image.mp hf
     exact mem_functionSet.mpr (hfun B hB)
@@ -287,10 +287,10 @@ not a proof that a Kurepa tree exists.
 **Formalization:** The theorem is conditional on the actual Kurepa-tree certificate and makes no existence assertion about such trees. -/
 theorem kurepa_stationary_almostDisjoint_family (hAC : AxiomOfChoice V)
     {r : V → V → Prop} {T : V} (hT : IsKurepaTreeOn r T) :
-    ∃ S, cardinality hAC S = aleph (vnat 2) ∧
+    ∃ S, cardinality hAC S = aleph (vsucc (vsucc empty)) ∧
       (∀ A, A ∈ˢ S → IsStationary (hartogs omega) A) ∧
       ∀ A, A ∈ˢ S → ∀ B, B ∈ˢ S → A ≠ B → AtMostCountable (inter A B) := by
-  have htwo : aleph (vnat 2 : V) = cardinalSuccessor (hartogs omega) := by
+  have htwo : aleph (vsucc (vsucc empty) : V) = cardinalSuccessor (hartogs omega) := by
     change aleph (vsucc (vsucc (empty : V))) = cardinalSuccessor (hartogs omega)
     rw [aleph_succ ordinal_empty.succ, aleph_succ ordinal_empty, aleph_zero]
     rfl

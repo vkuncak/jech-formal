@@ -10,27 +10,17 @@ essential: it prevents two indices from being merged into one.
 Second, deleting indices at which the value is zero preserves the
 sum. Neither operation chooses a new ordering of the family.
 
-We prove both facts for actual finite internal sets. A finite
-enumeration serves as a proof device: relabelling maps that list
-without introducing duplicates, while deletion filters it. The
-enumeration-independence theorem then gives the intended equalities
-of internal finite sums.
-
 <details class="proof" markdown="1">
 <summary>Proof of the two finite-sum transport laws</summary>
 
-Take a duplicate-free enumeration of the source set. An injective
-assignment maps it to a duplicate-free enumeration of the image.
-Corresponding entries have equal values, so induction along the
-source list proves equality of the two folded sums. The finite-sum
-enumeration theorem identifies both folds with the internal sums.
+Induct by adjoining a fresh index. Injectivity makes the image of the
+new index fresh in the image of the earlier set. Both sums therefore
+increase by the same amount, by the equality of corresponding values.
 
-For deletion, filter the enumeration by membership in the retained
-set. At a retained entry both folds add the same value. At a deleted
-entry the original value is zero, and adding zero leaves the valid
-nonnegative tail sum unchanged. The filtered list enumerates exactly
-the intersection of the original finite index set with the retained
-set. This proves the claimed equality, including the empty cases.
+For deletion, if the new index is retained, both sums add its value.
+Otherwise the intersection stays the same and the original sum adds
+zero. The two facts follow for every finite set from the empty case
+and these adjoining steps.
 
 </details>
 -/
@@ -44,98 +34,127 @@ open scoped Classical
 universe u
 variable {V : Type u} [SetTheory V]
 
-omit [SetTheory V] in
-private theorem nodup_map_on (F : V → V) {l : List V} (hl : l.Nodup)
-    (hinj : ∀ a, a ∈ l → ∀ b, b ∈ l → F a = F b → a = b) : (l.map F).Nodup := by
-  induction l with
-  | nil => exact List.nodup_nil
-  | cons a l ih =>
-    obtain ⟨ha, ht⟩ := List.nodup_cons.mp hl
-    apply List.nodup_cons.mpr
-    constructor
-    · intro hmem
-      obtain ⟨b, hb, he⟩ := List.mem_map.mp hmem
-      exact ha ((hinj b (List.mem_cons_of_mem a hb) a List.mem_cons_self he) ▸ hb)
-    · exact ih ht (fun x hx y hy he =>
-        hinj x (List.mem_cons_of_mem a hx) y (List.mem_cons_of_mem a hy) he)
-
-private theorem fold_sum_map_eq {f g : V} (F : V → V) (l : List V)
-    (he : ∀ x, x ∈ l → value g (F x) = value f x) :
-    (l.map F).foldr (fun x s => ennAdd (value g x) s) realZero =
-      l.foldr (fun x s => ennAdd (value f x) s) realZero := by
-  induction l with
-  | nil => rfl
-  | cons a l ih =>
-    change ennAdd (value g (F a)) ((l.map F).foldr _ realZero) =
-      ennAdd (value f a) (l.foldr _ realZero)
-    rw [he a List.mem_cons_self, ih (fun x hx => he x (List.mem_cons_of_mem a hx))]
+/-- **Source:** Jech, Chapter 10, relabelling finite subsums in (10.10) and Lemma 10.6, p.129.
+**Statement:** An internal injection preserves a finite subsum when corresponding values agree.
+**Proof:** Adjoin fresh indices by finite induction. Injectivity makes the image of every new index fresh, and the same term is added on both sides.
+**Formalization:** The image is read from the injection's ordered pairs. -/
+theorem ennFiniteSum_injective_directImage {f g p E I J : V} (hp : IsInjectionFrom p I J)
+    (hE : FiniteSet E) (hEI : E ⊆ˢ I)
+    (hvalues : ∀ x, x ∈ˢ E → value g (value p x) = value f x) :
+    ennFiniteSum g (directImage p E) = ennFiniteSum f E := by
+  refine finiteIndexSet_induction
+    (fun E => E ⊆ˢ I → (∀ x, x ∈ˢ E → value g (value p x) = value f x) →
+      ennFiniteSum g (directImage p E) = ennFiniteSum f E) ?_ ?_ hE hEI hvalues
+  · intro _ _
+    have h : directImage p empty = empty := eq_empty (fun _ hx => by
+      obtain ⟨x, hx, _⟩ := mem_directImage.mp hx
+      exact not_mem_empty x hx)
+    rw [h, ennFiniteSum_ordinal_empty, ennFiniteSum_ordinal_empty]
+  · intro E a hE ha ih hEI hv
+    have hsub : E ⊆ˢ binUnion E (sing a) := fun x hx => mem_binUnion.mpr (Or.inl hx)
+    have ha' : a ∈ˢ binUnion E (sing a) := mem_binUnion.mpr (Or.inr (mem_sing.mpr rfl))
+    have haI : a ∈ˢ I := hEI _ ha'
+    have hnew : ¬ value p a ∈ˢ directImage p E := by
+      intro h
+      obtain ⟨x, hx, h⟩ := mem_directImage.mp h
+      have he := hp.value_injective (hEI _ (hsub _ hx)) haI (value_eq_of_pair hp.1.1 h)
+      exact ha (he ▸ hx)
+    have hu : directImage p (binUnion E (sing a)) =
+        binUnion (directImage p E) (sing (value p a)) := by
+      apply ext
+      intro y
+      rw [mem_binUnion, mem_sing]
+      constructor
+      · intro h
+        obtain ⟨x, hx, hxy⟩ := mem_directImage.mp h
+        rcases mem_binUnion.mp hx with hx | hx
+        · exact Or.inl (mem_directImage.mpr ⟨x, hx, hxy⟩)
+        · obtain rfl := mem_sing.mp hx
+          exact Or.inr (value_eq_of_pair hp.1.1 hxy).symm
+      · rintro (h | rfl)
+        · obtain ⟨x, hx, hxy⟩ := mem_directImage.mp h
+          exact mem_directImage.mpr ⟨x, hsub x hx, hxy⟩
+        · exact mem_directImage.mpr ⟨a, ha', pair_value_mem hp.1.1 (hp.1.2.1.symm ▸ haI)⟩
+    rw [hu, ennFiniteSum_ordinal_adjoin (finiteSet_directImage hp.1.1 hE) hnew,
+      ennFiniteSum_ordinal_adjoin hE ha, hv a ha',
+      ih (fun x hx => hEI x (hsub x hx)) (fun x hx => hv x (hsub x hx))]
 
 /-- **Source:** Jech, Chapter 10, relabelling finite subsums in (10.10) and Lemma 10.6, p.129.
 **Statement:** An injective relabelling of a finite index set preserves its sum when corresponding values agree.
-**Proof:** Map a duplicate-free enumeration, prove it remains duplicate-free, and identify the two folded value lists.
-**Formalization:** The resulting index set is the actual Replacement image; injectivity is required only on the source set. -/
+**Proof:** Construct the graph of the assignment on the index set and apply the direct-image law.
+**Formalization:** This relates the external assignment formulation to the internal graph formulation. -/
 theorem ennFiniteSum_injective_image {f g E : V} (F : V → V) (hE : FiniteSet E)
     (hinj : ∀ x, x ∈ˢ E → ∀ y, y ∈ˢ E → F x = F y → x = y)
     (hvalues : ∀ x, x ∈ˢ E → value g (F x) = value f x) :
     ennFiniteSum g (image F E) = ennFiniteSum f E := by
-  obtain ⟨l, hl, he⟩ := finiteSet_iff_finite_list.mp hE
-  have hm := nodup_map_on F hl (fun x hx y hy hxy =>
-    hinj x ((he x).mpr hx) y ((he y).mpr hy) hxy)
-  have henum : ∀ y, y ∈ˢ image F E ↔ y ∈ l.map F := by
+  let p := graph E F
+  have hp : IsInjectionFrom p E (image F E) :=
+    graph_isInjectionFrom (fun x hx => mem_image.mpr ⟨x, hx, rfl⟩)
+      (fun x y hx hy h => hinj x hx y hy h)
+  have he : directImage p E = image F E := by
+    apply ext
     intro y
     constructor
-    · intro hy
-      obtain ⟨x, hx, hyx⟩ := mem_image.mp hy
-      exact List.mem_map.mpr ⟨x, (he x).mp hx, hyx.symm⟩
-    · intro hy
-      obtain ⟨x, hx, hxy⟩ := List.mem_map.mp hy
-      exact mem_image.mpr ⟨x, (he x).mpr hx, hxy.symm⟩
-  rw [ennFiniteSum_eq_list hm henum, ennFiniteSum_eq_list hl he]
-  exact fold_sum_map_eq F l (fun x hx => hvalues x ((he x).mpr hx))
-
-private theorem fold_sum_mem {f : V} (l : List V)
-    (hv : ∀ x, x ∈ l → value f x ∈ˢ (ennrealSet : V)) :
-    l.foldr (fun x s => ennAdd (value f x) s) realZero ∈ˢ (ennrealSet : V) := by
-  induction l with
-  | nil => exact realZero_mem_ennrealSet
-  | cons a l ih =>
-    exact ennAdd_mem (hv a List.mem_cons_self)
-      (ih (fun x hx => hv x (List.mem_cons_of_mem a hx)))
-
-private theorem fold_sum_filter_zero {f : V} (P : V → Prop) (l : List V)
-    (hv : ∀ x, x ∈ l → value f x ∈ˢ (ennrealSet : V))
-    (hz : ∀ x, x ∈ l → ¬ P x → value f x = realZero) :
-    l.foldr (fun x s => ennAdd (value f x) s) realZero =
-      (l.filter (fun x => decide (P x))).foldr (fun x s => ennAdd (value f x) s) realZero := by
-  classical
-  induction l with
-  | nil => rfl
-  | cons a l ih =>
-    have hvt : ∀ x, x ∈ l → value f x ∈ˢ (ennrealSet : V) :=
-      fun x hx => hv x (List.mem_cons_of_mem a hx)
-    have hzt : ∀ x, x ∈ l → ¬ P x → value f x = realZero :=
-      fun x hx hn => hz x (List.mem_cons_of_mem a hx) hn
-    by_cases ha : P a
-    · simpa [List.filter_cons, ha] using congrArg (ennAdd (value f a)) (ih hvt hzt)
-    · simpa [List.filter_cons, ha, hz a List.mem_cons_self ha, ennZero_add (fold_sum_mem l hvt)] using ih hvt hzt
+    · intro h
+      obtain ⟨x, hx, hp⟩ := mem_directImage.mp h
+      exact mem_image.mpr ⟨x, hx, (kpair_mem_graph.mp hp).2⟩
+    · intro h
+      obtain ⟨x, hx, hxy⟩ := mem_image.mp h
+      exact mem_directImage.mpr ⟨x, hx, kpair_mem_graph.mpr ⟨hx, hxy⟩⟩
+  rw [← he]
+  apply ennFiniteSum_injective_directImage hp hE (Subset.refl _)
+  intro x hx
+  rw [show value p x = F x from value_graph_on E F hx]
+  exact hvalues x hx
 
 /-- **Source:** Jech, Chapter 10, deletion of zero terms in (10.10) and Lemma 10.6, p.129.
 **Statement:** Intersecting a finite index set with a set containing all its nonzero terms preserves the finite sum.
-**Proof:** Filter a duplicate-free enumeration and remove only entries with value zero.
-**Formalization:** Both sums retain the original value graph; zero is removed using the proved extended nonnegative addition law. -/
+**Proof:** Induct by adjoining a fresh index. If the new index is discarded by the intersection, adding its zero value leaves the original sum unchanged.
+**Formalization:** Both sums use the original value graph and the internal intersection. -/
+theorem ennFiniteSum_ordinal_inter_of_zero {f E J : V} (hE : FiniteSet E)
+    (hv : ∀ x, x ∈ˢ E → value f x ∈ˢ (ennOrdinalSet : V))
+    (hz : ∀ x, x ∈ˢ E → ¬ x ∈ˢ J → value f x = realOrdinalZero) :
+    ennFiniteSum f E = ennFiniteSum f (inter E J) := by
+  refine finiteIndexSet_induction
+    (fun E => (∀ x, x ∈ˢ E → value f x ∈ˢ (ennOrdinalSet : V)) →
+      (∀ x, x ∈ˢ E → ¬ x ∈ˢ J → value f x = realOrdinalZero) →
+      ennFiniteSum f E = ennFiniteSum f (inter E J)) ?_ ?_ hE hv hz
+  · intro _ _
+    rw [eq_empty (fun x hx => not_mem_empty x (mem_inter.mp hx).1)]
+  · intro E a hE ha ih hv hz
+    have hsub : E ⊆ˢ binUnion E (sing a) := fun x hx => mem_binUnion.mpr (Or.inl hx)
+    have ha' : a ∈ˢ binUnion E (sing a) := mem_binUnion.mpr (Or.inr (mem_sing.mpr rfl))
+    have hvE : ∀ x, x ∈ˢ E → value f x ∈ˢ (ennOrdinalSet : V) := fun x hx => hv x (hsub x hx)
+    have he := ih hvE (fun x hx => hz x (hsub x hx))
+    rw [ennFiniteSum_ordinal_adjoin hE ha]
+    by_cases haJ : a ∈ˢ J
+    · have hu : inter (binUnion E (sing a)) J = binUnion (inter E J) (sing a) := by
+        apply ext
+        intro x
+        simp only [mem_inter, mem_binUnion, mem_sing]
+        exact ⟨fun ⟨h, hj⟩ => h.elim (fun hx => Or.inl ⟨hx, hj⟩) Or.inr,
+          fun h => h.elim (fun ⟨hx, hj⟩ => ⟨Or.inl hx, hj⟩) (fun e => ⟨Or.inr e, e.symm ▸ haJ⟩)⟩
+      have hi : FiniteSet (inter E J) := finiteSet_subset hE (fun _ h => (mem_inter.mp h).1)
+      rw [hu, ennFiniteSum_ordinal_adjoin hi (fun h => ha (mem_inter.mp h).1), he]
+    · have hu : inter (binUnion E (sing a)) J = inter E J := by
+        apply ext
+        intro x
+        simp only [mem_inter, mem_binUnion, mem_sing]
+        exact ⟨fun ⟨h, hj⟩ => ⟨h.elim id (fun e => (haJ (e ▸ hj)).elim), hj⟩,
+          fun ⟨hx, hj⟩ => ⟨Or.inl hx, hj⟩⟩
+      rw [hu, hz a ha' haJ, ennOrdinalZero_add (ennFiniteSum_ordinal_mem hE hvE), he]
+
+
+/-- **Source:** Jech, Chapter 10, deletion of zero terms in (10.10) and Lemma 10.6, p.129.
+**Statement:** The finite sum is unchanged by deletion of zero terms in the original scalar presentation.
+**Proof:** Compare the scalar carriers and zero cuts, then apply ordinal zero-deletion.
+**Formalization:** The same actual graph and index set are used in the comparison. -/
 theorem ennFiniteSum_inter_of_zero {f E J : V} (hE : FiniteSet E)
     (hv : ∀ x, x ∈ˢ E → value f x ∈ˢ (ennrealSet : V))
     (hz : ∀ x, x ∈ˢ E → ¬ x ∈ˢ J → value f x = realZero) :
     ennFiniteSum f E = ennFiniteSum f (inter E J) := by
-  classical
-  obtain ⟨l, hl, he⟩ := finiteSet_iff_finite_list.mp hE
-  let k := l.filter (fun x => decide (x ∈ˢ J))
-  have hk : k.Nodup := hl.filter _
-  have henum : ∀ x, x ∈ˢ inter E J ↔ x ∈ k := by
-    intro x
-    simp only [k, mem_inter, List.mem_filter, decide_eq_true_eq, ← he x]
-  rw [ennFiniteSum_eq_list hl he, ennFiniteSum_eq_list hk henum]
-  exact fold_sum_filter_zero (fun x => x ∈ˢ J) l
-    (fun x hx => hv x ((he x).mpr hx)) (fun x hx hn => hz x ((he x).mpr hx) hn)
+  rw [← ennOrdinalSet_eq] at hv
+  rw [← realOrdinalZero_eq] at hz
+  exact ennFiniteSum_ordinal_inter_of_zero hE hv hz
 
 end Jech.Chapter10

@@ -82,7 +82,7 @@ theorem wellOrder_cardinal_embedding {r : V → V → Prop} {H k : V}
 **Formalization:** An existential bounded by the pair makes the definition independent of how that pair is displayed. -/
 noncomputable def lexOrientationColoring (a A f : V) : V := by
   classical
-  exact graph (subsetsOfSize A (vnat 2)) (fun X =>
+  exact graph (subsetsOfSize A (vsucc (vsucc empty))) (fun X =>
     if ∃ x, x ∈ˢ X ∧ ∃ y, y ∈ˢ X ∧ x ∈ˢ y ∧ BinaryLexLT a (value f x) (value f y)
       then vsucc empty else empty)
 
@@ -91,11 +91,11 @@ noncomputable def lexOrientationColoring (a A f : V) : V := by
 **Proof:** Its two possible outputs are zero and one.
 **Formalization:** Typing itself does not require the source to be ordinal or the coding map to be injective. -/
 theorem lexOrientationColoring_isColoring (a A f : V) :
-    IsColoring (lexOrientationColoring a A f) A (vnat 2) (vnat 2) := by
+    IsColoring (lexOrientationColoring a A f) A (vsucc (vsucc empty)) (vsucc (vsucc empty)) := by
   classical
   apply graph_isFunctionFrom
   intro X _
-  change (if _ then vsucc empty else empty) ∈ˢ (vnat 2 : V)
+  change (if _ then vsucc empty else empty) ∈ˢ (vsucc (vsucc empty) : V)
   split <;> exact mem_two_iff.mpr (by first | exact Or.inr rfl | exact Or.inl rfl)
 
 /-- **Source:** Jech, Chapter 9, evaluation of the pair coloring in Lemma 9.4, p.110.
@@ -130,20 +130,20 @@ theorem lexOrientationColoring_value {a A f x y : V} (hA : IsOrdinal A)
 **Formalization:** The enumeration, binary sequence, and coloring are actual internal graphs; the regular-index bound is used before taking cardinal representatives. -/
 theorem lexOrientationColoring_no_regular_homogeneous {a A l f H : V}
     (ha : IsOrdinal a) (hA : IsOrdinal A) (hl : IsRegularCardinal l) (hal : a ∈ˢ l)
-    (hf : IsInjectionFrom f A (functionSet a (vnat 2)))
+    (hf : IsInjectionFrom f A (functionSet a (vsucc (vsucc empty))))
     (hH : H ⊆ˢ A) (he : EquinumerousSets H l) :
-    ¬ IsHomogeneousOn (lexOrientationColoring a A f) H (vnat 2) := by
+    ¬ IsHomogeneousOn (lexOrientationColoring a A f) H (vsucc (vsucc empty)) := by
   classical
   intro hhom
   obtain ⟨e, heF, heInc⟩ := wellOrder_cardinal_embedding (hA.wellOrder.mono hH) hl.1 he
   let s := graph l (fun i => value f (value e i))
   have heA (i : V) (hi : i ∈ˢ l) := hH _ (function_value_mem heF hi)
-  have hs : IsFunctionFrom s l (functionSet a (vnat 2)) :=
+  have hs : IsFunctionFrom s l (functionSet a (vsucc (vsucc empty))) :=
     graph_isFunctionFrom (fun i hi => function_value_mem hf.1 (heA i hi))
   have hval (i : V) (hi : i ∈ˢ l) : value s i = value f (value e i) :=
     value_graph_on _ _ hi
   have hpair (i : V) (hi : i ∈ˢ l) (j : V) (hj : j ∈ˢ l) (hij : i ∈ˢ j) :
-      upair (value e i) (value e j) ∈ˢ subsetsOfSize H (vnat 2) := by
+      upair (value e i) (value e j) ∈ˢ subsetsOfSize H (vsucc (vsucc empty)) := by
     have hlt := heInc i hi j hj hij
     have hne : value e i ≠ value e j :=
       fun heq => (hA.mem (heA j hj)).not_mem_self (heq ▸ hlt)
@@ -152,9 +152,9 @@ theorem lexOrientationColoring_no_regular_homogeneous {a A l f H : V}
   have h0 : (empty : V) ∈ˢ l := hl.2.1 _ empty_mem_omega
   have h1 : vsucc (empty : V) ∈ˢ l := hl.2.1 _ (vsucc_mem_omega empty_mem_omega)
   let P := upair (value e empty) (value e (vsucc empty))
-  have hP : P ∈ˢ subsetsOfSize H (vnat 2) := hpair _ h0 _ h1 (self_mem_vsucc _)
+  have hP : P ∈ˢ subsetsOfSize H (vsucc (vsucc empty)) := hpair _ h0 _ h1 (self_mem_vsucc _)
   let c := value (lexOrientationColoring a A f) P
-  have hc : c ∈ˢ (vnat 2 : V) := function_value_mem (lexOrientationColoring_isColoring a A f)
+  have hc : c ∈ˢ (vsucc (vsucc empty) : V) := function_value_mem (lexOrientationColoring_isColoring a A f)
     (subsetsOfSize_mono hH P hP)
   have hpcolor (i : V) (hi : i ∈ˢ l) (j : V) (hj : j ∈ˢ l) (hij : i ∈ˢ j) :
       (if BinaryLexLT a (value s i) (value s j) then vsucc empty else empty) = c := by
@@ -191,8 +191,8 @@ theorem lexOrientationColoring_no_regular_homogeneous {a A l f H : V}
 **Axiom note:** The explicit Choice principle supplies the cardinal representative and the regularity of its predecessor's cardinal successor. -/
 theorem negative_binary_successor_partition (hAC : AxiomOfChoice V) {k : V}
     (hk : IsCardinal k) (hω : (omega : V) ⊆ˢ k) :
-    ¬ PartitionRelation (continuum hAC k) (cardinalSuccessor k) (vnat 2) (vnat 2) := by
-  obtain ⟨f, hf⟩ := (show EquinumerousSets (functionSet k (vnat 2)) (continuum hAC k) from
+    ¬ PartitionRelation (continuum hAC k) (cardinalSuccessor k) (vsucc (vsucc empty)) (vsucc (vsucc empty)) := by
+  obtain ⟨f, hf⟩ := (show EquinumerousSets (functionSet k (vsucc (vsucc empty))) (continuum hAC k) from
     cardinality_equinumerous hAC _).symm
   intro h
   obtain ⟨H, hH, he, hhom⟩ := h (lexOrientationColoring k (continuum hAC k) f)

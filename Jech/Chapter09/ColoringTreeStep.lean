@@ -107,7 +107,7 @@ theorem coloringTreeWalk_equation (f h a z : V) {x : V} (hx : IsOrdinal x) :
 **Proof:** A successful matching label is strictly below the current stage and gives a valid pair; the other case is the supplied color.
 **Formalization:** No correctness assumption on the old history is needed for this range bound. -/
 theorem coloringTreeWalk_mem {k I f h a z x : V} (hk : IsOrdinal k)
-    (ha : a ∈ˢ k) (hf : IsColoring f k (vnat 2) I) (hz : z ∈ˢ I)
+    (ha : a ∈ˢ k) (hf : IsColoring f k (vsucc (vsucc empty)) I) (hz : z ∈ˢ I)
     (hx : IsOrdinal x) : coloringTreeWalk f h a z x ∈ˢ I := by
   rw [coloringTreeWalk_equation f h a z hx]
   split
@@ -142,7 +142,7 @@ private theorem coloringTreeStop_data {f h a z : V} (ha : IsOrdinal a)
 **Proof:** The stage-length prefix cannot be old by the earlier domain bounds; leastness of the first unused prefix proves all five conclusions.
 **Formalization:** Each returned prefix is a literal restriction graph with a witnessing earlier ordinal label; no Choice premise is used. -/
 theorem coloringTreeStep_spec {k I f h a z : V} (hk : IsOrdinal k)
-    (ha : a ∈ˢ k) (hf : IsColoring f k (vnat 2) I) (hz : z ∈ˢ I)
+    (ha : a ∈ˢ k) (hf : IsColoring f k (vsucc (vsucc empty)) I) (hz : z ∈ˢ I)
     (hbound : ∀ b, b ∈ˢ a → dom (value h b) ⊆ˢ b) :
     IsOrdinal (dom (coloringTreeStep f h a z)) ∧
       IsFunctionFrom (coloringTreeStep f h a z) (dom (coloringTreeStep f h a z)) I ∧
@@ -177,7 +177,7 @@ theorem coloringTreeStep_spec {k I f h a z : V} (hk : IsOrdinal k)
 **Proof:** The old node is exactly the walk prefix at its domain; injectivity identifies its least matching history label, and the walk's recursive equation evaluates the next value.
 **Formalization:** Domain ordinalhood, old graph functionality, and distinct history labels are all explicit hypotheses. -/
 theorem coloringTreeStep_color {k I f h a z b : V} (hk : IsOrdinal k)
-    (ha : a ∈ˢ k) (hf : IsColoring f k (vnat 2) I) (hz : z ∈ˢ I)
+    (ha : a ∈ˢ k) (hf : IsColoring f k (vsucc (vsucc empty)) I) (hz : z ∈ˢ I)
     (hbound : ∀ c, c ∈ˢ a → dom (value h c) ⊆ˢ c)
     (hfunctions : ∀ c, c ∈ˢ a →
       IsOrdinal (dom (value h c)) ∧ IsFunction (value h c))

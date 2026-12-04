@@ -77,48 +77,70 @@ theorem unitInterval_lebesgue_measure (hCC : CountableChoice V) :
 
 /-- **Source:** Jech, Chapter 10, three-unit-interval bound in Exercise 10.1, p.137.
 **Statement:** The bounding interval from minus one to two is measurable and has measure three.
-**Proof:** Apply the exact closed-interval length theorem and the proved rational arithmetic preservation laws.
-**Formalization:** Supplies the finite bound used in the positive-measure case. -/
+**Proof:** Apply the closed-interval length theorem and the successor equation of the ordinal real numeral.
+**Formalization:** The endpoint and its length are ordinal rational principal cuts. -/
+theorem vitaliBoundingInterval_measure_ordinal (hCC : CountableChoice V) :
+    IsLebesgueMeasurable (vitaliBoundingInterval : V) ∧
+      value (lebesgueMeasure : V) vitaliBoundingInterval = realOrdinalNat (vsucc (vsucc (vsucc empty))) := by
+  let two := vsucc (vsucc (empty : V))
+  have htwo : two ∈ˢ (omega : V) := vsucc_mem_omega (vsucc_mem_omega empty_mem_omega)
+  have hlo : realNeg (realOne : V) ⊆ˢ realOrdinalNat two := by
+    have hz := realNeg_mono (realZero_lt_one (V := V)).1
+    rw [realNeg_zero] at hz
+    have hu : (realOne : V) ⊆ˢ realOrdinalNat two := by
+      change (realOne : V) ⊆ˢ realOrdinalNat (vsucc (vsucc empty))
+      rw [realOrdinalNat_succ (vsucc_mem_omega empty_mem_omega), realOrdinalNat_one]
+      have hh := realAdd_mono_right (z := (realOne : V)) realZero_lt_one.1
+      rwa [realZero_add real_zero_one_mem.2] at hh
+    exact Subset.trans hz (Subset.trans realZero_lt_one.1 hu)
+  have h := lebesgue_interval_measure hCC (realNeg_mem_realSet real_zero_one_mem.2) (realOrdinalNat_mem htwo) hlo
+    (orderInterval_subset_closed RealLT (realSet : V) (realNeg realOne) (realOrdinalNat two)) (Subset.refl _)
+  refine ⟨h.1, h.2.trans ?_⟩
+  change realAdd (realOrdinalNat two) (realNeg (realNeg realOne)) = realOrdinalNat (vsucc two)
+  rw [realNeg_neg real_zero_one_mem.2, realOrdinalNat_succ htwo]
+
+/-- **Source:** Jech, Chapter 10, three-unit-interval bound in Exercise 10.1, p.137.
+**Statement:** The ordinal length-three result agrees with the earlier real numeral presentation.
+**Proof:** Apply the ordinal measure result and compare the two representations of three.
+**Formalization:** The measure and carrier are the same internal sets. -/
 theorem vitaliBoundingInterval_measure (hCC : CountableChoice V) :
     IsLebesgueMeasurable (vitaliBoundingInterval : V) ∧
       value (lebesgueMeasure : V) vitaliBoundingInterval = realOfRat 3 := by
-  have hlo : realNeg (realOne : V) ⊆ˢ realOfRat 2 := by
-    have he : realNeg (realOne : V) = realOfRat (-1) := realNeg_realOfRat 1
-    rw [he]
-    exact ((realOfRat_lt_iff (V := V) (-1) 2).mpr (by decide)).1
-  have h := lebesgue_interval_measure hCC (realNeg_mem_realSet real_zero_one_mem.2) (realOfRat_mem 2) hlo
-    (orderInterval_subset_closed RealLT (realSet : V) (realNeg realOne) (realOfRat 2)) (Subset.refl _)
-  refine ⟨h.1, h.2.trans ?_⟩
-  change realAdd (realOfRat 2 : V) (realNeg (realNeg realOne)) = realOfRat 3
-  rw [realNeg_neg real_zero_one_mem.2]
-  have hr : (2 : Rat) + 1 = 3 := (Rat.natCast_add 2 1).symm
-  change realAdd (realOfRat 2 : V) (realOfRat 1) = realOfRat 3
-  rw [realAdd_realOfRat, hr]
+  have h := vitaliBoundingInterval_measure_ordinal (V := V) hCC
+  have hthree := vsucc_mem_omega (vsucc_mem_omega (vsucc_mem_omega (empty_mem_omega (V := V))))
+  exact ⟨h.1, h.2.trans ((realOrdinalNat_eq hthree).trans (realNat_vnat 3))⟩
 
 /-- **Source:** Jech, Chapter 10, Exercise 10.1 (Vitali), p.137.
-**Statement:** Every maximal rationally separated subset of the unit interval is not Lebesgue measurable.
+**Statement:** Every ordinal Vitali representative set is non-Lebesgue-measurable.
 **Proof:** Its actual bounded rational translates are disjoint, countably infinite, cover a unit interval and lie in an interval of measure three. Zero common measure contradicts coverage; positive common measure contradicts finite-mass threshold finiteness.
-**Formalization:** All translates, interval bounds, countability/infinity witnesses, measure-domain facts and exact sums have been constructed and proved.
+**Formalization:** The translate family and interval bounds use ordinal rational cuts, with exact agreement at the Lebesgue measure interfaces.
 **Axiom note:** CountableChoice supplies the previously constructed Lebesgue measure; no further Choice is needed for the conditional exercise. -/
-theorem exercise_10_1 (hCC : CountableChoice V) {M : V} (hM : IsVitaliRepresentative M) :
+theorem exercise_10_1_ordinal (hCC : CountableChoice V) {M : V} (hM : IsOrdinalVitaliRepresentative M) :
     ¬ IsLebesgueMeasurable M := by
   intro hmeas
-  let W := vitaliTranslateFamily M
+  let W := ordinalVitaliTranslateFamily M
+  have hR := realOrdinalSet_eq_realSet (V := V)
+  have hI := ordinalUnitInterval_eq (V := V)
+  have hB := ordinalVitaliBoundingInterval_eq (V := V)
+  have hshift {q : V} (hq : q ∈ˢ ordinalRationalShiftParameters) : q ∈ˢ realSet :=
+    hR ▸ ordinalRationalReals_subset q (mem_sep.mp hq).1
   have hm : IsMeasureOn (lebesgueMeasure : V) lebesgueMeasurableSets realSet := (lebesgue_complete_measure hCC).1
   have hu := unitInterval_lebesgue_measure (V := V) hCC
-  have hb := vitaliBoundingInterval_measure (V := V) hCC
+  have hb := vitaliBoundingInterval_measure_ordinal (V := V) hCC
   have hW : W ⊆ˢ lebesgueMeasurableSets := by
     intro A hA
     obtain ⟨q, hq, rfl⟩ := mem_image.mp hA
-    exact IsLebesgueMeasurable.translate hmeas (rationalRealImage_dense.1 q (mem_rationalShiftParameters.mp hq).1)
-  have hc : AtMostCountable W := vitaliTranslateFamily_countable M
-  have hd : PairwiseDisjoint W := vitaliTranslateFamily_disjoint hM
+    rw [ordinalRealTranslate_eq_realTranslate]
+    exact IsLebesgueMeasurable.translate hmeas (hshift hq)
+  have hc : AtMostCountable W := ordinalVitaliTranslateFamily_countable M
+  have hd : PairwiseDisjoint W := ordinalVitaliTranslateFamily_disjoint hM
   have hsame : ∀ A, A ∈ˢ W → value (lebesgueMeasure : V) A = value lebesgueMeasure M := by
     intro A hA
     obtain ⟨q, hq, rfl⟩ := mem_image.mp hA
-    exact lebesgueMeasure_translate hCC hmeas (rationalRealImage_dense.1 q (mem_rationalShiftParameters.mp hq).1)
+    rw [ordinalRealTranslate_eq_realTranslate]
+    exact lebesgueMeasure_translate hCC hmeas (hshift hq)
   have hval := function_value_mem hm.function hmeas
-  have hupper := measure_monotone hm hmeas hu.1 hM.1
+  have hupper := measure_monotone hm hmeas hu.1 (hI ▸ hM.1)
   rw [hu.2] at hupper
   have hreal := enn_finite_of_subset_real hval real_zero_one_mem.2 hupper
   by_cases hz : value (lebesgueMeasure : V) M = realZero
@@ -126,20 +148,28 @@ theorem exercise_10_1 (hCC : CountableChoice V) {M : V} (hM : IsVitaliRepresenta
       ennIndexedSum_zero (fun A hA => (hsame A hA).trans hz)
     have hUnull := (measure_countable_measurable_family_add hm hc hW hd).trans hsum
     have hle := measure_monotone hm hu.1 (hm.sigmaAlgebra.atMostCountable_union_mem hc hW)
-      (vitaliTranslateFamily_covers hM)
+      (hI ▸ ordinalVitaliTranslateFamily_covers hM)
     rw [hu.2, hUnull] at hle
     exact (realZero_lt_one (V := V)).2 (Subset.antisymm realZero_lt_one.1 hle)
   · have hpositive : RealLT (realZero : V) (value lebesgueMeasure M) :=
       ⟨enn_nonnegative hval, fun he => hz he.symm⟩
     have hBreal : value (lebesgueMeasure : V) vitaliBoundingInterval ∈ˢ realSet := by
       rw [hb.2]
-      exact realOfRat_mem 3
+      exact realOrdinalNat_mem (vsucc_mem_omega (vsucc_mem_omega (vsucc_mem_omega empty_mem_omega)))
     have hfin := measurable_disjoint_threshold_finite hm hc hW hd hb.1 hBreal
-      (vitaliTranslateFamily_bounded hM.1) hreal hpositive (by
+      (hB ▸ ordinalVitaliTranslateFamily_bounded hM.1) hreal hpositive (by
         intro A hA
         rw [hsame A hA]
         exact Subset.refl _)
-    exact vitaliTranslateFamily_infinite hM hfin
+    exact ordinalVitaliTranslateFamily_infinite hM hfin
+
+/-- **Source:** Jech, Chapter 10, Exercise 10.1 (Vitali), p. 137.
+**Statement:** Every maximal rationally separated subset of the unit interval is non-Lebesgue-measurable.
+**Proof:** Identify the representative predicate with its ordinal rational cut version and apply the ordinal Vitali argument.
+**Formalization:** The representative is the same internal set in both predicates. -/
+theorem exercise_10_1 (hCC : CountableChoice V) {M : V} (hM : IsVitaliRepresentative M) :
+    ¬ IsLebesgueMeasurable M :=
+  exercise_10_1_ordinal hCC (isOrdinalVitaliRepresentative_iff.mpr hM)
 
 /-- **Source:** Jech, Chapter 10, nonmeasurable sets preceding the Measure Problem and Exercise 10.1, pp.125,137.
 **Statement:** Under AC there exists an actual non-Lebesgue-measurable subset of the unit interval.
@@ -148,7 +178,7 @@ theorem exercise_10_1 (hCC : CountableChoice V) {M : V} (hM : IsVitaliRepresenta
 **Axiom note:** AC is explicit for the representative-set construction and supplies CountableChoice for Lebesgue measure. -/
 theorem exists_nonmeasurable_unit_subset (hAC : AxiomOfChoice V) :
     ∃ M : V, M ⊆ˢ unitInterval ∧ ¬ IsLebesgueMeasurable M := by
-  obtain ⟨M, hM⟩ := exists_vitaliRepresentative hAC
-  exact ⟨M, hM.1, exercise_10_1 hAC.countableChoice hM⟩
+  obtain ⟨M, hM⟩ := exists_ordinalVitaliRepresentative hAC
+  exact ⟨M, (ordinalUnitInterval_eq (V := V)) ▸ hM.1, exercise_10_1_ordinal hAC.countableChoice hM⟩
 
 end Jech.Chapter10

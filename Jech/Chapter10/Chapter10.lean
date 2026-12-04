@@ -68,6 +68,11 @@ import Jech.Chapter10.NormalMeasureRamsey
 import Jech.Chapter10.RegressiveFiniteColorings
 import Jech.Chapter10.FineMeasures
 import Jech.Chapter10.NormalFineMeasures
+import Jech.Chapter10.OrdinalRealTranslations
+import Jech.Chapter10.OrdinalVitaliRepresentatives
+import Jech.Chapter10.OrdinalVitaliTranslations
+import Jech.Chapter10.OrdinalDyadicTranslateFamilies
+import Jech.Chapter10.OrdinalVitaliFamilies
 
 /-!
 # Chapter 10: Mahlo, Ramsey and normal fine measures

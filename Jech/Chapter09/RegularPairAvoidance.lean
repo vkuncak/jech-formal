@@ -163,7 +163,7 @@ theorem pairAvoidanceValue_equation (k S f : V) {a : V} (ha : IsOrdinal a) :
 **Formalization:** Transfinite induction verifies the totalized recursive rule at every stage where it is used, with explicit AC in the small-union estimate. -/
 theorem pairAvoidanceValue_spec (hAC : AxiomOfChoice V) {k S f : V}
     (hk : IsRegularCardinal k) (hS : S ⊆ˢ k) (hsize : EquinumerousSets S k)
-    (hf : IsColoring f k (vnat 2) (vnat 2))
+    (hf : IsColoring f k (vsucc (vsucc empty)) (vsucc (vsucc empty)))
     (hsmall : ∀ x, x ∈ˢ S → CardinalLT (forwardOneNeighbours S f x) k) :
     ∀ a, a ∈ˢ k → pairAvoidanceValue k S f a ∈ˢ S ∧
       ∀ b, b ∈ˢ a → pairAvoidanceValue k S f b ∈ˢ pairAvoidanceValue k S f a ∧
@@ -222,10 +222,10 @@ theorem pairAvoidanceValue_spec (hAC : AxiomOfChoice V) {k S f : V}
 **Formalization:** Returns an internal subset, a bijection proving its full cardinality, and an exact order-isomorphism graph. -/
 theorem regular_small_forward_zero (hAC : AxiomOfChoice V) {k S f : V}
     (hk : IsRegularCardinal k) (hS : S ⊆ˢ k) (hsize : EquinumerousSets S k)
-    (hf : IsColoring f k (vnat 2) (vnat 2))
+    (hf : IsColoring f k (vsucc (vsucc empty)) (vsucc (vsucc empty)))
     (hsmall : ∀ x, x ∈ˢ S → CardinalLT (forwardOneNeighbours S f x) k) :
     ∃ H, H ⊆ˢ S ∧ EquinumerousSets H k ∧ OrderIsomorphic Mem Mem H k ∧
-      IsMonochromaticOn f H (vnat 2) empty := by
+      IsMonochromaticOn f H (vsucc (vsucc empty)) empty := by
   let F := pairAvoidanceValue k S f
   let H := image F k
   have hspec := pairAvoidanceValue_spec hAC hk hS hsize hf hsmall
@@ -279,7 +279,7 @@ theorem forward_neighbourhood_dichotomy (k f : V) :
 **Proof:** The large-neighborhood case gives the increasing color-one omega-range; its failure supplies the small-neighborhood carrier for the verified regular avoidance recursion.
 **Formalization:** Both alternatives have actual subset and exact ordinal-isomorphism witnesses. The singular case is intentionally a separate obligation. -/
 theorem dushnik_miller_regular (hAC : AxiomOfChoice V) {k : V}
-    (hk : IsRegularCardinal k) : AsymmetricPartitionRelation k k omega (vnat 2) := by
+    (hk : IsRegularCardinal k) : AsymmetricPartitionRelation k k omega (vsucc (vsucc empty)) := by
   intro f hf
   rcases forward_neighbourhood_dichotomy k f with hlarge | ⟨S, hS, hsize, hsmall⟩
   · exact Or.inr (large_forward_point_omega hk.1.ordinal hlarge)

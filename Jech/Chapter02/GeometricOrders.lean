@@ -43,32 +43,99 @@ open ConLeche ConLeche.SetTheory Jech.Chapter01
 universe u
 variable {V : Type u} [SetTheory V]
 
+private noncomputable def pairCommonMembers (p : V) : V :=
+  sep (sUnion p) (fun x => ∀ s, s ∈ˢ p → x ∈ˢ s)
+
+private theorem sUnion_kpair_coordinates (a b : V) : sUnion (kpair a b) = upair a b := by
+  apply ext
+  intro x
+  constructor
+  · intro h
+    obtain ⟨s, hs, hx⟩ := mem_sUnion.mp h
+    rcases mem_upair.mp hs with he | he
+    · rw [he] at hx
+      exact mem_upair.mpr (Or.inl (mem_sing.mp hx))
+    · exact he ▸ hx
+  · intro h
+    exact mem_sUnion.mpr ⟨upair a b, mem_upair.mpr (Or.inr rfl), h⟩
+
+private theorem pairCommonMembers_kpair (a b : V) : pairCommonMembers (kpair a b) = sing a := by
+  apply ext
+  intro x
+  constructor
+  · intro h
+    exact (mem_sep.mp h).2 (sing a) (mem_upair.mpr (Or.inl rfl))
+  · intro h
+    obtain rfl := mem_sing.mp h
+    apply mem_sep.mpr
+    refine ⟨?_, ?_⟩
+    · rw [sUnion_kpair_coordinates]
+      exact mem_upair.mpr (Or.inl rfl)
+    · intro s hs
+      rcases mem_upair.mp hs with rfl | rfl
+      · exact mem_sing.mpr rfl
+      · exact mem_upair.mpr (Or.inl rfl)
+
+private theorem pairNoncommon_of_eq (a : V) : diff (upair a a) (sing a) = empty := by
+  apply eq_empty
+  intro x hx
+  exact (mem_diff.mp hx).2 (mem_sing.mpr ((mem_upair.mp (mem_diff.mp hx).1).elim id id))
+
+private theorem pairNoncommon_of_ne {a b : V} (h : a ≠ b) : diff (upair a b) (sing a) = sing b := by
+  apply ext
+  intro x
+  constructor
+  · intro hx
+    obtain ⟨hx, hxa⟩ := mem_diff.mp hx
+    exact mem_sing.mpr ((mem_upair.mp hx).resolve_left (fun he => hxa (mem_sing.mpr he)))
+  · intro hx
+    obtain rfl := mem_sing.mp hx
+    exact mem_diff.mpr ⟨mem_upair.mpr (Or.inr rfl), fun hx => h (mem_sing.mp hx).symm⟩
+
 /-- **Source:** Jech, Chapter 1, ordered-pair encoding, and Chapter 2,
 Definitions 2.22–2.23, pp. 23–24.
-**Definition:** Decode the two coordinates of a Kuratowski pair; return
-two empty sets on an object that is not a pair.
-**Rationale:** Geometric maps operate on actual set-coded positions.
-**Formalization:** Coordinate uniqueness follows from pair injectivity.
-**Axiom note:** Classical description selects unique coordinates, not an
-additional set-theoretic choice function. -/
+**Definition:** The first coordinate is the union of the common members of a pair's two sets.
+The second is the same coordinate when there are no other members, or the union of
+those other members otherwise. An input that is not a pair has two empty coordinates.
+**Rationale:** In a Kuratowski pair the common member is the first coordinate,
+and the only other possible member is the second coordinate.
+**Formalization:** Both coordinates are computed by bounded Separation and Union. -/
 noncomputable def pairCoordinates (p : V) : V × V := by
   classical
-  exact if h : ∃ a b, p = kpair a b then
-    (Classical.choose h, Classical.choose (Classical.choose_spec h))
+  let u := sUnion p
+  let c := pairCommonMembers p
+  let d := diff u c
+  exact if ∃ a, a ∈ˢ u ∧ ∃ b, b ∈ˢ u ∧ p = kpair a b then
+    (sUnion c, if d = empty then sUnion c else sUnion d)
   else (empty, empty)
 
 /-- **Source:** Jech, Chapter 1, ordered-pair encoding; Chapter 2,
 Definitions 2.22–2.23.
 **Statement:** Decoding an ordered pair recovers its two coordinates.
-**Proof:** Any selected representation has the same coordinates by injectivity.
-**Formalization:** This law is used only on known pairs. -/
+**Proof:** The common members form the singleton of the first coordinate.
+The difference is empty when both coordinates agree and the singleton of the second otherwise.
+**Formalization:** The equal-coordinate case uses the same set operations. -/
 theorem pairCoordinates_kpair (a b : V) : pairCoordinates (kpair a b) = (a, b) := by
   classical
-  have h : ∃ x y, kpair a b = kpair x y := ⟨a, b, rfl⟩
+  have ha : a ∈ˢ sUnion (kpair a b) := by rw [sUnion_kpair_coordinates]; exact mem_upair.mpr (Or.inl rfl)
+  have hb : b ∈ˢ sUnion (kpair a b) := by rw [sUnion_kpair_coordinates]; exact mem_upair.mpr (Or.inr rfl)
   unfold pairCoordinates
-  rw [dite_eq_left h]
-  have he := kpair_inj (Classical.choose_spec (Classical.choose_spec h))
-  exact Prod.ext he.1.symm he.2.symm
+  rw [ite_eq_left ⟨a, ha, b, hb, rfl⟩, pairCommonMembers_kpair, sUnion_kpair_coordinates, sUnion_sing]
+  by_cases h : a = b
+  · subst b
+    rw [pairNoncommon_of_eq, ite_eq_left rfl]
+  · rw [pairNoncommon_of_ne h, ite_eq_right (ne_empty_of_mem (mem_sing.mpr rfl)), sUnion_sing]
+
+/-- **Source:** Jech, Chapter 1, ordered-pair encoding; Chapter 2,
+Definitions 2.22–2.23.
+**Statement:** A set with no pair representation has two empty coordinates.
+**Proof:** The bounded pair test fails in the coordinate definition.
+**Formalization:** This retains the total coordinate convention for malformed inputs. -/
+theorem pairCoordinates_of_not_pair {p : V} (hp : ¬ ∃ a b, p = kpair a b) :
+    pairCoordinates p = (empty, empty) := by
+  classical
+  unfold pairCoordinates
+  rw [ite_eq_right (fun ⟨a, _, b, _, h⟩ => hp ⟨a, b, h⟩)]
 
 /-- **Source:** Jech, Chapter 2, Definitions 2.22–2.23, coordinate notation.
 **Definition:** The first coordinate of a set-coded pair.

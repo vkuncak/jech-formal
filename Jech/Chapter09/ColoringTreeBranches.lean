@@ -135,7 +135,7 @@ noncomputable def coloringBranchClass (k f z B i : V) : V :=
 **Proof:** Restrict the injective stage graph; every target node has a label by the definition of the carrier image.
 **Formalization:** No maximality or Choice hypothesis is needed for this stronger subset version. -/
 theorem coloringBranchLabels_equinumerous {k I f z B : V} (hk : IsOrdinal k)
-    (hf : IsColoring f k (vnat 2) I) (hz : z ∈ˢ I)
+    (hf : IsColoring f k (vsucc (vsucc empty)) I) (hz : z ∈ˢ I)
     (hB : B ⊆ˢ coloringTreeCarrier k f z) :
     EquinumerousSets (coloringBranchLabels k f z B) B := by
   refine ⟨graph (coloringBranchLabels k f z B) (coloringTreeValue f z),
@@ -152,9 +152,9 @@ theorem coloringBranchLabels_equinumerous {k I f z B : V} (hk : IsOrdinal k)
 **Proof:** Distinct label nodes on the branch are comparable; the recursion orders their labels, and the shorter node's append fixes the next value of the longer node, hence their pair color.
 **Formalization:** The theorem evaluates every actual two-element subset, including either ordering of its displayed labels. -/
 theorem coloringBranchClass_monochromatic {k I f z B i : V} (hk : IsOrdinal k)
-    (hf : IsColoring f k (vnat 2) I) (hz : z ∈ˢ I)
+    (hf : IsColoring f k (vsucc (vsucc empty)) I) (hz : z ∈ˢ I)
     (hB : IsBranchOn TreeSequenceLT (coloringTreeCarrier k f z) B) :
-    IsMonochromaticOn f (coloringBranchClass k f z B i) (vnat 2) i := by
+    IsMonochromaticOn f (coloringBranchClass k f z B i) (vsucc (vsucc empty)) i := by
   have hT := coloringTreeCarrier_sequenceTree hk hf hz
   have hordered : ∀ a, a ∈ˢ coloringBranchClass k f z B i →
       ∀ b, b ∈ˢ coloringBranchClass k f z B i → a ∈ˢ b → value f (upair a b) = i := by
@@ -183,7 +183,7 @@ theorem coloringBranchClass_monochromatic {k I f z B i : V} (hk : IsOrdinal k)
 **Proof:** Its label set has full size; the canonical next-color graph maps it into the smaller carrier. Regular fibre pigeonhole gives a full fibre, which equals the source class by the union-reading identities.
 **Formalization:** The internal graph, its fibres, and equality with the two-condition class are proved explicitly; AC is used only in the regular-cardinal size bound. -/
 theorem coloringBranchClass_full (hAC : AxiomOfChoice V) {k I f z B : V}
-    (hk : IsRegularCardinal k) (hf : IsColoring f k (vnat 2) I) (hz : z ∈ˢ I)
+    (hk : IsRegularCardinal k) (hf : IsColoring f k (vsucc (vsucc empty)) I) (hz : z ∈ˢ I)
     (hI : CardinalLT I k) (hB : IsBranchOn TreeSequenceLT (coloringTreeCarrier k f z) B)
     (hsize : EquinumerousSets B k) (hfull : branchLength TreeSequenceLT B = k) :
     ∃ i, i ∈ˢ I ∧ EquinumerousSets (coloringBranchClass k f z B i) k := by

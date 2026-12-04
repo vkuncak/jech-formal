@@ -285,9 +285,9 @@ theorem theorem_9_16 (hAC : AxiomOfChoice V) :
 theorem equation_9_10 (hAC : AxiomOfChoice V) {a b x q : V}
     (ha : a ∈ˢ hartogs omega) (hb : b ∈ˢ a)
     (hx : x ∈ˢ aronszajnLevel (aronszajnChoice hAC) b)
-    (hq : q ∈ˢ rationalSet) (hbound : RealLT (rationalSequenceSup x) (rationalReal q)) :
+    (hq : q ∈ˢ rationalOrdinalSet) (hbound : CutLT (rationalSequenceSup x) (rationalOrdinalReal q)) :
     ∃ y, y ∈ˢ aronszajnLevel (aronszajnChoice hAC) a ∧ x ⊆ˢ y ∧
-      rationalSequenceSup y ⊆ˢ rationalReal q := by
+      rationalSequenceSup y ⊆ˢ rationalOrdinalReal q := by
   have hc := aronszajnChoice_spec hAC
   have hbω := (hartogs_ordinal omega).transitive a b ha hb
   have hxs := (aronszajnLevel_spec hAC hc b hbω).nodes x hx

@@ -64,6 +64,18 @@
       "title": "Dedekind finiteness and the remaining exercises"
     },
     {
+      "path": "Jech/Chapter03/FiniteSequences.lean",
+      "title": "Finite-sequence sets"
+    },
+    {
+      "path": "Jech/Chapter03/FiniteOrdinalSequenceCodes.lean",
+      "title": "Coding finite ordinal sequences by an internal fold"
+    },
+    {
+      "path": "Jech/Chapter03/FiniteOrdinalSequenceCodeBridge.lean",
+      "title": "Comparing the graph code with the former list code"
+    },
+    {
       "path": "Jech/Chapter03/HistoricalNotes.lean",
       "title": "Historical perspective and the continuum"
     }

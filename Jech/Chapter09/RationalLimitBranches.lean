@@ -1,5 +1,5 @@
 import Jech.Chapter09.RationalSequenceUnions
-import Jech.Chapter05.DependentChoice
+import Jech.Chapter09.CountableNodeRecursion
 
 /-!
 # Extending through a countable limit level
@@ -29,15 +29,15 @@ increasing cofinal enumeration in advance.
 <details class="proof" markdown="1">
 <summary>The bounded state recursion</summary>
 
-A state is an internal ordered pair consisting of a natural counter and
-a previously constructed node which extends $x$ and has a gap below
-$r$. The extension invariant gives a permitted next state for every
-state. Explicit Choice selects one next-state function on this bounded
-state set. Its verified internal omega iteration starts at $(0,x)$.
+The next-node requirement at each internal index asks for an extension
+that retains the gap below $r$ and reaches past the scheduled ordinal.
+The bounded node recursion uses Choice to select one rule for these
+requirements and yields an actual omega sequence starting at $x$.
 
-The counter at stage $n$ is exactly $n$, successive nodes extend one
-another, and stage $n+1$ reaches beyond the $n$th enumerated ordinal.
-Their union is a rational tree sequence by the graph-union theorem.
+Successive nodes extend one another, so the range is an inclusion chain
+by induction on the internal indices. Each scheduled ordinal is in the
+domain of a later node. Their union is a rational tree sequence by the
+graph-union theorem.
 Every earlier prefix agrees with a prefix of one of the selected nodes,
 so it already belongs to the old tree. The only simultaneous selection
 in this argument is the displayed bounded use of Choice.
@@ -74,7 +74,7 @@ structure IsRationalExtensionTree (T a : V) : Prop where
 **Proof:** Read the node-function and prefix fields of the extension invariant.
 **Formalization:** Consequently the already proved tree structure and exact domain-height laws apply. -/
 theorem IsRationalExtensionTree.sequenceTree {T a : V}
-    (hT : IsRationalExtensionTree T a) : IsOrdinalSequenceTree T a rationalSet :=
+    (hT : IsRationalExtensionTree T a) : IsOrdinalSequenceTree T a rationalOrdinalSet :=
   ⟨hT.ordinal, fun s hs => ⟨(hT.nodes s hs).1,
     (mem_rationalTreeSequences.mp (hT.nodes s hs).2).1.function⟩, hT.prefixes⟩
 
@@ -96,122 +96,57 @@ theorem rational_limit_extension (hAC : AxiomOfChoice V) {T a x q : V}
     ∃ y, y ∈ˢ rationalTreeSequences a ∧ x ⊆ˢ y ∧ HasRationalSequenceGap y q ∧
       ∀ b, b ∈ˢ a → restrict y b ∈ˢ T := by
   obtain ⟨hqm, r₀, hr₀, hr₀q⟩ := hq
-  obtain ⟨r, hr, hr₀r, hrq⟩ := rational_between hr₀.1 hqm hr₀q
+  obtain ⟨r, hr, hr₀r, hrq⟩ := treeRational_between hr₀.1 hqm hr₀q
   have hxr : HasRationalSequenceGap x r := ⟨hr, r₀, hr₀, hr₀r⟩
   obtain ⟨e, he⟩ := projectsOnto_of_cardinalLE hcount.cardinalLE ⟨dom x, (hT.nodes x hx).1⟩
-  let S := sep (prod omega T) (fun z => x ⊆ˢ pairSecond z ∧ HasRationalSequenceGap (pairSecond z) r)
-  have hstate : ∀ z, z ∈ˢ S → pairFirst z ∈ˢ omega ∧ pairSecond z ∈ˢ T ∧
-      x ⊆ˢ pairSecond z ∧ HasRationalSequenceGap (pairSecond z) r := by
-    intro z hz
-    have hp := mem_sep.mp hz
-    obtain ⟨n, hn, s, hs, rfl⟩ := mem_prod.mp hp.1
-    rw [pairFirst_kpair, pairSecond_kpair]
-    simpa only [pairSecond_kpair] using And.intro hn (And.intro hs hp.2)
-  let R := fun z w : V => pairFirst w = vsucc (pairFirst z) ∧
-    pairSecond z ⊆ˢ pairSecond w ∧ value e (pairFirst z) ∈ˢ dom (pairSecond w)
-  have hserial : ∀ z, z ∈ˢ S → ∃ w, w ∈ˢ S ∧ R z w := by
-    intro z hz
-    have hz' := hstate z hz
-    have hen := function_value_mem he.1 hz'.1
-    obtain ⟨b, hb, hsb, heb⟩ := rational_limit_above_two ha (hT.nodes _ hz'.2.1).1 hen
-    obtain ⟨t, ht, hdt, hst, htr⟩ := hT.extension _ hz'.2.1 b hb hsb r hz'.2.2.2
-    refine ⟨kpair (vsucc (pairFirst z)) t, ?_, ?_⟩
-    · apply mem_sep.mpr
-      refine ⟨kpair_mem_prod.mpr ⟨vsucc_mem_omega hz'.1, ht⟩, ?_⟩
-      rw [pairSecond_kpair]
-      exact ⟨Subset.trans hz'.2.2.1 hst, htr⟩
-    · change pairFirst (kpair (vsucc (pairFirst z)) t) = vsucc (pairFirst z) ∧
-        pairSecond z ⊆ˢ pairSecond (kpair (vsucc (pairFirst z)) t) ∧
-        value e (pairFirst z) ∈ˢ dom (pairSecond (kpair (vsucc (pairFirst z)) t))
-      rw [pairFirst_kpair, pairSecond_kpair]
-      exact ⟨rfl, hst, hdt.symm ▸ heb⟩
-  obtain ⟨g, hg, hselect⟩ := hAC.select S S R hserial
-  have hstart : kpair empty x ∈ˢ S := by
-    apply mem_sep.mpr
-    refine ⟨kpair_mem_prod.mpr ⟨empty_mem_omega, hx⟩, ?_⟩
-    rw [pairSecond_kpair]
-    exact ⟨Subset.refl x, hxr⟩
-  let H := omegaIteration (value g) (kpair empty x)
-  let N := fun n : V => pairSecond (value H n)
-  have hH : ∀ n, n ∈ˢ omega → value H n ∈ˢ S := fun n hn =>
-    omegaIteration_mem_carrier (value g) hstart (fun z hz => function_value_mem hg hz) hn
-  have hnext : ∀ n, n ∈ˢ omega →
-      pairFirst (value H (vsucc n)) = vsucc (pairFirst (value H n)) ∧
-      N n ⊆ˢ N (vsucc n) ∧ value e (pairFirst (value H n)) ∈ˢ dom (N (vsucc n)) := by
-    intro n hn
-    change pairFirst (value H (vsucc n)) = vsucc (pairFirst (value H n)) ∧
-      pairSecond (value H n) ⊆ˢ pairSecond (value H (vsucc n)) ∧
-      value e (pairFirst (value H n)) ∈ˢ dom (pairSecond (value H (vsucc n)))
-    rw [show value H (vsucc n) = value g (value H n) from omegaIteration_succ _ _ hn]
-    exact hselect _ (hH n hn)
-  have hcounter : ∀ n, n ∈ˢ omega → pairFirst (value H n) = n := by
-    intro n hn
-    apply natural_induction (fun n => pairFirst (value H n) = n) _ _ hn
-    · rw [show value H empty = kpair empty x from omegaIteration_zero _ _, pairFirst_kpair]
-    · intro m hm ih
-      exact (hnext m hm).1.trans (congrArg vsucc ih)
-  have hN : ∀ n, n ∈ˢ omega → N n ∈ˢ T ∧ x ⊆ˢ N n ∧ HasRationalSequenceGap (N n) r :=
-    fun n hn => (hstate _ (hH n hn)).2
-  have hmono : ∀ m n : Nat, m ≤ n → N (vnat m) ⊆ˢ N (vnat n) := by
-    intro m n hmn
-    induction n with
-    | zero =>
-      obtain rfl := Nat.eq_zero_of_le_zero hmn
-      exact Subset.refl _
-    | succ n ih =>
-      rcases Nat.le_or_eq_of_le_succ hmn with h | h
-      · exact Subset.trans (ih h) (hnext (vnat n) (vnat_mem_omega n)).2.1
-      · subst m
-        exact Subset.refl _
-  let C := image N omega
-  have hC : ∀ s, s ∈ˢ C → IsRationalTreeSequence s (dom s) := by
-    intro s hs
-    obtain ⟨n, hn, rfl⟩ := mem_image.mp hs
-    exact (mem_rationalTreeSequences.mp (hT.nodes _ (hN n hn).1).2).1
-  have hc : ∀ s, s ∈ˢ C → ∀ t, t ∈ˢ C → s ⊆ˢ t ∨ t ⊆ˢ s := by
-    intro s hs t ht
-    obtain ⟨n, hn, rfl⟩ := mem_image.mp hs
-    obtain ⟨m, hm, rfl⟩ := mem_image.mp ht
-    obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
-    obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
-    rcases Nat.le_total n m with hnm | hmn
-    · exact Or.inl (hmono n m hnm)
-    · exact Or.inr (hmono m n hmn)
-  have hreaches : ∀ b, b ∈ˢ a → ∃ n, n ∈ˢ omega ∧ b ∈ˢ dom (N n) := by
+  let S := sep T (fun s => HasRationalSequenceGap s r)
+  let E := fun n s t : V => s ⊆ˢ t ∧ value e n ∈ˢ dom t
+  have hserial : ∀ n, n ∈ˢ omega → ∀ s, s ∈ˢ S → ∃ t, t ∈ˢ S ∧ E n s t := by
+    intro n hn s hs
+    have ⟨hsT, hsGap⟩ := mem_sep.mp hs
+    have hen := function_value_mem he.1 hn
+    obtain ⟨b, hb, hsb, heb⟩ := rational_limit_above_two ha (hT.nodes s hsT).1 hen
+    obtain ⟨t, ht, hdt, hst, htr⟩ := hT.extension s hsT b hb hsb r hsGap
+    exact ⟨t, mem_sep.mpr ⟨ht, htr⟩, hst, hdt.symm ▸ heb⟩
+  obtain ⟨f, hf, hzero, hnext⟩ := countable_node_recursion hAC E (mem_sep.mpr ⟨hx, hxr⟩) hserial
+  let C := ran f
+  have hN (n : V) (hn : n ∈ˢ omega) : value f n ∈ˢ C :=
+    value_mem_ran hf.1 (hf.2.1.symm ▸ hn)
+  have hCnode (s : V) (hs : s ∈ˢ C) : s ∈ˢ T ∧ HasRationalSequenceGap s r :=
+    mem_sep.mp (hf.2.2 s hs)
+  have hC (s : V) (hs : s ∈ˢ C) : IsRationalTreeSequence s (dom s) :=
+    (mem_rationalTreeSequences.mp (hT.nodes s (hCnode s hs).1).2).1
+  have hc := omegaNodeSequence_range_chain hf (fun n hn => (hnext n hn).1)
+  have hreaches : ∀ b, b ∈ˢ a → ∃ n, n ∈ˢ omega ∧ b ∈ˢ dom (value f n) := by
     intro b hb
     obtain ⟨n, hn⟩ := mem_ran.mp (he.2.symm ▸ hb)
     have hnω : n ∈ˢ omega := he.1.2.1 ▸ mem_dom.mpr ⟨b, hn⟩
-    have hreach := (hnext n hnω).2.2
-    rw [hcounter n hnω, value_eq_of_pair he.1.1 hn] at hreach
+    have hreach := (hnext n hnω).2
+    rw [value_eq_of_pair he.1.1 hn] at hreach
     exact ⟨vsucc n, vsucc_mem_omega hnω, hreach⟩
   have hdom : sUnion (image dom C) = a := by
     apply Subset.antisymm
     · intro b hb
       obtain ⟨d, hd, hbd⟩ := mem_sUnion.mp hb
       obtain ⟨s, hs, rfl⟩ := mem_image.mp hd
-      obtain ⟨n, hn, rfl⟩ := mem_image.mp hs
-      exact ha.1.transitive _ _ (hT.nodes _ (hN n hn).1).1 hbd
+      exact ha.1.transitive _ _ (hT.nodes s (hCnode s hs).1).1 hbd
     · intro b hb
       obtain ⟨n, hn, hbn⟩ := hreaches b hb
-      exact mem_sUnion.mpr ⟨dom (N n), mem_image.mpr ⟨N n, mem_image.mpr ⟨n, hn, rfl⟩, rfl⟩, hbn⟩
+      exact mem_sUnion.mpr ⟨dom (value f n), mem_image.mpr ⟨value f n, hN n hn, rfl⟩, hbn⟩
   have hy : IsRationalTreeSequence (sUnion C) a := hdom ▸ rationalTreeSequence_union hC hc
-  have hupper : IsRationalSequenceUpper (sUnion C) r := by
-    apply rationalSequenceUpper_union (fun s hs => (hC s hs).function.1) hc
-      ⟨N empty, mem_image.mpr ⟨empty, empty_mem_omega, rfl⟩⟩
-    intro s hs
-    obtain ⟨n, hn, rfl⟩ := mem_image.mp hs
-    exact (hN n hn).2.2.upper
+  have hupper : IsRationalSequenceUpper (sUnion C) r :=
+    rationalSequenceUpper_union (fun s hs => (hC s hs).function.1) hc
+      ⟨value f empty, hN empty empty_mem_omega⟩ (fun s hs => (hCnode s hs).2.upper)
   have hgap : HasRationalSequenceGap (sUnion C) q := ⟨hqm, r, hupper, hrq⟩
   refine ⟨sUnion C, mem_rationalTreeSequences.mpr ⟨hy, q, hgap⟩, ?_, hgap, ?_⟩
   · intro p hp
-    exact mem_sUnion.mpr ⟨N empty, mem_image.mpr ⟨empty, empty_mem_omega, rfl⟩,
-      (hN empty empty_mem_omega).2.1 p hp⟩
+    exact mem_sUnion.mpr ⟨value f empty, hN empty empty_mem_omega, hzero.symm ▸ hp⟩
   · intro b hb
     obtain ⟨n, hn, hbn⟩ := hreaches b hb
-    have hnC : N n ∈ˢ C := mem_image.mpr ⟨n, hn, rfl⟩
+    have hnC := hN n hn
     rw [chainFunctionUnion_restrict (fun s hs => (hC s hs).function.1) hc hnC
       ((hC _ hnC).ordinal.subset_of_mem hbn)]
-    exact hT.prefixes _ (hN n hn).1 b hbn
+    exact hT.prefixes _ (hCnode _ hnC).1 b hbn
 
 /-- **Source:** Jech, Chapter 9, the assertion that the prefixes in (9.11) form a branch.
 **Statement:** If all proper prefixes of a full-length function are nodes of an ordinal sequence tree, those prefixes form a maximal branch in that tree.
@@ -251,10 +186,10 @@ theorem IsOrdinalSequenceTree.prefixes_branch {T a I f : V}
 **Axiom note:** The bounded recursive selections use explicit AC. -/
 theorem equation_9_11 (hAC : AxiomOfChoice V) {T a x q : V}
     (hT : IsRationalExtensionTree T a) (ha : IsLimitOrdinal a)
-    (hcount : AtMostCountable a) (hx : x ∈ˢ T) (hq : q ∈ˢ rationalSet)
-    (hbound : RealLT (rationalSequenceSup x) (rationalReal q)) :
+    (hcount : AtMostCountable a) (hx : x ∈ˢ T) (hq : q ∈ˢ rationalOrdinalSet)
+    (hbound : CutLT (rationalSequenceSup x) (rationalOrdinalReal q)) :
     ∃ y, y ∈ˢ rationalTreeSequences a ∧ x ⊆ˢ y ∧
-      rationalSequenceSup y ⊆ˢ rationalReal q ∧
+      rationalSequenceSup y ⊆ˢ rationalOrdinalReal q ∧
       IsBranchOn TreeSequenceLT T (prefixSet a y) ∧
       branchLength TreeSequenceLT (prefixSet a y) = a := by
   have hgap := (rationalSequenceGap_iff_sup_lt (hT.nodes x hx).2 hq).mpr hbound

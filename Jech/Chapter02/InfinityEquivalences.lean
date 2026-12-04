@@ -1,4 +1,4 @@
-import Jech.Foundations.FiniteFragment
+import Jech.Foundations.FiniteFragmentCounting
 import Jech.Chapter02.Limits
 import Jech.Chapter01.Finiteness
 
@@ -19,12 +19,32 @@ infinite set has no such finite counting. The distinction between a class
 and a set is essential: without Infinity, the construction of each
 individual numeral does not itself collect all numerals into one set.
 
-The proof is carried out first in the restricted same-carrier view from
-`FiniteFragment.lean`. Its hypotheses contain neither Infinity nor a
-universe tower. The full ConLeche interface is used only later, in explicit
-connecting theorems. The restricted Separation and Replacement schemata
-accept Lean predicates and assignments, as elsewhere in this development;
-no first-order conservativity claim is being made.
+The restricted proof works on the same carrier and uses no Infinity
+or universe tower. Least-element induction and counting take place on
+the actual ordinals of the conditional class. The construction is in
+`FiniteFragmentCounting.lean`, and this section gives the comparison with
+externally indexed numerals and the full ConLeche universe. The restricted
+Separation and Replacement schemata accept Lean predicates and assignments.
+The restricted result is about that semantic fragment.
+
+<details class="proof" markdown="1">
+<summary>Solution</summary>
+
+An inductive set contains every member of the conditional class
+$\omega$ by least-element induction. If a finite ordinal $n$ counted
+the inductive set, the inverse bijection would restrict to an injection
+of $n+1$ into $n$. The finite ordinal counting theorem rules this out.
+
+For an infinite set, every class ordinal counts some finite subset.
+Start with the empty subset and adjoin a point at each successor step.
+A finite subset cannot exhaust an infinite set. Separation from the
+power set gives all the finite subsets, and Replacement collects their
+unique ordinal sizes. That collection represents the class $\omega$.
+
+Finally, a set representing the class contains zero and is closed under
+successor by the class induction laws. It is therefore inductive.
+
+</details>
 
 ## The class of individually constructed numerals
 
@@ -49,27 +69,6 @@ variable {V : Type u} {m : V → V → Prop} (F : FiniteFragment V m)
 **Rationale:** Its members exist separately before it is known to be a set.
 **Formalization:** External indexing describes a class, not an internal image of `Nat`. -/
 def NumeralClass (G : FiniteFragment V m) (x : V) : Prop := ∃ n, x = G.numeral n
-
-/-- **Source:** Jech, Chapter 1, classes; restricted Exercise 2.4 statement.
-**Definition:** A set represents a class when its members are exactly that class.
-**Rationale:** The two directions distinguish a genuine representing set from a mere class bound.
-**Formalization:** Uses only the fixed carrier and membership parameter. -/
-def Represents (_G : FiniteFragment V m) (C : V → Prop) (A : V) : Prop :=
-  ∀ x, m x A ↔ C x
-
-/-- **Source:** Jech, Chapter 1, classes; restricted Exercise 2.4 statement.
-**Definition:** A class is a set when some internal set represents it.
-**Rationale:** An existential representing set is precisely the sethood assertion used in the exercise.
-**Formalization:** No unbounded class collection is postulated. -/
-def IsSetClass (G : FiniteFragment V m) (C : V → Prop) : Prop :=
-  ∃ A, G.Represents C A
-
-/-- **Source:** Jech, Chapters 1–2, inductive sets; Exercise 2.4(i).
-**Definition:** An inductive set contains zero and is closed under successor.
-**Rationale:** These two closure conditions are the source form of the Infinity assertion.
-**Formalization:** Empty and successor are those derived in the restricted view. -/
-def IsInductive (G : FiniteFragment V m) (I : V) : Prop :=
-  m G.zero I ∧ ∀ x, m x I → m (G.successor x) I
 
 /-- **Source:** Jech, Chapter 2, Exercise 2.4, individual finite induction.
 **Statement:** Every numeral belongs to any inductive set.
@@ -149,30 +148,6 @@ conditional class identification.
 
 </details>
 -/
-
-/-- **Source:** Jech, Chapter 2, Exercise 2.4, the conditional omega definition.
-**Definition:** A limit ordinal different from zero.
-**Rationale:** Zero satisfies the limit definition and must be excluded when identifying the first infinite ordinal.
-**Formalization:** Uses only the restricted ordinal and successor predicates. -/
-def IsNonzeroLimit (G : FiniteFragment V m) (A : V) : Prop :=
-  G.IsLimitOrdinal A ∧ A ≠ G.zero
-
-/-- **Source:** Jech, Chapter 2, Exercise 2.4, the conditional omega definition.
-**Definition:** A nonzero limit ordinal included in every nonzero limit ordinal.
-**Rationale:** Inclusion is the non-strict comparison of ordinals.
-**Formalization:** Existence of such an ordinal is proved rather than assumed. -/
-def IsLeastNonzeroLimit (G : FiniteFragment V m) (A : V) : Prop :=
-  G.IsNonzeroLimit A ∧ ∀ B, G.IsNonzeroLimit B → G.Subset A B
-
-/-- **Source:** Jech, Chapter 2, Exercise 2.4, p. 26.
-**Definition:** The members of the least nonzero limit when one exists;
-otherwise, all ordinals.
-**Rationale:** Preserves both branches of the exercise's omega convention.
-**Formalization:** The least-limit branch is expressed by a witness; its
-existence and uniqueness in the appropriate case are established below. -/
-def OmegaClass (G : FiniteFragment V m) (x : V) : Prop :=
-  (∃ W, G.IsLeastNonzeroLimit W ∧ m x W) ∨
-    ((¬ ∃ W, G.IsNonzeroLimit W) ∧ G.IsOrdinal x)
 
 /-- **Source:** Jech, Chapter 2, Exercise 2.4, represented numeral ordinal.
 **Statement:** A set of exactly the numerals is an ordinal.
@@ -313,40 +288,13 @@ theorem omegaClass_iff_numeral {x : V} : F.OmegaClass x ↔ F.NumeralClass x := 
       exact Or.inr ⟨hex, F.numeral_ordinal n⟩
 
 /-!
-## Recovering all finite sizes from one infinite set
+## External finite enumeration comparisons
 
-We retain the graph-based definition of finite: a counting bijection has
-as its domain a member of the exercise's class $\omega$. The class
-identification just proved, together with the restricted graph/list bridge,
-shows that this is equivalent to a finite enumeration without repetitions.
-
-An infinite set $X$ has finite subsets of every finite size. Starting with
-the empty list, extend a finite list of distinct members of $X$ by one
-member not already on the list. Such a member must exist; otherwise the
-list would enumerate all of $X$ and would make it finite.
-
-Power Set and Separation give the set of finite subsets of $X$. Each
-finite subset has a unique finite cardinality, represented internally by
-one numeral. Replacement applied to this assignment produces the set of
-their sizes. Since every finite size occurs and every assigned size is a
-numeral, this image represents exactly the numeral class. This is the
-construction requested by the book's hint.
+The conditional omega class indexes the internal counting proof in
+the restricted fragment. Its identification with the numeral class
+also gives comparison theorems for the earlier external finite-index
+and list presentations of the same sets.
 -/
-
-/-- **Source:** Jech, Chapter 2, Exercise 2.4 and the definition of finite, pp. 20, 26.
-**Definition:** A set is finite if some member of the exercise's omega class
-admits an internal counting bijection onto it.
-**Rationale:** This uses the exercise’s conditional omega class, whose identification with the numeral class is proved separately.
-**Formalization:** Retains the actual conditional omega-class definition
-and internal graph witnesses. -/
-def FiniteSet (G : FiniteFragment V m) (X : V) : Prop :=
-  ∃ n, G.OmegaClass n ∧ G.HasBijection n X
-
-/-- **Source:** Jech, Chapter 2, Exercise 2.4(ii), p. 26.
-**Definition:** An infinite set has no finite counting bijection.
-**Rationale:** Negating finite counting states infinitude without postulating an infinite sequence.
-**Formalization:** Negates the source-faithful graph-based finite predicate. -/
-def InfiniteSet (G : FiniteFragment V m) (X : V) : Prop := ¬ G.FiniteSet X
 
 /-- **Source:** Jech, Chapter 2, Exercise 2.4, finite-ordinal identification.
 **Statement:** The exercise's finiteness predicate is equivalent to being
@@ -366,7 +314,7 @@ theorem finiteSet_iff_numeralFinite {X : V} : F.FiniteSet X ↔ F.NumeralFinite 
 **Statement:** The exercise's graph-based finite sets are exactly those
 with duplicate-free finite enumerations.
 **Proof:** Combine numeral-class identification with the internal graph/list bridge.
-**Formalization:** Justifies all uses of external finite lists in the solution. -/
+**Formalization:** The external list characterization is a comparison to internal counting. -/
 theorem finiteSet_iff_listFinite {X : V} : F.FiniteSet X ↔ F.ListFinite X :=
   F.finiteSet_iff_numeralFinite.trans F.numeralFinite_iff_listFinite
 
@@ -408,139 +356,24 @@ theorem infinite_has_finite_lists {X : V} (hX : F.InfiniteSet X) :
       · exact hx
       · exact hsub y hy
 
-/-- **Source:** Jech, Chapter 2, Exercise 2.4 hint, p. 26.
-**Definition:** The set of finite subsets of a given set.
-**Rationale:** Power Set bounds the family before Separation is applied.
-**Formalization:** The finite predicate uses internal counting graphs. -/
-def finiteSubsets (X : V) : V := F.sep (F.power X) F.FiniteSet
-
-/-- **Source:** Jech, Chapter 2, Exercise 2.4 hint, p. 26.
-**Definition:** The Replacement image assigning a finite subset its numeral size.
-**Rationale:** This collects all finite sizes realized inside the given set.
-**Formalization:** Replacement is applied to an internal set of subsets,
-never to the external type `Nat`. -/
-noncomputable def finiteSubsetSizes (X : V) : V :=
-  F.image (fun Y => F.numeral (F.listCardinality Y)) (F.finiteSubsets X)
-
-/-- **Source:** Jech, Chapter 2, Exercise 2.4(ii) implies (iii), including its hint.
-**Statement:** For an infinite set, the set of sizes of its finite subsets
-represents exactly the numeral class.
-**Proof:** Every image value is a numeral. Every numeral is realized by a
-distinct-element finite list and its internally constructed finite subset.
-**Formalization:** This is the substantive finite-subset Replacement step. -/
+/-- **Source:** Jech, Chapter 2, Exercise 2.4(ii) implies (iii), p. 26.
+**Statement:** The ordinal sizes of finite subsets of an infinite set represent the
+external numeral class as well as the conditional omega class.
+**Proof:** Apply the internal counting theorem and then identify the two classes.
+**Formalization:** The comparison retains the existing numeral-class predicate. -/
 theorem finiteSubsetSizes_represents {X : V} (hX : F.InfiniteSet X) :
     F.Represents F.NumeralClass (F.finiteSubsetSizes X) := by
   intro z
-  constructor
-  · intro hz
-    obtain ⟨Y, _, he⟩ := F.mem_image.mp hz
-    exact ⟨F.listCardinality Y, he⟩
-  · rintro ⟨n, rfl⟩
-    obtain ⟨l, hl, hlen, hsub⟩ := F.infinite_has_finite_lists hX n
-    let Y := F.listSet l
-    have henum : F.Enumerates l Y := F.mem_listSet l
-    have hfinite : F.FiniteSet Y := F.finiteSet_iff_listFinite.mpr ⟨l, hl, henum⟩
-    have hYX : F.Subset Y X := fun x hx => hsub x ((F.mem_listSet l x).mp hx)
-    have hY : m Y (F.finiteSubsets X) := F.mem_sep.mpr ⟨F.mem_power.mpr hYX, hfinite⟩
-    apply F.mem_image.mpr
-    refine ⟨Y, hY, ?_⟩
-    rw [F.listCardinality_eq hl henum, hlen]
-
-/-- **Source:** Jech, Chapter 2, Exercise 2.4(i) implies (ii), p. 26.
-**Statement:** An inductive set is infinite.
-**Proof:** It contains every numeral. A proposed finite enumeration would
-have to contain a duplicate-free numeral list one entry longer than itself.
-**Formalization:** The contradiction uses the finite-list cardinal inequality
-after the proved internal counting-graph bridge. -/
-theorem inductive_infinite {I : V} (hI : F.IsInductive I) : F.InfiniteSet I := by
-  intro hfinite
-  obtain ⟨l, _, hl⟩ := F.finiteSet_iff_listFinite.mp hfinite
-  have hsub : F.numeralList (l.length + 1) ⊆ l := by
-    intro x hx
-    have hxnum := (F.mem_numeralList (l.length + 1) x).mp hx
-    obtain ⟨k, _, he⟩ := (F.mem_numeral (l.length + 1)).mp hxnum
-    apply (hl x).mp
-    exact he.symm ▸ F.numeral_mem_inductive hI k
-  have hlen := (F.numeralList_nodup (l.length + 1)).length_le_of_subset hsub
-  rw [F.length_numeralList] at hlen
-  exact Nat.not_succ_le_self l.length hlen
-
-/-!
-## Completing the equivalence
-
-<details class="proof" markdown="1">
-<summary>Solution to Exercise 2.4</summary>
-
-If an inductive set $I$ exists, it contains every numeral. It is infinite:
-a finite enumeration of length $n$ could not contain the $n+1$ distinct
-numerals $0,\ldots,n$. Separation inside $I$ also produces the set of all
-numerals, which represents the exercise's class $\omega$ by the class
-identification already proved.
-
-If an infinite set $X$ exists, take the set of its finite subsets and apply
-Replacement to their uniquely determined finite sizes. Every finite size
-occurs, so the image is the set of all numerals. It is inductive and
-represents $\omega$.
-
-Finally, if the exercise's class $\omega$ is represented by a set, the
-class identification says that this set consists of exactly the numerals.
-It contains zero and is closed under successor, so it is inductive.
-
-Every implication was proved using the restricted fields. The hypothesis
-that some inductive or infinite set exists appears only as the corresponding
-side of an implication; it is never assumed in the foundational interface.
-
-</details>
--/
-
-/-- **Source:** Jech, Chapter 2, Exercise 2.4, p. 26.
-**Statement:** Without an Infinity premise, existence of an inductive set,
-existence of an infinite set, and sethood of the exercise's conditional omega
-class are equivalent.
-**Proof:** Inductive sets contain all numerals and are infinite; Replacement
-on finite subsets of an infinite set collects all numeral sizes; any set of
-all numerals is inductive. The numeral class has been proved equal to the
-source's omega class in both conditional branches.
-**Formalization:** The theorem has only `FiniteFragment V m` as its set-theoretic
-hypothesis. **Axiom note:** No `SetTheory` instance, Infinity, Regularity,
-ConLeche bootstrap, or universe tower occurs in the restricted proof. Semantic
-Separation/Replacement scope is explicit; no first-order conservativity is claimed. -/
-theorem infinity_equivalences_without_infinity :
-    ((∃ I, F.IsInductive I) ↔ ∃ X, F.InfiniteSet X) ∧
-    ((∃ I, F.IsInductive I) ↔ F.IsSetClass F.OmegaClass) := by
-  have hindnum : (∃ I, F.IsInductive I) → F.IsSetClass F.NumeralClass := by
-    rintro ⟨I, hI⟩
-    exact F.numeralClass_set_of_bound (F.numeral_mem_inductive hI)
-  have hnumind : F.IsSetClass F.NumeralClass → ∃ I, F.IsInductive I := by
-    rintro ⟨W, hW⟩
-    exact ⟨W, F.represents_numerals_inductive hW⟩
-  have hinfnum : (∃ X, F.InfiniteSet X) → F.IsSetClass F.NumeralClass := by
-    rintro ⟨X, hX⟩
-    exact ⟨F.finiteSubsetSizes X, F.finiteSubsetSizes_represents hX⟩
-  have hclasses : F.IsSetClass F.NumeralClass ↔ F.IsSetClass F.OmegaClass := by
-    constructor
-    · rintro ⟨W, hW⟩
-      exact ⟨W, fun x => (hW x).trans F.omegaClass_iff_numeral.symm⟩
-    · rintro ⟨W, hW⟩
-      exact ⟨W, fun x => (hW x).trans F.omegaClass_iff_numeral⟩
-  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩
-  · rintro ⟨I, hI⟩
-    exact ⟨I, F.inductive_infinite hI⟩
-  · intro h
-    exact hnumind (hinfnum h)
-  · intro h
-    exact hclasses.mp (hindnum h)
-  · intro h
-    exact hnumind (hclasses.mpr h)
+  exact (F.finiteSubsetSizes_represents_omegaClass hX z).trans F.omegaClass_iff_numeral
 
 end Jech.Foundations.FiniteFragment
 
 /-!
 ## Connecting the restricted argument to the original development
 
-The restricted theorem is now complete. We connect its notation to the
-project's original universe by using the canonical ConLeche operations on
-the same carrier and the same membership relation. The individual numerals
+The restricted equivalence connects to the original universe by using
+the canonical ConLeche operations on the same carrier and membership
+relation. The individual numerals
 agree with `vnat`; ordinalhood and limit ordinalhood agree with the Chapter
 2 definitions; internal counting agrees with the Chapter 1 bijection-based
 notion; and the exercise's omega class agrees with membership in the
@@ -548,8 +381,8 @@ canonical `omega`.
 
 This instantiation uses ConLeche's concrete empty set and Separation,
 whose documented construction has a stronger bootstrap. That dependency
-belongs to this connecting instantiation. It is absent from the preceding
-restricted theorem, whose type and proof depend only on the explicit
+belongs to this connecting instantiation. It is absent from the
+restricted equivalence theorem, whose type and proof depend only on the explicit
 finite-fragment fields. The distinction is visible to the dependency audit.
 -/
 

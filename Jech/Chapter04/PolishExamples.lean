@@ -1,6 +1,8 @@
 import Jech.Chapter04.ProductMetrics
 import Jech.Chapter04.ClosedPolishSubspaces
 import Jech.Chapter04.CantorMetric
+import Jech.Chapter04.RealOrdinalMultiplicationBridge
+import Jech.Chapter04.RealOrdinalSignedProducts
 
 /-!
 # The real plane and the unit circle
@@ -64,15 +66,31 @@ theorem realAbs_le_add_distance {x y : V} (hx : x ∈ˢ realSet) (hy : y ∈ˢ r
   rwa [realDistance_symmetry hy hx, realAdd_comm] at h
 
 /-- **Source:** Jech, Chapter 4, arithmetic prerequisite for the unit circle, p.44.
+**Statement:** The difference of two squares in the ordinal cut field factors as the difference times the sum.
+**Proof:** Distribute the two products, commute the mixed factors, and cancel the opposite terms.
+**Formalization:** Every term is an operation on an internal ordinal rational cut. -/
+theorem realOrdinal_square_difference {x y : V} (hx : x ∈ˢ (realOrdinalSet : V)) (hy : y ∈ˢ realOrdinalSet) :
+    realOrdinalAdd (realOrdinalMul x x) (realOrdinalNeg (realOrdinalMul y y)) =
+      realOrdinalMul (realOrdinalAdd x (realOrdinalNeg y)) (realOrdinalAdd x y) := by
+  have hny := realOrdinalNeg_mem hy
+  have hxy := realOrdinalMul_mem_realOrdinalSet hx hy
+  have hnyy := realOrdinalNeg_mem (realOrdinalMul_mem_realOrdinalSet hy hy)
+  symm
+  rw [realOrdinalMul_add_left hx hny (realOrdinalAdd_mem hx hy), realOrdinalMul_add hx hx hy,
+    realOrdinalMul_add hny hx hy, realOrdinalMul_neg_left hy hx, realOrdinalMul_neg_left hy hy,
+    realOrdinalMul_comm hy hx, realOrdinalAdd_assoc,
+    ← realOrdinalAdd_assoc (realOrdinalMul x y) (realOrdinalNeg (realOrdinalMul x y))
+      (realOrdinalNeg (realOrdinalMul y y)), realOrdinalAdd_neg_cancel hxy, realOrdinalZero_add hnyy]
+
+/-- **Source:** Jech, Chapter 4, arithmetic prerequisite for the unit circle, p.44.
 **Statement:** The difference of two real squares factors as the difference times the sum.
-**Proof:** Ring normalization in the faithful typed view of the constructed internal field.
-**Formalization:** Projecting the verified identity gives equality of actual cut values. -/
+**Proof:** Apply the ordinal cut identity and compare the two presentations of the real operations.
+**Formalization:** The comparison is equality of actual cut values. -/
 theorem real_square_difference {x y : V} (hx : x ∈ˢ realSet) (hy : y ∈ˢ realSet) :
     realSub (realMul x x) (realMul y y) = realMul (realSub x y) (realAdd x y) := by
-  let a : RealFieldPoint V := ⟨x, hx⟩
-  let b : RealFieldPoint V := ⟨y, hy⟩
-  have he : a * a - b * b = (a - b) * (a + b) := by grind
-  exact congrArg OrderedFieldPoint.val he
+  have hc := realOrdinalSet_eq_realSet (V := V)
+  simpa only [realSub, realOrdinalAdd_eq, realOrdinalNeg_eq, realOrdinalMul_eq] using
+    realOrdinal_square_difference (hc.symm ▸ hx) (hc.symm ▸ hy)
 
 /-- **Source:** Jech, Chapter 4, real polynomial continuity, p.44.
 **Statement:** The distance between squares equals the input distance times the magnitude of their sum.

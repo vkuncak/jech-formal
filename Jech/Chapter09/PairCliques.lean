@@ -50,7 +50,7 @@ variable {V : Type u} [SetTheory V]
 **Proof:** Display a two-element set as its unordered pair, and conversely classify each two-element subset.
 **Formalization:** This gives the exact bridge between actual pair-subset colorings and pointwise graph equations. -/
 theorem monochromatic_pairs_iff {f H i : V} :
-    IsMonochromaticOn f H (vnat 2) i ↔
+    IsMonochromaticOn f H (vsucc (vsucc empty)) i ↔
       ∀ x, x ∈ˢ H → ∀ y, y ∈ˢ H → x ≠ y → value f (upair x y) = i := by
   constructor
   · intro h x hx y hy hne
@@ -64,7 +64,7 @@ theorem monochromatic_pairs_iff {f H i : V} :
 **Proof:** It has no pair of distinct members.
 **Formalization:** This supplies the nonempty starting object in the bounded maximality argument. -/
 theorem monochromatic_pairs_singleton (f a i : V) :
-    IsMonochromaticOn f (sing a) (vnat 2) i := by
+    IsMonochromaticOn f (sing a) (vsucc (vsucc empty)) i := by
   apply monochromatic_pairs_iff.mpr
   intro x hx y hy hne
   exact (hne ((mem_sing.mp hx).trans (mem_sing.mp hy).symm)).elim
@@ -74,9 +74,9 @@ theorem monochromatic_pairs_singleton (f a i : V) :
 **Proof:** A pair in the union either was already in the old set or contains the new point; use symmetry of unordered pairs in the reversed case.
 **Formalization:** Repeated occurrences of the adjoined point are excluded by pair distinctness. -/
 theorem monochromatic_pairs_adjoin {f C a i : V}
-    (hC : IsMonochromaticOn f C (vnat 2) i)
+    (hC : IsMonochromaticOn f C (vsucc (vsucc empty)) i)
     (ha : ∀ x, x ∈ˢ C → x ≠ a → value f (upair x a) = i) :
-    IsMonochromaticOn f (binUnion C (sing a)) (vnat 2) i := by
+    IsMonochromaticOn f (binUnion C (sing a)) (vsucc (vsucc empty)) i := by
   apply monochromatic_pairs_iff.mpr
   intro x hx y hy hne
   rcases mem_binUnion.mp hx with hx | hx <;> rcases mem_binUnion.mp hy with hy | hy
@@ -93,9 +93,9 @@ theorem monochromatic_pairs_adjoin {f C a i : V}
 **Proof:** Any two points occur together in the larger of two comparable members of the chain.
 **Formalization:** The chain is an actual set family; its empty case is valid as well. -/
 theorem monochromatic_pairs_union {f F i : V}
-    (hF : ∀ C, C ∈ˢ F → IsMonochromaticOn f C (vnat 2) i)
+    (hF : ∀ C, C ∈ˢ F → IsMonochromaticOn f C (vsucc (vsucc empty)) i)
     (hcomp : ∀ C, C ∈ˢ F → ∀ D, D ∈ˢ F → C ⊆ˢ D ∨ D ⊆ˢ C) :
-    IsMonochromaticOn f (sUnion F) (vnat 2) i := by
+    IsMonochromaticOn f (sUnion F) (vsucc (vsucc empty)) i := by
   apply monochromatic_pairs_iff.mpr
   intro x hx y hy hne
   obtain ⟨C, hC, hxC⟩ := mem_sUnion.mp hx
@@ -110,11 +110,11 @@ theorem monochromatic_pairs_union {f F i : V}
 **Formalization:** The maximality quantifies over internal subsets, and the entire Zorn carrier lies in the power set.
 **Axiom note:** AC is passed explicitly to the previously verified Zorn theorem. -/
 theorem maximal_monochromatic_pairs (hAC : AxiomOfChoice V) {A C f i : V}
-    (hCA : C ⊆ˢ A) (hC : IsMonochromaticOn f C (vnat 2) i) :
-    ∃ B, B ⊆ˢ A ∧ C ⊆ˢ B ∧ IsMonochromaticOn f B (vnat 2) i ∧
-      ∀ D, D ⊆ˢ A → IsMonochromaticOn f D (vnat 2) i → B ⊆ˢ D → D = B := by
+    (hCA : C ⊆ˢ A) (hC : IsMonochromaticOn f C (vsucc (vsucc empty)) i) :
+    ∃ B, B ⊆ˢ A ∧ C ⊆ˢ B ∧ IsMonochromaticOn f B (vsucc (vsucc empty)) i ∧
+      ∀ D, D ⊆ˢ A → IsMonochromaticOn f D (vsucc (vsucc empty)) i → B ⊆ˢ D → D = B := by
   classical
-  let F := sep (power A) (fun B => C ⊆ˢ B ∧ IsMonochromaticOn f B (vnat 2) i)
+  let F := sep (power A) (fun B => C ⊆ˢ B ∧ IsMonochromaticOn f B (vsucc (vsucc empty)) i)
   let q : V → V → Prop := fun B D => B ⊆ˢ D ∧ B ≠ D
   have hq : IsStrictOrderOn q F := by
     refine ⟨fun _ h => h.2 rfl, ?_⟩
@@ -128,7 +128,7 @@ theorem maximal_monochromatic_pairs (hAC : AxiomOfChoice V) {A C f i : V}
     intro K hK
     have hsub : ∀ B, B ∈ˢ K → B ⊆ˢ A :=
       fun B hB => mem_power.mp (mem_sep.mp (hK.1 B hB)).1
-    have hmono : ∀ B, B ∈ˢ K → IsMonochromaticOn f B (vnat 2) i :=
+    have hmono : ∀ B, B ∈ˢ K → IsMonochromaticOn f B (vsucc (vsucc empty)) i :=
       fun B hB => (mem_sep.mp (hK.1 B hB)).2.2
     have hcomp : ∀ B, B ∈ˢ K → ∀ D, D ∈ˢ K → B ⊆ˢ D ∨ D ⊆ˢ B := by
       intro B hB D hD
@@ -160,7 +160,7 @@ theorem maximal_monochromatic_pairs (hAC : AxiomOfChoice V) {A C f i : V}
 **Rationale:** The apex compatibility is required in addition to internal pair homogeneity.
 **Formalization:** Its carrier is the actual ordinal parameter; applications supply ordinalhood. -/
 def IsApexClique (f a i K : V) : Prop :=
-  K ⊆ˢ a ∧ IsMonochromaticOn f (binUnion K (sing a)) (vnat 2) i
+  K ⊆ˢ a ∧ IsMonochromaticOn f (binUnion K (sing a)) (vsucc (vsucc empty)) i
 
 /-- **Source:** Jech, Chapter 9, Exercise 9.3, maximal apex clique.
 **Statement:** Every prescribed apex has an actual inclusion-maximal predecessor clique in any specified pair color, assuming Choice.

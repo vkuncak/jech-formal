@@ -1,3 +1,5 @@
+import Jech.Chapter10.OrdinalRealTranslations
+import Jech.Chapter04.RealOrdinalMetricBridge
 import Jech.Chapter04.LebesgueIntervals
 
 /-!
@@ -63,6 +65,23 @@ variable {V : Type u} [SetTheory V]
 **Rationale:** Translates are the sets whose equal measure will drive the Vitali contradiction.
 **Formalization:** An internal Replacement image using the existing real addition. -/
 noncomputable def realTranslate (t A : V) : V := image (fun x => realAdd x t) A
+
+/-- **Source:** Jech, Chapter 10, translations in (10.2), p. 125.
+**Statement:** Ordinal real translation gives the same translated set as the existing cut presentation.
+**Proof:** Exact equality of the two additions gives equality of their images.
+**Formalization:** The result compares literal internal sets for every source set and shift. -/
+theorem ordinalRealTranslate_eq_realTranslate (t A : V) : ordinalRealTranslate t A = realTranslate t A := by
+  simp only [ordinalRealTranslate, realTranslate, realOrdinalAdd_eq]
+
+/-- **Source:** Jech, Chapter 10, translations in (10.2), p. 125.
+**Statement:** The bounded ordinal translation graph equals the graph of the existing real translation on its carrier.
+**Proof:** Its outputs are real cuts and its values agree with existing real addition.
+**Formalization:** The equality compares the complete point translation graphs. -/
+theorem ordinalRealTranslationGraph_eq {t : V} (ht : t ∈ˢ realOrdinalSet) :
+    ordinalRealTranslationGraph t = graph realSet (fun x => realAdd x t) := by
+  unfold ordinalRealTranslationGraph
+  rw [boundedGraph_eq_graph (fun _ hx => realOrdinalAdd_mem hx ht)]
+  simp only [realOrdinalSet_eq_realSet, realOrdinalAdd_eq]
 
 /-- **Source:** Jech, Chapter 10, domains of the translates in Exercise 10.1, p.137.
 **Statement:** Translating a real subset by a real remains within the real carrier.

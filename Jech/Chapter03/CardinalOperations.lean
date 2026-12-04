@@ -356,8 +356,7 @@ and give the desired bijection, including the empty-domain case.
 **Statement:** Internal two has exactly zero and one as members.
 **Proof:** Unpack its two successors. **Formalization:** Fixes the concrete
 binary codomain used by characteristic functions. -/
-theorem mem_two_iff {x : V} : x ∈ˢ (vnat 2 : V) ↔ x = empty ∨ x = vsucc empty := by
-  change x ∈ˢ vsucc (vsucc empty) ↔ _
+theorem mem_two_iff {x : V} : x ∈ˢ vsucc (vsucc empty) ↔ x = empty ∨ x = vsucc empty := by
   rw [mem_vsucc, mem_vsucc]
   constructor
   · rintro ((hx | hx) | hx)

@@ -75,19 +75,19 @@ variable {V : Type u} [SetTheory V]
 **Rationale:** This gives order-independent summation for every internal index set, allowing infinity.
 **Formalization:** Reuses the internal finite-subset family and the constructed extended supremum. -/
 noncomputable def ennIndexedSum (f I : V) : V :=
-  ennSup (image (ennFiniteSum f) (finiteSubsets I))
+  ennOrdinalSup (image (ennFiniteSum f) (finiteSubsets I))
 
 /-- **Source:** Jech, Chapter 10, validity of the sum in (10.10), p.129.
 **Statement:** A family of extended nonnegative values has an extended nonnegative indexed sum.
 **Proof:** Every finite subsum is valid, and so is the supremum of their image family.
 **Formalization:** The graph is constrained only at members of the specified index set. -/
-theorem ennIndexedSum_mem {f I : V}
-    (hv : ∀ i, i ∈ˢ I → value f i ∈ˢ (ennrealSet : V)) :
-    ennIndexedSum f I ∈ˢ (ennrealSet : V) := by
-  apply ennSup_image_mem
+theorem ennIndexedSum_ordinal_mem {f I : V}
+    (hv : ∀ i, i ∈ˢ I → value f i ∈ˢ (ennOrdinalSet : V)) :
+    ennIndexedSum f I ∈ˢ (ennOrdinalSet : V) := by
+  apply ennOrdinalSup_image_mem
   intro E hE
   obtain ⟨hEI, hfin⟩ := mem_finiteSubsets.mp hE
-  exact ennFiniteSum_mem hfin (fun i hi => hv i (hEI i hi))
+  exact ennFiniteSum_ordinal_mem hfin (fun i hi => hv i (hEI i hi))
 
 /-- **Source:** Jech, Chapter 10, finite lower bounds in (10.10), p.129.
 **Statement:** Every finite subsum is bounded by the whole indexed sum.
@@ -95,23 +95,43 @@ theorem ennIndexedSum_mem {f I : V}
 **Formalization:** No enumeration of the full index set is used. -/
 theorem ennFiniteSum_subset_indexedSum {f E I : V} (hE : FiniteSet E) (hEI : E ⊆ˢ I) :
     ennFiniteSum f E ⊆ˢ ennIndexedSum f I :=
-  subset_ennSup_image (ennFiniteSum f) (mem_finiteSubsets.mpr ⟨hEI, hE⟩)
+  subset_ennOrdinalSup_image (ennFiniteSum f) (mem_finiteSubsets.mpr ⟨hEI, hE⟩)
 
 /-- **Source:** Jech, Chapter 10, supremum characterization of (10.10), p.129.
 **Statement:** An extended nonnegative value bounds the indexed sum exactly when it bounds every finite subsum.
 **Proof:** Apply the indexed supremum universal property and unfold finite-subset membership.
 **Formalization:** Includes empty index sets and infinite upper bounds. -/
-theorem ennIndexedSum_subset_iff {f I b : V} (hb : b ∈ˢ (ennrealSet : V)) :
+theorem ennIndexedSum_ordinal_subset_iff {f I b : V} (hb : b ∈ˢ (ennOrdinalSet : V)) :
     ennIndexedSum f I ⊆ˢ b ↔
       ∀ E, E ⊆ˢ I → FiniteSet E → ennFiniteSum f E ⊆ˢ b := by
   constructor
   · intro h E hEI hE
     exact Subset.trans (ennFiniteSum_subset_indexedSum hE hEI) h
   · intro h
-    apply (ennSup_image_subset_iff (ennFiniteSum f) hb).mpr
+    apply (ennOrdinalSup_image_subset_iff (ennFiniteSum f) hb).mpr
     intro E hE
     obtain ⟨hEI, hfin⟩ := mem_finiteSubsets.mp hE
     exact h E hEI hfin
+
+
+/-- **Source:** Jech, Chapter 10, validity of the sum in (10.10), p.129.
+**Statement:** The indexed sum of extended nonnegative values belongs to the earlier carrier.
+**Proof:** The ordinal and earlier extended nonnegative carriers agree.
+**Formalization:** This is the membership comparison for callers of the earlier scalar API. -/
+theorem ennIndexedSum_mem {f I : V}
+    (hv : ∀ i, i ∈ˢ I → value f i ∈ˢ (ennrealSet : V)) :
+    ennIndexedSum f I ∈ˢ (ennrealSet : V) := by
+  rw [← ennOrdinalSet_eq] at hv ⊢
+  exact ennIndexedSum_ordinal_mem hv
+
+/-- **Source:** Jech, Chapter 10, supremum characterization of (10.10), p.129.
+**Statement:** A bound in the earlier extended nonnegative carrier bounds the sum exactly when it bounds every finite subsum.
+**Proof:** Move the bound to the equal ordinal carrier and apply the ordinal supremum criterion.
+**Formalization:** The compared sums and inclusion order are sets in `V`. -/
+theorem ennIndexedSum_subset_iff {f I b : V} (hb : b ∈ˢ (ennrealSet : V)) :
+    ennIndexedSum f I ⊆ˢ b ↔ ∀ E, E ⊆ˢ I → FiniteSet E → ennFiniteSum f E ⊆ˢ b := by
+  rw [← ennOrdinalSet_eq] at hb
+  exact ennIndexedSum_ordinal_subset_iff hb
 
 /-- **Source:** Jech, Chapter 10, index monotonicity of (10.10), p.129.
 **Statement:** Restricting the index set cannot increase an arbitrary nonnegative sum.
@@ -119,7 +139,7 @@ theorem ennIndexedSum_subset_iff {f I b : V} (hb : b ∈ˢ (ennrealSet : V)) :
 **Formalization:** Uses inclusion of the actual supremum families. -/
 theorem ennIndexedSum_mono {f I J : V} (hIJ : I ⊆ˢ J) :
     ennIndexedSum f I ⊆ˢ ennIndexedSum f J := by
-  apply ennSup_mono
+  apply ennOrdinalSup_mono
   intro x hx
   obtain ⟨E, hE, rfl⟩ := mem_image.mp hx
   obtain ⟨hEI, hfin⟩ := mem_finiteSubsets.mp hE

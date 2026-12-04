@@ -129,37 +129,143 @@ theorem identity_increasing_cofinal {a : V} (ha : IsLimitOrdinal a)
     rw [value_identityOrderMap hi, value_identityOrderMap hj]
     exact hij
 
-/-- **Source:** Jech, Chapter 3, definition of cofinality, p. 31.
-**Definition:** Cofinality is the least ordinal length of a strictly
-increasing cofinal sequence, with zero as a totalization when no such
-least length exists. **Rationale:** For every nonzero limit target the
-next theorem proves the successful case.
-**Formalization:** Leastness is over a class of ordinal lengths; the
-ordinal least-member theorem needs only one witness as a bound. -/
-noncomputable def cofinality (a : V) : V := by
+private def IsLeastIncreasingCofinalLength (a c : V) : Prop :=
+  (∃ f, IsIncreasingCofinalSequence f c a) ∧
+    ∀ b, (∃ f, IsIncreasingCofinalSequence f b a) → b = c ∨ c ∈ˢ b
+
+private noncomputable def cofinalityBound (a : V) : V := by
   classical
-  exact if h : ∃ c, (∃ f, IsIncreasingCofinalSequence f c a) ∧
-      ∀ b, (∃ f, IsIncreasingCofinalSequence f b a) → b = c ∨ c ∈ˢ b
-    then Classical.choose h else empty
+  exact if IsOrdinal a then vsucc a else hartogs a
+
+private noncomputable def cofinalityCandidates (a : V) : V :=
+  sep (cofinalityBound a) (IsLeastIncreasingCofinalLength a)
+
+/-- **Source:** Jech, Chapter 3, definition of cofinality, p. 31.
+**Definition:** Take the union of the set of least lengths of strictly increasing cofinal sequences.
+**Rationale:** The set is a singleton when a least length exists and is empty otherwise.
+**Formalization:** Separation is bounded by the successor of an ordinal target or by the Hartogs
+ordinal of an arbitrary set. Taking the union reads the sole candidate or returns zero. -/
+noncomputable def cofinality (a : V) : V := sUnion (cofinalityCandidates a)
+
+private theorem cofinalityCandidates_eq_sing {a c : V} (hc : c ∈ˢ cofinalityBound a)
+    (hm : IsLeastIncreasingCofinalLength a c) : cofinalityCandidates a = sing c := by
+  apply ext
+  intro d
+  constructor
+  · intro hd
+    have hd' := (mem_sep.mp hd).2
+    rcases hm.2 d hd'.1 with he | hcd
+    · exact mem_sing.mpr he
+    · rcases hd'.2 c hm.1 with he | hdc
+      · exact mem_sing.mpr he.symm
+      · obtain ⟨f, hf⟩ := hd'.1
+        exact ((hf.2.1.1).mem_asymm hcd hdc).elim
+  · intro hd
+    obtain rfl := mem_sing.mp hd
+    exact mem_sep.mpr ⟨hc, hm⟩
+
+/-- **Source:** Jech, Chapter 3, cofinality definition, p. 31.
+**Statement:** A nonzero value of cofinality has an increasing cofinal sequence of exactly that length.
+**Proof:** Its candidate set is nonempty. Any member of that set is the unique least length.
+**Formalization:** The sequence is an internal graph and the least length is read by Union. -/
+theorem cofinality_has_increasing_sequence {a : V} (hne : cofinality a ≠ empty) :
+    ∃ f, IsIncreasingCofinalSequence f (cofinality a) a := by
+  obtain ⟨x, hx⟩ := nonempty_iff_ne_empty.mpr hne
+  obtain ⟨c, hc, _⟩ := mem_sUnion.mp hx
+  obtain ⟨hc', hc''⟩ := mem_sep.mp hc
+  rw [cofinality, cofinalityCandidates_eq_sing hc' hc'', sUnion_sing]
+  exact hc''.1
+
+/-- **Source:** Jech, Chapter 3, cofinal sequences of ordinals, pp. 31–32.
+**Statement:** An ordinal with a strictly increasing cofinal sequence is a positive limit ordinal.
+**Proof:** The sequence has nonzero length, consists of ordinal members of the target,
+and has supremum equal to the target.
+**Formalization:** Nonzeroness and the limit condition refer to the actual ordinal target. -/
+theorem increasingCofinalSequence_target_positiveLimit {a c f : V} (ha : IsOrdinal a)
+    (hf : IsIncreasingCofinalSequence f c a) : IsLimitOrdinal a ∧ a ≠ empty := by
+  have hlim := sequenceSup_limit_of_terms_below hf.1.1.1
+    (fun i hi => ha.mem (function_value_mem hf.1.1 (hf.1.1.2.1 ▸ hi)))
+    (fun i hi => hf.1.2.symm ▸ function_value_mem hf.1.1 (hf.1.1.2.1 ▸ hi))
+  obtain ⟨i, hi⟩ := nonempty_iff_ne_empty.mpr hf.2.2.1
+  exact ⟨hf.1.2 ▸ hlim, ne_empty_of_mem (function_value_mem hf.1.1 hi)⟩
+
+/-- **Source:** Jech, Chapter 3, cofinality definition, p. 31.
+**Statement:** Any ordinal length satisfying the original least-length specification equals the bounded cofinality.
+**Proof:** For ordinal targets the identity sequence gives a bound. For an arbitrary
+set, the increasing sequence is injective and therefore bounded by Hartogs.
+**Formalization:** This checks agreement with the least-length specification on all targets. -/
+theorem cofinality_eq_of_least_increasing_length {a c : V} (hc : ∃ f, IsIncreasingCofinalSequence f c a)
+    (hmin : ∀ b, (∃ f, IsIncreasingCofinalSequence f b a) → b = c ∨ c ∈ˢ b) : cofinality a = c := by
+  classical
+  obtain ⟨f, hf⟩ := hc
+  have hcB : c ∈ˢ cofinalityBound a := by
+    unfold cofinalityBound
+    by_cases ha : IsOrdinal a
+    · rw [ite_eq_left ha]
+      obtain ⟨hlim, hne⟩ := increasingCofinalSequence_target_positiveLimit ha hf
+      rcases hmin a ⟨identityOrderMap a, identity_increasing_cofinal hlim hne⟩ with he | hmem
+      · exact mem_vsucc.mpr (Or.inr he.symm)
+      · exact mem_vsucc.mpr (Or.inl hmem)
+    · rw [ite_eq_right ha]
+      apply mem_hartogs_iff.mpr
+      have hco := hf.2.1.1
+      refine ⟨hco, ⟨f, hf.1.1, ?_⟩⟩
+      intro i j z hiz hjz
+      have hi : i ∈ˢ c := hf.1.1.2.1 ▸ mem_dom.mpr ⟨z, hiz⟩
+      have hj : j ∈ˢ c := hf.1.1.2.1 ▸ mem_dom.mpr ⟨z, hjz⟩
+      have hv := (value_eq_of_pair hf.1.1.1 hiz).trans (value_eq_of_pair hf.1.1.1 hjz).symm
+      rcases hco.wellOrder.trichotomy hi hj with hlt | he | hgt
+      · have h := hf.2.2.2 i hi j hj hlt
+        exact (not_mem_self _ (hv ▸ h)).elim
+      · exact he
+      · have h := hf.2.2.2 j hj i hi hgt
+        exact (not_mem_self _ (hv ▸ h)).elim
+  rw [cofinality, cofinalityCandidates_eq_sing hcB ⟨⟨f, hf⟩, hmin⟩, sUnion_sing]
+
+/-- **Source:** Jech, Chapter 3, cofinality definition, p. 31.
+**Statement:** The totalized cofinality is zero exactly when no strictly increasing cofinal sequence exists.
+**Proof:** A sequence gives a nonempty class of possible ordinal lengths and hence a least one.
+Its nonzero length is the cofinality. Conversely a nonzero cofinality supplies such a sequence.
+**Formalization:** The fallback agrees with the original least-length convention. -/
+theorem cofinality_eq_empty_iff_no_increasing_sequence {a : V} :
+    cofinality a = empty ↔ ¬ ∃ c f, IsIncreasingCofinalSequence f c a := by
+  constructor
+  · intro he hex
+    obtain ⟨c, hc, hleast⟩ := ordinal_class_least
+      (fun b => ∃ f, IsIncreasingCofinalSequence f b a)
+      (fun _ hb => by obtain ⟨f, hf⟩ := hb; exact hf.2.1.1) hex
+    obtain ⟨f, hf⟩ := hc
+    exact hf.2.2.1 ((cofinality_eq_of_least_increasing_length ⟨f, hf⟩ hleast).symm.trans he)
+  · intro h
+    apply Classical.byContradiction
+    intro hne
+    obtain ⟨f, hf⟩ := cofinality_has_increasing_sequence hne
+    exact h ⟨cofinality a, f, hf⟩
 
 /-- **Source:** Jech, Chapter 3, cofinality definition, p. 31.
 **Statement:** A positive limit has an increasing cofinal sequence of
 length equal to its cofinality, and no shorter such length exists.
 **Proof:** Apply the ordinal class least-member theorem, using the identity
-enumeration for existence. **Formalization:** This is the exact source
-specification of the totalized cofinality operation. -/
+sequence for existence and the successor of the target for a bound.
+**Formalization:** This is the exact source specification of the totalized cofinality operation. -/
 theorem cofinality_spec {a : V} (ha : IsLimitOrdinal a) (hne : a ≠ empty) :
     (∃ f, IsIncreasingCofinalSequence f (cofinality a) a) ∧
       ∀ b, (∃ f, IsIncreasingCofinalSequence f b a) →
         b = cofinality a ∨ cofinality a ∈ˢ b := by
   classical
-  have h := ordinal_class_least
+  have hId := identity_increasing_cofinal ha hne
+  obtain ⟨c, hc, hmin⟩ := ordinal_class_least
     (fun b => ∃ f, IsIncreasingCofinalSequence f b a)
     (fun _ hb => by obtain ⟨f, hf⟩ := hb; exact hf.2.1.1)
-    ⟨a, identityOrderMap a, identity_increasing_cofinal ha hne⟩
-  unfold cofinality
-  rw [dite_eq_left h]
-  exact Classical.choose_spec h
+    ⟨a, identityOrderMap a, hId⟩
+  have hcB : c ∈ˢ cofinalityBound a := by
+    unfold cofinalityBound
+    rw [ite_eq_left ha.1]
+    rcases hmin a ⟨identityOrderMap a, hId⟩ with he | hm
+    · exact mem_vsucc.mpr (Or.inr he.symm)
+    · exact mem_vsucc.mpr (Or.inl hm)
+  rw [cofinality, cofinalityCandidates_eq_sing hcB ⟨hc, hmin⟩, sUnion_sing]
+  exact ⟨hc, hmin⟩
 
 /-- **Source:** Jech, Chapter 3, observations after the cofinality definition,
 p. 31. **Statement:** Cofinality is itself a nonzero limit ordinal.

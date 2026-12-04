@@ -103,17 +103,17 @@ theorem no_partition_of_source_injects_colors {A k n I : V} (hA : IsOrdinal A)
     ¬ PartitionRelation A k n I := by
   intro hpart
   have hnO := ordinal_omega.mem hn
-  have h1n : (vnat 1 : V) ⊆ˢ n := hnO.succ_subset_iff.mpr (hnO.zero_mem_iff.mpr hn0)
-  have hp := hpart.mono_arity hA hk hω (vnat_mem_omega 1) hn h1n
+  have h1n : (vsucc empty : V) ⊆ˢ n := hnO.succ_subset_iff.mpr (hnO.zero_mem_iff.mpr hn0)
+  have hp := hpart.mono_arity hA hk hω (vsucc_mem_omega empty_mem_omega) hn h1n
   obtain ⟨e, he⟩ := hAI
   have h0k := hω empty empty_mem_omega
-  have h1k := hω (vnat 1) (vnat_mem_omega 1)
+  have h1k := hω (vsucc empty) (vsucc_mem_omega empty_mem_omega)
   obtain ⟨i, _, j, hj⟩ := (partitionRelation_one_iff_fibre ⟨empty, h0k⟩).mp hp e he.1
   have hx := mem_sep.mp (function_value_mem hj.1 h0k)
   have hy := mem_sep.mp (function_value_mem hj.1 h1k)
   have hxy := he.value_injective hx.1 hy.1 (hx.2.trans hy.2.symm)
   have heq := hj.value_injective h0k h1k hxy
-  have hm : (empty : V) ∈ˢ vnat 1 := self_mem_vsucc empty
+  have hm : (empty : V) ∈ˢ (vsucc empty) := self_mem_vsucc empty
   rw [← heq] at hm
   exact not_mem_empty _ hm
 
@@ -146,7 +146,7 @@ theorem point_function_full_fibre_of_lt_cofinality {k m f : V} (hk : IsCardinal 
 **Formalization:** Every assignment is canonical inside an actual ordinal, and this necessity argument needs no additional Choice. -/
 theorem partitionRelation_one_colors_lt_cofinality {k m : V} (hk : IsCardinal k)
     (hω : (omega : V) ⊆ˢ k) (hm : IsOrdinal m)
-    (hpart : PartitionRelation k k (vnat 1) m) : m ∈ˢ cofinality k := by
+    (hpart : PartitionRelation k k (vsucc empty) m) : m ∈ˢ cofinality k := by
   have hlim := infinite_cardinal_isLimit hk ((ordinal_infinite_iff_omega_subset hk.ordinal).mpr hω)
   have hkn := ne_empty_of_mem (hω _ empty_mem_omega)
   have hcf := (cofinality_isLimit hlim hkn).1.1
@@ -184,7 +184,7 @@ theorem partitionRelation_one_colors_lt_cofinality {k m : V} (hk : IsCardinal k)
 **Formalization:** This equivalence is valid without an additional Choice premise and includes the empty color carrier. -/
 theorem partitionRelation_one_self_iff {k m : V} (hk : IsCardinal k)
     (hω : (omega : V) ⊆ˢ k) (hm : IsOrdinal m) :
-    PartitionRelation k k (vnat 1) m ↔ m ∈ˢ cofinality k := by
+    PartitionRelation k k (vsucc empty) m ↔ m ∈ˢ cofinality k := by
   constructor
   · exact partitionRelation_one_colors_lt_cofinality hk hω hm
   · intro hmc
@@ -233,7 +233,7 @@ theorem partitionRelation_one_iff_cardinal (hAC : AxiomOfChoice V) {k l m : V}
     (hk : IsCardinal k) (hl : IsCardinal l) (hm : IsCardinal m)
     (hωk : (omega : V) ⊆ˢ k) (hωl : (omega : V) ⊆ˢ l)
     (hlk : l ⊆ˢ k) (hmk : m ∈ˢ k) :
-    PartitionRelation k l (vnat 1) m ↔ l ∈ˢ k ∨ (l = k ∧ m ∈ˢ cofinality k) := by
+    PartitionRelation k l (vsucc empty) m ↔ l ∈ˢ k ∨ (l = k ∧ m ∈ˢ cofinality k) := by
   constructor
   · intro hpart
     rcases (hl.ordinal.subset_iff hk.ordinal).mp hlk with he | hlt

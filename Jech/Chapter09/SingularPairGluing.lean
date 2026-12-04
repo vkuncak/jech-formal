@@ -195,7 +195,7 @@ theorem gluedPairBlocks_subset {M l S f Z b j : V}
 **Proof:** Ordinal trichotomy and avoidance of the initial segment give strict increase; the binary-coloring alternatives and avoidance of the forward neighborhood give color zero.
 **Formalization:** Both the ordering and the color conclusion are proved, making the source's forward-neighborhood orientation explicit. -/
 theorem pairAvoidanceBlock_color_zero {k S f x y : V} (hk : IsOrdinal k)
-    (hS : S ⊆ˢ k) (hf : IsColoring f k (vnat 2) (vnat 2))
+    (hS : S ⊆ˢ k) (hf : IsColoring f k (vsucc (vsucc empty)) (vsucc (vsucc empty)))
     (hx : x ∈ˢ S) (hy : y ∈ˢ S) (hnot : ¬ y ∈ˢ pairAvoidanceBlock S f x) :
     x ∈ˢ y ∧ value f (upair x y) = empty := by
   have hlt : x ∈ˢ y := by
@@ -217,9 +217,9 @@ theorem pairAvoidanceBlock_color_zero {k S f x y : V} (hk : IsOrdinal k)
 **Formalization:** The argument compares the actual ordinal index witnesses and proves all cross-block comparisons without an assumed ordering of the initial blocks. -/
 theorem gluedPairBlocks_zero {M l k S f Z b j : V}
     (hk : IsOrdinal k) (hl : IsOrdinal l) (hS : S ⊆ˢ k)
-    (hf : IsColoring f k (vnat 2) (vnat 2))
+    (hf : IsColoring f k (vsucc (vsucc empty)) (vsucc (vsucc empty)))
     (hZ : IsUniformPairBlockFamily M l S f Z b) (hj : IsFunctionFrom j l l) :
-    IsMonochromaticOn f (gluedPairBlocks l S f Z j) (vnat 2) empty := by
+    IsMonochromaticOn f (gluedPairBlocks l S f Z j) (vsucc (vsucc empty)) empty := by
   apply monochromatic_pairs_iff.mpr
   intro x hx y hy hne
   have hxS := gluedPairBlocks_subset hZ hj x hx
@@ -277,11 +277,11 @@ theorem gluedPairBlocks_size (hAC : AxiomOfChoice V) {M l k S f Z b j : V}
 **Formalization:** The final subset and its exact order-isomorphism graph are internal; only the displayed AC premise is used in the cardinal estimates. -/
 theorem singular_pair_gluing (hAC : AxiomOfChoice V) {M k S f Z b : V}
     (hk : IsSingularCardinal k) (hS : S ⊆ˢ k)
-    (hf : IsColoring f k (vnat 2) (vnat 2))
+    (hf : IsColoring f k (vsucc (vsucc empty)) (vsucc (vsucc empty)))
     (hM : IsSuccessorCardinalScale M (cofinality k) k)
     (hZ : IsUniformPairBlockFamily M (cofinality k) S f Z b) :
     ∃ H, H ⊆ˢ S ∧ EquinumerousSets H k ∧ OrderIsomorphic Mem Mem H k ∧
-      IsMonochromaticOn f H (vnat 2) empty := by
+      IsMonochromaticOn f H (vsucc (vsucc empty)) empty := by
   have hlim := infinite_cardinal_isLimit hk.1
     ((ordinal_infinite_iff_omega_subset hk.1.ordinal).mpr hk.2.1)
   have hl := cofinality_regular hlim (ne_empty_of_mem (hk.2.1 _ empty_mem_omega))

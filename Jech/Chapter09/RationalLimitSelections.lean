@@ -51,7 +51,7 @@ variable {V : Type u} [SetTheory V]
 **Rationale:** All candidate nodes at all construction stages must lie in one actual set before a common selector is chosen.
 **Formalization:** No set of arbitrary external sequences is used. -/
 noncomputable def rationalSequenceGraphBound : V :=
-  power (prod (hartogs omega) rationalSet)
+  power (prod (hartogs omega) rationalOrdinalSet)
 
 /-- **Source:** Jech, Chapter 9, bounded node graphs in Theorem 9.16.
 **Statement:** Every bounded rational candidate with domain contained in omega one lies in the common graph bound.
@@ -107,7 +107,7 @@ noncomputable def rationalLimitCandidates (H a x q : V) : V :=
 **Rationale:** There are at most countably many requests at a countable limit stage.
 **Formalization:** The old carrier is the union of the range of the actual level-history graph. -/
 noncomputable def rationalLimitRequests (H : V) : V :=
-  sep (prod (sUnion (ran H)) rationalSet)
+  sep (prod (sUnion (ran H)) rationalOrdinalSet)
     (fun p => HasRationalSequenceGap (pairFirst p) (pairSecond p))
 
 /-- **Source:** Jech, Chapter 9, the selected limit level in Theorem 9.16.
@@ -194,7 +194,7 @@ theorem rationalLimitLevel_spec (hAC : AxiomOfChoice V)
   have hTcount := earlierRationalTree_countable hAC hcount hprev
   have hcountL : AtMostCountable (rationalLimitLevel c (graph a F) a) := by
     apply atMostCountable_image
-    apply atMostCountable_subset (atMostCountable_prod ?_ (Or.inr rational_countable)) sep_subset
+    apply atMostCountable_subset (atMostCountable_prod ?_ (Or.inr treeRational_countable)) sep_subset
     rw [ran_graph_eq_image]
     exact hTcount
   have hchoose := fun x hx q hq =>

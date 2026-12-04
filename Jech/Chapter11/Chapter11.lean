@@ -42,6 +42,7 @@ import Jech.Chapter11.ProjectiveClosure
 import Jech.Chapter11.ProjectiveFiniteOperations
 import Jech.Chapter11.ProjectiveBorel
 import Jech.Chapter11.ProjectiveStrictness
+import Jech.Chapter11.OrdinalPolishPreliminaries
 
 /-!
 # Chapter 11: Analytic separation and the projective hierarchy

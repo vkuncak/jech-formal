@@ -47,7 +47,7 @@ open scoped Classical
 **Rationale:** An existential over the unordered pair makes the rule independent of a displayed ordering of its two members.
 **Formalization:** Both the coloring and the label parameter are actual internal graphs; the comparison relation is carrier-facing. -/
 noncomputable def orderAgreementColoring (r : V → V → Prop) (T e : V) : V :=
-  graph (subsetsOfSize T (vnat 2)) (fun X =>
+  graph (subsetsOfSize T (vsucc (vsucc empty))) (fun X =>
     if ∃ x, x ∈ˢ X ∧ ∃ y, y ∈ˢ X ∧ value e x ∈ˢ value e y ∧ r x y
     then vsucc empty else empty)
 
@@ -56,10 +56,10 @@ noncomputable def orderAgreementColoring (r : V → V → Prop) (T e : V) : V :=
 **Proof:** Both possible assigned values belong to the two-element ordinal.
 **Formalization:** Typing does not require a linear order or a correct label graph; those enter the interpretation theorem. -/
 theorem orderAgreementColoring_isColoring (r : V → V → Prop) (T e : V) :
-    IsColoring (orderAgreementColoring r T e) T (vnat 2) (vnat 2) := by
+    IsColoring (orderAgreementColoring r T e) T (vsucc (vsucc empty)) (vsucc (vsucc empty)) := by
   apply graph_isFunctionFrom
   intro X _
-  change (if _ then vsucc empty else empty) ∈ˢ (vnat 2 : V)
+  change (if _ then vsucc empty else empty) ∈ˢ (vsucc (vsucc empty) : V)
   split <;> exact mem_two_iff.mpr (by first | exact Or.inr rfl | exact Or.inl rfl)
 
 /-- **Source:** Jech, Chapter 9, interpretation of the pair colors in Lemma 9.26(i), p.120.

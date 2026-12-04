@@ -170,8 +170,8 @@ noncomputable def specialAronszajnMap (hAC : AxiomOfChoice V) : V :=
 **Proof:** Rational-supremum recovery proves typing; proper extension strictly increases the real suprema, and the rational-real embedding reflects that comparison.
 **Formalization:** Function typing and strict order preservation are both proved for the internal graph. -/
 theorem specialAronszajnMap_orderPreserving (hAC : AxiomOfChoice V) :
-    OrderPreserving TreeSequenceLT RationalLT (specialAronszajnTree hAC)
-      rationalSet (specialAronszajnMap hAC) := by
+    OrderPreserving TreeSequenceLT TreeRationalLT (specialAronszajnTree hAC)
+      rationalOrdinalSet (specialAronszajnMap hAC) := by
   have hspec := fun s hs => rationalSupremumValue_spec (specialAronszajnTree_rationalSupremum hAC (s := s) hs)
   have hT := aronszajnTreeFromChoice_extensionTree hAC (specialAronszajnChoice_spec hAC).1
   refine ⟨graph_isFunctionFrom (fun s hs => (hspec s hs).1), ?_⟩
@@ -182,7 +182,7 @@ theorem specialAronszajnMap_orderPreserving (hAC : AxiomOfChoice V) :
     (mem_rationalTreeSequences.mp (hT.nodes s hs).2).1
     (mem_rationalTreeSequences.mp (hT.nodes t ht).2).1 hst
   rw [(hspec s hs).2, (hspec t ht).2] at hlt
-  exact (rationalReal_lt_iff (hspec s hs).1 (hspec t ht).1).mp hlt
+  exact (treeRationalReal_lt_iff (hspec s hs).1 (hspec t ht).1).mp hlt
 
 /-- **Source:** Jech, Chapter 9, the special-Aronszajn construction after Theorem 9.16, p.117.
 **Statement:** The specified internal node carrier is a special Aronszajn tree under strict graph inclusion.

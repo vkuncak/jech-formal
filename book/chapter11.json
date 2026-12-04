@@ -177,6 +177,10 @@
     {
       "path": "Jech/Chapter11/ProjectiveStrictness.lean",
       "title": "The strict projective hierarchy on Baire space"
+    },
+    {
+      "path": "Jech/Chapter11/OrdinalPolishPreliminaries.lean",
+      "title": "Compatible complete metrics in the ordinal-real presentation"
     }
   ],
   "expected_exercises": [

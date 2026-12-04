@@ -197,9 +197,9 @@ theorem ramsey_ultrafilter_iff_partition (hAC : AxiomOfChoice V) {D : V}
 theorem ramsey_ultrafilter_iff_homogeneous_pairs (hAC : AxiomOfChoice V) {D : V}
     (hD : IsUltrafilterOn D omega) (hnon : ¬ IsPrincipalFilterOn D omega) :
     IsRamseyUltrafilterOn D omega ↔
-      ∀ f, IsColoring f omega (vnat 2) (vnat 2) →
-        ∃ H, H ∈ˢ D ∧ IsHomogeneousOn f H (vnat 2) :=
-  ⟨fun h => ramsey_ultrafilter_partition hAC h (vnat 2) (vnat_mem_omega 2)
-    (vnat 2) (vnat_mem_omega 2), ramsey_of_homogeneous_pairs hD hnon⟩
+      ∀ f, IsColoring f omega (vsucc (vsucc empty)) (vsucc (vsucc empty)) →
+        ∃ H, H ∈ˢ D ∧ IsHomogeneousOn f H (vsucc (vsucc empty)) :=
+  ⟨fun h => ramsey_ultrafilter_partition hAC h (vsucc (vsucc empty)) (vsucc_mem_omega (vsucc_mem_omega empty_mem_omega))
+    (vsucc (vsucc empty)) (vsucc_mem_omega (vsucc_mem_omega empty_mem_omega)), ramsey_of_homogeneous_pairs hD hnon⟩
 
 end Jech.Chapter09

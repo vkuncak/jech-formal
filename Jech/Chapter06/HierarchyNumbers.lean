@@ -151,16 +151,15 @@ theorem standard_number_sets_in_hierarchy :
   have hOrd := ordinal_add (V := V) ordinal_omega ordinal_omega
   refine ⟨?_, ?_, ?_⟩
   · apply (mem_cumulativeHierarchy_iff_rank hOrd).mpr
-    apply setRank_lt_add_omega_of_le_finite ordinal_omega 0
-    rw [vnat_zero, ordinalAdd_zero]
+    apply setRank_lt_add_omega_of_le_natural ordinal_omega empty_mem_omega
+    rw [ordinalAdd_zero]
     exact setRank_integerSet_le_omega
   · apply (mem_cumulativeHierarchy_iff_rank hOrd).mpr
-    apply setRank_lt_add_omega_of_le_finite ordinal_omega 0
-    rw [vnat_zero, ordinalAdd_zero]
+    apply setRank_lt_add_omega_of_le_natural ordinal_omega empty_mem_omega
+    rw [ordinalAdd_zero]
     exact setRank_rationalSet_le_omega
   · apply (mem_cumulativeHierarchy_iff_rank hOrd).mpr
-    apply setRank_lt_add_omega_of_le_finite ordinal_omega 1
-    change setRank (realSet : V) ⊆ˢ ordinalAdd omega (vsucc empty)
+    apply setRank_lt_add_omega_of_le_natural ordinal_omega (vsucc_mem_omega empty_mem_omega)
     rw [ordinalAdd_one]
     exact setRank_realSet_le_succ_omega
 

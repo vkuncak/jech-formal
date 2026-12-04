@@ -142,9 +142,9 @@ theorem rationalLevel_zero (F : V → V) : IsRationalLevelAt F (sing empty) (emp
   · intro s hs
     have he := mem_sing.mp hs
     subst s
-    exact mem_rationalTreeSequences.mpr ⟨empty_rationalTreeSequence, rationalOne,
-      empty_rationalSequenceGap_iff.mpr ⟨rational_orderedField.one_mem,
-        rational_orderedField.zero_lt_one⟩⟩
+    exact mem_rationalTreeSequences.mpr ⟨empty_rationalTreeSequence, rationalOrdinalOne,
+      empty_rationalSequenceGap_iff.mpr ⟨rationalOrdinalOne_mem,
+        (treeRationalLT_iff rationalOrdinalZero_mem rationalOrdinalOne_mem).mpr rationalOrdinalZero_lt_one⟩⟩
   · exact fun _ _ b hb => (not_mem_empty b hb).elim
   · exact fun b hb => (not_mem_empty b hb).elim
 
@@ -154,7 +154,7 @@ theorem rationalLevel_zero (F : V → V) : IsRationalLevelAt F (sing empty) (emp
 **Formalization:** Both the request family and its append image are bounded internal sets. -/
 noncomputable def rationalSuccessorLevel (U a : V) : V :=
   image (fun p => sequenceAppend (pairFirst p) a (pairSecond p))
-    (sep (prod U rationalSet) (fun p => HasRationalSequenceGap (pairFirst p) (pairSecond p)))
+    (sep (prod U rationalOrdinalSet) (fun p => HasRationalSequenceGap (pairFirst p) (pairSecond p)))
 
 /-- **Source:** Jech, Chapter 9, successor-level membership in Theorem 9.16.
 **Statement:** A successor-level node is exactly a permitted append to an old node.
@@ -187,7 +187,7 @@ theorem rationalSuccessorLevel_spec {F : V → V} {a : V} (ha : IsOrdinal a)
   have hA := hprev a (self_mem_vsucc a)
   have hcount : AtMostCountable (rationalSuccessorLevel (F a) a) :=
     atMostCountable_image (atMostCountable_subset
-      (atMostCountable_prod hA.countable (Or.inr rational_countable)) sep_subset) _
+      (atMostCountable_prod hA.countable (Or.inr treeRational_countable)) sep_subset) _
   have hext : ∀ b, b ∈ˢ vsucc a → ∀ s, s ∈ˢ F b → ∀ q,
       HasRationalSequenceGap s q → ∃ t, t ∈ˢ rationalSuccessorLevel (F a) a ∧
         s ⊆ˢ t ∧ HasRationalSequenceGap t q := by

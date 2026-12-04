@@ -1,6 +1,7 @@
 import Jech.Chapter10.MeasureArithmetic
 import Jech.Chapter10.FiniteSumEstimates
 import Jech.Chapter03.Dedekind
+import Jech.Chapter04.OrderedFieldGraphPrincipalRationals
 
 /-!
 # A probability space has only finitely many large disjoint pieces
@@ -128,6 +129,55 @@ theorem probability_finite_family_sum_le_one {m S W : V}
   rw [← measure_finite_family_add hm.1 hfin hW hd]
   exact (probability_value_bounds hm (mem_power.mpr (familyUnion_subset hW))).2
 
+private theorem ordinal_multiple_above_one {c : V} (hc : c ∈ˢ (realOrdinalSet : V))
+    (hcp : CutLT realOrdinalZero c) :
+    ∃ n, n ∈ˢ (omega : V) ∧ CutLT realOrdinalOne (realOrdinalMul (realOrdinalNat n) c) := by
+  let F := (realOrdinalOrderedFieldGraph : V)
+  have hF : IsOrderedFieldGraph F := realOrdinalOrderedFieldGraph_valid
+  have hR := realOrdinalOrderedFieldGraph_coordinates (V := V)
+  have hcinv := realOrdinalInv_mem hc
+  have hcinvF : realOrdinalInv c ∈ˢ OrderedFieldGraph.carrier F := hR.1.symm ▸ hcinv
+  have hcF : c ∈ˢ OrderedFieldGraph.carrier F := hR.1.symm ▸ hc
+  have hp : OrderedFieldGraph.lt F (OrderedFieldGraph.zero F) c := by
+    change OrderedFieldGraph.lt realOrdinalOrderedFieldGraph (OrderedFieldGraph.zero realOrdinalOrderedFieldGraph) c
+    rw [hR.2.1]
+    exact (realOrdinalOrderedFieldGraph_operations realOrdinalZero_mem hc).2.2.2.2.mpr hcp
+  obtain ⟨n, hn, h⟩ := OrderedFieldGraph.archimedean hF realOrdinalOrderedFieldGraph_complete hcinvF
+  have hnR : realOrdinalNat n ∈ˢ (realOrdinalSet : V) := rationalOrdinalReal_mem (rationalOrdinalNat_mem hn)
+  have hnF : realOrdinalNat n ∈ˢ OrderedFieldGraph.carrier F := hR.1.symm ▸ hnR
+  change OrderedFieldGraph.lt realOrdinalOrderedFieldGraph (realOrdinalInv c)
+    (OrderedFieldGraph.natValue realOrdinalOrderedFieldGraph n) at h
+  rw [OrderedFieldGraph.natValue_real hn] at h
+  have hh := OrderedFieldGraph.mul_lt_mul_pos hF hcinvF hnF hcF hp h
+  change OrderedFieldGraph.lt realOrdinalOrderedFieldGraph
+    (OrderedFieldGraph.mul realOrdinalOrderedFieldGraph c (realOrdinalInv c))
+    (OrderedFieldGraph.mul realOrdinalOrderedFieldGraph c (realOrdinalNat n)) at hh
+  rw [(realOrdinalOrderedFieldGraph_operations hc hcinv).2.1,
+    (realOrdinalOrderedFieldGraph_operations hc hnR).2.1] at hh
+  have hlt := (realOrdinalOrderedFieldGraph_operations (realOrdinalMul_mem_realOrdinalSet hc hcinv)
+    (realOrdinalMul_mem_realOrdinalSet hc hnR)).2.2.2.2.mp hh
+  rw [realOrdinalMul_inv_cancel hc (fun hzero => hcp.2 hzero.symm), realOrdinalMul_comm hc hnR] at hlt
+  exact ⟨n, hn, hlt⟩
+
+/-- **Source:** Jech, Chapter 10, finiteness above a positive threshold in (10.8), p.128.
+**Statement:** A disjoint family in a probability space with masses at least a fixed positive ordinal real is finite.
+**Proof:** A large natural multiple of the threshold exceeds one. A subfamily of that size would contradict the probability bound and the native finite sum estimate.
+**Formalization:** The multiple uses ordinal rational cuts; equality of the real unit transfers the upper bound from the existing measure interface. -/
+theorem probability_ordinal_disjoint_threshold_finite {m S W c : V}
+    (hm : IsProbabilityMeasureOn m (power S) S) (hW : W ⊆ˢ power S)
+    (hd : PairwiseDisjoint W) (hc : c ∈ˢ (realOrdinalSet : V)) (hcp : CutLT realOrdinalZero c)
+    (hbound : ∀ A, A ∈ˢ W → c ⊆ˢ value m A) : FiniteSet W := by
+  apply Classical.byContradiction
+  intro hinf
+  obtain ⟨n, hn, hlarge⟩ := ordinal_multiple_above_one hc hcp
+  obtain ⟨E, hEW, hsize⟩ := InfiniteSet.subset_of_size (show InfiniteSet W from hinf) hn
+  have hE : FiniteSet E := ⟨n, hn, hsize⟩
+  have hlo := ennFiniteSum_lower_ordinal_mul_constant hn hsize hc (fun A hA => hbound A (hEW A hA))
+  have hhi := probability_finite_family_sum_le_one hm hE (hEW.trans hW)
+    (fun A B hA hB hne => hd A B (hEW A hA) (hEW B hB) hne)
+  rw [← realOrdinalOne_eq] at hhi
+  exact hlarge.2 (Subset.antisymm hlarge.1 (hlo.trans hhi))
+
 /-- **Source:** Jech, Chapter 10, finiteness above a positive threshold in (10.8), p.128.
 **Statement:** A disjoint family of subsets of a probability space, each with mass at least a fixed positive real, is finite.
 **Proof:** Otherwise take a finite subfamily of an Archimedean-chosen size; its common-lower-bound sum exceeds one while probability bounds it by one.
@@ -137,14 +187,8 @@ theorem probability_disjoint_threshold_finite {m S W c : V}
     (hm : IsProbabilityMeasureOn m (power S) S) (hW : W ⊆ˢ power S)
     (hd : PairwiseDisjoint W) (hc : c ∈ˢ (realSet : V)) (hcp : RealLT realZero c)
     (hbound : ∀ A, A ∈ˢ W → c ⊆ˢ value m A) : FiniteSet W := by
-  apply Classical.byContradiction
-  intro hinf
-  obtain ⟨n, hn, hlarge⟩ := real_archimedean_multiples real_zero_one_mem.2 hc hcp
-  obtain ⟨E, hEW, hsize⟩ := InfiniteSet.subset_of_size (show InfiniteSet W from hinf) hn
-  have hE : FiniteSet E := ⟨n, hn, hsize⟩
-  have hlo := ennFiniteSum_lower_constant hn hsize hc (fun A hA => hbound A (hEW A hA))
-  have hhi := probability_finite_family_sum_le_one hm hE (Subset.trans hEW hW)
-    (fun A B hA hB hne => hd A B (hEW A hA) (hEW B hB) hne)
-  exact hlarge.2 (Subset.antisymm hlarge.1 (Subset.trans hlo hhi))
+  rw [← realOrdinalSet_eq_realSet] at hc
+  rw [← realOrdinalZero_eq] at hcp
+  exact probability_ordinal_disjoint_threshold_finite hm hW hd hc hcp hbound
 
 end Jech.Chapter10

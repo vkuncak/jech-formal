@@ -38,8 +38,9 @@ the new domain obligation, and the new range obligation.
 The recursive state pairs its natural counter with the current
 graph. Induction proves that the counter is the stage index and
 that every graph is a finite partial isomorphism. Successive graphs
-increase. Iterating this inclusion puts any two stages inside the
-stage indexed by the maximum of their natural indices.
+increase. Internal induction extends that inclusion to any two
+ordered indices. The larger of two finite ordinals then gives a
+stage containing both graphs.
 
 </details>
 -/
@@ -221,9 +222,35 @@ theorem booleanBackAndForthStage_subset_succ {eB eC eG n : V}
     (booleanBackAndForthStage_spec hBa hCa heB heC heG hn) hn).2.1
 
 /-- **Source:** Jech, Chapter 7, increasing finite approximations in Exercise 7.22, p.87.
-**Statement:** Any earlier natural stage is contained in any later stage.
+**Statement:** Any earlier internal natural stage is contained in any later stage.
 **Proof:** Induct through the successive graph inclusions.
-**Formalization:** External natural comparison is explicitly connected to the corresponding internal numerals. -/
+**Formalization:** Inclusion of finite von Neumann ordinals compares the indices. -/
+theorem booleanBackAndForthStage_mono_ordinal {eB eC eG m n : V}
+    (hBa : IsAtomlessBooleanAlgebra hB) (hCa : IsAtomlessBooleanAlgebra hC)
+    (heB : IsFunctionOnto eB omega B) (heC : IsFunctionOnto eC omega C)
+    (heG : IsFunctionOnto eG omega (finiteSubsets (prod B C)))
+    (hm : m ∈ˢ (omega : V)) (hn : n ∈ˢ (omega : V)) (hmn : m ⊆ˢ n) :
+    booleanBackAndForthStage hB hC eB eC eG m ⊆ˢ booleanBackAndForthStage hB hC eB eC eG n := by
+  apply natural_induction (fun n => m ⊆ˢ n →
+    booleanBackAndForthStage hB hC eB eC eG m ⊆ˢ booleanBackAndForthStage hB hC eB eC eG n)
+    ?_ ?_ hn hmn
+  · intro h
+    rcases ((ordinal_natural hm).subset_iff ordinal_empty).mp h with rfl | h
+    · exact Subset.refl _
+    · exact (not_mem_empty m h).elim
+  · intro n hn ih h
+    rcases ((ordinal_natural hm).subset_iff (ordinal_natural hn).succ).mp h with rfl | h
+    · exact Subset.refl _
+    · have hmn' : m ⊆ˢ n := by
+        rcases mem_vsucc.mp h with h | rfl
+        · exact (ordinal_natural hn).subset_of_mem h
+        · exact Subset.refl _
+      exact Subset.trans (ih hmn') (booleanBackAndForthStage_subset_succ hBa hCa heB heC heG hn)
+
+/-- **Source:** Jech, Chapter 7, increasing finite approximations in Exercise 7.22, p.87.
+**Statement:** Any earlier natural stage is contained in any later stage.
+**Proof:** Translate numeral comparison into inclusion of the corresponding internal ordinals.
+**Formalization:** Preserves the external numeral presentation of the stage inclusion theorem. -/
 theorem booleanBackAndForthStage_mono {eB eC eG : V}
     (hBa : IsAtomlessBooleanAlgebra hB) (hCa : IsAtomlessBooleanAlgebra hC)
     (heB : IsFunctionOnto eB omega B) (heC : IsFunctionOnto eC omega C)
@@ -231,21 +258,16 @@ theorem booleanBackAndForthStage_mono {eB eC eG : V}
     {m n : Nat} (hmn : m ≤ n) :
     booleanBackAndForthStage hB hC eB eC eG (vnat m) ⊆ˢ
       booleanBackAndForthStage hB hC eB eC eG (vnat n) := by
-  induction n with
-  | zero =>
-    obtain rfl := Nat.eq_zero_of_le_zero hmn
-    exact Subset.refl _
-  | succ n ih =>
-    rcases Nat.le_or_eq_of_le_succ hmn with h | h
-    · exact Subset.trans (ih h)
-        (booleanBackAndForthStage_subset_succ hBa hCa heB heC heG (vnat_mem_omega n))
-    · subst m
-      exact Subset.refl _
+  rcases Nat.lt_or_eq_of_le hmn with h | rfl
+  · exact booleanBackAndForthStage_mono_ordinal hBa hCa heB heC heG
+      (vnat_mem_omega m) (vnat_mem_omega n)
+      ((ordinal_natural (vnat_mem_omega n)).subset_of_mem (vnat_mem_vnat_of_lt h))
+  · exact Subset.refl _
 
 /-- **Source:** Jech, Chapter 7, a common finite stage in Exercise 7.22, p.87.
 **Statement:** Any two natural stages are contained in another natural stage.
-**Proof:** Use the maximum of their natural numeral indices.
-**Formalization:** The resulting index again belongs to the internal omega. -/
+**Proof:** Their internal ordinal indices are comparable by inclusion, so the larger index suffices.
+**Formalization:** The common index is one of the two given members of omega. -/
 theorem booleanBackAndForthStage_directed {eB eC eG n m : V}
     (hBa : IsAtomlessBooleanAlgebra hB) (hCa : IsAtomlessBooleanAlgebra hC)
     (heB : IsFunctionOnto eB omega B) (heC : IsFunctionOnto eC omega C)
@@ -254,10 +276,8 @@ theorem booleanBackAndForthStage_directed {eB eC eG n m : V}
     ∃ k, k ∈ˢ (omega : V) ∧
       booleanBackAndForthStage hB hC eB eC eG n ⊆ˢ booleanBackAndForthStage hB hC eB eC eG k ∧
       booleanBackAndForthStage hB hC eB eC eG m ⊆ˢ booleanBackAndForthStage hB hC eB eC eG k := by
-  obtain ⟨i, rfl⟩ := mem_omega_iff.mp hn
-  obtain ⟨j, rfl⟩ := mem_omega_iff.mp hm
-  exact ⟨vnat (max i j), vnat_mem_omega _,
-    booleanBackAndForthStage_mono hBa hCa heB heC heG (Nat.le_max_left i j),
-    booleanBackAndForthStage_mono hBa hCa heB heC heG (Nat.le_max_right i j)⟩
+  rcases (ordinal_natural hn).subset_total (ordinal_natural hm) with h | h
+  · exact ⟨m, hm, booleanBackAndForthStage_mono_ordinal hBa hCa heB heC heG hn hm h, Subset.refl _⟩
+  · exact ⟨n, hn, Subset.refl _, booleanBackAndForthStage_mono_ordinal hBa hCa heB heC heG hm hn h⟩
 
 end Jech.Chapter07

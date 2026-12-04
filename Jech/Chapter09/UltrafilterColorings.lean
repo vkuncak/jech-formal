@@ -88,8 +88,8 @@ theorem ultrafilter_finite_fibre {D S A I f : V} (hD : IsUltrafilterOn D S)
 **Formalization:** No countable Choice is hidden in completing partial transversals; that completion uses the least points of omega-partition pieces. -/
 theorem ramsey_of_homogeneous_pairs {D : V} (hD : IsUltrafilterOn D omega)
     (hnon : ¬ IsPrincipalFilterOn D omega)
-    (hpairs : ∀ f, IsColoring f omega (vnat 2) (vnat 2) →
-      ∃ H, H ∈ˢ D ∧ IsHomogeneousOn f H (vnat 2)) :
+    (hpairs : ∀ f, IsColoring f omega (vsucc (vsucc empty)) (vsucc (vsucc empty)) →
+      ∃ H, H ∈ˢ D ∧ IsHomogeneousOn f H (vsucc (vsucc empty))) :
     IsRamseyUltrafilterOn D omega := by
   apply ramsey_of_selective_functions hD hnon
   intro f _hf
@@ -107,6 +107,6 @@ theorem ramsey_of_homogeneous_pairs {D : V} (hD : IsUltrafilterOn D omega)
 theorem ultrafilter_partition_implies_ramsey {D : V} (hD : IsUltrafilterOn D omega)
     (hnon : ¬ IsPrincipalFilterOn D omega) (hp : HasUltrafilterPartitionProperty D) :
     IsRamseyUltrafilterOn D omega :=
-  ramsey_of_homogeneous_pairs hD hnon (hp (vnat 2) (vnat_mem_omega 2) (vnat 2) (vnat_mem_omega 2))
+  ramsey_of_homogeneous_pairs hD hnon (hp (vsucc (vsucc empty)) (vsucc_mem_omega (vsucc_mem_omega empty_mem_omega)) (vsucc (vsucc empty)) (vsucc_mem_omega (vsucc_mem_omega empty_mem_omega)))
 
 end Jech.Chapter09

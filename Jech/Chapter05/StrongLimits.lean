@@ -174,7 +174,7 @@ theorem IsStrongLimitCardinal.power_closed (hAC : AxiomOfChoice V) {k m n : V}
       (cardinalPow_mono_exponent_nonempty_base hAC
         (ne_empty_of_mem (hωr _ empty_mem_omega)) (cardinalLE_of_subset hnr))
     have hself := cardinalPow_eq_binary hAC hr hωr
-      (Subset.trans (ordinal_omega.subset_of_mem (vnat_mem_omega 2)) hωr) (Subset.refl r)
+      (Subset.trans (ordinal_omega.subset_of_mem (vsucc_mem_omega (vsucc_mem_omega empty_mem_omega))) hωr) (Subset.refl r)
     rw [hself] at hp
     exact ordinal_le_lt_mem (cardinality_isCardinal hAC _).ordinal
       (continuum_isCardinal hAC r).ordinal hk.1.ordinal hp (hk.2.2 r hr hrk)
@@ -541,7 +541,7 @@ theorem IsStrongLimitCardinal.powerSet_closed (hAC : AxiomOfChoice V) {k X : V}
     cardinality hAC (power X) ∈ˢ k := by
   have he : cardinality hAC (power X) = continuum hAC (cardinality hAC X) := by
     rw [← continuum_eq_cardinality_power]
-    exact (cardinalPow_cardinality_exponent hAC (vnat 2) X).symm
+    exact (cardinalPow_cardinality_exponent hAC (vsucc (vsucc empty)) X).symm
   rw [he]
   exact hk.2.2 _ (cardinality_isCardinal hAC X) hX
 

@@ -1,3 +1,4 @@
+import Jech.Chapter04.OrderedFieldGraphNativeUniqueness
 import Jech.Chapter04.RealMultiplication
 import Init.Grind.FieldNormNum
 import Init.Grind.Ordered.Field
@@ -1363,25 +1364,122 @@ theorem completeFieldOrderMap_fieldIsomorphism
   · intro x hx
     exact congrArg OrderedFieldPoint.val (completeFieldPointMap_inv h hC (⟨x, hx⟩ : RealFieldPoint V))
 
+section GraphComparison
+
+open OrderedFieldGraph
+
+private theorem orderGraph_order_iff {r : V → V → Prop} {K z o x y : V}
+    {a m : V → V → V} {n i : V → V} (hx : x ∈ˢ K) (hy : y ∈ˢ K) :
+    lt (ofOperations K z o a m n i r) x y ↔ r x y :=
+  lt_ofOperations.trans ⟨fun h => h.2.2, fun h => ⟨hx, hy, h⟩⟩
+
+private theorem complete_order_ofOperations
+    {r : V → V → Prop} {K z o : V} {a m : V → V → V} {n i : V → V}
+    (h : IsOrderedFieldOn r K z o a m n i) (hC : IsCompleteOrderOn r K) :
+    IsCompleteOrderOn (lt (ofOperations K z o a m n i r)) (carrier (ofOperations K z o a m n i r)) := by
+  let F := ofOperations K z o a m n i r
+  have hK : carrier F = K := by simp [F, ofOperations]
+  refine ⟨(isOrderedFieldGraph_ofOperations h).toIsOrderedFieldOn.toIsLinearOrderOn, ?_⟩
+  intro X hX hne hbound
+  have hX' : X ⊆ˢ K := hK ▸ hX
+  have hbiff {b : V} : IsUpperBoundOf (lt F) (carrier F) X b ↔ IsUpperBoundOf r K X b := by
+    rw [hK]
+    constructor
+    · rintro ⟨hb, hle⟩
+      exact ⟨hb, fun x hx => (hle x hx).imp_right ((orderGraph_order_iff (hX' x hx) hb).mp)⟩
+    · rintro ⟨hb, hle⟩
+      exact ⟨hb, fun x hx => (hle x hx).imp_right ((orderGraph_order_iff (hX' x hx) hb).mpr)⟩
+  obtain ⟨s, hs, hleast⟩ := hC.supremum X hX' hne (hbound.imp fun _ hb => hbiff.mp hb)
+  refine ⟨s, hbiff.mpr hs, ?_⟩
+  intro b hb
+  have hb' := hbiff.mp hb
+  exact (hleast b hb').imp_right ((orderGraph_order_iff hs.1 hb'.1).mpr)
+
+private theorem fieldIsomorphism_ofOperations_iff
+    {r s : V → V → Prop} {A B zA oA zB oB f : V}
+    {aA mA aB mB : V → V → V} {nA iA nB iB : V → V}
+    (hA : IsOrderedFieldOn r A zA oA aA mA nA iA)
+    (hB : IsOrderedFieldOn s B zB oB aB mB nB iB) :
+    IsOrderedFieldGraphIsomorphism (ofOperations A zA oA aA mA nA iA r)
+          (ofOperations B zB oB aB mB nB iB s) f ↔ IsOrderedFieldIsomorphism hA hB f := by
+  let F := ofOperations A zA oA aA mA nA iA r
+  let G := ofOperations B zB oB aB mB nB iB s
+  have hF : carrier F = A := by simp [F, ofOperations]
+  have hG : carrier G = B := by simp [G, ofOperations]
+  have hfun : IsFunctionFrom f (carrier F) (carrier G) ↔ IsFunctionFrom f A B := by rw [hF, hG]
+  change IsOrderedFieldGraphIsomorphism F G f ↔ _
+  constructor
+  · intro h
+    have hf := hfun.mp h.order.1.1
+    have hv {x : V} (hx : x ∈ˢ A) := function_value_mem hf hx
+    refine ⟨⟨⟨hf, h.order.1.2, hG ▸ h.ran_eq⟩, ?_⟩, ?_, ?_, ?_, ?_, ?_, ?_⟩
+    · intro x hx y hy
+      exact (orderGraph_order_iff hx hy).symm.trans
+        ((h.order.2 x (hF.symm ▸ hx) y (hF.symm ▸ hy)).trans (orderGraph_order_iff (hv hx) (hv hy)))
+    · simpa only [F, G, ofOperations, zero_encode] using h.map_zero
+    · simpa only [F, G, ofOperations, one_encode] using h.map_one
+    · intro x hx y hy
+      rw [← (show add F x y = aA x y from add_ofOperations hx hy),
+        ← (show add G (value f x) (value f y) = aB (value f x) (value f y) from
+          add_ofOperations (hv hx) (hv hy))]
+      exact h.map_add (hF.symm ▸ hx) (hF.symm ▸ hy)
+    · intro x hx y hy
+      rw [← (show mul F x y = mA x y from mul_ofOperations hx hy),
+        ← (show mul G (value f x) (value f y) = mB (value f x) (value f y) from
+          mul_ofOperations (hv hx) (hv hy))]
+      exact h.map_mul (hF.symm ▸ hx) (hF.symm ▸ hy)
+    · intro x hx
+      rw [← (show neg F x = nA x from neg_ofOperations hx),
+        ← (show neg G (value f x) = nB (value f x) from neg_ofOperations (hv hx))]
+      exact h.map_neg (hF.symm ▸ hx)
+    · intro x hx
+      rw [← (show inv F x = iA x from inv_ofOperations hx),
+        ← (show inv G (value f x) = iB (value f x) from inv_ofOperations (hv hx))]
+      exact h.map_inv (hF.symm ▸ hx)
+  · intro h
+    have hv {x : V} (hx : x ∈ˢ A) := function_value_mem h.order.1.1 hx
+    refine ⟨⟨⟨⟨hfun.mpr h.order.1.1, h.order.1.2.1⟩, ?_⟩, ?_, ?_, ?_, ?_, ?_, ?_⟩,
+      hG.symm ▸ h.order.1.2.2⟩
+    · intro x hx y hy
+      have hx' : x ∈ˢ A := hF ▸ hx
+      have hy' : y ∈ˢ A := hF ▸ hy
+      exact (orderGraph_order_iff hx' hy').trans
+        ((h.order.2 x hx' y hy').trans (orderGraph_order_iff (hv hx') (hv hy')).symm)
+    · simpa only [F, G, ofOperations, zero_encode] using h.map_zero
+    · simpa only [F, G, ofOperations, one_encode] using h.map_one
+    · intro x y hx hy
+      have hx' : x ∈ˢ A := hF ▸ hx
+      have hy' : y ∈ˢ A := hF ▸ hy
+      simpa only [F, G, add_ofOperations hx' hy', add_ofOperations (hv hx') (hv hy')] using h.map_add x hx' y hy'
+    · intro x y hx hy
+      have hx' : x ∈ˢ A := hF ▸ hx
+      have hy' : y ∈ˢ A := hF ▸ hy
+      simpa only [F, G, mul_ofOperations hx' hy', mul_ofOperations (hv hx') (hv hy')] using h.map_mul x hx' y hy'
+    · intro x hx
+      have hx' : x ∈ˢ A := hF ▸ hx
+      simpa only [F, G, neg_ofOperations hx', neg_ofOperations (hv hx')] using h.map_neg x hx'
+    · intro x hx
+      have hx' : x ∈ˢ A := hF ▸ hx
+      simpa only [F, G, inv_ofOperations hx', inv_ofOperations (hv hx')] using h.map_inv x hx'
+
+end GraphComparison
+
 /-- **Source:** Jech, Chapter 4, uniqueness of the complete ordered field,
 p. 37. **Statement:** For every internal complete ordered field there exists exactly one
 ordered-field isomorphism from the constructed real cut field onto it.
-**Proof:** The canonical completion graph supplies existence. Any field isomorphism fixes
-the canonical rationals; uniqueness of the dense order extension then identifies its graph.
-**Formalization:** The only mathematical premises are the stated ordered-field laws and completeness;
-rational density, endpoints, and the internal rational embedding are derived in this module. -/
+**Proof:** Encode the target field on its exact carrier and apply uniqueness for the
+ordinal rational cut field. The two field presentations preserve the same isomorphism graph.
+**Formalization:** The comparison transfers the field laws and completeness and reads
+the original operation values at every carrier member. -/
 theorem complete_orderedField_unique
     {r : V → V → Prop} {A zero one : V} {add mul : V → V → V} {neg inv : V → V}
     (h : IsOrderedFieldOn r A zero one add mul neg inv) (hC : IsCompleteOrderOn r A) :
     ∃ f, IsOrderedFieldIsomorphism real_orderedField h f ∧
       ∀ g, IsOrderedFieldIsomorphism real_orderedField h g → g = f := by
-  refine ⟨completeFieldOrderMap h hC, completeFieldOrderMap_fieldIsomorphism h hC, ?_⟩
-  intro g hg
-  apply (Classical.choose_spec (completeField_order_isomorphism h hC)).2.2 g hg.order
-  intro q hq
-  obtain ⟨a, rfl⟩ := mem_rationalSet.mp hq
-  have hh := hg.rational_value a
-  rw [realFieldPoint_rational] at hh
-  exact hh.trans (canonicalFieldRational_code h a).symm
+  have hf := OrderedFieldGraph.isOrderedFieldGraph_ofOperations h
+  obtain ⟨f, hfiso, huniq⟩ := complete_orderedFieldGraph_unique_native hf (complete_order_ofOperations h hC)
+  rw [realOrdinalOrderedFieldGraph_eq] at hfiso huniq
+  exact ⟨f, (fieldIsomorphism_ofOperations_iff real_orderedField h).mp hfiso,
+    fun g hg => huniq g ((fieldIsomorphism_ofOperations_iff real_orderedField h).mpr hg)⟩
 
 end Jech.Chapter04

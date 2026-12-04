@@ -4,8 +4,8 @@
   "chapter": 1,
   "scope": "Manifest-selected view of the passed overall audit; not an independent compilation",
   "parent_audit": "verification/overall-audit-report.json",
-  "parent_audit_sha256": "e28c00161f765fa2a972e8527716e67c65869ac70f253592dbce35ba3f4f3415",
-  "parent_declaration_count": 8564,
+  "parent_audit_sha256": "9555f1c5ad3c3f03c543fae8a79a8e6977aa8cb7f820eae0dcf92bb32f56e0b4",
+  "parent_declaration_count": 9881,
   "declaration_count": 304,
   "declarations": [
     {

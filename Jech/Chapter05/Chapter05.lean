@@ -131,6 +131,15 @@ import Jech.Chapter05.AlephPowerExercises
 import Jech.Chapter05.GimelExercises
 import Jech.Chapter05.MilnerRado
 import Jech.Chapter05.HistoricalNotes
+import Jech.Chapter05.VectorSpaceGraphs
+import Jech.Chapter05.VectorSpaceGraphBases
+import Jech.Chapter05.GraphLinearFunctionals
+import Jech.Chapter05.GraphHahnBanachBounds
+import Jech.Chapter05.VectorSpaceGraphCombinations
+import Jech.Chapter05.GraphHahnBanach
+import Jech.Chapter05.GraphHahnBanachReal
+import Jech.Chapter05.GraphHahnBanachRealBridge
+import Jech.Chapter05.GraphHahnBanachNorms
 
 /-!
 # Chapter 5: The named applications of Choice

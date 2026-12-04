@@ -2,6 +2,9 @@ import Jech.Chapter04.OrderedFieldUniqueness
 import Jech.Chapter04.ContinuumCardinals
 import Jech.Chapter04.BackAndForth
 import Jech.Chapter03.FiniteSequenceOrders
+import Jech.Chapter04.IntegerPolynomialGraphs
+import Jech.Chapter04.RationalOrdinalPrincipalProducts
+import Jech.Chapter04.RealOrdinalNaturalGraphs
 
 /-!
 # Algebraic and transcendental real numbers
@@ -20,10 +23,10 @@ at the end are harmless: a real may have several descriptions, and the
 counting argument needs no preferred description. We only exclude a
 sequence whose every entry is zero.
 
-Finite lists are used to carry out recursion on these finite graphs.
-The list-to-graph and graph-to-list maps are proved inverse. Polynomial
-evaluation, the polynomial carrier, and each set of roots remain sets
-and operations on the original universe of the formalization.
+Horner evaluation traverses the internal coefficient graph in reverse.
+The earlier list interface agrees with this evaluation on integer
+coefficient graphs and real inputs. The polynomial carrier and each
+root set are internal sets.
 -/
 
 namespace Jech.Chapter04
@@ -214,7 +217,7 @@ with at least one nonzero coefficient.
 **Rationale:** Zero polynomials must be excluded from the definition of algebraicity.
 **Formalization:** This is a Separation subset of the actual finite-sequence carrier. -/
 noncomputable def integerPolynomialSet : V :=
-  sep (finiteSequences integerSet) (fun p => ∃ c, c ∈ˢ ran p ∧ c ≠ integerZero)
+  sep (finiteSequences integerSet) (fun p => ∃ c, c ∈ˢ ran p ∧ c ≠ sumLeft empty)
 
 /-- **Source:** Jech, Chapter 4, polynomial carrier in Exercise 4.3, p.44.
 **Statement:** Membership records the exact integer-sequence and nonzero-coefficient conditions.
@@ -224,15 +227,23 @@ theorem mem_integerPolynomialSet {p : V} :
     p ∈ˢ integerPolynomialSet ↔ p ∈ˢ finiteSequences integerSet ∧
       ∃ c, c ∈ˢ ran p ∧ c ≠ integerZero := mem_sep
 
+/-- **Source:** Jech, Chapter 4, polynomial carrier in Exercise 4.3, p.44.
+**Statement:** A polynomial is an integer sequence with a coefficient
+different from the first-tag empty ordinal.
+**Proof:** Unfold the defining Separation.
+**Formalization:** The zero code is expressed with the internal empty ordinal. -/
+theorem mem_integerPolynomialSet_ordinal {p : V} :
+    p ∈ˢ integerPolynomialSet ↔ p ∈ˢ finiteSequences integerSet ∧
+      ∃ a, a ∈ˢ ran p ∧ a ≠ sumLeft empty := mem_sep
+
 private noncomputable def integerHorner : List V → V → V
   | [], _ => realZero
   | c :: p, x => realAdd (realOfRat (integerValue c : Rat)) (realMul x (integerHorner p x))
 
 /-- **Source:** Jech, Chapter 4, integer polynomial evaluation, p.44.
-**Definition:** Evaluate the coefficient graph by Horner recursion in ascending degree order.
-**Rationale:** The recursion expands to the constant coefficient plus the variable
-times the polynomial represented by the remaining coefficients.
-**Formalization:** Every arithmetic operation is the proved operation on the real-cut carrier. -/
+**Definition:** Evaluate the decoded coefficient list using cut arithmetic.
+**Rationale:** This keeps the original interface for concrete list examples.
+**Formalization:** The graph evaluation is proved to agree with this interface on its domain. -/
 noncomputable def integerPolynomialEval (p x : V) : V :=
   integerHorner (finiteSequenceList p) x
 
@@ -249,6 +260,52 @@ private theorem integerHorner_mem (l : List V) {x : V} (hx : x ∈ˢ realSet) :
 **Formalization:** No separate polynomial or real universe is assumed. -/
 theorem integerPolynomialEval_mem {p x : V} (hx : x ∈ˢ realSet) :
     integerPolynomialEval p x ∈ˢ realSet := integerHorner_mem _ hx
+
+private theorem finiteSequenceOfList_value (l : List V) {i : Nat} (hi : i < l.length) :
+    value (finiteSequenceOfList l) (vnat i) = l[i] := by
+  rw [finiteSequenceOfList, value_graph_on _ _ (finiteOrdinal_mem_iff.mpr hi), naturalValue_vnat]
+  exact (List.getElem_eq_getD empty).symm
+
+private theorem integerPolynomialGraphEval_list (l : List V) {x : V} (hx : x ∈ˢ realSet)
+    (hl : ∀ a, a ∈ l → a ∈ˢ integerSet) :
+    integerPolynomialGraphEval (finiteSequenceOfList l) x = integerHorner l x := by
+  induction l with
+  | nil =>
+    exact integerPolynomialGraphEval_zero_length (finiteSequenceOfList_mem_iff.mpr hl) hx (dom_graph _ _)
+  | cons a l ih =>
+    let p := finiteSequenceOfList (a :: l)
+    let q := finiteSequenceOfList l
+    have hq : q ∈ˢ finiteSequences integerSet := finiteSequenceOfList_mem_iff.mpr
+      (fun c hc => hl c (List.mem_cons_of_mem a hc))
+    have hp : p ∈ˢ finiteSequences integerSet := finiteSequenceOfList_mem_iff.mpr hl
+    have hpn : dom p = vnat (l.length + 1) := dom_graph _ _
+    have hqn : dom q = vnat l.length := dom_graph _ _
+    have hd : dom p = vsucc (dom q) := hpn.trans (congrArg vsucc hqn.symm)
+    have htail : ∀ i, i ∈ˢ dom q → value p (vsucc i) = value q i := by
+      intro i hi
+      obtain ⟨j, hj, rfl⟩ := mem_finiteOrdinal_iff.mp (hqn ▸ hi)
+      exact (finiteSequenceOfList_value (a :: l) (i := j + 1) (by simpa using hj)).trans
+        (finiteSequenceOfList_value l hj).symm
+    have hhead : value p empty = a := finiteSequenceOfList_value (a :: l) (i := 0) (Nat.zero_lt_succ _)
+    have ha : a ∈ˢ integerSet := hl a List.mem_cons_self
+    change integerPolynomialGraphEval p x = realAdd (realOfRat (integerValue a : Rat))
+      (realMul x (integerHorner l x))
+    rw [integerPolynomialGraphEval_cons hp hq hx hd htail, hhead, integerRealGraph_value ha,
+      ih (fun c hc => hl c (List.mem_cons_of_mem a hc))]
+    rfl
+
+/-- **Source:** Jech, Chapter 4, integer polynomial evaluation, p.44.
+**Statement:** Internal Horner evaluation agrees with the earlier coefficient-list evaluation.
+**Proof:** On a list graph, compare the initial value and the Horner step.
+Every integer coefficient graph is exactly the graph of its decoded list.
+**Formalization:** The list arises only in comparing the two interfaces. -/
+theorem integerPolynomialGraphEval_eq {p x : V} (hp : p ∈ˢ finiteSequences integerSet)
+    (hx : x ∈ˢ realSet) : integerPolynomialGraphEval p x = integerPolynomialEval p x := by
+  obtain ⟨n, hn, hf⟩ := mem_finiteSequences.mp hp
+  have hs : IsFiniteSequence p := ⟨n, hn, ordinal_natural hn, hf.1, hf.2.1⟩
+  have h := integerPolynomialGraphEval_list (finiteSequenceList p) hx (fun _ ha => finiteSequenceList_mem hp ha)
+  rw [finiteSequenceOfList_list hs] at h
+  exact h
 
 private theorem polynomialListEval_value (l : List V) (x : RealFieldPoint V) :
     (polynomialListEval (l.map (fun c => (integerValue c : RealFieldPoint V))) x).val =
@@ -267,21 +324,30 @@ integer polynomial and a real argument to the polynomial's value.
 **Rationale:** Evaluation is itself represented by a set function.
 **Formalization:** Replacement supplies the graph on the internal product carrier. -/
 noncomputable def integerPolynomialEvaluation : V :=
-  graph (prod integerPolynomialSet realSet)
-    (fun p => integerPolynomialEval (pairFirst p) (pairSecond p))
+  graph (prod integerPolynomialSet realOrdinalSet)
+    (fun p => integerPolynomialGraphEval (pairFirst p) (pairSecond p))
 
 /-- **Source:** Jech, Chapter 4, polynomial evaluation as an internal operation, p.44.
 **Statement:** Evaluation is a function from the polynomial-real product to the reals.
 **Proof:** Every pair has a real second coordinate and Horner evaluation is closed.
 **Formalization:** Provides the exact domain and a verified internal codomain. -/
-theorem integerPolynomialEvaluation_isFunction :
+theorem integerPolynomialEvaluation_isFunction_ordinal :
     IsFunctionFrom (integerPolynomialEvaluation : V)
-      (prod integerPolynomialSet realSet) realSet := by
+      (prod integerPolynomialSet realOrdinalSet) realOrdinalSet := by
   apply graph_isFunctionFrom
   intro p hp
-  obtain ⟨f, _, x, hx, rfl⟩ := mem_prod.mp hp
+  obtain ⟨f, hf, x, hx, rfl⟩ := mem_prod.mp hp
   simp only [pairFirst_kpair, pairSecond_kpair]
-  exact integerPolynomialEval_mem hx
+  exact integerPolynomialGraphEval_mem_ordinal (mem_integerPolynomialSet_ordinal.mp hf).1 hx
+
+/-- **Source:** Jech, Chapter 4, polynomial evaluation as an internal operation, p.44.
+**Statement:** The evaluation graph is a function into the original real carrier.
+**Proof:** The two cut carriers are equal.
+**Formalization:** This compatibility statement identifies its exact domain and codomain. -/
+theorem integerPolynomialEvaluation_isFunction :
+    IsFunctionFrom (integerPolynomialEvaluation : V)
+      (prod integerPolynomialSet realSet) realSet :=
+  (realOrdinalSet_eq_realSet (V := V)) ▸ integerPolynomialEvaluation_isFunction_ordinal
 
 /-- **Source:** Jech, Chapter 4, concrete integer coefficient descriptions, p.44.
 **Definition:** Encode a finite list of integer coefficients as its internal graph.
@@ -347,29 +413,20 @@ theorem integerPolynomialEval_cons (a : Int) (coefficients : List Int) (x : V) :
 ## Why one nonzero polynomial has only finitely many roots
 
 The algebraic fact behind the counting argument is quantitative. A
-nonzero coefficient list of length $n$ has fewer than $n$ distinct
-roots. If its last coefficient is nonzero, its degree is $n-1$, so
-this is the familiar bound by the degree. Allowing extra zero
-coefficients only makes this bound less sharp, never invalid.
+nonzero polynomial has at most as many roots as its degree. A
+coefficient graph can have extra zero coefficients at the end.
+Dropping those zeroes gives the degree while preserving every value.
 
 <details class="proof" markdown="1">
 <summary>Proof by division by a linear factor</summary>
 
-For any polynomial $p$ and any real $r$, finite synthetic division
-constructs a shorter coefficient list $q$ satisfying
-$$p(x)=p(r)+(x-r)q(x).$$
-If $p(r)=0$ and $p$ is nonzero, then $q$ is nonzero as well: otherwise
-the coefficient recursion would force every coefficient of $p$ to
-vanish. Every other root $x\ne r$ of $p$ is a root of $q$, because
-a field has no zero divisors. Induction on coefficient-list length
-therefore bounds the number of distinct roots.
-
-To turn this bound into finiteness of the internal root set, suppose
-that set were infinite. The finite-set results from Chapter 2 then
-produce a finite list of as many distinct roots as the coefficient
-list has entries, contradicting the bound. This step constructs only
-one finite list at a time; it assumes no enumeration of an infinite
-set of roots.
+First map the integer coefficients injectively into the real field.
+At a root $r$, divide the normalized coefficient graph by $X-r$.
+The remainder is zero, and the quotient is nonzero because the original
+polynomial is nonzero. Every other root is a root of the quotient, since
+a field has no zero divisors. Induction on the coefficient domain bounds
+the number of roots by the degree. The quotient, its domain, and the
+bounded root set are all internal sets.
 
 </details>
 -/
@@ -379,14 +436,35 @@ set of roots.
 **Rationale:** Separation makes the roots an actual set before their size is proved.
 **Formalization:** Both evaluation and zero are the established real-cut operations. -/
 noncomputable def integerPolynomialRoots (p : V) : V :=
-  sep realSet (fun x => integerPolynomialEval p x = realZero)
+  sep realOrdinalSet (fun x => integerPolynomialGraphEval p x = realOrdinalZero)
 
 /-- **Source:** Jech, Chapter 4, polynomial roots, p.44.
 **Statement:** Root membership is real membership together with vanishing evaluation.
 **Proof:** Unfold Separation.
 **Formalization:** This applies to every coefficient graph; finiteness will require nonzero membership. -/
+theorem mem_integerPolynomialRoots_ordinal {p x : V} :
+    x ∈ˢ integerPolynomialRoots p ↔ x ∈ˢ realOrdinalSet ∧
+      integerPolynomialGraphEval p x = realOrdinalZero := mem_sep
+
+/-- **Source:** Jech, Chapter 4, polynomial roots, p.44.
+**Statement:** Root membership is membership in the original real carrier
+together with vanishing at the original real zero.
+**Proof:** Use equality of the cut carriers and of their zero cuts.
+**Formalization:** This is a compatibility statement for the original real notation. -/
 theorem mem_integerPolynomialRoots {p x : V} :
-    x ∈ˢ integerPolynomialRoots p ↔ x ∈ˢ realSet ∧ integerPolynomialEval p x = realZero := mem_sep
+    x ∈ˢ integerPolynomialRoots p ↔ x ∈ˢ realSet ∧ integerPolynomialGraphEval p x = realZero := by
+  rw [mem_integerPolynomialRoots_ordinal, realOrdinalSet_eq_realSet, realOrdinalZero_eq]
+
+/-- **Source:** Jech, Chapter 4, polynomial roots, p.44.
+**Statement:** For an integer coefficient graph, root membership is equivalent
+to being a real at which the earlier coefficient-list evaluation vanishes.
+**Proof:** The graph and list evaluations agree at real arguments.
+**Formalization:** This compatibility statement is confined to the coefficient carrier. -/
+theorem mem_integerPolynomialRoots_legacy {p x : V} (hp : p ∈ˢ finiteSequences integerSet) :
+    x ∈ˢ integerPolynomialRoots p ↔ x ∈ˢ realSet ∧ integerPolynomialEval p x = realZero := by
+  rw [mem_integerPolynomialRoots]
+  exact ⟨fun ⟨hx, he⟩ => ⟨hx, (integerPolynomialGraphEval_eq hp hx).symm.trans he⟩,
+    fun ⟨hx, he⟩ => ⟨hx, (integerPolynomialGraphEval_eq hp hx).trans he⟩⟩
 
 private theorem integerPolynomial_coefficients_nonzero {p : V}
     (hp : p ∈ˢ integerPolynomialSet) :
@@ -443,27 +521,21 @@ theorem integerPolynomial_distinctRoots_bound {p : V} {roots : List V}
     obtain ⟨hyR, hyzero⟩ := mem_integerPolynomialRoots.mp (hr y hy)
     apply OrderedFieldPoint.ext real_orderedField
     rw [polynomialListEval_value, realPointOrZero_value hyR]
-    exact hyzero
+    change integerPolynomialEval p y = realZero
+    exact (integerPolynomialGraphEval_eq (mem_integerPolynomialSet.mp hp).1 hyR).symm.trans hyzero
   have hb := polynomialList_root_bound
     (integerPolynomial_coefficients_nonzero hp) hdmap hroots
   simpa only [List.length_map] using hb
 
 /-- **Source:** Jech, Chapter 4, finite-root prerequisite to Exercise 4.3, p.44.
 **Statement:** The root set of every nonzero integer polynomial is finite.
-**Proof:** An infinite set would contain a list of distinct roots as long as
-the coefficient list, contradicting the proved strict bound.
-**Formalization:** Uses the established graph/list characterization of internal finiteness. -/
+**Proof:** Map the integer coefficients injectively into the real field.
+Remove trailing zeroes and apply the finite-root theorem for graph polynomials.
+**Formalization:** Both the coefficient conversion and the bound concern internal sets. -/
 theorem integerPolynomialRoots_finite {p : V} (hp : p ∈ˢ integerPolynomialSet) :
-    FiniteSet (integerPolynomialRoots p) := by
-  classical
-  apply Classical.byContradiction
-  intro hinf
-  have hf := Jech.Foundations.conLecheFragment_infiniteSet_iff.mpr hinf
-  obtain ⟨l, hd, hlen, hsub⟩ :=
-    (Jech.Foundations.conLecheFiniteFragment V).infinite_has_finite_lists hf
-      (finiteSequenceList p).length
-  have hb := integerPolynomial_distinctRoots_bound hp hd hsub
-  omega
+    FiniteSet (integerPolynomialRoots p) :=
+  integerPolynomialGraphRoots_finite_ordinal (mem_integerPolynomialSet_ordinal.mp hp).1
+    (mem_integerPolynomialSet_ordinal.mp hp).2
 
 /-!
 ## Exercise 4.3 — counting the algebraic real numbers
@@ -520,11 +592,11 @@ the argument needs no simultaneous choice of finite enumerations.
 **Formalization:** The order is inherited from the already constructed real order. -/
 theorem integerPolynomialRoots_wellOrder {p : V} (hp : p ∈ˢ integerPolynomialSet) :
     IsWellOrderOn RealLT (integerPolynomialRoots p) where
-  toLinearOrderOn := real_complete.toIsLinearOrderOn.mono
-    (fun _ hx => (mem_integerPolynomialRoots.mp hx).1)
-  least _B hB hne := finite_subset_least real_complete.toIsLinearOrderOn
+  toLinearOrderOn := realOrdinalSet_complete.toIsLinearOrderOn.mono
+    (fun _ hx => (mem_integerPolynomialRoots_ordinal.mp hx).1)
+  least _B hB hne := finite_subset_least realOrdinalSet_complete.toIsLinearOrderOn
     (finiteSet_subset (integerPolynomialRoots_finite hp) hB)
-    (fun x hx => (mem_integerPolynomialRoots.mp (hB x hx)).1) hne
+    (fun x hx => (mem_integerPolynomialRoots_ordinal.mp (hB x hx)).1) hne
 
 /-- **Source:** Jech, Chapter 4, uniform finite root labels for Exercise 4.3, p.44.
 **Definition:** A root's rank is its value under the canonical order-type map of its polynomial's roots.
@@ -568,7 +640,7 @@ theorem integerPolynomialRootRank_injective {p x y : V}
 **Formalization:** Uses the Chapter 3 finite-sequence theorem with the verified integer counting. -/
 theorem integerPolynomials_atMostCountable : AtMostCountable (integerPolynomialSet : V) :=
   atMostCountable_subset (Or.inr (finiteSequences_countable integer_countable))
-    (fun _ hp => (mem_integerPolynomialSet.mp hp).1)
+    (fun _ hp => (mem_integerPolynomialSet_ordinal.mp hp).1)
 
 /-- **Source:** Jech, Chapter 4, root incidence construction for Exercise 4.3, p.44.
 **Definition:** The incidence carrier contains the pairs of a nonzero integer
@@ -576,7 +648,7 @@ polynomial and one of its real roots.
 **Rationale:** Remembering the polynomial permits a uniform finite-rank label.
 **Formalization:** This is bounded Separation from an internal Cartesian product. -/
 noncomputable def integerPolynomialRootPairs : V :=
-  sep (prod integerPolynomialSet realSet)
+  sep (prod integerPolynomialSet realOrdinalSet)
     (fun p => pairSecond p ∈ˢ integerPolynomialRoots (pairFirst p))
 
 /-- **Source:** Jech, Chapter 4, root incidence construction, p.44.
@@ -590,7 +662,7 @@ theorem kpair_mem_integerPolynomialRootPairs {p x : V} :
   change kpair p x ∈ˢ sep _ _ ↔ _
   rw [mem_sep, kpair_mem_prod, pairFirst_kpair, pairSecond_kpair]
   exact ⟨fun h => ⟨h.1.1, h.2⟩,
-    fun h => ⟨⟨h.1, (mem_integerPolynomialRoots.mp h.2).1⟩, h.2⟩⟩
+    fun h => ⟨⟨h.1, (mem_integerPolynomialRoots_ordinal.mp h.2).1⟩, h.2⟩⟩
 
 /-- **Source:** Jech, Chapter 4, uniform root counting in Exercise 4.3, p.44.
 **Statement:** Polynomial-root incidences form an at most countable set.
@@ -628,7 +700,7 @@ of some nonzero integer polynomial.
 **Rationale:** A finite integer equation is an algebraic description of the real.
 **Formalization:** All quantifiers over polynomials and roots refer to their internal carriers. -/
 noncomputable def algebraicSet : V :=
-  sep realSet (fun x => ∃ p, p ∈ˢ integerPolynomialSet ∧ x ∈ˢ integerPolynomialRoots p)
+  sep realOrdinalSet (fun x => ∃ p, p ∈ˢ integerPolynomialSet ∧ x ∈ˢ integerPolynomialRoots p)
 
 /-- **Source:** Jech, Chapter 4, algebraicity criterion, p.44.
 **Statement:** A real is algebraic exactly when some nonzero integer polynomial vanishes there.
@@ -639,14 +711,14 @@ theorem mem_algebraicSet {x : V} :
   constructor
   · exact fun hx => (mem_sep.mp hx).2
   · rintro ⟨p, hp, hx⟩
-    exact mem_sep.mpr ⟨(mem_integerPolynomialRoots.mp hx).1, p, hp, hx⟩
+    exact mem_sep.mpr ⟨(mem_integerPolynomialRoots_ordinal.mp hx).1, p, hp, hx⟩
 
 /-- **Source:** Jech, Chapter 4, algebraic real carrier, p.44.
 **Statement:** Every algebraic number belongs to the constructed real carrier.
 **Proof:** The algebraic carrier was formed by Separation from that carrier.
 **Formalization:** Retains the exact relative-carrier relation needed for complements. -/
 theorem algebraicSet_subset_realSet : (algebraicSet : V) ⊆ˢ realSet :=
-  fun _ hx => (mem_sep.mp hx).1
+  fun _ hx => (realOrdinalSet_eq_realSet (V := V)) ▸ (mem_sep.mp hx).1
 
 /-- **Source:** Jech, Chapter 4, upper bound in Exercise 4.3, p.44.
 **Statement:** Algebraic real numbers form an at most countable set.
@@ -664,36 +736,42 @@ theorem algebraic_atMostCountable : AtMostCountable (algebraicSet : V) := by
     exact ⟨kpair p x, kpair_mem_integerPolynomialRootPairs.mpr ⟨hp, hroot⟩, pairSecond_kpair p x⟩
 
 /-- **Source:** Jech, Chapter 4, infinitude in Exercise 4.3, p.44.
-**Statement:** Every rational real is algebraic.
-**Proof:** For the normalized numerator and positive denominator, use the
-linear integer polynomial denominator times the variable minus numerator.
-**Formalization:** Supplies the concrete two-coefficient internal graph and checks its value. -/
-theorem realOfRat_mem_algebraicSet (q : Rat) : (realOfRat q : V) ∈ˢ algebraicSet := by
-  have hd : (q.den : Int) ≠ 0 := by
-    intro he
-    have : q.den = 0 := by omega
-    exact q.den_nz this
-  have hp : (integerPolynomialCode [-q.num, (q.den : Int)] : V) ∈ˢ integerPolynomialSet :=
-    integerPolynomialCode_mem_iff.mpr ⟨(q.den : Int), by simp, hd⟩
+**Statement:** Every ordinal rational principal cut is algebraic.
+**Proof:** If the rational is a reduced pair with numerator a and denominator b,
+the linear graph has constant coefficient negative a and coefficient of the
+variable b. Multiplication of principal cuts verifies the equation.
+**Formalization:** Both coefficients are read or constructed from the actual fraction code. -/
+theorem rationalOrdinalReal_mem_algebraicSet {q : V} (hq : q ∈ˢ rationalOrdinalSet) :
+    rationalOrdinalReal q ∈ˢ algebraicSet := by
+  obtain ⟨a, _, b, _, rfl⟩ := mem_prod.mp (mem_sep.mp hq).1
+  obtain ⟨ha, hb, hbne, _⟩ := kpair_mem_rationalOrdinalSet.mp hq
+  have hab := integerOrdinalNeg_mem ha
+  have hbi : sumLeft b ∈ˢ integerSet := sumLeft_mem hb
+  obtain ⟨p, hp, hbRange, heval⟩ := exists_integerPolynomialGraph_linear hab hbi
+  have hpoly : p ∈ˢ integerPolynomialSet := mem_integerPolynomialSet_ordinal.mpr
+    ⟨hp, sumLeft b, hbRange, fun e => hbne (kpair_inj e).2⟩
+  have hreal := rationalOrdinalReal_mem hq
   apply mem_algebraicSet.mpr
-  refine ⟨integerPolynomialCode [-q.num, (q.den : Int)], hp,
-    mem_integerPolynomialRoots.mpr ⟨realOfRat_mem q, ?_⟩⟩
-  rw [integerPolynomialEval_cons, integerPolynomialEval_cons, integerPolynomialEval_nil]
-  change realAdd (realOfRat ((-q.num : Int) : Rat))
-    (realMul (realOfRat q) (realAdd (realOfRat ((q.den : Int) : Rat))
-      (realMul (realOfRat q) (realOfRat 0)))) = (realOfRat 0 : V)
-  rw [realMul_realOfRat, realAdd_realOfRat, realMul_realOfRat, realAdd_realOfRat]
-  apply congrArg realOfRat
-  have hq : (q.num : Rat) / ((q.den : Int) : Rat) = q := by
-    rw [← Rat.divInt_eq_div]
-    exact Rat.num_divInt_den q
-  have hdRat : ((q.den : Int) : Rat) ≠ 0 := by
-    intro he
-    exact hd (Rat.intCast_inj.mp he)
-  have hmul := Lean.Grind.Field.div_mul_cancel (x := (q.num : Rat)) hdRat
-  rw [hq] at hmul
-  simp only [Rat.intCast_neg]
-  grind
+  refine ⟨p, hpoly, mem_integerPolynomialRoots_ordinal.mpr ⟨hreal, ?_⟩⟩
+  rw [heval _ hreal]
+  change realOrdinalAdd (value integerOrdinalRealGraph (integerOrdinalNeg a))
+    (realOrdinalMul (rationalOrdinalReal (kpair a b)) (value integerOrdinalRealGraph (sumLeft b))) =
+    realOrdinalZero
+  have hm := rationalOrdinalReal_mul_denominator hq
+  rw [pairFirst_kpair, pairSecond_kpair] at hm
+  rw [hm, integerOrdinalRealGraph_neg ha,
+    realOrdinalNeg_add_cancel (function_value_mem integerOrdinalRealGraph_isInjectionFrom.1 ha)]
+
+/-- **Source:** Jech, Chapter 4, infinitude in Exercise 4.3, p.44.
+**Statement:** Every rational real is algebraic.
+**Proof:** Apply the ordinal rational linear equation and identify its principal cut.
+**Formalization:** The typed rational enters only at the representation comparison. -/
+theorem realOfRat_mem_algebraicSet (q : Rat) : (realOfRat q : V) ∈ˢ algebraicSet := by
+  have hq : (rationalCode q : V) ∈ˢ rationalOrdinalSet :=
+    (rationalOrdinalSet_eq_rationalSet (V := V)).symm ▸ rationalCode_mem q
+  change rationalReal (rationalCode q : V) ∈ˢ algebraicSet
+  rw [← rationalOrdinalReal_eq_rationalReal (rationalCode_mem (V := V) q)]
+  exact rationalOrdinalReal_mem_algebraicSet hq
 
 /-- **Source:** Jech, Chapter 4, rational numbers among algebraic numbers, p.44.
 **Statement:** The embedded rational carrier is a subset of the algebraic real carrier.
@@ -708,13 +786,14 @@ theorem rationalRealImage_subset_algebraicSet : (rationalRealImage : V) ⊆ˢ al
 
 /-- **Source:** Jech, Chapter 4, Exercise 4.3, p.44.
 **Statement:** Algebraic real numbers are countably infinite.
-**Proof:** Root ranks give an injection into omega; the rational image gives
-an injection of omega into the algebraic carrier. Apply Cantor–Bernstein.
+**Proof:** Root ranks give an injection into omega. The principal cuts
+of the natural numerals give the reverse injection. Apply Cantor–Bernstein.
 **Formalization:** The conclusion is an actual internal bijection with omega. -/
-theorem algebraic_countable : CountableSet (algebraicSet : V) :=
-  cantor_bernstein algebraic_atMostCountable.cardinalLE
-    (rationalRealImage_countable.symm.cardinalLE.trans
-      (cardinalLE_of_subset rationalRealImage_subset_algebraicSet))
+theorem algebraic_countable : CountableSet (algebraicSet : V) := by
+  apply cantor_bernstein algebraic_atMostCountable.cardinalLE
+  refine ⟨realOrdinalNatGraph, graph_isInjectionFrom ?_ ?_⟩
+  · exact fun _ hn => rationalOrdinalReal_mem_algebraicSet (rationalOrdinalNat_mem hn)
+  · exact fun _ _ hn hm => realOrdinalNat_injective hn hm
 
 /-- **Source:** Jech, Chapter 4, Exercise 4.3, p.44.
 **Statement:** The set of all algebraic reals is countable.
@@ -768,13 +847,15 @@ theorem mem_transcendentalSet {x : V} :
     obtain ⟨hxR, hxa⟩ := mem_diff.mp hx
     refine ⟨hxR, ?_⟩
     intro p hp he
-    exact hxa (mem_algebraicSet.mpr ⟨p, hp, mem_integerPolynomialRoots.mpr ⟨hxR, he⟩⟩)
+    exact hxa (mem_algebraicSet.mpr ⟨p, hp, mem_integerPolynomialRoots.mpr
+      ⟨hxR, (integerPolynomialGraphEval_eq (mem_integerPolynomialSet.mp hp).1 hxR).trans he⟩⟩)
   · rintro ⟨hxR, hnone⟩
     apply mem_diff.mpr
     refine ⟨hxR, ?_⟩
     intro hxa
     obtain ⟨p, hp, hx⟩ := mem_algebraicSet.mp hxa
-    exact hnone p hp (mem_integerPolynomialRoots.mp hx).2
+    exact hnone p hp ((integerPolynomialGraphEval_eq (mem_integerPolynomialSet.mp hp).1 hxR).symm.trans
+      (mem_integerPolynomialRoots.mp hx).2)
 
 /-- **Source:** Jech, Chapter 4, Exercise 4.5(ii), p.45.
 **Statement:** The transcendental reals have continuum cardinality.
