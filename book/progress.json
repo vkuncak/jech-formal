@@ -180,7 +180,7 @@
     {
       "chapter": 5,
       "title": "The Axiom of Choice and Cardinal Arithmetic",
-      "status": "in_progress",
+      "status": "completed",
       "completed_items": [
         "Complete source inventory, visually checked on all fifteen supplied Chapter 5 pages",
         "Equation (5.1): exact internal choice-function predicate; explicit AC and separately documented foundational bridge",
@@ -223,13 +223,12 @@
         "Original historical narrative and transition to Regularity, with source attributions distinguished from formal results",
         "Actual arbitrary-field Hamel basis and extension of every independent set, with finite-character maximality, finite span witnesses, and the zero-space boundary",
         "Full Tychonoff theorem for the actual least product topology, arbitrary compact factors without Hausdorffness, and both empty-factor and empty-index cases",
-        "Real Hahn–Banach dominated extension, seminorm/norm-bound extension, actual operator norm and exact norm-preserving extension, including the zero domain and without completeness"
+        "Real Hahn–Banach dominated extension, seminorm/norm-bound extension, actual operator norm and exact norm-preserving extension, including the zero domain and without completeness",
+        "Named Zorn application: internal root adjunction, existence of an algebraic closure, and uniqueness up to an internal base-preserving field isomorphism"
       ],
-      "pending_items": [
-        "Named Zorn application: algebraic closure and uniqueness up to base-field isomorphism, with actual field-extension constructions"
-      ],
+      "pending_items": [],
       "manifest": "book/chapter05.json",
-      "summary": "Every numbered result 5.1–5.22, equation (5.1)–(5.23), and all twenty-nine exercises remain checked. Actual arbitrary-field vector-space bases and arbitrary compact products are retained. The Hahn–Banach application now proves the real dominated extension theorem and its seminorm/norm corollaries, with an actual operator-norm construction and an exactly norm-preserving extension. The zero-domain boundary is included and completeness of the vector space is unnecessary. This is the real-scalar formulation; a complex-scalar variant is not claimed. Algebraic closure and uniqueness up to base-field isomorphism remain explicit obligations."
+      "summary": "Every numbered result 5.1–5.22, equation (5.1)–(5.23), and all twenty-nine exercises remain checked. Actual arbitrary-field vector-space bases and arbitrary compact products are retained. The Hahn–Banach application now proves the real dominated extension theorem and its seminorm/norm corollaries, with an actual operator-norm construction and an exactly norm-preserving extension. The zero-domain boundary is included and completeness of the vector space is unnecessary. This is the real-scalar formulation; a complex-scalar variant is not claimed. Algebraic closures now have actual internal field-extension constructions, existence by Zorn, and an internal isomorphism over the base field. This completes the inventoried Chapter 5 scope."
     },
     {
       "chapter": 6,

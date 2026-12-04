@@ -1,5 +1,7 @@
 # Plan review and adopted refinements
 
+The current project instructions keep Mathlib outside the dependency graph. This review records the earlier plan. [Project instructions](../JECH_SET_THEORY_FORMALIZATION_INSTRUCTIONS_REFINED.md)
+
 The original plan has a sound central objective: keep Jech's objects as sets in the actual ConLeche universe, follow the supplied book, document mathematical meaning, and require checked proofs. The implementation preserves that objective. The main correction is that exact upstream reuse and a complete prohibition on inherited universe-chain dependence cannot both be satisfied. The revised plan therefore makes those dependencies explicit and tests a precise, narrower boundary policy.
 
 The complete revised instructions are in `JECH_SET_THEORY_FORMALIZATION_INSTRUCTIONS_REFINED.md`. This review explains the changes and their concrete effect on Chapter 1.

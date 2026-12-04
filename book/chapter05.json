@@ -1,6 +1,6 @@
 {
   "title": "The Axiom of Choice and Cardinal Arithmetic",
-  "subtitle": "Chapter 5 · Hahn–Banach and the named Choice applications · Work in progress",
+  "subtitle": "Chapter 5 · Named applications of the Axiom of Choice",
   "chapter": "5",
   "expected_exercises": [
     "5.1",
@@ -109,6 +109,90 @@
     {
       "path": "Jech/Chapter05/HamelBases.lean",
       "title": "Every vector space has a basis"
+    },
+    {
+      "path": "Jech/Chapter05/AdjoinFieldMap.lean",
+      "title": "Maps preserving ring operations"
+    },
+    {
+      "path": "Jech/Chapter05/FieldLaws.lean",
+      "title": "Field operations and their laws"
+    },
+    {
+      "path": "Jech/Chapter05/InternalFields.lean",
+      "title": "Internal fields and embeddings"
+    },
+    {
+      "path": "Jech/Chapter05/FieldPolynomialRing.lean",
+      "title": "Polynomials and evaluation over arbitrary fields"
+    },
+    {
+      "path": "Jech/Chapter05/FieldPolynomials.lean",
+      "title": "Division and irreducible polynomials"
+    },
+    {
+      "path": "Jech/Chapter05/FieldPolynomialRoots.lean",
+      "title": "Root bounds and minimal polynomials"
+    },
+    {
+      "path": "Jech/Chapter05/AdjoinRingQuotient.lean",
+      "title": "Quotient by a principal ideal"
+    },
+    {
+      "path": "Jech/Chapter05/AdjoinFieldRoot.lean",
+      "title": "Adjoining one root"
+    },
+    {
+      "path": "Jech/Chapter05/AlgebraicFieldExtensions.lean",
+      "title": "Algebraic extensions and algebraically closed fields"
+    },
+    {
+      "path": "Jech/Chapter05/FiniteFieldSpans.lean",
+      "title": "Finite spans in field extensions"
+    },
+    {
+      "path": "Jech/Chapter05/AlgebraicSpanDependence.lean",
+      "title": "Finite spans and algebraic elements"
+    },
+    {
+      "path": "Jech/Chapter05/PolynomialFieldSpans.lean",
+      "title": "Reduction to finitely many powers"
+    },
+    {
+      "path": "Jech/Chapter05/AdjoinFieldRootAlgebraic.lean",
+      "title": "Algebraicity of the one-root extension"
+    },
+    {
+      "path": "Jech/Chapter05/InternalAdjoinRoot.lean",
+      "title": "The internal quotient field and its universal property"
+    },
+    {
+      "path": "Jech/Chapter05/AlgebraicTowerSpan.lean",
+      "title": "Algebraicity in a tower of fields"
+    },
+    {
+      "path": "Jech/Chapter05/AlgebraicExtensionSize.lean",
+      "title": "A size bound for algebraic extensions"
+    },
+    {
+      "path": "Jech/Chapter05/FieldExtensionReservoir.lean",
+      "title": "Naming extensions in one fixed set"
+    },
+    {
+      "path": "Jech/Chapter05/FieldExtensionPoset.lean",
+      "title": "Zorn's lemma on internal fields"
+    },
+    {
+      "path": "Jech/Chapter05/AlgebraicClosureExistence.lean",
+      "title": "Existence of an algebraic closure"
+    },
+    {
+      "path": "Jech/Chapter05/FieldPartialEmbedding.lean",
+      "title": "Chains of partial field embeddings"
+    },
+    {
+      "path": "Jech/Chapter05/AlgebraicClosureUniqueness.lean",
+      "title": "Uniqueness over the base field"
     },
     {
       "path": "Jech/Chapter05/RealVectorSpaces.lean",

@@ -1,15 +1,14 @@
 # Jech set theory in Lean
 
-**Checked scope:** Thomas Jech, *Set Theory*, Third Millennium Edition, revised and expanded: complete inventoried Chapters 1–4 and 6–8. Chapter 5 has every numbered result, equation and exercise, actual arbitrary-field vector-space bases and compact products, and the real Hahn–Banach application; algebraic closure remains pending. Chapter 9 includes full Dushnik–Miller, Erdos–Rado, finite partition relations, weak compactness/tree property, and actual Aronszajn and rational-valued special-Aronszajn trees. Chapter 10 includes additivity, real-valued measurability, Ulam matrices, Vitali sets, the translation-invariance obstruction, measurable tree branches, normal measures and their Mahlo/Ramsey applications, and normal fine measures through Exercises 10.6–10.7. Chapter 11 includes positive countable Borel ranks and universal sets, analytic/Suslin representations, analytic separation, and the actual projective hierarchy through 11.11 and Exercises 11.1–11.3. Every remaining obligation through Chapter 11 stays explicit in the progress ledger and inventories.
+**Checked scope:** Thomas Jech, *Set Theory*, Third Millennium Edition, revised and expanded: complete inventoried Chapters 1–8. Chapter 5 includes actual arbitrary-field vector-space bases, algebraic closures with base-preserving isomorphisms, compact products, and the real Hahn–Banach application. Chapter 9 includes full Dushnik–Miller, Erdos–Rado, finite partition relations, weak compactness/tree property, and actual Aronszajn and rational-valued special-Aronszajn trees. Chapter 10 includes additivity, real-valued measurability, Ulam matrices, Vitali sets, the translation-invariance obstruction, measurable tree branches, normal measures and their Mahlo/Ramsey applications, and normal fine measures through Exercises 10.6–10.7. Chapter 11 includes positive countable Borel ranks and universal sets, analytic/Suslin representations, analytic separation, and the actual projective hierarchy through 11.11 and Exercises 11.1–11.3. Every remaining obligation through Chapter 11 stays explicit in the progress ledger and inventories.
 
-The project is checked with **Lean 4.36.0**, over the exact `ConLeche.SetTheory V` interface at commit `f619b39396be03e2a51ee96aa9ff20f9df6f3b78`. All textbook sets are elements of `V`; functions, ordinals, cardinal witnesses, relations, and finite sequences are set-coded. The current declaration count and full dependency evidence are recorded in `verification/receipt.json` and `verification/overall-audit-report.json`. Chapter 1 retains its original 304 public mathematical declarations unchanged.
+The project is checked with **Lean 4.36.0**, over the exact `ConLeche.SetTheory V` interface at commit `f619b39396be03e2a51ee96aa9ff20f9df6f3b78`. All textbook sets are elements of `V`; functions, ordinals, cardinal witnesses, relations, and finite sequences are set-coded. The current declaration count and full dependency evidence are recorded in `verification/receipt.json` and `verification/overall-audit-report.json`. Chapter 1 retains its original 304 public mathematical declarations unchanged. The build uses the pinned Lean toolchain and vendored ConLeche. Mathlib and other external formalizations serve as references.
 
 ## Continuing through Chapter 11
 
-The target scope is Chapters 1–11. Chapters 1–4 and 6 have complete inventoried
-mathematical scope. Chapters 5 and 7–10 are in progress with checked readers.
-Chapter 11 remains pending. Each new
-checkpoint integrates proved material after the cumulative compilation and audits.
+The target scope is Chapters 1–11. Chapters 1–8 have complete inventoried
+mathematical scope. Chapters 9–11 are in progress with checked readers.
+Each new checkpoint integrates proved material after the cumulative compilation and audits.
 Open `book/index.html` for all implemented readers and their completion status.
 The precise ledger is `book/progress.json`, with detailed source inventories in
 `Jech/ChapterNN/README.md`.

@@ -432,6 +432,7 @@ end Test
 See Lemma 2.1(i), Definition 1.1, and Theorem 9.99.
 See `Next.«définition»`, `exported`, `duplicate`, and `helper`.
 See [the checked definition](#decl-Next.exported) and [Lemma 2.1(i)](https://example.com).
+The variable `X` is distinct from `Next.X`.
 
 `Lemma 2.1(i)` is an example of reference syntax. $\text{Lemma 2.1(i)}$ is TeX.
 
@@ -452,6 +453,7 @@ See Definition 1.1 and `Next.exported`.
 -/
 def «définition» := 1
 def exported := 1
+def X := 1
 def duplicate := 1
 private def helper := 1
 end Next
@@ -480,6 +482,8 @@ end Next
         self.assertIn('<code><a href="Chapter02.html#decl-Next.exported">exported</a></code>', first)
         self.assertIn('<a href="Chapter02.html#decl-Next.exported">the checked definition</a>', first)
         self.assertEqual(first_parser.links.count('Chapter02.html#decl-Next.exported'), 3)
+        self.assertIn('The variable <code>X</code> is distinct from', first)
+        self.assertIn('<code><a href="Chapter02.html#decl-Next.X">Next.X</a></code>', first)
         self.assertIn('<a href="https://example.com">Lemma 2.1(i)</a>', first)
         self.assertIn('<code>duplicate</code>, and <code>helper</code>', first)
         self.assertIn('<code>Lemma 2.1(i)</code>', first)

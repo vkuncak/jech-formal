@@ -84,7 +84,7 @@ the Bernstein construction protects points on both sides at every stage,
 the Milner–Rado theorem constructs its actual ordinal-power-bounded cover,
 and the continuum-offset argument proves that the uniform offset is finite.
 The short-sum characterization of singularity and historical narrative
-are also included. The named applications of Zorn to vector spaces,
-algebraic closure, Hahn–Banach, and compact products remain pending.
-The source inventory and progress ledger record this exact boundary.
+are also included. The named applications of Zorn give Hamel bases,
+algebraic closures unique over the base field, the real Hahn–Banach
+extension, and compact products.
 -/

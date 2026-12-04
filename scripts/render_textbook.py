@@ -863,7 +863,8 @@ class ReferenceIndex:
     def name_href(self, name: str, page: str) -> str | None:
         name = re.sub(r"«([^»]+)»", r"\1", name)
         anchor = "decl-" + name.removeprefix("_root_.")
-        alias = self.names.get(name)
+        # Single-character names in prose usually denote local mathematical variables.
+        alias = self.names.get(name) if len(name) > 1 else None
         return self.declaration_href(anchor, page) or (self.declaration_href(alias, page) if alias else None)
 
     def result_href(self, name: str, page: str) -> str | None:
