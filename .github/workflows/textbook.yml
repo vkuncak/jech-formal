@@ -22,17 +22,40 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
+      - name: Fingerprint Lean and audit inputs
+        id: lean-inputs
+        run: |
+          digest=$(git ls-files --stage -z -- '*.lean' \
+            ':(glob)**/lean-toolchain' ':(glob)**/lakefile.toml' ':(glob)**/lake-manifest.json' \
+            vendor/ scripts/verify.sh scripts/check_upstream.py scripts/source_audit.py | sha256sum)
+          echo "key=lean-audit-v1-$RUNNER_OS-$RUNNER_ARCH-${digest%% *}" >> "$GITHUB_OUTPUT"
+      - name: Restore the matching verified Lean audit
+        id: lean-audit-cache
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: ${{ runner.temp }}/jech-lean-audit/overall-audit-report.json
+          key: ${{ steps.lean-inputs.outputs.key }}
       - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
+        if: steps.lean-audit-cache.outputs.cache-hit != 'true'
         with:
           auto-config: 'false'
           use-mathlib-cache: 'false'
       - name: Build and audit the Lean development
-        run: bash scripts/verify.sh
+        if: steps.lean-audit-cache.outputs.cache-hit != 'true'
+        run: |
+          bash scripts/verify.sh
+          install -D verification/overall-audit-report.json "$RUNNER_TEMP/jech-lean-audit/overall-audit-report.json"
+      - name: Cache the successful Lean audit
+        if: steps.lean-audit-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: ${{ runner.temp }}/jech-lean-audit/overall-audit-report.json
+          key: ${{ steps.lean-inputs.outputs.key }}
       - name: Upload the audited declaration inventory
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: lean-audit
-          path: verification/overall-audit-report.json
+          path: ${{ runner.temp }}/jech-lean-audit/overall-audit-report.json
           if-no-files-found: error
 
   render:
