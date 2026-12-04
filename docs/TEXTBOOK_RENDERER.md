@@ -166,6 +166,12 @@ Run `python3 -I -S scripts/render_chapters.py` to regenerate the complete set an
 
 “Print prose” prints the continuous text and mathematics, omitting navigation and formal disclosures. Closed natural proofs and solutions are omitted; any that the reader explicitly opened remain in the printout. Use “Read prose” before printing if no solutions should appear. To retain formal code as an artifact, use the Lean files themselves.
 
+## GitHub Actions and Pages
+
+The **Lean and textbook** workflow runs on GitHub-hosted Ubuntu runners. **Verify Lean build** builds with the pinned Lean version and uploads the fresh audit. **Generate textbook HTML** uses that audit to test the renderer and build a complete site artifact. Pull requests run these two jobs and provide the generated site as the `github-pages` artifact.
+
+Set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. After the first successful run on `main`, **Publish textbook to GitHub Pages** deploys the generated artifact and reports the site URL in the `github-pages` environment. A manual workflow run from `main` can also publish the site.
+
 ## Source coverage and strict validation
 
 The renderer accounts for the entire source as contiguous, nonoverlapping spans. Joining those spans reconstructs the input exactly. This accounting includes prose comments, metadata, code, ordinary comments, and whitespace. UTF-8 byte counts and SHA-256 hashes are recorded per source file. Every declaration additionally receives an exact code-span hash, qualified name, line locator, visibility, and anchor.
