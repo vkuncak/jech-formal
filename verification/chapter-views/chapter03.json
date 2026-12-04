@@ -4,8 +4,8 @@
   "chapter": 3,
   "scope": "Manifest-selected view of the passed overall audit; not an independent compilation",
   "parent_audit": "verification/overall-audit-report.json",
-  "parent_audit_sha256": "9555f1c5ad3c3f03c543fae8a79a8e6977aa8cb7f820eae0dcf92bb32f56e0b4",
-  "parent_declaration_count": 9881,
+  "parent_audit_sha256": "30e714e06b6c6ed3c3d1d47e47394194fbaa350d2d4db566b72c4de0272af980",
+  "parent_declaration_count": 10254,
   "declaration_count": 478,
   "declarations": [
     {
@@ -2712,21 +2712,18 @@
       "raw_body_paths": {
         "ConLeche.SetTheory.univChain_tg": [
           "Jech.Chapter03.EquinumerousSets.power",
-          "Jech.Chapter03.powerSet_equinumerous_binaryFunctions",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.univChain_tg"
         ],
         "ConLeche.SetTheory.univChain_mem": [
           "Jech.Chapter03.EquinumerousSets.power",
-          "Jech.Chapter03.powerSet_equinumerous_binaryFunctions",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.univChain_mem"
         ],
         "ConLeche.SetTheory.univChain": [
           "Jech.Chapter03.EquinumerousSets.power",
-          "Jech.Chapter03.powerSet_equinumerous_binaryFunctions",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.univChain"
@@ -2734,7 +2731,6 @@
         "ConLeche.SetTheory.schoice": null,
         "ConLeche.SetTheory.regularity": [
           "Jech.Chapter03.EquinumerousSets.power",
-          "Jech.Chapter03.powerSet_equinumerous_binaryFunctions",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.regularity"
@@ -2760,15 +2756,14 @@
         ],
         "Classical.choose": [
           "Jech.Chapter03.EquinumerousSets.power",
-          "Jech.Chapter03.powerSet_equinumerous_binaryFunctions",
           "ConLeche.SetTheory.empty",
           "Classical.choose"
         ],
         "Classical.choice": [
           "Jech.Chapter03.EquinumerousSets.power",
-          "Jech.Chapter03.powerSet_equinumerous_binaryFunctions",
-          "Jech.Chapter03.binarySupport_characteristic",
-          "Classical.propDecidable",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose",
+          "Classical.indefiniteDescription",
           "Classical.choice"
         ]
       },
@@ -2799,15 +2794,14 @@
         ],
         "Classical.choose": [
           "Jech.Chapter03.EquinumerousSets.power",
-          "Jech.Chapter03.powerSet_equinumerous_binaryFunctions",
           "ConLeche.SetTheory.empty",
           "Classical.choose"
         ],
         "Classical.choice": [
           "Jech.Chapter03.EquinumerousSets.power",
-          "Jech.Chapter03.powerSet_equinumerous_binaryFunctions",
-          "Jech.Chapter03.binarySupport_characteristic",
-          "Classical.propDecidable",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose",
+          "Classical.indefiniteDescription",
           "Classical.choice"
         ]
       },
@@ -19870,24 +19864,21 @@
       "raw_body_paths": {
         "ConLeche.SetTheory.univChain_tg": [
           "Jech.Chapter03.cardinalSuccessor_lt_double_exponent",
-          "ConLeche.SetTheory.vnat",
-          "ConLeche.SetTheory.vnat._f",
+          "Jech.Chapter03.double_power_equinumerous_binary",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.univChain_tg"
         ],
         "ConLeche.SetTheory.univChain_mem": [
           "Jech.Chapter03.cardinalSuccessor_lt_double_exponent",
-          "ConLeche.SetTheory.vnat",
-          "ConLeche.SetTheory.vnat._f",
+          "Jech.Chapter03.double_power_equinumerous_binary",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.univChain_mem"
         ],
         "ConLeche.SetTheory.univChain": [
           "Jech.Chapter03.cardinalSuccessor_lt_double_exponent",
-          "ConLeche.SetTheory.vnat",
-          "ConLeche.SetTheory.vnat._f",
+          "Jech.Chapter03.double_power_equinumerous_binary",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.univChain"
@@ -19895,8 +19886,7 @@
         "ConLeche.SetTheory.schoice": null,
         "ConLeche.SetTheory.regularity": [
           "Jech.Chapter03.cardinalSuccessor_lt_double_exponent",
-          "ConLeche.SetTheory.vnat",
-          "ConLeche.SetTheory.vnat._f",
+          "Jech.Chapter03.double_power_equinumerous_binary",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.regularity"
@@ -19923,8 +19913,7 @@
         ],
         "Classical.choose": [
           "Jech.Chapter03.cardinalSuccessor_lt_double_exponent",
-          "ConLeche.SetTheory.vnat",
-          "ConLeche.SetTheory.vnat._f",
+          "Jech.Chapter03.double_power_equinumerous_binary",
           "ConLeche.SetTheory.empty",
           "Classical.choose"
         ],
@@ -19965,8 +19954,7 @@
         ],
         "Classical.choose": [
           "Jech.Chapter03.cardinalSuccessor_lt_double_exponent",
-          "ConLeche.SetTheory.vnat",
-          "ConLeche.SetTheory.vnat._f",
+          "Jech.Chapter03.double_power_equinumerous_binary",
           "ConLeche.SetTheory.empty",
           "Classical.choose"
         ],
@@ -21642,21 +21630,18 @@
       "raw_body_paths": {
         "ConLeche.SetTheory.univChain_tg": [
           "Jech.Chapter03.cardinal_lt_binary_power",
-          "Jech.Chapter03.powerSet_equinumerous_binaryFunctions",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.univChain_tg"
         ],
         "ConLeche.SetTheory.univChain_mem": [
           "Jech.Chapter03.cardinal_lt_binary_power",
-          "Jech.Chapter03.powerSet_equinumerous_binaryFunctions",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.univChain_mem"
         ],
         "ConLeche.SetTheory.univChain": [
           "Jech.Chapter03.cardinal_lt_binary_power",
-          "Jech.Chapter03.powerSet_equinumerous_binaryFunctions",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.univChain"
@@ -21664,7 +21649,6 @@
         "ConLeche.SetTheory.schoice": null,
         "ConLeche.SetTheory.regularity": [
           "Jech.Chapter03.cardinal_lt_binary_power",
-          "Jech.Chapter03.powerSet_equinumerous_binaryFunctions",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.regularity"
@@ -21690,15 +21674,14 @@
         ],
         "Classical.choose": [
           "Jech.Chapter03.cardinal_lt_binary_power",
-          "Jech.Chapter03.powerSet_equinumerous_binaryFunctions",
           "ConLeche.SetTheory.empty",
           "Classical.choose"
         ],
         "Classical.choice": [
           "Jech.Chapter03.cardinal_lt_binary_power",
-          "Jech.Chapter03.cantor",
-          "Jech.Chapter03.cantor_diagonal",
-          "Classical.propDecidable",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose",
+          "Classical.indefiniteDescription",
           "Classical.choice"
         ]
       },
@@ -21729,15 +21712,14 @@
         ],
         "Classical.choose": [
           "Jech.Chapter03.cardinal_lt_binary_power",
-          "Jech.Chapter03.powerSet_equinumerous_binaryFunctions",
           "ConLeche.SetTheory.empty",
           "Classical.choose"
         ],
         "Classical.choice": [
           "Jech.Chapter03.cardinal_lt_binary_power",
-          "Jech.Chapter03.cantor",
-          "Jech.Chapter03.cantor_diagonal",
-          "Classical.propDecidable",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose",
+          "Classical.indefiniteDescription",
           "Classical.choice"
         ]
       },
@@ -22066,24 +22048,18 @@
       "raw_body_paths": {
         "ConLeche.SetTheory.univChain_tg": [
           "Jech.Chapter03.cardinal_lt_power_of_two_le",
-          "ConLeche.SetTheory.vnat",
-          "ConLeche.SetTheory.vnat._f",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.univChain_tg"
         ],
         "ConLeche.SetTheory.univChain_mem": [
           "Jech.Chapter03.cardinal_lt_power_of_two_le",
-          "ConLeche.SetTheory.vnat",
-          "ConLeche.SetTheory.vnat._f",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.univChain_mem"
         ],
         "ConLeche.SetTheory.univChain": [
           "Jech.Chapter03.cardinal_lt_power_of_two_le",
-          "ConLeche.SetTheory.vnat",
-          "ConLeche.SetTheory.vnat._f",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.univChain"
@@ -22091,8 +22067,6 @@
         "ConLeche.SetTheory.schoice": null,
         "ConLeche.SetTheory.regularity": [
           "Jech.Chapter03.cardinal_lt_power_of_two_le",
-          "ConLeche.SetTheory.vnat",
-          "ConLeche.SetTheory.vnat._f",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.regularity"
@@ -22118,16 +22092,14 @@
         ],
         "Classical.choose": [
           "Jech.Chapter03.cardinal_lt_power_of_two_le",
-          "ConLeche.SetTheory.vnat",
-          "ConLeche.SetTheory.vnat._f",
           "ConLeche.SetTheory.empty",
           "Classical.choose"
         ],
         "Classical.choice": [
           "Jech.Chapter03.cardinal_lt_power_of_two_le",
-          "Jech.Chapter03.cantor_bernstein",
-          "Jech.Chapter03.bernsteinSandwichMap",
-          "Classical.propDecidable",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose",
+          "Classical.indefiniteDescription",
           "Classical.choice"
         ]
       },
@@ -22158,16 +22130,14 @@
         ],
         "Classical.choose": [
           "Jech.Chapter03.cardinal_lt_power_of_two_le",
-          "ConLeche.SetTheory.vnat",
-          "ConLeche.SetTheory.vnat._f",
           "ConLeche.SetTheory.empty",
           "Classical.choose"
         ],
         "Classical.choice": [
           "Jech.Chapter03.cardinal_lt_power_of_two_le",
-          "Jech.Chapter03.cantor_bernstein",
-          "Jech.Chapter03.bernsteinSandwichMap",
-          "Classical.propDecidable",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose",
+          "Classical.indefiniteDescription",
           "Classical.choice"
         ]
       },
@@ -27665,21 +27635,18 @@
       "raw_body_paths": {
         "ConLeche.SetTheory.univChain_tg": [
           "Jech.Chapter03.double_power_equinumerous_binary",
-          "Jech.Chapter03.powerSet_equinumerous_binaryFunctions",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.univChain_tg"
         ],
         "ConLeche.SetTheory.univChain_mem": [
           "Jech.Chapter03.double_power_equinumerous_binary",
-          "Jech.Chapter03.powerSet_equinumerous_binaryFunctions",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.univChain_mem"
         ],
         "ConLeche.SetTheory.univChain": [
           "Jech.Chapter03.double_power_equinumerous_binary",
-          "Jech.Chapter03.powerSet_equinumerous_binaryFunctions",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.univChain"
@@ -27687,7 +27654,6 @@
         "ConLeche.SetTheory.schoice": null,
         "ConLeche.SetTheory.regularity": [
           "Jech.Chapter03.double_power_equinumerous_binary",
-          "Jech.Chapter03.powerSet_equinumerous_binaryFunctions",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.regularity"
@@ -27713,15 +27679,14 @@
         ],
         "Classical.choose": [
           "Jech.Chapter03.double_power_equinumerous_binary",
-          "Jech.Chapter03.powerSet_equinumerous_binaryFunctions",
           "ConLeche.SetTheory.empty",
           "Classical.choose"
         ],
         "Classical.choice": [
           "Jech.Chapter03.double_power_equinumerous_binary",
-          "Jech.Chapter03.powerSet_equinumerous_binaryFunctions",
-          "Jech.Chapter03.binarySupport_characteristic",
-          "Classical.propDecidable",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose",
+          "Classical.indefiniteDescription",
           "Classical.choice"
         ]
       },
@@ -27752,15 +27717,14 @@
         ],
         "Classical.choose": [
           "Jech.Chapter03.double_power_equinumerous_binary",
-          "Jech.Chapter03.powerSet_equinumerous_binaryFunctions",
           "ConLeche.SetTheory.empty",
           "Classical.choose"
         ],
         "Classical.choice": [
           "Jech.Chapter03.double_power_equinumerous_binary",
-          "Jech.Chapter03.powerSet_equinumerous_binaryFunctions",
-          "Jech.Chapter03.binarySupport_characteristic",
-          "Classical.propDecidable",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose",
+          "Classical.indefiniteDescription",
           "Classical.choice"
         ]
       },

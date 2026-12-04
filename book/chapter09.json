@@ -1,6 +1,6 @@
 {
   "title": "Combinatorial Set Theory",
-  "subtitle": "Chapter 9 · Rational-valued special Aronszajn trees · Work in progress",
+  "subtitle": "Chapter 9 · Combinatorial set theory and Suslin orders · Work in progress",
   "chapter": "9",
   "expected_exercises": [
     "9.1(i)",
@@ -394,6 +394,38 @@
     {
       "path": "Jech/Chapter09/TreeRationalOrder.lean",
       "title": "Rational comparisons for the Aronszajn construction"
+    },
+    {
+      "path": "Jech/Chapter09/SuslinOrderCompletion.lean",
+      "title": "Removing endpoints and completing a Suslin line"
+    },
+    {
+      "path": "Jech/Chapter09/SuslinTreePruning.lean",
+      "title": "Pruning a Suslin tree"
+    },
+    {
+      "path": "Jech/Chapter09/SuslinSampleLevels.lean",
+      "title": "Levels that split every retained history"
+    },
+    {
+      "path": "Jech/Chapter09/SuslinNormalTree.lean",
+      "title": "Lemma 9.13 — Normalization of Suslin trees"
+    },
+    {
+      "path": "Jech/Chapter09/SuslinIntervals.lean",
+      "title": "Sampled closed intervals of a Suslin line"
+    },
+    {
+      "path": "Jech/Chapter09/SuslinIntervalTree.lean",
+      "title": "Lemma 9.14(a) — From a Suslin line to a Suslin tree"
+    },
+    {
+      "path": "Jech/Chapter09/SuslinBranchLine.lean",
+      "title": "The order of maximal branches of a normal Suslin tree"
+    },
+    {
+      "path": "Jech/Chapter09/SuslinEquivalence.lean",
+      "title": "Lemma 9.14 — Suslin lines and Suslin trees"
     }
   ]
 }

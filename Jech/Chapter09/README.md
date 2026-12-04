@@ -344,12 +344,15 @@ ninety-three-module strict reader passes with **777 public declarations**
 and **1713 mathematical expressions**; the compiled audit of **3523**
 loaded roots has zero forbidden universe paths. The final leaf builds
 in **272 jobs**. Exact source/compiled/reader coverage, exercise structure,
-and qualified-name uniqueness all pass. Remaining mathematical work is
-Suslin-tree normalization and the Suslin line/tree equivalence
-(9.13–9.14), together with the Chapter 4 completion/endpoint convention
-normalization. New Suslin preparation drafts are excluded from this batch.
-All other items remain pending until their corresponding checked modules
-are handed off.
+and qualified-name uniqueness all pass.
+
+The Suslin batch adds endpoint removal and order completion in
+`SuslinOrderCompletion.lean`, normal tree construction in
+`SuslinNormalTree.lean`, the actual interval tree and lexicographic
+branch order in `SuslinIntervalTree.lean` and `SuslinBranchLine.lean`,
+and the line/tree and Chapter 4 hypothesis equivalences in
+`SuslinEquivalence.lean`.
+
 No existence of a weakly compact, Ramsey, Suslin, or Kurepa object is assumed
 or inferred from ConLeche's foundational universe chain. All sets, colorings,
 sequences, trees, branches, and recursively constructed families are actual
@@ -384,10 +387,10 @@ simultaneous selection or arbitrary well-ordering is used.
 | Definition 9.8 | 113 | A weakly compact cardinal is uncountable and satisfies kappa arrows kappa in arity two with two colors. | Checked in `PartitionCardinals.lean` |
 | Lemma 9.9 | 113 | Every weakly compact cardinal is regular and strong limit, hence inaccessible. | Checked in `WeakCompactInaccessible.lean`; regularity is choice-free, and the binary-power strong-limit conclusion has explicit AC |
 | Definition 9.10 | 114 | A tree is an internal strict partial order whose predecessor set at each node is well-ordered; define levels, height, branches, and branch length. | Checked in `Trees.lean`, including the actual relation-code equivalence |
-| Definition 9.11 | 114 | A Suslin line is a dense linear order satisfying the countable chain condition and having no countable dense subset; connect the Chapter 4 convention. | Exact definition and its uncountability consequence checked in `SpecialTrees.lean`; equivalence with the complete endpoint-free Chapter 4 convention remains pending |
+| Definition 9.11 | 114 | A Suslin line is a dense linear order satisfying the countable chain condition and having no countable dense subset; connect the Chapter 4 convention. | Checked in `SpecialTrees.lean` and `SuslinOrderCompletion.lean`, with both the dense and complete endpoint-free source formulations |
 | Definition 9.12(i)–(iii) | 114 | A Suslin tree has height omega_1, only at-most-countable branches, and only at-most-countable antichains. | Checked in `SpecialTrees.lean` |
-| Lemma 9.13 | 115 | Every Suslin tree yields a normal Suslin tree; check pruning, limit-node identification, splitting, and root selection. | Pending |
-| Lemma 9.14 | 115–116 | A Suslin line exists if and only if a Suslin tree exists, with actual interval-tree and lexicographically ordered branch-carrier constructions. | Pending |
+| Lemma 9.13 | 115 | Every Suslin tree yields a normal Suslin tree; check pruning, limit-node identification, splitting, and root selection. | Checked in `SuslinTreePruning.lean`, `SuslinSampleLevels.lean`, and `SuslinNormalTree.lean`, with the actual sampled history tree |
+| Lemma 9.14 | 115–116 | A Suslin line exists if and only if a Suslin tree exists, with actual interval-tree and lexicographically ordered branch-carrier constructions. | Checked in `SuslinIntervalTree.lean`, `SuslinBranchLine.lean`, and `SuslinEquivalence.lean`, with actual interval and maximal-branch order graphs |
 | Definition 9.15 | 116 | An Aronszajn tree has height omega_1, at-most-countable levels, and no uncountable branch. | Checked in `SpecialTrees.lean`, with the proved Suslin-to-Aronszajn implication |
 | Theorem 9.16 | 116–117 | Construct an Aronszajn tree of bounded increasing rational sequences with countable levels and the extension invariant (9.10), including the limit-stage branch argument (9.11). | Checked in the seven-module rational-sequence construction ending in `Aronszajn.lean`: actual bounded selector, ordinal-recursive levels, exact node domains and tree levels, countability and nonempty levels, full-height carrier and countable maximal branches |
 | Definition 9.17 | 117 | A delta system of finite sets has a common finite intersection root for every distinct pair. | Checked in `DeltaSystems.lean`, with actual image and pullback root laws |
@@ -430,7 +433,7 @@ simultaneous selection or arbitrary well-ordering is used.
 | Failure with at least as many colors as source points for positive arity and infinite target; the arity-one characterization in terms of cardinal comparison and cofinality. | Checked in `PointColorings.lean` and `PointPartitionBounds.lean`: exact singleton/fibre bridge, positive-arity injective-color obstruction, choice-free full-target cofinality criterion, and explicit-AC smaller-target case |
 | The threshold kappa arrows omega_1 in pairs exactly above the continuum, combining 9.4 with 9.6. | Checked in `ErdosRado.lean`: `omegaOne_pair_partition_iff_above_continuum`, using the exact binary-color negative relation and the countable-color positive theorem |
 | Tree predecessors form initial segments; levels are antichains; chains are well-ordered; maximal-chain branches and their lengths are actual bounded sets. | Checked in `Trees.lean`; maximal extension and further branch structure being developed separately |
-| The general complete-line and dense-line formulations of Suslin's problem agree, preserving the corrected endpoint conventions from Chapter 4. | Pending |
+| The general complete-line and dense-line formulations of Suslin's problem agree, preserving the corrected endpoint conventions from Chapter 4. | Checked in `SuslinOrderCompletion.lean` and `SuslinEquivalence.lean`, including the exact Chapter 4 hypothesis |
 | The source Aronszajn tree admits a strictly increasing real-valued map, and special means such a map into the rationals. | The actual real-map graph and root value are checked in `AronszajnRealLabels.lean`; rational specialness and its countable-antichain-cover equivalence are checked in `SpecializingTrees.lean` |
 | The further unnumbered refinement constructs a special Aronszajn tree with a strictly increasing rational-valued map. | Checked in `RationalSupremumBranches.lean`, `RationalSupremumCandidates.lean`, and `SpecialAronszajn.lean`: exact rational-supremum limit branches, one bounded preferred selector, the actual recursively constructed tree, and its strict rational-valued graph |
 | Almost disjoint function graphs give an almost disjoint family of kappa-successor many kappa-sized subsets of kappa, using the proved infinite cardinal square bijection. | Checked in `AlmostDisjointFunctions.lean` and `DiagonalFamilies.lean`, with exact cardinality and actual transported families |

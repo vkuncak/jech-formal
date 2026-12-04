@@ -17,8 +17,9 @@ The ten-module projective hierarchy batch is frozen through the exact
 Delta-one-one identity, all adjacent strict inclusions on Baire space, and
 countable/finite closure, after its narrow build, compiled/source audits,
 and strict standalone/cumulative readers passed.
-Later obligations remain Pending.** Existing results from Chapter 4 are prerequisites,
-not automatic completion of a Chapter 11 row.
+The later regularity development checks the marked items below.**
+The inventories distinguish the concrete line and plane measures from the
+hypotheses used for arbitrary measures on Polish spaces.
 
 The supplied Springer PDF is the specification. Chapter 11 occupies **printed
 pages 139–153, one-based PDF pages 141–155**. All fifteen pages were rendered
@@ -74,9 +75,12 @@ premise. Countable Choice must not silently be replaced by Dependent Choice.
    introduced.
 3. **The root and diameters in (11.1).** The root region is the whole space and
    may be unbounded; the positive-length regions satisfy shrinking diameter
-   bounds. The expression `1/n` is not used at length zero. The literal
-   closed-ball construction is tracked separately from the already available
-   continuous-surjection theorem.
+   bounds. The expression `1/n` is not used at length zero. The printed child cover uses the closed sets themselves. Along with its
+   shrinking and center conditions this forces nesting, and a usual
+   Euclidean disk boundary obstructs a countable cover by strictly smaller
+   nested disks. `PolishBallSchemes.lean` proves the forced nesting and
+   constructs the corrected cover of each open companion by open children,
+   keeping closed children inside the open parent.
 4. **Borel levels start at one.** In (11.2), the lower ranks in the recursive
    clauses are positive and strictly below the current rank; no level zero
    was defined in the source. At a limit stage a fixed increasing cofinal
@@ -137,17 +141,17 @@ premise. Countable Choice must not silently be replaced by Dependent Choice.
 | Corollary 11.9 | 145 / 147 | For every positive natural n construct a Sigma-one-n set outside Pi-one-n by diagonalization. | Checked and frozen in `UniversalProjective.lean`; projective batch frozen |
 | Theorem 11.10 (Suslin) | 145 / 147 | An analytic set with analytic complement is Borel; consequently Delta-one-one is exactly the Borel sigma algebra. | Main analytic/complement equivalence checked and frozen in `AnalyticSeparation.lean`; the exact named projective-family equality is also checked and frozen in `ProjectiveBorel.lean`. The separation batch is frozen |
 | Lemma 11.11 (separation) | 146 / 148 | Any two disjoint analytic subsets of a Polish space admit a Borel separator. Include the double-countable separator construction and least bad-child recursion. | Compiled in `AnalyticSeparation.lean`, using `BorelSeparation`, `BairePrefixLimits`, and `SeparationBranches`; the separation batch is frozen |
-| Lemma 11.12 | 148 / 150 | A Lebesgue measurable subset of the real plane is null exactly when its vertical section is null outside a null exceptional set. Prove the theorem although the source does not. | Pending |
-| Lemma 11.13 | 148 / 150 | Every subset of positive-dimensional Euclidean space has a measurable envelope whose measurable portions outside the original set are null; include infinite outer measure via sigma finiteness. | Pending |
-| Definition 11.14 | 148 / 150 | Baire property means differing from an open set by a meager set, relative to the actual ambient carrier. | Pending |
-| Lemma 11.15 | 149 / 151 | The Baire-property subsets of a Polish space form a sigma algebra and contain all Borel sets. | Pending |
-| Lemma 11.16 | 149 / 151 | A subset of the real plane with the Baire property is meager exactly when its vertical sections are meager outside a meager exceptional set. Prove the theorem although the source does not. | Pending |
-| Lemma 11.17 | 149–150 / 151–152 | Every subset S of a Polish space has a Baire-property envelope A such that every Baire-property subset of A minus S is meager. Construct the local nonmeagerness locus D(S) and correct the source slip. | Pending |
-| Theorem 11.18(i) | 150–151 / 152–153 | Every analytic real set, and the stated Euclidean/general measure extension under explicit sufficient hypotheses, is measurable. Use measurable envelopes and the Suslin spill-set containment. | Pending |
-| Theorem 11.18(ii) | 150–151 / 152–153 | Every analytic subset of a Polish space has the Baire property. Give the category-envelope proof in full. | Pending |
-| Theorem 11.18(iii) | 150–152 / 152–154 | Every uncountable analytic subset of a Polish space contains a nonempty perfect subset. Construct the countable-tree derivative, stabilization, and injective compact Cantor image. | Pending |
-| Corollary 11.19 | 150 / 152 | Every coanalytic real set is Lebesgue measurable and has the Baire property. | Pending |
-| Corollary 11.20 | 150 / 152 | Every analytic subset of a Polish space, in particular every Borel set, is at most countable or has the cardinality of the continuum. Prove the ambient upper bound as well as the perfect-set lower bound. | Pending |
+| Lemma 11.12 | 148 / 150 | A Lebesgue measurable subset of the real plane is null exactly when its vertical section is null outside a null exceptional set. Prove the theorem although the source does not. | Checked in `PlaneFubini.lean`: countable rectangle-cover estimates in the forward direction, and compact positive subsets with finite section covers in the converse direction |
+| Lemma 11.13 | 148 / 150 | Every subset of positive-dimensional Euclidean space has a measurable envelope whose measurable portions outside the original set are null; include infinite outer measure via sigma finiteness. | Checked for the actual line, plane, and every positive finite Euclidean product in `MeasurableEnvelopes.lean`, `PlaneMeasurability.lean`, and `FiniteEuclideanLebesgue.lean` |
+| Definition 11.14 | 148 / 150 | Baire property means differing from an open set by a meager set, relative to the actual ambient carrier. | Checked in `BaireProperty.lean` on the actual topology carrier |
+| Lemma 11.15 | 149 / 151 | The Baire-property subsets of a Polish space form a sigma algebra and contain all Borel sets. | Checked in `BaireProperty.lean`, with the sigma-algebra and Borel inclusion |
+| Lemma 11.16 | 149 / 151 | A subset of the real plane with the Baire property is meager exactly when its vertical sections are meager outside a meager exceptional set. Prove the theorem although the source does not. | Checked in `KuratowskiUlam.lean` for the real plane and in the second-countable product form |
+| Lemma 11.17 | 149–150 / 151–152 | Every subset S of a Polish space has a Baire-property envelope A such that every Baire-property subset of A minus S is meager. Construct the local nonmeagerness locus D(S) and correct the source slip. | Checked in `CategoryEnvelopes.lean`, with the actual closed local locus and the corrected excess |
+| Theorem 11.18(i) | 150–151 / 152–153 | Every analytic real set, and the stated Euclidean/general measure extension under explicit sufficient hypotheses, is measurable. Use measurable envelopes and the Suslin spill-set containment. | Checked for real Lebesgue measure, every positive finite Euclidean product with its actual rectangle-cover measure, Cantor product measure, and under stated sufficient hypotheses on Polish-space measures |
+| Theorem 11.18(ii) | 150–151 / 152–153 | Every analytic subset of a Polish space has the Baire property. Give the category-envelope proof in full. | Checked in `AnalyticRegularity.lean` by the category envelope and Suslin spill argument |
+| Theorem 11.18(iii) | 150–152 / 152–154 | Every uncountable analytic subset of a Polish space contains a nonempty perfect subset. Construct the countable-tree derivative, stabilization, and injective compact Cantor image. | Checked in `AnalyticPerfectSets.lean` using the internal derivative and injective compact Cantor image |
+| Corollary 11.19 | 150 / 152 | Every coanalytic real set is Lebesgue measurable and has the Baire property. | Checked in `AnalyticRegularity.lean` by complementation |
+| Corollary 11.20 | 150 / 152 | Every analytic subset of a Polish space, in particular every Borel set, is at most countable or has the cardinality of the continuum. Prove the ambient upper bound as well as the perfect-set lower bound. | Checked in `AnalyticPerfectSets.lean`, including the Borel special case and the ambient upper bound |
 
 The three rows for Theorem 11.18 are subparts of one numbered theorem; the
 numbered-item count remains twenty.
@@ -156,7 +160,7 @@ numbered-item count remains twenty.
 
 | Display | Printed / PDF | Obligation | Status |
 |---|---|---|---|
-| (11.1) | 139 / 141 | A finite-sequence-indexed family of closed balls/regions with root X, positive-length shrinking diameters, child cover, and descendant-center containment; prove branch uniqueness, continuity, and surjectivity. | Pending |
+| (11.1) | 139 / 141 | A finite-sequence-indexed family of closed balls/regions with root X, positive-length shrinking diameters, child cover, and descendant-center containment; prove branch uniqueness, continuity, and surjectivity. | Checked in `PolishBallSchemes.lean` with covering by open companions, exact reciprocal diameters, and the continuous surjection. A separate theorem shows the printed closed cover would force nesting |
 | (11.2) | 140 / 142 | Actual Borel hierarchy: open/closed level one; higher Sigma levels are countable unions of lower positive Pi levels, with dual Pi clause. | Checked: `BorelOperations.lean` and `BorelHierarchy.lean` |
 | (11.3) | 140 / 142 | The unions of all positive countable Sigma and Pi levels both equal the existing Borel family. | Checked: `BorelRanks.lean`, with explicit CountableChoice and actual rank selection/bounding |
 | (11.4) | 140 / 142 | Exact section equation for universal Borel sets. | Checked in `BorelSections.lean`: actual sections, membership equation, and precise universal property |
@@ -170,16 +174,16 @@ numbered-item count remains twenty.
 | (11.12) | 144 / 146 | Actual projective hierarchy: analytic level one, complements, projections of the preceding complementary level, and Delta intersections. | Checked in `ProjectiveHierarchy.lean` using two internal omega sequences for the successive products with Baire space and their level families. |
 | (11.13) | 145 / 147 | Explicit universal projective set through a Baire-square homeomorphism and a preceding universal set. | Checked and frozen in `ProjectiveUniversalMaps.lean` and `UniversalProjective.lean`; projective batch frozen |
 | (11.14) | 145 / 147 | Closed/proper projective predecessor projection normal form used to prove universality. | Both exact predecessor cases used in the checked and frozen `UniversalProjective.lean` proof; projective batch frozen |
-| (11.15)(i) | 147 / 149 | Euclidean intervals are measurable with their rectangle volume, including endpoint conventions. | Pending |
-| (11.15)(ii) | 147 / 149 | Measurable subsets form a sigma algebra containing Borel sets. | Pending |
-| (11.15)(iii) | 147 / 149 | Countable additivity on disjoint measurable families, using the actual extended nonnegative sum. | Pending |
-| (11.15)(iv) | 147 / 149 | Sigma finiteness through explicit finite-measure pieces. | Pending |
+| (11.15)(i) | 147 / 149 | Euclidean intervals are measurable with their rectangle volume, including endpoint conventions. | Checked for every positive finite dimension with exact half-open rectangle volume in `FiniteRectangleCalibration.lean`. The line and plane also have the endpoint-independent formula |
+| (11.15)(ii) | 147 / 149 | Measurable subsets form a sigma algebra containing Borel sets. | Checked for the finite Euclidean spaces in `FiniteEuclideanLebesgue.lean` |
+| (11.15)(iii) | 147 / 149 | Countable additivity on disjoint measurable families, using the actual extended nonnegative sum. | Checked in `FiniteEuclideanLebesgue.lean` through the actual Carathéodory measure |
+| (11.15)(iv) | 147 / 149 | Sigma finiteness through explicit finite-measure pieces. | Checked in `FiniteEuclideanLebesgue.lean` using bounded rational boxes |
 | (11.15)(v) | 147 / 149 | All null subsets are measurable; null sets form a sigma ideal and contain singletons in positive dimension. | Pending |
-| (11.15)(vi) | 147 / 149 | Measure equals the supremum of measures of compact subsets for every measurable set, including infinite measure. | Pending |
-| (11.15)(vii) | 147 / 149 | Every measurable set lies between an F-sigma subset and a G-delta superset with null gap. | Pending |
+| (11.15)(vi) | 147 / 149 | Measure equals the supremum of measures of compact subsets for every measurable set, including infinite measure. | Checked on the actual plane in `PlaneInnerRegularity.lean`, with an explicit finite exhaustion and the supremum over compact subsets |
+| (11.15)(vii) | 147 / 149 | Every measurable set lies between an F-sigma subset and a G-delta superset with null gap. | Checked for the actual line and plane in `OpenCoverApproximation.lean`, including infinite outer measure through finite-measure exhaustion |
 | (11.16) | 150 / 152 | An analytic image is the Suslin value both of its cylinder-image scheme and of the closure scheme. | Checked and frozen in `ContinuousImageSchemes.lean`: exact range equality for both actual schemes |
 | (11.17) | 150 / 152 | Every cylinder image is the union of all one-coordinate extensions. | Compiled in `CylinderImageChildren.lean`; separate the separation batch is frozen |
-| (11.18) | 151 / 153 | The root value minus a Suslin value is contained in the union of all parent-minus-children spill sets; build a witnessing branch using least natural choices. | Pending |
+| (11.18) | 151 / 153 | The root value minus a Suslin value is contained in the union of all parent-minus-children spill sets; build a witnessing branch using least natural choices. | Checked in `SuslinSpill.lean`, with the canonical least-successor branch |
 
 Display (11.15) has seven tracked subparts but is one numbered display.
 
@@ -189,7 +193,7 @@ Display (11.15) has seven tracked subparts but is one numbered display.
 |---|---|---|
 | 139 / 141 | A Polish space has a compatible complete metric on its original carrier, a countable basis, and the T1 and Hausdorff properties. | Checked with bounded ordinal-real distance graphs and ordinal rational ball radii in `OrdinalPolishPreliminaries.lean`. `PolishPreliminaries.lean` keeps the existing metric API through exact comparisons. |
 | 139 / 141 | Closed subspaces of Polish spaces are Polish, including the empty subspace and the full homeomorphism-based definition. | Checked: `PolishPreliminaries.lean` |
-| 139 / 141 | Finite products of Polish spaces are Polish, with actual product topology and metric transport. | Binary construction checked: `PolishProducts.lean`; explicit finite iteration remains pending |
+| 139 / 141 | Finite products of Polish spaces are Polish, with actual product topology and metric transport. | Checked in `FinitePolishProducts.lean` by internal finite iteration of the ordinary product construction |
 | 140 / 142 | Every open set of a metric/Polish space is F-sigma and every closed set is G-delta. | Checked: `BorelOperations.lean` |
 | 140 / 142 | Every subset of a countable Polish space is F-sigma, including finite and empty spaces. | Checked: `BorelOperations.lean` |
 | 140 / 142 | For positive alpha below beta, all four same/opposite Borel-level inclusions hold. | Checked: `BorelHierarchy.lean` |
@@ -198,7 +202,7 @@ Display (11.15) has seven tracked subparts but is one numbered display.
 | 140–141 / 142–143 | Countable families of countable ranks have a countable upper bound under Countable Choice; this justifies the sigma-algebra union of the hierarchy. | Checked: `BorelRanks.lean` |
 | 140–141 / 142–143 | Same-rank subspace extension and homeomorphic transport needed to transfer Borel witnesses. | Checked and frozen in `BorelSubspaces.lean`, with explicit CountableChoice for selecting countably many ambient extensions |
 | 141 / 143 | The Borel hierarchy is strict on every uncountable Polish space, with a proved transport from the Baire/perfect-space construction; explain the countable-space exception. | Checked and frozen in `BorelStrictPolish.lean`: unary Baire-to-Cantor transport, actual closed Cantor copy, and strict successive Sigma levels |
-| 140 / 142 | The parenthetical extension of Lemma 11.2: every uncountable Polish X admits a universal Sigma-alpha subset of X times X, not only strictness witnesses. | Pending: requires parameter coding and product-subspace transport beyond the already compiled strictness transfer |
+| 140 / 142 | The parenthetical extension of Lemma 11.2: every uncountable Polish X admits a universal Sigma-alpha subset of X times X, not only strictness witnesses. | Checked in `UniversalPolishParameters.lean` and `UniversalPolishSquares.lean` with actual universal sets on the specified square |
 | 142 / 144 | All Borel subsets of a Polish space are analytic; analytic sets are closed under countable unions and intersections, continuous images, and continuous inverse images. | Checked and frozen throughout the analytic foundations, including `BorelAnalytic.lean` and `AnalyticPreimages.lean`; exact CountableChoice boundary retained |
 | 142–143 / 144–145 | A continuous graph into a Hausdorff space is closed; projections are continuous; binary products and closed subspaces used in 11.6 are Polish. | Checked: `PolishProducts.lean` and `PolishPreliminaries.lean` |
 | 143 / 145 | Closed projections are closed under countable unions and intersections, with explicit Baire coding of countably many witnesses. | Checked and frozen in `ClosedProjectionOperations.lean` |
@@ -206,22 +210,22 @@ Display (11.15) has seven tracked subparts but is one numbered display.
 | 144–145 / 146–147 | Projective-level inclusions, finite union/intersection closure, continuous inverse-image closure, and strictness in Baire space. | Checked and frozen across `ProjectiveInclusions`, `ProjectiveClosure`, `ProjectiveFiniteOperations`, `ProjectivePreimages`, and `ProjectiveStrictness`, including countable closure and all four proper inclusions; projective batch frozen |
 | 145 / 147 | Delta-one-one is a sigma algebra containing the Borel sets, before its equality is derived from separation. | Checked and frozen independently of separation in `ProjectiveBorel.lean`, followed by the exact equality from separation; projective batch frozen |
 | 146 / 148 | If each pair A_n,B_m has a Borel separator, their countable unions have one; select the countable separator family with Countable Choice. | Compiled in `BorelSeparation.lean`, with an actual selected array and separator formed by a union of row intersections; the separation batch is frozen |
-| 146–147 / 148–149 | Build finite-dimensional Lebesgue outer measure from actual countable rectangular covers and volume sums, including infinity; define measurable sets by the Caratheodory splitting equality. | Pending |
-| 147 / 149 | A set is measurable exactly when it differs from a Borel set by a null set. | Pending |
-| 147 / 149 | Canonical Borel/null and measurable/null quotient isomorphism; sigma completeness, sigma saturation, and full completeness. | Pending |
+| 146–147 / 148–149 | Build finite-dimensional Lebesgue outer measure from actual countable rectangular covers and volume sums, including infinity; define measurable sets by the Caratheodory splitting equality. | Checked in `FiniteRectangleOuterMeasure.lean`, `FiniteRectangleMeasurability.lean`, and `FiniteEuclideanLebesgue.lean`, including actual internal volumes, measurable coordinate cuts, and the finite exhaustion |
+| 147 / 149 | A set is measurable exactly when it differs from a Borel set by a null set. | Checked for the actual real line in `BorelMeasureHull.lean` |
+| 147 / 149 | Canonical Borel/null and measurable/null quotient isomorphism; sigma completeness, sigma saturation, and full completeness. | Checked for the actual real line in `LebesgueQuotients.lean` and `LebesgueQuotientCompleteness.lean` |
 | 147 / 149 | Under full Choice, the Vitali and Bernstein examples are nonmeasurable; the Bernstein argument includes the positive-measure compact subset and perfect-subset step. | Pending |
-| 148 / 150 | Extend the regularity argument to explicit sufficient measure hypotheses on Polish spaces; instantiate it with the existing Cantor product measure. | Pending |
-| 148 / 150 | Generic Polish Baire category: countable dense-open intersections are dense, and every nonempty open set is nonmeager. | Pending |
+| 148 / 150 | Extend the regularity argument to explicit sufficient measure hypotheses on Polish spaces; instantiate it with the existing Cantor product measure. | Checked in `AnalyticRegularity.lean` for a complete outer measure with the stated upper approximation and exhaustion hypotheses, including the Cantor product measure |
+| 148 / 150 | Generic Polish Baire category: countable dense-open intersections are dense, and every nonempty open set is nonmeager. | Checked in `PolishBaireCategory.lean`, with a least-coded nested-ball state graph and its complete-metric limit |
 | 148 / 150 | Equivalent nowhere-density definitions through dense-open complements, local disjoint subopens, and closure; all required ambient subset hypotheses. | Pending |
 | 148 / 150 | The meager subsets form a sigma ideal. Countable subsets are meager in the perfect spaces R^n (positive dimension), Baire space, and Cantor space. | Pending |
-| 149 / 151 | Open, closed, and meager sets have the Baire property; the boundary of an open set is nowhere dense; complements and countable unions preserve the property. | Pending |
-| 149 / 151 | Baire property is equivalent to being Borel modulo a meager set; the two quotient Boolean algebras are canonically isomorphic. | Pending |
-| 149 / 151 | Nonzero classes of a countable basis are dense in the category quotient, proving sigma saturation and completeness. | Pending |
+| 149 / 151 | Open, closed, and meager sets have the Baire property; the boundary of an open set is nowhere dense; complements and countable unions preserve the property. | Checked in `BaireProperty.lean`, including the closed-boundary argument and the countable closure |
+| 149 / 151 | Baire property is equivalent to being Borel modulo a meager set; the two quotient Boolean algebras are canonically isomorphic. | Checked in `CategoryQuotients.lean`, with the canonical trace of classes and the Borel representatives |
+| 149 / 151 | Nonzero classes of a countable basis are dense in the category quotient, proving sigma saturation and completeness. | Checked in `CategoryQuotients.lean`, with an actual countable dense family, antichain bound, and arbitrary supremum |
 | 149 / 151 | Under full Choice the Vitali and Bernstein examples lack the Baire property. The Bernstein argument is placed after the perfect-set theorem to avoid circularity. | Pending |
-| 149–150 / 151–152 | The local nonmeagerness locus D(S) is closed and S minus D(S) is meager; S union D(S) is a category envelope. | Pending |
-| 150–151 / 152–153 | Choose countably many envelopes between each cylinder image and its closure; every spill set is negligible; prove both measure and category versions. | Pending |
-| 151–152 / 153–154 | Actual image-sensitive derivative of a countable tree, decreasing ordinal iteration, stabilization below omega one, and countability of all removed image pieces. | Pending |
-| 152 / 154 | A surviving tree supports an injective compact Cantor image; prove target closedness, perfectness, and the cardinal lower bound. | Pending |
+| 149–150 / 151–152 | The local nonmeagerness locus D(S) is closed and S minus D(S) is meager; S union D(S) is a category envelope. | Checked in `CategoryEnvelopes.lean`, including the corrected local excess inclusion |
+| 150–151 / 152–153 | Choose countably many envelopes between each cylinder image and its closure; every spill set is negligible; prove both measure and category versions. | Checked in `AnalyticEnvelopeTransfer.lean` and `AnalyticRegularity.lean` for both outer measure and category |
+| 151–152 / 153–154 | Actual image-sensitive derivative of a countable tree, decreasing ordinal iteration, stabilization below omega one, and countability of all removed image pieces. | Checked in `AnalyticTreeDerivative.lean` and `AnalyticBinarySplit.lean`, with countable stabilization and the countable image case |
+| 152 / 154 | A surviving tree supports an injective compact Cantor image; prove target closedness, perfectness, and the cardinal lower bound. | Checked in `AnalyticBinarySplit.lean`, `AnalyticCantorBranches.lean`, and `AnalyticPerfectSets.lean` |
 
 ## Exercise register
 
@@ -230,11 +234,11 @@ Display (11.15) has seven tracked subparts but is one numbered display.
 | 11.1 | 152 / 154 | Express countable union and countable intersection as explicit Suslin operations, with the empty-prefix value handled. | Compiled in `SuslinBasicExercises.lean`, including actual normalized schemes; the separation batch is frozen |
 | 11.2 | 152 / 154 | A normalized Borel scheme with disjoint siblings has a Borel Suslin value; prove equality with the intersection of the unions at each finite level. | Compiled in `DisjointSuslinSchemes.lean`: exact level formula and canonical least-successor branch, with no Choice premise; the separation batch is frozen |
 | 11.3 | 152 / 154 | A pairwise disjoint countable family of analytic sets has a pairwise disjoint countable family of Borel supersets. | Compiled in `DisjointAnalyticSupersets.lean`, with explicit CountableChoice and finite-initial-segment disjointification; the separation batch is frozen |
-| 11.4 | 152 / 154 | For a null real set and a nonincreasing positive sequence tending to zero, construct a union cover by finite unions of open rational-endpoint intervals, with the nth measure strictly below its prescribed budget. | Pending |
-| 11.5 | 152 / 154 | Every Baire-property set is between a G-delta subset and an F-sigma superset whose difference is meager. | Pending |
-| 11.6 | 152 / 154 | Every Baire-property set has exactly one regular open representative modulo the meager ideal; regular means equal to the interior of its closure. | Pending |
-| 11.7 | 152 / 154 | The Vitali set constructed in Exercise 10.1 does not have the Baire property. Prove and use translation invariance and rational translates, with the source's full Choice boundary. | Pending |
-| 11.8 | 153 / 155 | Construct a null set of reals with meager complement, using explicit dense open covers of the rationals with arbitrarily small total measure. | Pending |
+| 11.4 | 152 / 154 | For a null real set and a nonincreasing positive sequence tending to zero, construct a union cover by finite unions of open rational-endpoint intervals, with the nth measure strictly below its prescribed budget. | Checked in `BudgetedNullCovers.lean`, with an actual sequence of finite unions of open rational intervals and strict individual budgets |
+| 11.5 | 152 / 154 | Every Baire-property set is between a G-delta subset and an F-sigma superset whose difference is meager. | Checked in `BaireApproximations.lean` using actual closed nowhere dense covers |
+| 11.6 | 152 / 154 | Every Baire-property set has exactly one regular open representative modulo the meager ideal; regular means equal to the interior of its closure. | Checked in `BaireApproximations.lean` for the original carrier of any Polish space |
+| 11.7 | 152 / 154 | The Vitali set constructed in Exercise 10.1 does not have the Baire property. Prove and use translation invariance and rational translates, with the source's full Choice boundary. | Checked in `VitaliCategory.lean` using translation invariance of meagerness and the actual rational translate family |
+| 11.8 | 153 / 155 | Construct a null set of reals with meager complement, using explicit dense open covers of the rationals with arbitrarily small total measure. | Checked in `NullComeager.lean` using small dense open rational covers and their G-delta intersection |
 
 ## Historical and contextual narrative
 

@@ -4,9 +4,9 @@
   "chapter": 4,
   "scope": "Manifest-selected view of the passed overall audit; not an independent compilation",
   "parent_audit": "verification/overall-audit-report.json",
-  "parent_audit_sha256": "9555f1c5ad3c3f03c543fae8a79a8e6977aa8cb7f820eae0dcf92bb32f56e0b4",
-  "parent_declaration_count": 9881,
-  "declaration_count": 3003,
+  "parent_audit_sha256": "30e714e06b6c6ed3c3d1d47e47394194fbaa350d2d4db566b72c4de0272af980",
+  "parent_declaration_count": 10254,
+  "declaration_count": 3004,
   "declarations": [
     {
       "raw_body_paths": {
@@ -3954,14 +3954,14 @@
       "raw_body_paths": {
         "ConLeche.SetTheory.univChain_tg": [
           "Jech.Chapter04.IsCompactSet.continuous_image",
-          "_private.Jech.Chapter04.MetricConstructions.0.Jech.Chapter04.finite_subset_image_lift",
+          "Jech.Chapter04.finite_subset_image_lift",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.univChain_tg"
         ],
         "ConLeche.SetTheory.univChain_mem": [
           "Jech.Chapter04.IsCompactSet.continuous_image",
-          "_private.Jech.Chapter04.MetricConstructions.0.Jech.Chapter04.finite_subset_image_lift",
+          "Jech.Chapter04.finite_subset_image_lift",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.univChain_mem"
@@ -3975,7 +3975,7 @@
         "ConLeche.SetTheory.schoice": null,
         "ConLeche.SetTheory.regularity": [
           "Jech.Chapter04.IsCompactSet.continuous_image",
-          "_private.Jech.Chapter04.MetricConstructions.0.Jech.Chapter04.finite_subset_image_lift",
+          "Jech.Chapter04.finite_subset_image_lift",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.regularity"
@@ -137816,16 +137816,14 @@
       "raw_body_paths": {
         "ConLeche.SetTheory.univChain_tg": [
           "Jech.Chapter04.exercise_4_1",
-          "Jech.Chapter01.functionSet",
-          "ConLeche.SetTheory.sep",
+          "Jech.Chapter04.real_functions_equinumerous_power_reals",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.univChain_tg"
         ],
         "ConLeche.SetTheory.univChain_mem": [
           "Jech.Chapter04.exercise_4_1",
-          "Jech.Chapter01.functionSet",
-          "ConLeche.SetTheory.sep",
+          "Jech.Chapter04.real_functions_equinumerous_power_reals",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.univChain_mem"
@@ -137839,8 +137837,7 @@
         "ConLeche.SetTheory.schoice": null,
         "ConLeche.SetTheory.regularity": [
           "Jech.Chapter04.exercise_4_1",
-          "Jech.Chapter01.functionSet",
-          "ConLeche.SetTheory.sep",
+          "Jech.Chapter04.real_functions_equinumerous_power_reals",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.regularity"
@@ -143852,6 +143849,98 @@
         ]
       },
       "name": "Jech.Chapter04.finite_subset_greatest",
+      "kind": "theorem",
+      "kernel_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "documented": true
+    },
+    {
+      "raw_body_paths": {
+        "ConLeche.SetTheory.univChain_tg": [
+          "Jech.Chapter04.finite_subset_image_lift",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_tg"
+        ],
+        "ConLeche.SetTheory.univChain_mem": [
+          "Jech.Chapter04.finite_subset_image_lift",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_mem"
+        ],
+        "ConLeche.SetTheory.univChain": [
+          "Jech.Chapter04.finite_subset_image_lift",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain"
+        ],
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": [
+          "Jech.Chapter04.finite_subset_image_lift",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.regularity"
+        ],
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter04.finite_subset_image_lift",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter04.finite_subset_image_lift",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter04.finite_subset_image_lift",
+          "Jech.Chapter01.finiteSet_adjoin",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter04.finite_subset_image_lift",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter04.finite_subset_image_lift",
+          "Jech.Chapter01.finiteSet_adjoin",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "paths_outside_bootstrap": {
+        "ConLeche.SetTheory.univChain_tg": null,
+        "ConLeche.SetTheory.univChain_mem": null,
+        "ConLeche.SetTheory.univChain": null,
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": null,
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter04.finite_subset_image_lift",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter04.finite_subset_image_lift",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter04.finite_subset_image_lift",
+          "Jech.Chapter01.finiteSet_adjoin",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter04.finite_subset_image_lift",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter04.finite_subset_image_lift",
+          "Jech.Chapter01.finiteSet_adjoin",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "name": "Jech.Chapter04.finite_subset_image_lift",
       "kind": "theorem",
       "kernel_axioms": [
         "propext",
@@ -212589,14 +212678,12 @@
       "raw_body_paths": {
         "ConLeche.SetTheory.univChain_tg": [
           "Jech.Chapter04.power_omega_cardinalLE_reals",
-          "Jech.Chapter03.powerSet_equinumerous_binaryFunctions",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.univChain_tg"
         ],
         "ConLeche.SetTheory.univChain_mem": [
           "Jech.Chapter04.power_omega_cardinalLE_reals",
-          "Jech.Chapter03.powerSet_equinumerous_binaryFunctions",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.univChain_mem"
@@ -212609,7 +212696,6 @@
         "ConLeche.SetTheory.schoice": null,
         "ConLeche.SetTheory.regularity": [
           "Jech.Chapter04.power_omega_cardinalLE_reals",
-          "Jech.Chapter03.powerSet_equinumerous_binaryFunctions",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.regularity"
@@ -212634,15 +212720,14 @@
         ],
         "Classical.choose": [
           "Jech.Chapter04.power_omega_cardinalLE_reals",
-          "ConLeche.SetTheory.omega",
-          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.empty",
           "Classical.choose"
         ],
         "Classical.choice": [
           "Jech.Chapter04.power_omega_cardinalLE_reals",
-          "ConLeche.SetTheory.omega",
-          "ConLeche.SetTheory.sep",
-          "Classical.propDecidable",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose",
+          "Classical.indefiniteDescription",
           "Classical.choice"
         ]
       },
@@ -212681,15 +212766,14 @@
         ],
         "Classical.choose": [
           "Jech.Chapter04.power_omega_cardinalLE_reals",
-          "Jech.Chapter01.functionSet",
-          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.empty",
           "Classical.choose"
         ],
         "Classical.choice": [
           "Jech.Chapter04.power_omega_cardinalLE_reals",
-          "Jech.Chapter01.functionSet",
-          "ConLeche.SetTheory.sep",
-          "Classical.propDecidable",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose",
+          "Classical.indefiniteDescription",
           "Classical.choice"
         ]
       },
@@ -283772,16 +283856,14 @@
       "raw_body_paths": {
         "ConLeche.SetTheory.univChain_tg": [
           "Jech.Chapter04.real_cardinalLE_power_omega",
-          "ConLeche.SetTheory.omega",
-          "ConLeche.SetTheory.Inductive",
+          "Jech.Chapter03.EquinumerousSets.power",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.univChain_tg"
         ],
         "ConLeche.SetTheory.univChain_mem": [
           "Jech.Chapter04.real_cardinalLE_power_omega",
-          "ConLeche.SetTheory.omega",
-          "ConLeche.SetTheory.Inductive",
+          "Jech.Chapter03.EquinumerousSets.power",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.univChain_mem"
@@ -283794,8 +283876,7 @@
         "ConLeche.SetTheory.schoice": null,
         "ConLeche.SetTheory.regularity": [
           "Jech.Chapter04.real_cardinalLE_power_omega",
-          "ConLeche.SetTheory.omega",
-          "ConLeche.SetTheory.Inductive",
+          "Jech.Chapter03.EquinumerousSets.power",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.regularity"
@@ -285918,16 +285999,14 @@
       "raw_body_paths": {
         "ConLeche.SetTheory.univChain_tg": [
           "Jech.Chapter04.real_equinumerous_power_omega",
-          "ConLeche.SetTheory.omega",
-          "ConLeche.SetTheory.Inductive",
+          "Jech.Chapter04.power_omega_cardinalLE_reals",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.univChain_tg"
         ],
         "ConLeche.SetTheory.univChain_mem": [
           "Jech.Chapter04.real_equinumerous_power_omega",
-          "ConLeche.SetTheory.omega",
-          "ConLeche.SetTheory.Inductive",
+          "Jech.Chapter04.power_omega_cardinalLE_reals",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.univChain_mem"
@@ -285940,8 +286019,7 @@
         "ConLeche.SetTheory.schoice": null,
         "ConLeche.SetTheory.regularity": [
           "Jech.Chapter04.real_equinumerous_power_omega",
-          "ConLeche.SetTheory.omega",
-          "ConLeche.SetTheory.Inductive",
+          "Jech.Chapter04.power_omega_cardinalLE_reals",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.regularity"
@@ -286016,9 +286094,8 @@
         ],
         "Classical.choose": [
           "Jech.Chapter04.real_equinumerous_power_omega",
-          "Jech.Chapter03.cantor_bernstein",
-          "Jech.Chapter01.compose",
-          "ConLeche.SetTheory.sep",
+          "Jech.Chapter04.power_omega_cardinalLE_reals",
+          "ConLeche.SetTheory.empty",
           "Classical.choose"
         ],
         "Classical.choice": [
@@ -286377,14 +286454,12 @@
       "raw_body_paths": {
         "ConLeche.SetTheory.univChain_tg": [
           "Jech.Chapter04.real_functions_equinumerous_power_reals",
-          "Jech.Chapter03.powerSet_equinumerous_binaryFunctions",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.univChain_tg"
         ],
         "ConLeche.SetTheory.univChain_mem": [
           "Jech.Chapter04.real_functions_equinumerous_power_reals",
-          "Jech.Chapter03.powerSet_equinumerous_binaryFunctions",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.univChain_mem"
@@ -286397,7 +286472,6 @@
         "ConLeche.SetTheory.schoice": null,
         "ConLeche.SetTheory.regularity": [
           "Jech.Chapter04.real_functions_equinumerous_power_reals",
-          "Jech.Chapter03.powerSet_equinumerous_binaryFunctions",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.regularity"
@@ -286423,15 +286497,14 @@
         ],
         "Classical.choose": [
           "Jech.Chapter04.real_functions_equinumerous_power_reals",
-          "ConLeche.SetTheory.omega",
-          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.empty",
           "Classical.choose"
         ],
         "Classical.choice": [
           "Jech.Chapter04.real_functions_equinumerous_power_reals",
-          "ConLeche.SetTheory.omega",
-          "ConLeche.SetTheory.sep",
-          "Classical.propDecidable",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose",
+          "Classical.indefiniteDescription",
           "Classical.choice"
         ]
       },
@@ -286474,15 +286547,14 @@
         ],
         "Classical.choose": [
           "Jech.Chapter04.real_functions_equinumerous_power_reals",
-          "Jech.Chapter01.functionSet",
-          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.empty",
           "Classical.choose"
         ],
         "Classical.choice": [
           "Jech.Chapter04.real_functions_equinumerous_power_reals",
-          "Jech.Chapter01.functionSet",
-          "ConLeche.SetTheory.sep",
-          "Classical.propDecidable",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose",
+          "Classical.indefiniteDescription",
           "Classical.choice"
         ]
       },
@@ -297334,14 +297406,12 @@
       "raw_body_paths": {
         "ConLeche.SetTheory.univChain_tg": [
           "Jech.Chapter04.ternaryCantorSet_equinumerous_power_omega",
-          "Jech.Chapter03.powerSet_equinumerous_binaryFunctions",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.univChain_tg"
         ],
         "ConLeche.SetTheory.univChain_mem": [
           "Jech.Chapter04.ternaryCantorSet_equinumerous_power_omega",
-          "Jech.Chapter03.powerSet_equinumerous_binaryFunctions",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.univChain_mem"
@@ -297354,7 +297424,6 @@
         "ConLeche.SetTheory.schoice": null,
         "ConLeche.SetTheory.regularity": [
           "Jech.Chapter04.ternaryCantorSet_equinumerous_power_omega",
-          "Jech.Chapter03.powerSet_equinumerous_binaryFunctions",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.regularity"
@@ -297378,15 +297447,14 @@
         ],
         "Classical.choose": [
           "Jech.Chapter04.ternaryCantorSet_equinumerous_power_omega",
-          "ConLeche.SetTheory.omega",
-          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.empty",
           "Classical.choose"
         ],
         "Classical.choice": [
           "Jech.Chapter04.ternaryCantorSet_equinumerous_power_omega",
-          "ConLeche.SetTheory.omega",
-          "ConLeche.SetTheory.sep",
-          "Classical.propDecidable",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose",
+          "Classical.indefiniteDescription",
           "Classical.choice"
         ]
       },
@@ -297425,15 +297493,14 @@
         ],
         "Classical.choose": [
           "Jech.Chapter04.ternaryCantorSet_equinumerous_power_omega",
-          "Jech.Chapter01.functionSet",
-          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.empty",
           "Classical.choose"
         ],
         "Classical.choice": [
           "Jech.Chapter04.ternaryCantorSet_equinumerous_power_omega",
-          "Jech.Chapter01.functionSet",
-          "ConLeche.SetTheory.sep",
-          "Classical.propDecidable",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose",
+          "Classical.indefiniteDescription",
           "Classical.choice"
         ]
       },
@@ -297450,16 +297517,14 @@
       "raw_body_paths": {
         "ConLeche.SetTheory.univChain_tg": [
           "Jech.Chapter04.ternaryCantorSet_equinumerous_reals",
-          "ConLeche.SetTheory.omega",
-          "ConLeche.SetTheory.Inductive",
+          "Jech.Chapter04.ternaryCantorSet_equinumerous_power_omega",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.univChain_tg"
         ],
         "ConLeche.SetTheory.univChain_mem": [
           "Jech.Chapter04.ternaryCantorSet_equinumerous_reals",
-          "ConLeche.SetTheory.omega",
-          "ConLeche.SetTheory.Inductive",
+          "Jech.Chapter04.ternaryCantorSet_equinumerous_power_omega",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.univChain_mem"
@@ -297472,8 +297537,7 @@
         "ConLeche.SetTheory.schoice": null,
         "ConLeche.SetTheory.regularity": [
           "Jech.Chapter04.ternaryCantorSet_equinumerous_reals",
-          "ConLeche.SetTheory.omega",
-          "ConLeche.SetTheory.Inductive",
+          "Jech.Chapter04.ternaryCantorSet_equinumerous_power_omega",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.regularity"
@@ -297548,9 +297612,8 @@
         ],
         "Classical.choose": [
           "Jech.Chapter04.ternaryCantorSet_equinumerous_reals",
-          "Jech.Chapter04.realSet",
-          "Jech.Chapter04.RationalLT",
-          "Jech.Chapter04.rationalValue",
+          "Jech.Chapter04.ternaryCantorSet_equinumerous_power_omega",
+          "ConLeche.SetTheory.empty",
           "Classical.choose"
         ],
         "Classical.choice": [

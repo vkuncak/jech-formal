@@ -119,6 +119,34 @@ likewise use exact cut and graph comparisons where the earlier measure notation 
 statements. A wider Chapter 9 dependency check also reaches finite numeral lemmas in proofs of
 binary-power comparisons and bounds on small subsets.
 
+## Chapters 9–11 continuation
+
+Use the graph-level Suslin equivalence when the statement concerns actual
+orders and trees. The Chapter 4 formulation also passes through the earlier
+real-order characterization. The interval and maximal-branch constructions
+support the precise endpoint and completion changes separately.
+
+For measures use the actual tree cells, branch labels, rectangle codes, and
+indexed sum graphs. The literal condition (10.8) refers to disjoint positive
+sets. Use `sigmaSaturatedSetIdealOn_iff_quotient_ccc` when the argument calls
+for a Boolean quotient antichain. The halving display on p.131 uses half the
+parent mass for both children. The fair Cantor measure, binary expansion,
+and interval-cover comparison provide the extension on the unit interval.
+The full-line extension sums an actual disjoint family of rationally
+translated pieces. Its sum graph, interval cover and piece measures
+use native ordinal arithmetic with exact compatibility equations.
+
+In (11.1), keep the root separate from the positive-length diameter bound.
+Use open companions for the child cover and closed regions for limits. The
+printed closed-parent coverage would force the closed regions to be nested.
+The category envelope uses the corrected negligible excess from Lemma 11.17.
+
+The new witnesses are internal sets and graphs. The measure and metric
+interfaces still use the existing real-cut comparison theorems. Some public
+results reach the older rational code, numeric automation, or compatibility
+lemmas through those interfaces. Check the selected representation roots in
+`Jech/Audit.lean` for the stronger transitive exclusion property.
+
 ## First-order portability
 
 Chapter 1's formulas and syntax indices describe the axiom schemas at the metatheoretic level.

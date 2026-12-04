@@ -43,16 +43,64 @@ import Jech.Chapter11.ProjectiveFiniteOperations
 import Jech.Chapter11.ProjectiveBorel
 import Jech.Chapter11.ProjectiveStrictness
 import Jech.Chapter11.OrdinalPolishPreliminaries
+import Jech.Chapter11.PolishBallSchemes
+import Jech.Chapter11.FinitePolishProducts
+import Jech.Chapter11.UniversalPolishParameters
+import Jech.Chapter11.UniversalPolishSquares
+import Jech.Chapter11.MeasurableEnvelopes
+import Jech.Chapter11.BorelMeasureHull
+import Jech.Chapter11.SetSubalgebraQuotients
+import Jech.Chapter11.PlaneOuterMeasure
+import Jech.Chapter11.PlaneMeasurability
+import Jech.Chapter11.BaireProperty
+import Jech.Chapter11.CategoryEnvelopes
+import Jech.Chapter11.KuratowskiUlam
+import Jech.Chapter11.CategoryQuotients
+import Jech.Chapter11.SuslinSpill
+import Jech.Chapter11.AnalyticEnvelopeTransfer
+import Jech.Chapter11.AnalyticTreeDerivative
+import Jech.Chapter11.AnalyticBinarySplit
+import Jech.Chapter11.AnalyticCantorBranches
+import Jech.Chapter11.AnalyticPerfectSets
+import Jech.Chapter11.AnalyticRegularity
+import Jech.Chapter11.CompactSectionCovers
+import Jech.Chapter11.LebesgueQuotients
+import Jech.Chapter11.LebesgueQuotientCompleteness
+import Jech.Chapter11.OpenCoverApproximation
+import Jech.Chapter11.PlaneProductBounds
+import Jech.Chapter11.RectangleWeightBounds
+import Jech.Chapter11.CompactSectionBounds
+import Jech.Chapter11.PlaneCompactNullSections
+import Jech.Chapter11.CompactProducts
+import Jech.Chapter11.PlaneInnerRegularity
+import Jech.Chapter11.FubiniNullSections
+import Jech.Chapter11.PlaneFubini
+import Jech.Chapter11.FiniteRectangleOuterMeasure
+import Jech.Chapter11.FiniteRectangleMeasurability
+import Jech.Chapter11.FiniteEuclideanLebesgue
+import Jech.Chapter11.BaireApproximations
+import Jech.Chapter11.NullComeager
+import Jech.Chapter11.BudgetedNullCovers
+import Jech.Chapter11.PolishBaireCategory
+import Jech.Chapter11.VitaliCategory
+import Jech.Chapter11.PlaneRectangleCalibration
+import Jech.Chapter11.FiniteRectangleCalibration
 
 /-!
-# Chapter 11: Analytic separation and the projective hierarchy
+# Chapter 11: Borel and analytic sets
 
-Analytic separation now proves Lemma 11.11, the analytic/coanalytic form of Theorem 11.10, the exact child-union scheme (11.17), and Exercises 11.1–11.3. The actual internal-natural-indexed projective hierarchy realizes (11.12)–(11.14), Lemma 11.8 and Corollary 11.9, continuous-preimage and section preservation, countable and finite closure, all four strict adjacent inclusions, and the literal Delta-one-one=Borel equality and sigma algebra. Earlier positive-rank universal Borel sets, analytic projections and Suslin representations remain included. The later regularity, perfect-set and remaining exercise developments stay explicit.
+Finite products and universal sets are constructed in the original Polish
+carriers. The ball scheme uses closed regions with a covering condition on
+open companions. Its branch limits produce the continuous Baire-space
+surjection. The precise closed-parent condition as printed would force
+nested closed balls.
 
-## Remaining scope
-
-- Literal closed-ball scheme in (11.1), finite-product iteration, and the parenthetical universal-set statement on arbitrary uncountable Polish squares.
-- Lebesgue envelopes, Fubini, Baire property and category quotient results 11.12–11.17.
-- Analytic regularity and perfect sets in 11.18–11.20 with every subpart.
-- Exercises 11.4–11.8, remaining numbered displays and unnumbered constructions, and historical exposition.
+The rectangle-cover measure on the real plane satisfies the null-section
+equivalence. Finite-dimensional rectangle covers give measurable envelopes
+and analytic measurability in each positive finite dimension. Measurable
+and category envelopes give the regularity of analytic sets.
+The category proof includes the null-section analogue for meager sets
+and the quotient by the meager ideal. For the perfect-set theorem, the
+surviving image-sensitive tree gives a continuous injection from compact
+Cantor space, yielding a closed perfect image and the continuum bound.
 -/

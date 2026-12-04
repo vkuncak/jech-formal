@@ -400,13 +400,14 @@
         "Every higher finite-arity weak-compactness partition relation, exact one-point/cofinality boundaries, and the uncountable pair/continuum threshold",
         "Full Theorem 9.16 through an actual internal rational-sequence Aronszajn tree, including exact equations (9.10)–(9.11)",
         "Full Exercise 9.8 with its actual strictly order-preserving real-valued map on the constructed Aronszajn tree",
-        "Full unnumbered special-Aronszajn refinement after 9.16: actual rational-valued strict graph from exact-supremum rational-sequence limits"
+        "Full unnumbered special-Aronszajn refinement after 9.16: actual rational-valued strict graph from exact-supremum rational-sequence limits",
+        "Lemmas 9.13–9.14: normal Suslin tree construction and the Suslin line/tree equivalence",
+        "Chapter 4 Suslin hypothesis convention: endpoint removal, order completion, and exact equivalence with the absence of Suslin trees"
       ],
       "pending_items": [
-        "Theorems 9.13–9.14: Suslin-line normalization and the Suslin line/tree equivalence, with the Chapter 4 source convention normalized explicitly",
         "Final comparison of all displays and unnumbered assertions, and remaining historical exposition"
       ],
-      "summary": "The actual Aronszajn tree and the real-valued Exercise 9.8 map are retained. A separate exact-supremum rational-sequence construction now proves the unnumbered special-Aronszajn refinement: an actual Aronszajn tree has a strictly order-preserving rational-valued graph. Countable limit construction schedules both earlier levels and rational bounds. All source exercises and the earlier partition and weak-compactness results remain checked. The Suslin line/tree equivalence and its source convention normalization remain explicit obligations.",
+      "summary": "The Suslin development constructs the normalized tree, the interval tree of a Suslin line, and the lexicographic line of maximal branches. The Chapter 4 formulation is connected explicitly by removing endpoints and completing the order. The Aronszajn, partition, and exercise developments remain available.",
       "manifest": "book/chapter09.json"
     },
     {
@@ -439,17 +440,19 @@
         "Full Lemma 10.21, normal-measure concentration on regular and inaccessible cardinals, and measurable implies Mahlo",
         "Full Theorem 10.22 and measurable implies Ramsey, using actual finite-arity graphs and one countable intersection",
         "Full Exercise 10.6: regressive finite colorings, exact minimum equivalence, and the empty-configuration boundary",
-        "Actual fine-measure carrier and both generalized normality characterizations; full Exercise 10.7 via the ordinal-point pushforward"
+        "Actual fine-measure carrier and both generalized normality characterizations; full Exercise 10.7 via the ordinal-point pushforward",
+        "Theorem 10.1, Lemma 10.9 and Corollary 10.10: actual splitting trees, null-branch partitions, and induced atomless measures",
+        "The literal sigma-saturation condition (10.8) and the Boolean quotient countable chain condition",
+        "Exercises 10.2–10.3: direct atomlessness and exact measure division",
+        "Exact halving trees, binary series, and the Lebesgue extension on the unit interval and on the real line",
+        "The scale matrix (10.15), Lemma 10.16, and the omega-one scale and Corollary 10.17",
+        "Definitions 10.23–10.24: strong compactness, the canonical fine cone filter, supercompactness and measurability"
       ],
       "pending_items": [
-        "Theorem 10.1, Lemma 10.9 and Corollary 10.10 with actual splitting trees, branch-null partitions and induced atomless measures",
-        "Literal-disjoint sigma-saturation versus Boolean quotient antichains",
-        "Exact halving trees, Lebesgue extension, the scale matrix and Lemma 10.16/Corollary 10.17",
-        "Strong compactness and supercompactness 10.23–10.24, the canonical fine cone filter, and their stated consequences",
-        "Exercises 10.2–10.3, remaining displayed constructions, continuity and historical exposition"
+        "Remaining unnumbered measure consequences and historical exposition"
       ],
       "manifest": "book/chapter10.json",
-      "summary": "Lemma 10.21 now proves that singular cardinals are null for a normal measure, regular and inaccessible cardinals form large sets, and every measurable cardinal is Mahlo. Theorem 10.22 constructs one large set homogeneous at all finite arities and derives the Ramsey property. Exercise 10.6 gives the full regressive-coloring version with the exact minimum equivalence and empty-configuration boundary. Fine measures use the actual small-subset space; small-cone fineness, nonprincipality and both directions of the generalized normality criterion are proved. Exercise 10.7 constructs a normal fine measure by pushing a normal measure along the actual ordinal-point graph. All earlier measure, additivity, Ulam, Vitali, tree-property and normalization developments remain included."
+      "summary": "The checked measure constructions include Ulam’s splitting tree, the actual fair Cantor measure and its Lebesgue extension on the whole real line, and the scale obstruction. The strong and supercompactness interfaces give the canonical cone filter and the stated measurability consequences."
     },
     {
       "chapter": 11,
@@ -466,16 +469,25 @@
         "Full Definitions 11.4–11.5 and Lemma 11.6: actual analytic projections, continuous image/preimage and countable-operation closure, and Borel analyticity",
         "Full Lemma 11.7, actual closed Suslin representations, formulas (11.9)–(11.11) and (11.16), and analytic/Borel Suslin closure",
         "Full analytic separation (11.11), Suslin theorem (11.10), exact scheme (11.17), and Exercises 11.1–11.3",
-        "Actual projective hierarchy and equations (11.12)–(11.14), full 11.8–11.9, all closure and adjacent strictness statements, and literal Delta-one-one=Borel family equality"
+        "Actual projective hierarchy and equations (11.12)–(11.14), full 11.8–11.9, all closure and adjacent strictness statements, and literal Delta-one-one=Borel family equality",
+        "Finite Polish products and universal Borel sets on arbitrary uncountable Polish squares",
+        "Closed-ball branch construction with the open covering version of (11.1), reciprocal diameters, and the forced nesting of the printed version",
+        "Lemma 11.13: measurable envelopes for the line, the plane, and every positive finite Euclidean dimension",
+        "Definition 11.14 and Lemmas 11.15–11.17: Baire property, Kuratowski–Ulam, category envelopes, and the category quotient",
+        "Theorem 11.18(i–iii) and Corollaries 11.19–11.20: analytic regularity, the Cantor perfect-set embedding, and the cardinality dichotomy",
+        "Lemma 11.12: the real-plane null-section equivalence for the actual rectangle-cover Lebesgue measure",
+        "Measurability modulo Borel sets and the canonical complete Lebesgue quotient on the real line",
+        "Polish Baire category and nonmeagerness of nonempty Polish opens",
+        "Exercises 11.4–11.8: rational interval covers, Baire approximations and regular open representatives, Vitali category obstruction, and a null comeager set",
+        "Exact half-open rectangle volumes in every positive finite dimension, endpoint-independent plane volumes, and plane compact inner regularity",
+        "F-sigma and G-delta Lebesgue approximation with null gap on the line and plane"
       ],
       "pending_items": [
-        "Literal closed-ball scheme in (11.1), finite-product iteration, and the parenthetical universal-set statement on arbitrary uncountable Polish squares",
-        "Lebesgue envelopes, Fubini, Baire property and category quotient results 11.12–11.17",
-        "Analytic regularity and perfect sets in 11.18–11.20 with every subpart",
-        "Exercises 11.4–11.8, remaining numbered displays and unnumbered constructions, and historical exposition"
+        "The remaining endpoint and compact/open regularity claims of (11.15) in dimensions above two",
+        "Further unnumbered examples and historical exposition"
       ],
       "manifest": "book/chapter11.json",
-      "summary": "Analytic separation now proves Lemma 11.11, the analytic/coanalytic form of Theorem 11.10, the exact child-union scheme (11.17), and Exercises 11.1–11.3. The actual internal-natural-indexed projective hierarchy realizes (11.12)–(11.14), Lemma 11.8 and Corollary 11.9, continuous-preimage and section preservation, countable and finite closure, all four strict adjacent inclusions, and the literal Delta-one-one=Borel equality and sigma algebra. Earlier positive-rank universal Borel sets, analytic projections and Suslin representations remain included. The later regularity, perfect-set and remaining exercise developments stay explicit."
+      "summary": "The null-section theorem now holds for the actual real-plane measure. Analytic regularity includes the actual Lebesgue measure on every positive finite Euclidean product. The Polish products, universal sets, category envelopes and quotients, and Cantor perfect-set embeddings have internal witnesses."
     }
   ]
 }
