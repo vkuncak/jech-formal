@@ -610,6 +610,8 @@ end There
         self.assertIn("<p>The first part.</p>", preview["statementHtml"])
         self.assertIn("<p>The second part.</p>", preview["statementHtml"])
         self.assertEqual(preview["lean"], "theorem first : True\n\ntheorem second : True")
+        with self.assertRaisesRegex(reader.RenderError, "Unknown numbered lemma for Lemma 2.2"):
+            reader.ReferenceIndex(pages, {"Lemma 2.2": ["There.unknown"]})
 
     def test_check_mode_writes_no_html(self):
         output = self.root / "book/no.html"
