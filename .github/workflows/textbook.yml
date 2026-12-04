@@ -1,0 +1,93 @@
+name: Lean and textbook
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: textbook-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  lean:
+    name: Verify Lean build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
+        with:
+          auto-config: 'false'
+          use-mathlib-cache: 'false'
+      - name: Build and audit the Lean development
+        run: bash scripts/verify.sh
+      - name: Upload the audited declaration inventory
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: lean-audit
+          path: verification/overall-audit-report.json
+          if-no-files-found: error
+
+  render:
+    name: Generate textbook HTML
+    needs: lean
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Download the audit from this run
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: lean-audit
+          path: ${{ runner.temp }}/jech-audit
+      - name: Test the renderer
+        run: python3 -B -I -S -m unittest discover -s scripts -p 'test_*.py' -v
+      - name: Generate the chapter readers and site index
+        run: |
+          site="$RUNNER_TEMP/jech-pages"
+          cp "$RUNNER_TEMP/jech-audit/overall-audit-report.json" verification/overall-audit-report.json
+          python3 -I -S scripts/render_chapters.py --output-dir "$site/book"
+          mkdir -p "$site/docs"
+          cp docs/CHECKPOINTS.md docs/TEXTBOOK_RENDERER.md "$site/docs/"
+          cat > "$site/index.html" <<'HTML'
+          <!doctype html>
+          <html lang="en">
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <meta http-equiv="refresh" content="0; url=book/">
+          <title>Jech set theory</title>
+          <p><a href="book/">Read the textbook</a></p>
+          </html>
+          HTML
+      - name: Upload the generated Pages site
+        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
+        with:
+          path: ${{ runner.temp }}/jech-pages
+
+  deploy:
+    name: Publish textbook to GitHub Pages
+    needs: render
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check the Pages configuration
+        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
+      - name: Deploy the generated site
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
