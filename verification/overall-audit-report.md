@@ -4,13 +4,13 @@ Overall status: **PASSED**.
 
 ## Compiled mathematical declarations
 
-The Lean audit checked 7869 public mathematical definitions and theorems.
+The Lean audit checked 8083 public mathematical definitions and theorems.
 Its kernel axiom union is `propext`, `Classical.choice`, `Quot.sound`.
 No project axiom, placeholder axiom, unsafe dependency, or partial mathematical declaration is permitted.
 
 ## Universe and Regularity dependencies
 
-7099 declarations have raw body paths to the universe chain.
+7147 declarations have raw body paths to the universe chain.
 These inherited dependencies are retained in the JSON report; they have not been eliminated.
 0 such paths survive the explicitly permitted bootstrap boundaries:
 
@@ -24,6 +24,8 @@ The body graph resolves actual structure projections; it does not treat every fi
 
 Declarations with Regularity paths outside the bootstrap boundary:
 
+- `Jech.Chapter05.exists_algebraicPointInjection`
+- `Jech.Chapter05.exists_internalAlgebraicClosure`
 - `Jech.Chapter06.HereditarilyIn`
 - `Jech.Chapter06.classCollapse_injective`
 - `Jech.Chapter06.classCollapse_isomorphism`
@@ -117,7 +119,7 @@ Declarations with Regularity paths outside the bootstrap boundary:
 ## Source and coverage checks
 
 Source audit: **PASSED**.
-Checked 627 mathematical/audit-entry source files and 7869 public source declarations.
+Checked 648 mathematical/audit-entry source files and 8083 public source declarations.
 Checks cover documentation structure, prohibited code constructs, direct chapter use of the universe chain, acyclic local imports, and inclusion in the compiled audit.
 
 ## Limits of the evidence
@@ -3277,14 +3279,25 @@ Checks cover documentation structure, prohibited code constructs, direct chapter
 | `Jech.Chapter04.vnat_naturalValue` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.AxiomOfChoice` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.DependentChoice` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.FieldEmbedding` | inductive |  | None in body graph |
+| `Jech.Chapter05.FieldInclusion` | definition |  | None in body graph |
+| `Jech.Chapter05.FieldLaws` | inductive |  | None in body graph |
+| `Jech.Chapter05.FieldMap` | inductive |  | None in body graph |
+| `Jech.Chapter05.FieldPolynomial` | inductive |  | None in body graph |
 | `Jech.Chapter05.FunctionalDominatedOn` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.FunctionalNormBound` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.GeneralizedContinuumHypothesis` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.HasChainUpperBounds` | definition |  | None in body graph |
 | `Jech.Chapter05.HasFiniteCharacter` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.InternalField` | inductive |  | None in body graph |
+| `Jech.Chapter05.IsAlgebraic` | definition | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.IsAlgebraicClosure` | definition | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.IsAlgebraicElement` | definition | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.IsAlgebraicallyClosed` | definition | propext, Classical.choice, Quot.sound | None in body graph |
 | `Jech.Chapter05.IsChoiceFunction` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.IsEventuallyConstantContinuum` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.IsFieldOn` | inductive |  | None in body graph |
+| `Jech.Chapter05.IsFieldPartialEmbedding` | inductive | propext, Classical.choice, Quot.sound | None in body graph |
 | `Jech.Chapter05.IsFunctionalNorm` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.IsHamelBasis` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.IsInaccessibleCardinal` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
@@ -3301,6 +3314,7 @@ Checks cover documentation structure, prohibited code constructs, direct chapter
 | `Jech.Chapter05.IsVectorSpaceOn` | inductive |  | None in body graph |
 | `Jech.Chapter05.IsVectorSubspace` | inductive |  | None in body graph |
 | `Jech.Chapter05.PowerSetLexLT` | definition |  | None in body graph |
+| `Jech.Chapter05.PrincipalQuotient` | definition | propext, Classical.choice, Quot.sound | None in body graph |
 | `Jech.Chapter05.RealVectorPoint` | inductive | propext, Classical.choice, Quot.sound | None in body graph |
 | `Jech.Chapter05.SingularCardinalHypothesis` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.ZornPrinciple` | definition |  | None in body graph |
@@ -3309,6 +3323,10 @@ Checks cover documentation structure, prohibited code constructs, direct chapter
 | `Jech.Chapter05.aleph_power_successor_exponent` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.aleph_subset_beth` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.aleph_succ_regular` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.algebraicClosure_isomorphic_over` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.algebraicClosure_isomorphism_graph` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.algebraicEmbedding_into_closed` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.algebraicEmbedding_surjective` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
 | `Jech.Chapter05.arbitrarily_large_strongLimits` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.axiomOfChoice_from_foundation` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.axiomOfChoice_iff_well_ordering` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
@@ -3337,6 +3355,7 @@ Checks cover documentation structure, prohibited code constructs, direct chapter
 | `Jech.Chapter05.cardinalArithmetic_isCardinal` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.cardinalLE_adjoin_ordinal` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.cardinalLE_of_lt_successor` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.cardinalLE_of_pointInjection` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.cardinalLE_of_projectsOnto` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.cardinalLE_total` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.cardinalLT_two_images_adjoin` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
@@ -3511,6 +3530,14 @@ Checks cover documentation structure, prohibited code constructs, direct chapter
 | `Jech.Chapter05.exercise_5_3` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.exercise_5_4` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.exercise_5_8` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.exists_algebraicPointInjection` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.exists_extensionLabeling` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.exists_internalAlgebraicClosure` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.exists_maximalField_with_property` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.exists_unused_field_tag` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.extensionReservoir` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.fieldSum` | definition |  | None in body graph |
+| `Jech.Chapter05.finiteFieldSpan_dependence` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
 | `Jech.Chapter05.finiteIntersectionBasis` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.finiteIntersectionBasis_family` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.finiteSet_iff_cardinality_mem_omega` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
@@ -3551,6 +3578,7 @@ Checks cover documentation structure, prohibited code constructs, direct chapter
 | `Jech.Chapter05.hausdorff_cardinalPower` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.image_equinumerous_of_injection` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.image_injective_on_subsets` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.inFieldSpan` | definition |  | None in body graph |
 | `Jech.Chapter05.inaccessible_small_operations` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.independentVectorSets` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.independentVectorSets_finiteCharacter` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
@@ -7203,13 +7231,160 @@ Checks cover documentation structure, prohibited code constructs, direct chapter
 | `Jech.Chapter05.CountableChoice.choice_function` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.DependentChoice.countableChoice` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.DependentChoice.for_relation` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.FieldEmbedding.apply_inverse` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldEmbedding.comp` | definition | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldEmbedding.comp_apply` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldEmbedding.ext` | theorem | Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldEmbedding.id` | definition | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldEmbedding.internalGraph` | definition | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldEmbedding.internalGraph_isBijectionFrom` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.FieldEmbedding.internalGraph_isInjectionFrom` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.FieldEmbedding.inverse` | definition | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldEmbedding.inverse_apply` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldEmbedding.map_inv` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldEmbedding.map_ne_zero` | theorem |  | None in body graph |
+| `Jech.Chapter05.FieldEmbedding.ofFieldMap` | definition | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldEmbedding.toFieldMap` | theorem |  | None in body graph |
+| `Jech.Chapter05.FieldEmbedding.value_internalGraph` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.FieldInclusion.embedding` | definition | Classical.choice | None in body graph |
+| `Jech.Chapter05.FieldInclusion.embedding_val` | theorem | Classical.choice | None in body graph |
+| `Jech.Chapter05.FieldInclusion.refl` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldInclusion.subset` | theorem | Classical.choice | None in body graph |
+| `Jech.Chapter05.FieldInclusion.trans` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldLaws.toField` | definition | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldLaws.toField_one` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldMap.comp` | theorem | propext | None in body graph |
+| `Jech.Chapter05.FieldMap.id` | theorem |  | None in body graph |
+| `Jech.Chapter05.FieldMap.injective` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldMap.map_inv` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldMap.map_sub` | theorem | propext | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.AdjoinRoot` | definition | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.C` | definition |  | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.C_add` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.C_isFieldMap` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.C_mul` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.C_neg` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.C_one` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.C_zero` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.Irreducible` | definition | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.X` | definition |  | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.bezout_of_irreducible` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.coeff_C_mul` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.coeff_C_succ` | theorem |  | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.coeff_C_zero` | theorem |  | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.coeff_X` | theorem | propext | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.coeff_X_mul_succ` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.coeff_X_mul_zero` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.coeff_X_one` | theorem |  | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.coeff_X_two_add` | theorem |  | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.coeff_X_zero` | theorem |  | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.coeff_add` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.coeff_eq_zero_of_size_le` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.coeff_map` | theorem |  | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.coeff_neg` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.coeff_zero` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.divRem` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.eq_C_of_size_le_one` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.evalMap` | definition | Classical.choice | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.evalMap_C` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.evalMap_X` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.evalMap_eq_fieldSum_of_size_le` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.evalMap_inFieldSpan` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.evalMap_inFieldSpan_of_root` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.evalMap_isFieldMap` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.evalMap_map` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.evalMap_mapCoeffs` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.evalMap_monomial` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.evalMap_ofList` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.exists_irreducible_factor` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.exists_leastNat` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.ext` | theorem | Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.irreducible_not_dvd_one` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.linear_factor_of_root` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.listEvalMap` | definition |  | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.map` | definition |  | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.mapCoeffs` | definition |  | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.mapCoeffs_ne_zero` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.map_eq_zero_iff` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.map_evalMap` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.minimal_annihilator` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.monomial` | definition | propext, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.ofList` | definition | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.ofList_cons` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.ofList_nil` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.ofList_surjective` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.powers_inFieldSpan` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.roots_length_lt_size` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.size` | definition | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.size_C_le_one` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.size_X` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.size_X_sub_C` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.size_eq_zero_iff` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.size_le_iff` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.size_mapCoeffs` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.size_mul` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.size_one` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.top_ne_zero` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
 | `Jech.Chapter05.GeneralizedContinuumHypothesis.gimel` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.HasFiniteCharacter.chain_union` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.HasFiniteCharacter.downwards` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.HasFiniteCharacter.maximal_extension` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.InternalField.FieldSubset` | inductive |  | None in body graph |
+| `Jech.Chapter05.InternalField.Point` | definition |  | None in body graph |
+| `Jech.Chapter05.InternalField.add` | definition | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.InternalField.adjoinRoot` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.InternalField.adjoinRootClass` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.InternalField.adjoinRootClass_surjective` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.InternalField.adjoinRootEmbedding` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.InternalField.adjoinRootLift` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.InternalField.adjoinRootLift_base` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.InternalField.adjoinRootLift_root` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.InternalField.adjoinRootLift_unique` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.InternalField.adjoinRootResidue` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.InternalField.adjoinRoot_isAlgebraic` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.InternalField.adjoinedRoot` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.InternalField.adjoinedRoot_equation` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.InternalField.adjoinedRoot_ne_base` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.InternalField.eval_adjoinedRoot` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.InternalField.internalize` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.InternalField.internalizeEmbedding` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.InternalField.internalizeEmbedding_surjective` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.InternalField.internalizeEmbedding_val` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.InternalField.internalizeQuotient` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.InternalField.internalizeQuotientEmbedding` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.InternalField.internalizeQuotientEmbedding_surjective` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.InternalField.internalize_subset` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.InternalField.inv` | definition | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.InternalField.isFieldOn` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.InternalField.mem_adjoinRootClass` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.InternalField.mem_internalizeQuotientEmbedding` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.InternalField.mul` | definition | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.InternalField.neg` | definition | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.InternalField.ofIsFieldOn` | definition | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.InternalField.point` | definition | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.InternalField.point_of_mem` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.InternalField.point_val` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.InternalField.subfield` | definition | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.InternalField.subfieldEmbedding` | definition | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.InternalField.subfieldEmbedding_val` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.IsAlgebraic.comp` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.IsAlgebraicElement.congr_base` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.IsAlgebraicElement.enlarge_base` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.IsAlgebraicElement.of_powers_inFieldSpan` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
 | `Jech.Chapter05.IsChoiceFunction.restrict` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.IsFieldOn.inv_mul_cancel` | theorem |  | None in body graph |
 | `Jech.Chapter05.IsFieldOn.operationGraphs` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.IsFieldPartialEmbedding.chain_union` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.IsFieldPartialEmbedding.domain_field` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.IsFieldPartialEmbedding.domain_subset` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.IsFieldPartialEmbedding.exists_total_of_extend` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.IsFieldPartialEmbedding.fromEmbeddings` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.IsFieldPartialEmbedding.fromEmbeddings_isPartial` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.IsFieldPartialEmbedding.mem_fromEmbeddings` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.IsFieldPartialEmbedding.toEmbedding` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.IsFieldPartialEmbedding.toEmbedding_val` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.IsFieldPartialEmbedding.totalEmbedding` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.IsFieldPartialEmbedding.totalEmbedding_val` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.IsFunctionalNorm.unique` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.IsHamelBasis.eq_empty_of_zeroSpace` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.IsHamelBasis.maximal` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
@@ -7246,6 +7421,17 @@ Checks cover documentation structure, prohibited code constructs, direct chapter
 | `Jech.Chapter05.IsVectorSpaceOn.zero_smul` | theorem |  | None in body graph |
 | `Jech.Chapter05.IsVectorSubspace.neg_mem` | theorem |  | None in body graph |
 | `Jech.Chapter05.IsVectorSubspace.span_eq` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.PrincipalQuotient.add` | definition | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.PrincipalQuotient.exists_inverse` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.PrincipalQuotient.fieldLaws` | definition | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.PrincipalQuotient.lift` | definition | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.PrincipalQuotient.lift_mk` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.PrincipalQuotient.mk` | definition | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.PrincipalQuotient.mk_eq_mk_iff` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.PrincipalQuotient.mk_eq_mk_zero_iff` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.PrincipalQuotient.mk_surjective` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.PrincipalQuotient.mul` | definition | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.PrincipalQuotient.neg` | definition | propext, Classical.choice, Quot.sound | None in body graph |
 | `Jech.Chapter05.RealVectorPoint.add_scale` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.RealVectorPoint.ext` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
 | `Jech.Chapter05.RealVectorPoint.instAddCommGroup` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
@@ -7261,6 +7447,13 @@ Checks cover documentation structure, prohibited code constructs, direct chapter
 | `Jech.Chapter05.RealVectorPoint.sub_scale` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.RealVectorPoint.value_surjective` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
 | `Jech.Chapter05.RealVectorPoint.zero_scale` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.inFieldSpan.absorb` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.inFieldSpan.add` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.inFieldSpan.mul` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.inFieldSpan.mul_left` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.inFieldSpan.of_mem` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.inFieldSpan.scale` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.inFieldSpan.zero` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
 | `Jech.Chapter06.HereditarilyIn.mem` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter06.IsClassIsomorphism.target_eq_image` | theorem | propext, Quot.sound | None in body graph |
 | `Jech.Chapter06.IsLeastOrdinalWith.unique` | theorem |  | None in body graph |
@@ -7992,6 +8185,29 @@ Checks cover documentation structure, prohibited code constructs, direct chapter
 | `Jech.Foundations.FiniteFragment.successor_transitive` | theorem | propext | None in body graph |
 | `Jech.Foundations.FiniteFragment.zero_mem_ordinal` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
 | `Jech.Foundations.FiniteFragment.zero_transitive` | theorem |  | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.AdjoinRoot.evalMap_of_root` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.AdjoinRoot.in_power_span` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.AdjoinRoot.instField` | definition | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.AdjoinRoot.isAlgebraic` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.AdjoinRoot.lift` | definition | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.AdjoinRoot.lift_injective` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.AdjoinRoot.lift_isFieldMap` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.AdjoinRoot.lift_mk` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.AdjoinRoot.lift_of` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.AdjoinRoot.lift_root` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.AdjoinRoot.lift_unique` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.AdjoinRoot.mk` | definition | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.AdjoinRoot.mk_isFieldMap` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.AdjoinRoot.mk_surjective` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.AdjoinRoot.of` | definition | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.AdjoinRoot.ofEmbedding` | definition | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.AdjoinRoot.ofList` | definition | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.AdjoinRoot.ofList_surjective` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.AdjoinRoot.of_injective` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.AdjoinRoot.of_isFieldMap` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.AdjoinRoot.root` | definition | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.AdjoinRoot.root_equation` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
+| `Jech.Chapter05.FieldPolynomial.AdjoinRoot.root_ne_of_of_no_root` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
 | `Jech.Chapter07.FirstOrderSyntax.IsFormula.conj` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter07.FirstOrderSyntax.IsFormula.disj` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter07.FirstOrderSyntax.IsFormula.iff` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |

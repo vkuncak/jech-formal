@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "completed_at_utc": "2026-12-03T22:36:04.706563+00:00",
+  "completed_at_utc": "2026-12-04T12:11:56.704064+00:00",
   "commands": [
     "python3 scripts/check_upstream.py",
     "lake build",
@@ -23,8 +23,8 @@
   "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
   "lake": "Lake version 5.0.0-src+611c117 (Lean version 4.36.0)",
   "upstream_commit": "f619b39396be03e2a51ee96aa9ff20f9df6f3b78",
-  "declaration_count": 7869,
-  "public_source_declaration_count": 7869,
+  "declaration_count": 8083,
+  "public_source_declaration_count": 8083,
   "kernel_axioms": [
     "propext",
     "Classical.choice",
@@ -39,11 +39,11 @@
     "scripts/check_editorial_preservation.py": "43923086a118ec8e0af9abf774c621afe9951288c46f90795bbb282342d911a6",
     "scripts/check_upstream.py": "bea7bf485fc6bd75eff675d2e2646e7a9ef8c47719cc6f38ea91437e546deb59",
     "scripts/create_checkpoint.py": "70c8626aa46818b356479301b36e4eb78bc2d546bfe6bc1b20d0d4fbee1a45d7",
-    "scripts/render_chapters.py": "b85b38f4166040ac250e0406f17f3b904a54c3ffa411ace93f4ca0a5786a0387",
-    "scripts/render_textbook.py": "4d14324261341c4e5c9dbec2946553e6101a7777ceb9bd28977a70ed1ed6716d",
+    "scripts/render_chapters.py": "5066bc8a33feaa5992d6d406de33dbb1a7696cc2b54a015ffbd946f85b349754",
+    "scripts/render_textbook.py": "0116e850fe1402391e0853fcbe2742d11b9de35bfa25f156c9306c92503754a0",
     "scripts/source_audit.py": "c63ff5bf0ef80655c72408f23d28d407eec9a82b2e73428c211ba69f1ea0a9b6",
     "scripts/test_checkpoint_tools.py": "08e3bcb2077e0e614deabd3ae256639631992034a658cc74bfb19ce6a58d99db",
-    "scripts/test_render_textbook.py": "9f691948d35b25d95425165725b83b1d21cf22ded81750d7570e3e327785c4bf",
+    "scripts/test_render_textbook.py": "6068320a13ad8855bd0bcf50b09a5d08135e78853160c2cf6f1fefdac1dcfb51",
     "scripts/verify.sh": "5c23db4d60c4d9882044307c152eade213c86bccda84216cb8dd36633b5dc753",
     "Jech/Foundations/AxiomAudit.lean": "f56d7685be551da51982f728b481d80346f7d2155d51dca268419bdd3d3f348b",
     "Jech/Audit.lean": "61d576d708a2510e5117bbbce01a2c72ab331feb9aed46d2300c7befd863e1ce"

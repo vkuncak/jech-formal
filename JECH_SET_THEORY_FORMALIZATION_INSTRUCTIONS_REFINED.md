@@ -12,7 +12,7 @@ The foundational set-theory interface must be the `SetTheory` type class used by
 - repository: <https://github.com/leanprover/con-leche>
 - reference file: <https://github.com/leanprover/con-leche/blob/master/ConLeche/SetTheory/Core.lean>
 
-Do **not** replace this foundation with `Mathlib.SetTheory.ZFC.ZFSet`, `Set α`, a bespoke first-order model, or another primitive set universe. Mathlib may and should be used extensively for general mathematics, order theory, topology, Boolean algebras, cardinals, ordinals, filters, etc., but textbook sets themselves must be represented through the ConLeche-style `SetTheory V` interface unless a bridge is explicitly being constructed.
+The primary goal is to formalize the mathematics within the ConLeche-style `SetTheory V` universe. Use internal sets, functions, and constructions for textbook-facing statements. The project has **no Mathlib dependency**. Do not import Mathlib modules or add Mathlib as a direct, transitive, or vendored dependency. Consult Mathlib and other formal or informal sources when checking definitions, hypotheses, and proofs. Use the pinned Lean toolchain and the vendored ConLeche interface for the implementation.
 
 The development should remain as faithful as reasonably possible to Jech's definitions, theorem order, proof dependencies, and mathematical presentation, while adapting proofs to Lean and to the foundational differences described below.
 
@@ -64,7 +64,7 @@ Use the exact upstream API when available. Do not duplicate definitions already 
 - Pin an immutable Git revision and lockfile, or vendor byte-identical required source modules with their commit, SHA-256 manifest, and upstream license. The Chapter 1 deliverable uses the latter so source builds need no dependency network fetch.
 - Do not treat a moving `master` reference as a reproducibility pin.
 - Prefer narrow `Derive.Pair`, `Derive.Omega`, and `Derive.Choice` imports to the model-facing `Basic` umbrella. The latter includes tagged application and universe-model operations not appropriate as textbook function definitions.
-- At this pin, no external package dependencies are needed for Chapter 1. Add a compatible pinned mathlib when it benefits a concrete later task.
+- The project uses the pinned Lean toolchain and vendored ConLeche package. Keep Mathlib outside the dependency graph.
 
 At the time these instructions were written, the core interface provides, in substance:
 
@@ -116,7 +116,6 @@ Jech/
     InfinityBridge.lean
     ReplacementBridge.lean
     UniverseFirewall.lean
-    MathlibBridge.lean
     AxiomAudit.lean
 ```
 
@@ -261,7 +260,7 @@ Before coding, classify each item as one of:
 
 - `direct`: expressible immediately in the ConLeche set universe;
 - `bridge`: requires a foundational adaptation lemma;
-- `mathlib`: best proved using an existing mathlib theorem after a clean bridge;
+- `reference`: check the statement or proof against an external reference and formalize it using the project libraries;
 - `representation`: requires a new set-coded representation;
 - `deferred`: genuinely blocked by missing earlier infrastructure;
 - `expository`: no formal declaration required, but summarize in comments/README.
@@ -457,8 +456,8 @@ topological argument, etc. Explain *why* the proof works, not merely which Lean
 tactics are used.
 
 **Formalization notes.**
-Explain representation choices, important coercions, bridge lemmas, mathlib
-results used, and any difference from Jech's presentation.
+Explain representation choices, important coercions, bridge lemmas, results
+reused from the project's libraries, and differences from Jech's presentation.
 
 **Axiom note.**
 When relevant, state which foundational bridge is used (Replacement, Choice,
@@ -580,40 +579,16 @@ This applies especially to:
 - Boolean algebras when Jech codes them set-theoretically;
 - Borel codes or descriptive-set-theoretic objects when the book treats them internally.
 
-### 7.2 Mathlib bridges are encouraged
+### 7.2 External sources are references
 
-Do not reprove sophisticated general mathematics unnecessarily.
-
-When mathlib already has an appropriate abstract theory:
-
-1. define the Jech/set-coded object;
-2. prove it determines or corresponds to a mathlib structure;
-3. transport reusable theorems through a clearly documented bridge;
-4. translate the conclusion back to the textbook-facing set-coded statement.
-
-Potential bridge targets include:
-
-- `Ordinal`;
-- `Cardinal`;
-- `Filter`;
-- Boolean algebra type classes;
-- order theory;
-- topology;
-- measure-theoretic abstractions where relevant;
-- countability and descriptive-set-theoretic infrastructure.
-
-### 7.3 Do not erase the textbook construction
-
-A mathlib theorem is not a substitute for formalizing a Jech definition when that definition is itself part of the mathematical development.
-
-For example, if Jech constructs an object and then proves its characteristic property, do not merely import an abstract object with that property. Formalize the construction when feasible, then bridge it to mathlib.
+Read existing formalizations when they clarify standard mathematical definitions and proofs. Reuse checked code from the project, ConLeche, and the pinned Lean toolchain. Prove the remaining results in the project and retain the set-coded construction and its internal operations in the textbook-facing API.
 
 ### 7.4 Maintain two levels when useful
 
 It is acceptable to have:
 
 - `Internal`: genuine set-coded definitions over `V`;
-- `External`: mathlib structures used for proof reuse;
+- `External`: Lean toolchain structures used for proof reuse;
 - `Bridge`: equivalence/comparison lemmas.
 
 For example:
@@ -678,7 +653,7 @@ Likely infrastructure includes:
 - transfinite recursion;
 - ordinal arithmetic as introduced by Jech.
 
-Build a systematic bridge to mathlib `Ordinal` when feasible, but keep Jech-facing theorem statements set-coded.
+Use the project’s internal ordinal API in Jech-facing theorem statements.
 
 Prove comparison lemmas showing that the bridge preserves:
 
@@ -688,7 +663,7 @@ Prove comparison lemmas showing that the bridge preserves:
 - suprema where available;
 - arithmetic operations once defined.
 
-Do not identify set-coded ordinals with mathlib ordinals by definitional equality.
+Keep any comparison with external ordinal representations explicit.
 
 ### Chapter 3 — Cardinal Numbers
 
@@ -703,25 +678,19 @@ Follow Jech's development of:
 - finite/countable/uncountable distinctions;
 - cardinal operations introduced in this chapter.
 
-Build bridges to mathlib `Cardinal` where they reduce duplication.
-
-Document carefully when a cardinal is:
-
-- a set-coded initial ordinal;
-- an external mathlib cardinal;
-- or a bridge between the two.
+Specify whether a cardinal statement concerns an internal initial ordinal or the size of an arbitrary internal set.
 
 ### Chapter 4 — Real Numbers
 
 Follow the construction actually used in the supplied edition.
 
-Do not substitute a completely unrelated real-number construction merely because mathlib already has `ℝ`.
+Keep Jech’s chosen set-theoretic construction in the textbook-facing development.
 
 The target pattern is:
 
 1. formalize Jech's chosen set-theoretic construction sufficiently faithfully;
 2. establish the expected algebraic/order properties required by the chapter;
-3. when feasible, construct a bridge/isomorphism to standard mathlib objects such as `ℕ`, `ℤ`, `ℚ`, and `ℝ`;
+3. when useful, establish a bridge to the corresponding types available in the Lean toolchain;
 4. use the bridge to avoid unnecessary redevelopment of routine algebra/analysis;
 5. translate relevant results back to Jech's representation.
 
@@ -735,7 +704,7 @@ All foundational uses of Choice should pass through `Foundations/ChoiceBridge.le
 
 Develop cardinal arithmetic in the book's order, with explicit connections to the cardinal framework from Chapter 3.
 
-If mathlib already proves an abstract cardinal-arithmetic theorem, prefer transport through the established bridge over duplicating a difficult proof, provided the textbook-facing statement and relevant construction remain visible.
+Use the established internal cardinal framework in the cardinal-arithmetic proofs.
 
 ### Chapter 6 — The Axiom of Regularity
 
@@ -762,12 +731,9 @@ Distinguish:
 
 Formalize Jech's definitions at the set-theoretic level.
 
-Establish bridges to mathlib's abstract filter and Boolean-algebra APIs whenever useful.
-
 Keep careful separation between:
 
 - a filter as a set-coded family of subsets in `V`;
-- Lean/mathlib `Filter α`;
 - Boolean algebras as set-coded objects in Jech;
 - Lean type-class Boolean algebras.
 
@@ -803,7 +769,7 @@ For each combinatorial principle:
 - prove implications/equivalences in Jech's order;
 - distinguish ZFC theorems from additional principles or hypotheses.
 
-Where mathlib has relevant infinite Ramsey, partition, tree, or cardinal combinatorics, bridge cleanly instead of conflating representations.
+Use the internal representations for Ramsey, partition, tree, and cardinal combinatorics.
 
 ### Chapter 10 — Measurable Cardinals
 
@@ -835,9 +801,7 @@ Follow Jech's chosen coding of:
 - analytic sets;
 - continuous images/projections/codes as applicable.
 
-Mathlib topology may be used aggressively after proving that the Jech representation corresponds to the required topological structure.
-
-Do not silently replace Jech's set-theoretic real line with mathlib `ℝ` unless the bridge from Chapter 4 has already been established and the theorem is explicitly transported across it.
+Reuse the topology developed for the internal real line in Chapter 4.
 
 ---
 
@@ -937,7 +901,7 @@ Search, in this order:
 
 1. local project API;
 2. ConLeche derived set-theory API;
-3. mathlib;
+3. the pinned Lean toolchain;
 4. prove a new theorem.
 
 Do not reprove a large standard result until checking existing libraries.
@@ -1086,36 +1050,9 @@ Jech/Extensions/GrothendieckUniverses/
 
 ---
 
-## 15. Mathlib compatibility
+## 15. External references and imports
 
-Keep the project close to mathlib conventions.
-
-### 15.1 Imports
-
-Use narrow imports when practical. Avoid `import Mathlib` in library files unless there is a strong reason.
-
-### 15.2 Naming/style
-
-Follow current mathlib Lean 4 naming, formatting, and theorem-statement conventions where they do not conflict with faithful textbook notation.
-
-### 15.3 Existing abstractions
-
-Before defining a general non-set-theoretic abstraction, check mathlib.
-
-Examples:
-
-- orders;
-- lattices;
-- complete lattices;
-- filters;
-- Boolean algebras;
-- topology;
-- equivalences;
-- cardinal/ordinal arithmetic.
-
-### 15.4 Bridges should be reusable
-
-Place mathlib interoperability in stable common modules rather than embedding ad hoc conversions inside individual theorem proofs.
+Use narrow imports from the project, ConLeche, and the pinned Lean toolchain. Mathlib naming conventions and statements can inform API design where they fit the internal representations. Consult Mathlib source as a reference for definitions and proofs without adding it to the build.
 
 ---
 
@@ -1138,24 +1075,19 @@ Jech/Common/
     Internal.lean
     Recursion.lean
     Arithmetic.lean
-    MathlibBridge.lean
 
   Cardinal/
     Internal.lean
     Arithmetic.lean
-    MathlibBridge.lean
 
   Real/
     Internal.lean
-    MathlibBridge.lean
 
   Filter/
     Internal.lean
-    MathlibBridge.lean
 
   BooleanAlgebra/
     Internal.lean
-    MathlibBridge.lean
 
   Topology/
     Bridge.lean
@@ -1184,7 +1116,7 @@ A chapter is complete only if all of the following hold. Inventory completeness,
 - [ ] Raw universe-chain dependency paths are recorded, and no path outside the declared empty/Infinity bootstrap boundaries survives the audit.
 - [ ] No claim of first-order conservativity, model existence, or axiom independence has been inferred from compilation alone.
 - [ ] Choice/Replacement uses go through documented bridges where foundationally relevant.
-- [ ] Mathlib bridges are documented.
+- [ ] Any bridges between internal objects and Lean toolchain types are documented.
 - [ ] A pinned, reproducible `lake build` succeeds with warnings treated as errors, and the independent audit target succeeds.
 - [ ] No `sorry`/`admit` remains in completed files.
 - [ ] Major theorem axioms/dependencies have been audited.
@@ -1238,8 +1170,8 @@ For each definition/theorem/exercise in the PDF, use this micro-workflow:
 2. **Restate** it in your own mathematical language.
 3. **Identify dependencies** on earlier Jech results.
 4. **Identify foundational dependencies** (Extensionality, Replacement, Choice, etc.).
-5. **Choose representation** (internal set-coded vs bridge to mathlib).
-6. **Search existing APIs** in ConLeche and mathlib.
+5. **Choose** the internal representation and any bridge to a Lean toolchain type.
+6. **Search existing APIs** in the project, ConLeche, and the Lean toolchain. Check external formalizations when useful.
 7. **State the Lean declaration** faithfully.
 8. **Prove it** without stronger assumptions than necessary.
 9. **Write the doc comment** with:
@@ -1261,7 +1193,7 @@ For a difficult theorem:
 1. formalize the exact theorem statement first;
 2. prove prerequisite lemmas separately;
 3. isolate representation/transport issues from mathematical issues;
-4. search mathlib for an abstract theorem;
+4. consult an external proof when it may clarify the argument;
 5. if using transport, prove the bridge independently;
 6. keep the final proof short enough that its mathematical structure is visible.
 
@@ -1344,7 +1276,7 @@ When sources disagree, use this priority:
 
 1. the supplied Jech PDF for textbook content and numbering;
 2. the checked-out ConLeche source for the foundational API;
-3. the checked-out mathlib version for available library theorems;
+3. the pinned Lean toolchain for available library theorems;
 4. current online documentation only as supplementary guidance.
 
 Never write code against a remembered or web-only API without checking the version present in the project.
@@ -1383,7 +1315,7 @@ with:
 - unsolved/deferred exercises;
 - known foundational mismatches;
 - bridge inventory;
-- major mathlib reuse points;
+- major reuse points within Jech, ConLeche, and the Lean toolchain;
 - extra assumptions, if any;
 - technical debt;
 - suggested next work for Chapter 12 and beyond.
@@ -1403,7 +1335,7 @@ with:
    - a mathematical proof-idea summary;
    - formalization notes where useful.
 8. Mirror chapter/section/subsection structure in directories and modules.
-9. Keep internal set-theoretic representations distinct from mathlib abstractions and connect them with named bridges.
+9. Keep textbook constructions internal to the set universe and keep Mathlib outside the dependency graph.
 10. No hidden omissions, no fake axioms, and no `sorry` in completed material.
 11. Build and audit each chapter before moving to the next.
 12. Prefer faithful, maintainable mathematics over tactic cleverness.

@@ -17,6 +17,27 @@ import Jech.Chapter05.LinearSpans
 import Jech.Chapter05.OneVectorExtensions
 import Jech.Chapter05.LinearIndependence
 import Jech.Chapter05.HamelBases
+import Jech.Chapter05.AdjoinFieldMap
+import Jech.Chapter05.FieldLaws
+import Jech.Chapter05.InternalFields
+import Jech.Chapter05.FieldPolynomialRing
+import Jech.Chapter05.FieldPolynomials
+import Jech.Chapter05.FieldPolynomialRoots
+import Jech.Chapter05.AdjoinRingQuotient
+import Jech.Chapter05.AdjoinFieldRoot
+import Jech.Chapter05.AlgebraicFieldExtensions
+import Jech.Chapter05.FiniteFieldSpans
+import Jech.Chapter05.AlgebraicSpanDependence
+import Jech.Chapter05.PolynomialFieldSpans
+import Jech.Chapter05.AdjoinFieldRootAlgebraic
+import Jech.Chapter05.InternalAdjoinRoot
+import Jech.Chapter05.AlgebraicTowerSpan
+import Jech.Chapter05.AlgebraicExtensionSize
+import Jech.Chapter05.FieldExtensionReservoir
+import Jech.Chapter05.FieldExtensionPoset
+import Jech.Chapter05.AlgebraicClosureExistence
+import Jech.Chapter05.FieldPartialEmbedding
+import Jech.Chapter05.AlgebraicClosureUniqueness
 import Jech.Chapter05.RealVectorSpaces
 import Jech.Chapter05.LinearFunctionals
 import Jech.Chapter05.LinearOnePointExtension
@@ -61,11 +82,9 @@ import Jech.Chapter05.MilnerRado
 import Jech.Chapter05.HistoricalNotes
 
 /-!
-# Chapter 5: Hahn–Banach and the named Choice applications
+# Chapter 5: The named applications of Choice
 
-Every numbered result 5.1–5.22, equation (5.1)–(5.23), and all twenty-nine exercises remain checked. Actual arbitrary-field vector-space bases and arbitrary compact products are retained. The Hahn–Banach application now proves the real dominated extension theorem and its seminorm/norm corollaries, with an actual operator-norm construction and an exactly norm-preserving extension. The zero-domain boundary is included and completeness of the vector space is unnecessary. This is the real-scalar formulation; a complex-scalar variant is not claimed. Algebraic closure and uniqueness up to base-field isomorphism remain explicit obligations.
+Every numbered result 5.1–5.22, equation (5.1)–(5.23), and all twenty-nine exercises remain checked. Actual arbitrary-field vector-space bases and arbitrary compact products are retained. The Hahn–Banach application now proves the real dominated extension theorem and its seminorm/norm corollaries, with an actual operator-norm construction and an exactly norm-preserving extension. The zero-domain boundary is included and completeness of the vector space is unnecessary. This is the real-scalar formulation; a complex-scalar variant is not claimed.
 
-## Remaining scope
-
-- Named Zorn application: algebraic closure and uniqueness up to base-field isomorphism, with actual field-extension constructions.
+For every internal field, adjoining a root of an irreducible polynomial gives an actual quotient field and an embedding of the base. The size bound on algebraic extensions puts the candidates for Zorn’s lemma inside an internal set. Its maximal field is an algebraic closure. A second application of Zorn’s lemma to partial embeddings gives an isomorphism of any two such closures over their common base.
 -/
