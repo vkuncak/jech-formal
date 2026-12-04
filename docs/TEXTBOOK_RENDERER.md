@@ -150,6 +150,13 @@ The optional `expected_exercises` field is a list of exercise numbers, for examp
 
 ## Reader controls
 
+The contents link in each chapter returns to `index.html`. The lemma
+index lists the checked results with their English statements and Lean
+signatures and links each result to its declaration. Hover over a lemma
+reference or focus it with the keyboard to preview both statements.
+Follow the link to open the declaration, or press Escape to dismiss the
+preview. Previews work from the local HTML pages.
+
 The contents panel includes both module titles and narrative headings. It stays alongside the text on a wide screen and becomes a native collapsible panel on a small screen.
 
 Search covers narrative, headings, natural proofs and solutions, declaration names, structured notes, Lean proofs, and context code. Selecting a result opens the enclosing disclosures and moves to the relevant text. Enter selects a result; the previous and next controls move through results; `/` focuses search and Escape clears it.

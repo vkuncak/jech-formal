@@ -11,6 +11,7 @@ import argparse
 import base64
 import bisect
 from dataclasses import dataclass, field
+from functools import cached_property
 import hashlib
 import html
 from html.parser import HTMLParser
@@ -42,7 +43,9 @@ try:
 except ImportError as exc:
     raise SystemExit("Textbook dependency unavailable. Run: python3 -m pip install -r scripts/requirements-textbook.txt\n" + str(exc)) from exc
 
-RENDERER_VERSION = "1.2.0"
+RENDERER_VERSION = "1.3.0"
+BOOK_TITLE = "Jech Set Theory Formal Companion"
+LEMMA_INDEX_PAGE = "lemma-index.html"
 
 NUMBERED_RESULT = re.compile(
     r"\b(?:Definition|Lemma|Theorem|Proposition|Corollary)\s+\d+\.\d+(?:\([ivxlcdm]+\))?"
@@ -108,6 +111,24 @@ class ReferenceTarget:
 
     def href(self, current_page: str) -> str:
         return (self.page if self.page != current_page else "") + "#" + quote(self.anchor, safe="")
+
+
+@dataclass(frozen=True)
+class LemmaEntry:
+    name: str
+    target: ReferenceTarget
+    statement: str | None
+    lean: str
+
+    @cached_property
+    def statement_html(self) -> str | None:
+        if self.statement is None:
+            return None
+        return render_markdown(self.statement, self.target.anchor + "-statement")[0]
+
+    def preview(self) -> dict:
+        return {"statement": self.statement, "statementHtml": self.statement_html,
+                "lean": self.lean}
 
 
 def identifier_char(c: str) -> bool:
@@ -347,6 +368,51 @@ def parse_module(path: str, title: str, source: str, kind: str = "main") -> Pars
 
 def comment_body(source: str, token: Token | Span) -> str:
     return source[token.start + 3:token.end - 2].strip()
+
+
+METADATA_FIELD = re.compile(
+    r"(?<!\\)\*\*(?P<label>Source|Statement|Definition|Natural-language (?:statement|definition)|"
+    r"Proof(?: idea)?|Definition rationale|Rationale|Formalization(?: notes)?|Axiom note)"
+    r"(?:[.:]\*\*|\*\*[.:])", re.IGNORECASE)
+METADATA_CODE = re.compile(r"^[ ]{0,3}(`{3,}|~{3,}).*?^\s*\1[ \t]*$|(`+).*?\2",
+                           re.MULTILINE | re.DOTALL)
+THEOREM_SYNTAX = re.compile(r"(?<![\w'.])(?:letI?|where)(?![\w'.])|:=|[()\[\]{}⟨⟩⟦⟧]")
+
+
+def declaration_metadata(module: ParsedModule, declaration: Declaration) -> dict[str, list[str]]:
+    """Read the named fields from attached docs without treating code as labels."""
+    fields: dict[str, list[str]] = {}
+    for token in declaration.docs:
+        text = comment_body(module.source, token)
+        masked = METADATA_CODE.sub(lambda m: " " * len(m[0]), text)
+        labels = list(METADATA_FIELD.finditer(masked))
+        for i, label in enumerate(labels):
+            end = labels[i + 1].start() if i + 1 < len(labels) else len(text)
+            fields.setdefault(label["label"].casefold(), []).append(text[label.end():end].strip())
+    return fields
+
+
+def lean_statement(module: ParsedModule, declaration: Declaration) -> str:
+    """Return the exact written declaration header up to the body delimiter."""
+    source = module.source[declaration.start:declaration.end]
+    masked, _ = lex_lean(source)
+    bracket_pairs = dict(zip("([{⟨⟦", ")]}⟩⟧"))
+    brackets = []
+    let_assignments = 0
+    for token in THEOREM_SYNTAX.finditer(masked):
+        word = token[0]
+        if word in bracket_pairs:
+            brackets.append(bracket_pairs[word])
+        elif brackets and word == brackets[-1]:
+            brackets.pop()
+        elif not brackets:
+            if word in {"let", "letI"}:
+                let_assignments += 1
+            elif word == ":=" and let_assignments:
+                let_assignments -= 1
+            elif word in {":=", "where"}:
+                return source[:token.start()].strip()
+    return ""
 
 
 def result_name(match: re.Match) -> str:
@@ -678,6 +744,7 @@ class SafeHtml(HTMLParser):
                        or "data-tex" in attributes or attributes.get("id") in self.result_anchors)
             self.stack.append((tag, blocked or bool(self.stack and self.stack[-1][1])))
         safe = []
+        lemma_attribute = ""
         for name, value in attrs:
             value = value or ""
             # 'open', event handlers, arbitrary styles, and the authoring-only
@@ -690,8 +757,11 @@ class SafeHtml(HTMLParser):
                 if scheme in {"", "http", "https", "mailto"} and not value.strip().startswith("//"):
                     if tag == "a" and value.startswith("#decl-") and self.references:
                         value = self.references.declaration_href(unquote(value[1:]), self.page) or value
+                    if tag == "a" and self.references:
+                        lemma_attribute = self.references.lemma_attribute(value, self.page)
                     safe.append((name, value))
-        self.parts.append("<" + tag + "".join(f' {name}="{html.escape(value, quote=True)}"' for name, value in safe) + ">")
+        self.parts.append("<" + tag + "".join(f' {name}="{html.escape(value, quote=True)}"' for name, value in safe)
+                          + lemma_attribute + ">")
 
     def handle_startendtag(self, tag, attrs):
         self.handle_starttag(tag, attrs)
@@ -721,7 +791,8 @@ class SafeHtml(HTMLParser):
 
     def add_reference(self, label: str, href: str | None) -> None:
         label = html.escape(label, quote=False)
-        self.parts.append(f'<a href="{html.escape(href)}">{label}</a>' if href else label)
+        attr = self.references.lemma_attribute(href, self.page) if href and self.references else ""
+        self.parts.append(f'<a href="{html.escape(href)}"{attr}>{label}</a>' if href else label)
 
     def handle_entityref(self, name):
         self.parts.append(f"&{name};")
@@ -833,15 +904,34 @@ class ReferenceIndex:
     def __init__(self, pages: list[tuple[str, list[ParsedModule]]]):
         self.declarations: dict[str, list[ReferenceTarget]] = {}
         self.names: dict[str, str | None] = {}
+        self.pages = {page for page, _ in pages}
+        self.used_lemmas: dict[str, set[str]] = {}
+        lemma_candidates: dict[str, dict[tuple[str, int], LemmaEntry]] = {}
+        lemma_labels: dict[str, set[str]] = {}
         candidates: dict[str, dict[ReferenceTarget, bool]] = {}
         for page, modules in pages:
             for module in modules:
                 for decl in module.declarations:
                     if decl.is_private:
                         continue
-                    self.declarations.setdefault(decl.anchor, []).append(ReferenceTarget(page, decl.anchor))
+                    target = ReferenceTarget(page, decl.anchor)
+                    self.declarations.setdefault(decl.anchor, []).append(target)
                     if self.names.setdefault(decl.name, decl.anchor) != decl.anchor:
                         self.names[decl.name] = None
+                    if decl.kind in {"theorem", "lemma"}:
+                        copies = lemma_candidates.setdefault(decl.anchor, {})
+                        position = (module.path, decl.start)
+                        if position not in copies:
+                            fields = declaration_metadata(module, decl)
+                            statements = fields.get("statement", []) + fields.get("natural-language statement", [])
+                            if not statements:
+                                statements = fields.get("definition", []) + fields.get("natural-language definition", [])
+                            statement = (statements[0] or None) if len(statements) == 1 else None
+                            copies[position] = LemmaEntry(decl.qualified_name, target, statement,
+                                                         lean_statement(module, decl))
+                            for source in fields.get("source", []):
+                                for label in NUMBERED_RESULT.finditer(source):
+                                    lemma_labels.setdefault(result_name(label), set()).add(decl.anchor)
                 narratives = (span for span in module.spans if span.kind == "narrative")
                 for index, span in enumerate(narratives, 1):
                     text = comment_body(module.source, span)
@@ -851,11 +941,19 @@ class ReferenceIndex:
                     _, _, _, stats = render_markdown(text, module.anchor, context_id=context_id)
                     for name, (anchor, heading) in stats["results"].items():
                         candidates.setdefault(name, {})[ReferenceTarget(page, anchor)] = heading
+        self.lemmas = {anchor: next(iter(copies.values())) for anchor, copies in lemma_candidates.items()
+                       if len(copies) == 1}
         self.results: dict[str, list[ReferenceTarget]] = {}
+        self.result_lemmas: dict[str, str] = {}
         for name, targets in candidates.items():
             preferred = [target for target, heading in targets.items() if heading] or list(targets)
             if len({target.anchor for target in preferred}) == 1:
                 self.results[name] = preferred
+                associated = lemma_labels.get(name, set())
+                if len(associated) == 1:
+                    anchor = next(iter(associated))
+                    if anchor in self.lemmas:
+                        self.result_lemmas[preferred[0].anchor] = anchor
 
     def declaration_href(self, anchor: str, page: str) -> str | None:
         return self.target_href(self.declarations.get(anchor, []), page)
@@ -869,6 +967,22 @@ class ReferenceIndex:
 
     def result_href(self, name: str, page: str) -> str | None:
         return self.target_href(self.results.get(name, []), page)
+
+    def lemma_attribute(self, href: str, page: str) -> str:
+        parsed = urlparse(href)
+        if parsed.scheme or parsed.netloc or parsed.query or (parsed.path and parsed.path not in self.pages):
+            return ""
+        anchor = unquote(parsed.fragment)
+        anchor = self.result_lemmas.get(anchor, anchor)
+        entry = self.lemmas.get(anchor)
+        if entry is None:
+            return ""
+        self.used_lemmas.setdefault(page, set()).add(anchor)
+        return f' data-lemma="{html.escape(entry.name, quote=True)}"'
+
+    def lemma_previews(self, page: str) -> dict:
+        return {self.lemmas[anchor].name: self.lemmas[anchor].preview()
+                for anchor in sorted(self.used_lemmas.get(page, set()))}
 
     @staticmethod
     def target_href(targets: list[ReferenceTarget], page: str) -> str | None:
@@ -927,7 +1041,9 @@ class BookRenderer:
             if not chunk[-1][1].endswith("\n"):
                 markup = markup.removesuffix("\n")
             if index is not None:
-                markup = f'<a href="{html.escape(refs[index][2])}">{markup}</a>'
+                href = refs[index][2]
+                attr = self.references.lemma_attribute(href, self.page)
+                markup = f'<a href="{html.escape(href)}"{attr}>{markup}</a>'
             parts.append(markup)
         return "".join(parts)
 
@@ -1141,6 +1257,11 @@ def embedded_katex_css() -> str:
     return text
 
 
+def embedded_katex_js() -> str:
+    source = (ASSETS / "katex" / "katex.min.js").read_text(encoding="utf-8")
+    return re.sub(r"</script", r"<\\/script", source, flags=re.I)
+
+
 def safe_json(value: Any) -> str:
     # A script-data block must not be terminated by a literal source string.
     return json.dumps(value, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
@@ -1207,14 +1328,13 @@ def make_html(manifest: dict, renderer: BookRenderer, body: str) -> str:
     css = (ASSETS / "reader.css").read_text(encoding="utf-8")
     css += "\n" + HtmlFormatter(style="friendly").get_style_defs(".code-pane")
     katex_css = embedded_katex_css()
-    katex_js = (ASSETS / "katex" / "katex.min.js").read_text(encoding="utf-8")
-    if "</script" in katex_js.lower():
-        katex_js = re.sub(r"</script", r"<\\/script", katex_js, flags=re.I)
+    katex_js = embedded_katex_js()
     js = (ASSETS / "reader.js").read_text(encoding="utf-8")
     data = safe_json({"code": renderer.code, "files": renderer.files, "search": renderer.search,
                       "expectedMathCount": sum(item["source_expression_count"] for item in renderer.math_reports),
                       "proofCount": len(renderer.proofs),
                       "solutionCount": sum(proof["kind"] == "Solution" for proof in renderer.proofs)})
+    previews = safe_json(renderer.references.lemma_previews(renderer.page))
     license_text = "\n\n".join(path.read_text(encoding="utf-8") for path in sorted((ASSETS / "licenses").glob("*")))
     license_text += "\n\nKaTeX:\n" + (ASSETS / "katex" / "LICENSE").read_text(encoding="utf-8")
     # License text is inert JSON data rather than an HTML comment that a source
@@ -1227,19 +1347,20 @@ def make_html(manifest: dict, renderer: BookRenderer, body: str) -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="generator" content="Jech literate Lean renderer {RENDERER_VERSION}">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>{title} — Chapter {chapter}</title>
+<title>{title} — Chapter {chapter} · {BOOK_TITLE}</title>
 <style>{katex_css}</style>
 <style>{css}</style>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to the chapter</a>
-<header class="reader-toolbar"><div class="toolbar-inner"><span class="brand">Set theory · Chapter {chapter}</span><div class="toolbar-actions"><button type="button" id="expand-formal">Open formal layer</button><button type="button" id="collapse-formal">Read prose</button><button type="button" id="print-prose" class="print-button">Print prose</button></div></div></header>
+<header class="reader-toolbar"><div class="toolbar-inner"><nav class="book-navigation" aria-label="Book navigation"><a href="index.html" class="brand">{BOOK_TITLE}</a><a href="{LEMMA_INDEX_PAGE}" class="lemma-index-link">Lemma index</a></nav><div class="toolbar-actions"><button type="button" id="expand-formal">Open formal layer</button><button type="button" id="collapse-formal">Read prose</button><button type="button" id="print-prose" class="print-button">Print prose</button></div></div></header>
 <div class="book-layout">
 <aside class="sidebar"><details class="contents-panel" id="contents-panel" open><summary>Contents and search</summary><div class="contents-inner"><p class="contents-title">In this chapter</p><label for="chapter-search" class="search-label">Find in the full text</label><div class="search-wrap"><input id="chapter-search" class="search-input" type="search" placeholder="A topic, theorem, or Lean name" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-describedby="search-hint"></div><p class="search-hint" id="search-hint">Search prose, proof notes, and Lean. Press / to focus.</p><p id="search-status" class="search-status" role="status" aria-live="polite"></p><div id="search-navigation" class="search-nav" hidden><button id="previous-result" type="button" aria-label="Previous search result">Previous</button><button id="next-result" type="button" aria-label="Next search result">Next</button></div><ul id="search-results" class="search-results" aria-label="Search results"></ul><nav aria-label="Chapter contents">{renderer.render_toc()}</nav></div></details></aside>
 <main class="book-main" id="main-content"><header class="book-front"><p class="chapter-eyebrow">Chapter {chapter}</p><h1 class="book-title">{title}</h1><p class="book-subtitle">{subtitle}</p></header><noscript><p class="no-js-note">The prose and Lean disclosures work without JavaScript. Enable JavaScript for typeset mathematics, search, and copy buttons.</p></noscript>{body}<footer class="reader-footer">The Lean source is the primary text. Formal statements and proofs can be opened where they occur; every source file is available intact.</footer></main>
 </div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script id="reader-data" type="application/json">{data}</script>
+<script id="lemma-previews" type="application/json">{previews}</script>
 <script id="dependency-licenses" type="application/json">{licenses}</script>
 <script>{katex_js}</script>
 <script>{js}</script>
