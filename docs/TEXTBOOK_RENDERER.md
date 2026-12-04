@@ -168,7 +168,9 @@ Run `python3 -I -S scripts/render_chapters.py` to regenerate the complete set an
 
 ## GitHub Actions and Pages
 
-The **Lean and textbook** workflow runs on GitHub-hosted Ubuntu runners. **Verify Lean build** builds with the pinned Lean version and uploads the fresh audit. **Generate textbook HTML** uses that audit to test the renderer and build a complete site artifact. Pull requests run these two jobs and provide the generated site as the `github-pages` artifact.
+The **Lean and textbook** workflow runs on GitHub-hosted Ubuntu runners. **Verify Lean build** uploads an audit for the checked-out Lean inputs. **Generate textbook HTML** checks the audit against the source files, tests the renderer, and builds the `github-pages` artifact.
+
+The Lean job reuses a successful audit on an exact cache hit. Changes to Lean modules, the toolchain, Lake configuration or dependency manifests, vendored dependencies, or verification scripts require a new build and audit. Changes limited to the renderer, presentation manifests, or generated HTML reuse a matching audit when one is available. Pull requests can restore matching caches from `main` or their own prior runs. A cache produced only on a pull request is scoped to that pull request, so new Lean inputs first verified in a pull request are built again when they reach `main` and seed its cache.
 
 Set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. After the first successful run on `main`, **Publish textbook to GitHub Pages** deploys the generated artifact and reports the site URL in the `github-pages` environment. A manual workflow run from `main` can also publish the site.
 
