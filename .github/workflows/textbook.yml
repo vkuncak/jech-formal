@@ -24,6 +24,7 @@ jobs:
           persist-credentials: false
       - name: Fingerprint Lean and audit inputs
         id: lean-inputs
+        shell: bash
         run: |
           digest=$(git ls-files --stage -z -- '*.lean' \
             ':(glob)**/lean-toolchain' ':(glob)**/lakefile.toml' ':(glob)**/lake-manifest.json' \
