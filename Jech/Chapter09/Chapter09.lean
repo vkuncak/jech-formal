@@ -92,14 +92,23 @@ import Jech.Chapter09.ReflectedSequences
 import Jech.Chapter09.ErdosRadoLifting
 import Jech.Chapter09.ErdosRado
 import Jech.Chapter09.TreeRationalOrder
+import Jech.Chapter09.SuslinOrderCompletion
+import Jech.Chapter09.SuslinTreePruning
+import Jech.Chapter09.SuslinSampleLevels
+import Jech.Chapter09.SuslinNormalTree
+import Jech.Chapter09.SuslinIntervals
+import Jech.Chapter09.SuslinIntervalTree
+import Jech.Chapter09.SuslinBranchLine
+import Jech.Chapter09.SuslinEquivalence
 
 /-!
-# Chapter 9: Rational-valued special Aronszajn trees
+# Chapter 9: Suslin orders and combinatorial set theory
 
-The actual Aronszajn tree and the real-valued Exercise 9.8 map are retained. A separate exact-supremum rational-sequence construction now proves the unnumbered special-Aronszajn refinement: an actual Aronszajn tree has a strictly order-preserving rational-valued graph. Countable limit construction schedules both earlier levels and rational bounds. All source exercises and the earlier partition and weak-compactness results remain checked. The Suslin line/tree equivalence and its source convention normalization remain explicit obligations.
-
-## Remaining scope
-
-- Theorems 9.13–9.14: Suslin-line normalization and the Suslin line/tree equivalence, with the Chapter 4 source convention normalized explicitly.
-- Final comparison of all displays and unnumbered assertions, and remaining historical exposition.
+The Suslin normalization constructs a normal tree of sampled histories.
+A Suslin line gives a tree of intervals by recursion through omega one.
+Conversely, maximal branches of a normal Suslin tree form a dense
+lexicographic order with the countable chain condition and no countable
+dense set. The Chapter 4 convention is recovered by removing endpoints
+and passing to the order completion. Both conditions on the line survive
+that passage.
 -/

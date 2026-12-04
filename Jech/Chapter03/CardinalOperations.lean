@@ -393,7 +393,7 @@ noncomputable def binarySupport (A f : V) : V := sep A (fun x => value f x = vsu
 **Proof:** Its values are zero or one. **Formalization:** This typing fact
 does not require its parameter `X` to be a subset of the carrier. -/
 theorem characteristicFunction_typed (A X : V) :
-    IsFunctionFrom (characteristicFunction A X) A (vnat 2) := by
+    IsFunctionFrom (characteristicFunction A X) A (vsucc (vsucc empty)) := by
   classical
   apply graph_isFunctionFrom
   intro x _
@@ -436,7 +436,7 @@ theorem binarySupport_characteristic {A X : V} (hX : X ⊆ˢ A) :
 support. **Proof:** Compare the zero and one cases at every input.
 **Formalization:** Function extensionality identifies the actual graphs. -/
 theorem characteristic_binarySupport {A f : V}
-    (hf : IsFunctionFrom f A (vnat 2)) :
+    (hf : IsFunctionFrom f A (vsucc (vsucc empty))) :
     characteristicFunction A (binarySupport A f) = f := by
   classical
   apply function_ext (graph_isFunction A _) hf.1 ((dom_graph A _).trans hf.2.1.symm)
@@ -461,7 +461,7 @@ function space. **Proof:** Characteristic functions and binary supports
 are inverse. **Formalization:** The bijection witness is an internal
 Replacement graph; no well-orderability assumption is made. -/
 theorem powerSet_equinumerous_binaryFunctions (A : V) :
-    EquinumerousSets (power A) (cardinalPowerCarrier (vnat 2) A) := by
+    EquinumerousSets (power A) (cardinalPowerCarrier (vsucc (vsucc empty)) A) := by
   apply equinumerous_of_inverse (characteristicFunction A) (binarySupport A)
   · intro X _
     exact mem_functionSet.mpr (characteristicFunction_typed A X)
@@ -1195,7 +1195,7 @@ its binary function-space power. **Proof:** Transport Cantor's strict
 power-set comparison through the characteristic-function bijection.
 **Formalization:** Applies to arbitrary sets, including the empty set. -/
 theorem cardinal_lt_binary_power (A : V) :
-    CardinalLT A (cardinalPowerCarrier (vnat 2) A) := by
+    CardinalLT A (cardinalPowerCarrier (vsucc (vsucc empty)) A) := by
   have hc := cantor A
   have he := powerSet_equinumerous_binaryFunctions A
   exact ⟨hc.1.trans he.cardinalLE, fun hb => hc.2 (hb.trans he.symm)⟩

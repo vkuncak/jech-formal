@@ -1,10 +1,12 @@
 {
   "title": "Measurable Cardinals",
-  "subtitle": "Chapter 10 · Mahlo, Ramsey and normal fine measures · Work in progress",
+  "subtitle": "Chapter 10 · Measures and large cardinals · Work in progress",
   "chapter": "10",
   "expected_exercises": [
-    "10.4",
     "10.1",
+    "10.2",
+    "10.3",
+    "10.4",
     "10.5",
     "10.6",
     "10.7"
@@ -309,6 +311,66 @@
     {
       "path": "Jech/Chapter10/OrdinalVitaliFamilies.lean",
       "title": "Bounded families of ordinal real translates"
+    },
+    {
+      "path": "Jech/Chapter10/MeasureContinuity.lean",
+      "title": "Continuity of countably additive measure"
+    },
+    {
+      "path": "Jech/Chapter10/SaturatedQuotients.lean",
+      "title": "Disjoint refinements and quotient antichains"
+    },
+    {
+      "path": "Jech/Chapter10/NullBranchPartitions.lean",
+      "title": "Positive splitting and null branches"
+    },
+    {
+      "path": "Jech/Chapter10/UlamDichotomy.lean",
+      "title": "The two branches of Ulam's theorem"
+    },
+    {
+      "path": "Jech/Chapter10/AtomlessDivisibility.lean",
+      "title": "Dividing the measure of an atomless set"
+    },
+    {
+      "path": "Jech/Chapter10/FairCantorMeasure.lean",
+      "title": "The Cantor-space measure from exact halving"
+    },
+    {
+      "path": "Jech/Chapter10/BinaryExpansion.lean",
+      "title": "The binary expansion map"
+    },
+    {
+      "path": "Jech/Chapter10/BinaryExpansionMeasure.lean",
+      "title": "A measure on the unit interval from fair binary choices"
+    },
+    {
+      "path": "Jech/Chapter10/LebesgueExtension.lean",
+      "title": "Identification of the measure on the unit interval"
+    },
+    {
+      "path": "Jech/Chapter10/ScaleMeasures.lean",
+      "title": "Scales and the measure obstruction"
+    },
+    {
+      "path": "Jech/Chapter10/ContinuumScale.lean",
+      "title": "The continuum hypothesis and an omega-one scale"
+    },
+    {
+      "path": "Jech/Chapter10/StrongCompactness.lean",
+      "title": "Strongly compact cardinals"
+    },
+    {
+      "path": "Jech/Chapter10/Supercompactness.lean",
+      "title": "Supercompact cardinals"
+    },
+    {
+      "path": "Jech/Chapter10/CountableMeasureSums.lean",
+      "title": "Countable sums of total measures"
+    },
+    {
+      "path": "Jech/Chapter10/WholeRealLebesgueExtension.lean",
+      "title": "Extending Lebesgue measure on the whole real line"
     }
   ]
 }

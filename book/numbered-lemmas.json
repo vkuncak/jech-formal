@@ -42,11 +42,31 @@
   ],
   "Theorem 8.27": ["Jech.Chapter08.theorem_8_27_i", "Jech.Chapter08.theorem_8_27_ii"],
   "Theorem 9.1": ["Jech.Chapter09.ramsey"],
+  "Lemma 9.13": ["Jech.Chapter09.suslin_tree_normalization"],
+  "Lemma 9.14": ["Jech.Chapter09.suslin_line_iff_suslin_tree"],
+  "Theorem 10.1": ["Jech.Chapter10.theorem_10_1"],
+  "Lemma 10.9": ["Jech.Chapter10.lemma_10_9_i", "Jech.Chapter10.lemma_10_9_ii"],
+  "Lemma 10.9(i)": ["Jech.Chapter10.lemma_10_9_i"],
+  "Lemma 10.9(ii)": ["Jech.Chapter10.lemma_10_9_ii"],
+  "Corollary 10.10": ["Jech.Chapter10.corollary_10_10", "Jech.Chapter10.corollary_10_10_ideal"],
+  "Lemma 10.16": ["Jech.Chapter10.lemma_10_16"],
+  "Corollary 10.17": ["Jech.Chapter10.corollary_10_17"],
   "Lemma 11.6": [
     "Jech.Chapter11.analytic_iff_closedProjection",
     "Jech.Chapter11.borelImage_analytic",
     "Jech.Chapter11.analytic_borelImage",
     "Jech.Chapter11.borelProjection_analytic",
     "Jech.Chapter11.analytic_borelProjection"
-  ]
+  ],
+  "Lemma 11.12": ["Jech.Chapter11.lemma_11_12"],
+  "Lemma 11.13": ["Jech.Chapter11.finiteEuclidean_measurableEnvelope"],
+  "Lemma 11.15": ["Jech.Chapter11.lemma_11_15"],
+  "Lemma 11.16": ["Jech.Chapter11.lemma_11_16"],
+  "Lemma 11.17": ["Jech.Chapter11.lemma_11_17"],
+  "Theorem 11.18": ["Jech.Chapter11.theorem_11_18_i", "Jech.Chapter11.theorem_11_18_ii", "Jech.Chapter11.theorem_11_18_iii"],
+  "Theorem 11.18(i)": ["Jech.Chapter11.theorem_11_18_i"],
+  "Theorem 11.18(ii)": ["Jech.Chapter11.theorem_11_18_ii"],
+  "Theorem 11.18(iii)": ["Jech.Chapter11.theorem_11_18_iii"],
+  "Corollary 11.19": ["Jech.Chapter11.corollary_11_19"],
+  "Corollary 11.20": ["Jech.Chapter11.corollary_11_20"]
 }

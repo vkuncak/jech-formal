@@ -1,5 +1,5 @@
 {
-  "title": "Chapter 11 — Borel and Analytic Sets (through projective sets)",
+  "title": "Borel and Analytic Sets",
   "chapter": "11",
   "modules": [
     {
@@ -181,12 +181,185 @@
     {
       "path": "Jech/Chapter11/OrdinalPolishPreliminaries.lean",
       "title": "Compatible complete metrics in the ordinal-real presentation"
+    },
+    {
+      "path": "Jech/Chapter11/PolishBallSchemes.lean",
+      "title": "A metric prefix scheme for Lemma 11.1"
+    },
+    {
+      "path": "Jech/Chapter11/FinitePolishProducts.lean",
+      "title": "Finite products of Polish spaces"
+    },
+    {
+      "path": "Jech/Chapter11/UniversalPolishParameters.lean",
+      "title": "Universal Borel sets with distinct point and parameter spaces"
+    },
+    {
+      "path": "Jech/Chapter11/UniversalPolishSquares.lean",
+      "title": "Universal sets on every uncountable Polish square"
+    },
+    {
+      "path": "Jech/Chapter11/MeasurableEnvelopes.lean",
+      "title": "Measurable envelopes"
+    },
+    {
+      "path": "Jech/Chapter11/BorelMeasureHull.lean",
+      "title": "Lebesgue measurability modulo a Borel set"
+    },
+    {
+      "path": "Jech/Chapter11/SetSubalgebraQuotients.lean",
+      "title": "Restricting quotient classes to a subalgebra"
+    },
+    {
+      "path": "Jech/Chapter11/PlaneOuterMeasure.lean",
+      "title": "Rectangle covers of the real plane"
+    },
+    {
+      "path": "Jech/Chapter11/PlaneMeasurability.lean",
+      "title": "Measurable rectangles and plane envelopes"
+    },
+    {
+      "path": "Jech/Chapter11/BaireProperty.lean",
+      "title": "The Baire property"
+    },
+    {
+      "path": "Jech/Chapter11/CategoryEnvelopes.lean",
+      "title": "Envelopes for the Baire property"
+    },
+    {
+      "path": "Jech/Chapter11/KuratowskiUlam.lean",
+      "title": "Kuratowski–Ulam for vertical sections"
+    },
+    {
+      "path": "Jech/Chapter11/CategoryQuotients.lean",
+      "title": "The category quotient"
+    },
+    {
+      "path": "Jech/Chapter11/SuslinSpill.lean",
+      "title": "The spill sets of a Suslin scheme"
+    },
+    {
+      "path": "Jech/Chapter11/AnalyticEnvelopeTransfer.lean",
+      "title": "Regularity of analytic sets from envelopes"
+    },
+    {
+      "path": "Jech/Chapter11/AnalyticTreeDerivative.lean",
+      "title": "The image-sensitive derivative of a sequential tree"
+    },
+    {
+      "path": "Jech/Chapter11/AnalyticBinarySplit.lean",
+      "title": "Separating images of successor subtrees"
+    },
+    {
+      "path": "Jech/Chapter11/AnalyticCantorBranches.lean",
+      "title": "A binary family of paths through the surviving tree"
+    },
+    {
+      "path": "Jech/Chapter11/AnalyticPerfectSets.lean",
+      "title": "Perfect subsets and continuum cardinality"
+    },
+    {
+      "path": "Jech/Chapter11/AnalyticRegularity.lean",
+      "title": "Measure and category regularity of analytic sets"
+    },
+    {
+      "path": "Jech/Chapter11/CompactSectionCovers.lean",
+      "title": "Finite rectangle covers from compact sections"
+    },
+    {
+      "path": "Jech/Chapter11/LebesgueQuotients.lean",
+      "title": "Borel and measurable sets modulo Lebesgue-null sets"
+    },
+    {
+      "path": "Jech/Chapter11/LebesgueQuotientCompleteness.lean",
+      "title": "The Lebesgue measure quotients are complete"
+    },
+    {
+      "path": "Jech/Chapter11/OpenCoverApproximation.lean",
+      "title": "Open approximations from countable covers"
+    },
+    {
+      "path": "Jech/Chapter11/PlaneProductBounds.lean",
+      "title": "Product bounds by countable interval covers"
+    },
+    {
+      "path": "Jech/Chapter11/RectangleWeightBounds.lean",
+      "title": "Finite rectangle weight bounds"
+    },
+    {
+      "path": "Jech/Chapter11/CompactSectionBounds.lean",
+      "title": "Area bounds from finitely many section covers"
+    },
+    {
+      "path": "Jech/Chapter11/PlaneCompactNullSections.lean",
+      "title": "Null sections of compact subsets of the plane"
+    },
+    {
+      "path": "Jech/Chapter11/CompactProducts.lean",
+      "title": "Compact Cartesian products"
+    },
+    {
+      "path": "Jech/Chapter11/PlaneInnerRegularity.lean",
+      "title": "Positive compact subsets of the plane"
+    },
+    {
+      "path": "Jech/Chapter11/FubiniNullSections.lean",
+      "title": "Outer-null plane sets have null vertical sections almost everywhere"
+    },
+    {
+      "path": "Jech/Chapter11/PlaneFubini.lean",
+      "title": "Fubini's criterion for null sets"
+    },
+    {
+      "path": "Jech/Chapter11/FiniteRectangleOuterMeasure.lean",
+      "title": "Rectangle outer measure in finite dimension"
+    },
+    {
+      "path": "Jech/Chapter11/FiniteRectangleMeasurability.lean",
+      "title": "Coordinate cuts of finite-dimensional rectangles"
+    },
+    {
+      "path": "Jech/Chapter11/FiniteEuclideanLebesgue.lean",
+      "title": "Lebesgue envelopes and analytic sets in finite Euclidean products"
+    },
+    {
+      "path": "Jech/Chapter11/BaireApproximations.lean",
+      "title": "Baire approximations and regular open sets"
+    },
+    {
+      "path": "Jech/Chapter11/NullComeager.lean",
+      "title": "Exercise 11.8"
+    },
+    {
+      "path": "Jech/Chapter11/BudgetedNullCovers.lean",
+      "title": "Exercise 11.4 — Finite open covers with prescribed budgets"
+    },
+    {
+      "path": "Jech/Chapter11/PolishBaireCategory.lean",
+      "title": "The Baire category theorem for Polish spaces"
+    },
+    {
+      "path": "Jech/Chapter11/VitaliCategory.lean",
+      "title": "The Vitali set and the Baire property"
+    },
+    {
+      "path": "Jech/Chapter11/PlaneRectangleCalibration.lean",
+      "title": "Exact area of a plane rectangle"
+    },
+    {
+      "path": "Jech/Chapter11/FiniteRectangleCalibration.lean",
+      "title": "Exact volume of finite Euclidean rectangles"
     }
   ],
   "expected_exercises": [
     "11.1",
     "11.2",
-    "11.3"
+    "11.3",
+    "11.4",
+    "11.5",
+    "11.6",
+    "11.7",
+    "11.8"
   ],
-  "subtitle": "Chapter 11 · Analytic separation and the projective hierarchy · Work in progress"
+  "subtitle": "Chapter 11 · Hierarchies, regularity and perfect sets · Work in progress"
 }

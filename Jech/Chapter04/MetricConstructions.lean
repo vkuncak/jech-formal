@@ -535,7 +535,11 @@ open neighborhood avoids the finite cover and therefore avoids $K$.
 </details>
 -/
 
-private theorem finite_subset_image_lift (G : V → V) {C D : V}
+/-- **Source:** Jech, Chapter 4, finite subcovers in Exercises 4.17–4.19, pp.44–45.
+**Statement:** A finite subset of an image is covered by the image of a finite subfamily of the source.
+**Proof:** Adjoin a single source witness for each additional member under finite-set induction.
+**Formalization:** The source subfamily is an actual finite set. -/
+theorem finite_subset_image_lift (G : V → V) {C D : V}
     (hfin : FiniteSet D) (hsub : D ⊆ˢ image G C) :
     ∃ E, FiniteSet E ∧ E ⊆ˢ C ∧ D ⊆ˢ image G E := by
   apply finiteSet_induction (fun D => D ⊆ˢ image G C →

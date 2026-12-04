@@ -4,8 +4,8 @@
   "chapter": 7,
   "scope": "Manifest-selected view of the passed overall audit; not an independent compilation",
   "parent_audit": "verification/overall-audit-report.json",
-  "parent_audit_sha256": "9555f1c5ad3c3f03c543fae8a79a8e6977aa8cb7f820eae0dcf92bb32f56e0b4",
-  "parent_declaration_count": 9881,
+  "parent_audit_sha256": "30e714e06b6c6ed3c3d1d47e47394194fbaa350d2d4db566b72c4de0272af980",
+  "parent_declaration_count": 10254,
   "declaration_count": 1476,
   "declarations": [
     {
@@ -91647,14 +91647,12 @@
       "raw_body_paths": {
         "ConLeche.SetTheory.univChain_tg": [
           "Jech.Chapter07.exercise_7_20",
-          "Jech.Chapter03.cardinalPower_mono_exponent",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.univChain_tg"
         ],
         "ConLeche.SetTheory.univChain_mem": [
           "Jech.Chapter07.exercise_7_20",
-          "Jech.Chapter03.cardinalPower_mono_exponent",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.univChain_mem"
@@ -91667,7 +91665,6 @@
         "ConLeche.SetTheory.schoice": null,
         "ConLeche.SetTheory.regularity": [
           "Jech.Chapter07.exercise_7_20",
-          "Jech.Chapter03.cardinalPower_mono_exponent",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.regularity"
@@ -91690,8 +91687,7 @@
         ],
         "Classical.choose": [
           "Jech.Chapter07.exercise_7_20",
-          "ConLeche.SetTheory.omega",
-          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.empty",
           "Classical.choose"
         ],
         "Classical.choice": [
@@ -91725,7 +91721,6 @@
         ],
         "Classical.choose": [
           "Jech.Chapter07.exercise_7_20",
-          "Jech.Chapter03.cardinalPower_mono_exponent",
           "ConLeche.SetTheory.empty",
           "Classical.choose"
         ],

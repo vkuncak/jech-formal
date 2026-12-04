@@ -2,16 +2,16 @@
   "status": "passed",
   "renderer_version": "1.4.0",
   "manifest": "book/chapter09.json",
-  "manifest_sha256": "cbd51024977b56d43f4edcb1cca9e25efd0ef7e30d128eec29f8560898a1df74",
+  "manifest_sha256": "455c1920550e9a793ea3d1bdce5f84eba586761f2ddfd35522bd15f21858d2b0",
   "html_generated": true,
-  "module_count": 94,
-  "narrative_word_count": 29141,
-  "visible_narrative_word_count": 14973,
-  "folded_proof_word_count": 14168,
+  "module_count": 102,
+  "narrative_word_count": 30363,
+  "visible_narrative_word_count": 15481,
+  "folded_proof_word_count": 14882,
   "word_count_method": "All narrative Unicode word tokens, excluding mathematical spans, code, and declaration metadata; default-visible text and folded proof text are also counted separately",
-  "narrative_block_count": 115,
-  "formal_group_count": 209,
-  "proof_disclosure_count": 119,
+  "narrative_block_count": 123,
+  "formal_group_count": 225,
+  "proof_disclosure_count": 124,
   "solution_disclosure_count": 14,
   "proof_disclosures": [
     {
@@ -1217,6 +1217,56 @@
       "removed_open_attribute": false,
       "path": "Jech/Chapter09/ErdosRado.lean",
       "context": "module-jech-chapter09-erdosrado-df36f5aac7-prose-3"
+    },
+    {
+      "id": "proof-module-jech-chapter09-suslinordercompletion-c61470374c-prose-1-1-afc94fc951",
+      "summary": "Preserving the countable chain condition and nonseparability",
+      "kind": "Proof",
+      "heading": "Removing endpoints and completing a Suslin line",
+      "closed_by_default": true,
+      "removed_open_attribute": false,
+      "path": "Jech/Chapter09/SuslinOrderCompletion.lean",
+      "context": "module-jech-chapter09-suslinordercompletion-c61470374c-prose-1"
+    },
+    {
+      "id": "proof-module-jech-chapter09-suslintreepruning-ae1bbd09cc-prose-1-1-7ccc39a592",
+      "summary": "Existence of retained extensions and of infinite splitting levels",
+      "kind": "Proof",
+      "heading": "Pruning a Suslin tree",
+      "closed_by_default": true,
+      "removed_open_attribute": false,
+      "path": "Jech/Chapter09/SuslinTreePruning.lean",
+      "context": "module-jech-chapter09-suslintreepruning-ae1bbd09cc-prose-1"
+    },
+    {
+      "id": "proof-module-jech-chapter09-suslinnormaltree-0e63604d97-prose-1-1-d1841dc832",
+      "summary": "Proof of Lemma 9.13",
+      "kind": "Proof",
+      "heading": "Lemma 9.13 — Normalization of Suslin trees",
+      "closed_by_default": true,
+      "removed_open_attribute": false,
+      "path": "Jech/Chapter09/SuslinNormalTree.lean",
+      "context": "module-jech-chapter09-suslinnormaltree-0e63604d97-prose-1"
+    },
+    {
+      "id": "proof-module-jech-chapter09-suslinintervaltree-6795e2a1d9-prose-1-1-6dd3a5b651",
+      "summary": "Countability of antichains and chains",
+      "kind": "Proof",
+      "heading": "Lemma 9.14(a) — From a Suslin line to a Suslin tree",
+      "closed_by_default": true,
+      "removed_open_attribute": false,
+      "path": "Jech/Chapter09/SuslinIntervalTree.lean",
+      "context": "module-jech-chapter09-suslinintervaltree-6795e2a1d9-prose-1"
+    },
+    {
+      "id": "proof-module-jech-chapter09-suslinequivalence-29305b4ba6-prose-1-1-9d05a4ac1c",
+      "summary": "Proof of Lemma 9.14",
+      "kind": "Proof",
+      "heading": "Lemma 9.14 — Suslin lines and Suslin trees",
+      "closed_by_default": true,
+      "removed_open_attribute": false,
+      "path": "Jech/Chapter09/SuslinEquivalence.lean",
+      "context": "module-jech-chapter09-suslinequivalence-29305b4ba6-prose-1"
     }
   ],
   "exercise_coverage": {
@@ -1415,8 +1465,8 @@
       }
     ]
   },
-  "public_declaration_count": 809,
-  "private_declaration_count": 124,
+  "public_declaration_count": 841,
+  "private_declaration_count": 190,
   "public_declarations": [
     "Jech.Chapter09.subsetsOfSize",
     "Jech.Chapter09.mem_subsetsOfSize",
@@ -2226,7 +2276,39 @@
     "Jech.Chapter09.treeRational_above",
     "Jech.Chapter09.treeRational_countable",
     "Jech.Chapter09.treeRationalReal_lt_iff",
-    "Jech.Chapter09.treeRationalRealImage_dense"
+    "Jech.Chapter09.treeRationalRealImage_dense",
+    "Jech.Chapter09.endpointFreeCore",
+    "Jech.Chapter09.endpointFreeCore_properties",
+    "Jech.Chapter09.denseSuborder_ccc_iff",
+    "Jech.Chapter09.denseSuborder_separable_iff",
+    "Jech.Chapter09.suslin_line_complete_noEndpoints",
+    "Jech.Chapter09.suslinHypothesis_iff_no_suslin_lines",
+    "Jech.Chapter09.omegaOne_countable_strict_bound",
+    "Jech.Chapter09.suslinPrunedTree",
+    "Jech.Chapter09.suslinPrunedTree_properties",
+    "Jech.Chapter09.suslinPrunedTree_infinite_level",
+    "Jech.Chapter09.suslin_common_splitting_level",
+    "Jech.Chapter09.suslinHistoryBound",
+    "Jech.Chapter09.suslin_sample_levels",
+    "Jech.Chapter09.suslin_sample_below_bound",
+    "Jech.Chapter09.suslinNormalizedCarrier",
+    "Jech.Chapter09.suslin_tree_normalization",
+    "Jech.Chapter09.SuslinIntervalLT",
+    "Jech.Chapter09.suslinOpenInterval",
+    "Jech.Chapter09.suslin_sample_intervals",
+    "Jech.Chapter09.suslin_interval_dichotomy",
+    "Jech.Chapter09.suslinOpenInterval_subset",
+    "Jech.Chapter09.suslin_tree_of_line",
+    "Jech.Chapter09.suslinBranchCarrier",
+    "Jech.Chapter09.SuslinBranchLT",
+    "Jech.Chapter09.suslinBranchCone",
+    "Jech.Chapter09.normal_suslin_branch_line",
+    "Jech.Chapter09.suslin_line_of_normal_tree",
+    "Jech.Chapter09.normal_suslin_branch_line_graph",
+    "Jech.Chapter09.suslinTree_relationGraph",
+    "Jech.Chapter09.suslin_line_iff_suslin_tree",
+    "Jech.Chapter09.suslin_order_graph_iff_suslin_tree_graph",
+    "Jech.Chapter09.suslinHypothesis_iff_no_suslin_trees"
   ],
   "private_declarations": [
     "Jech.Chapter09.reservoirMinimum",
@@ -2352,23 +2434,89 @@
     "Jech.Chapter09.point_fibre_cover",
     "Jech.Chapter09.increasingSetRule",
     "Jech.Chapter09.reflectedEndpointRule",
-    "Jech.Chapter09.lifting_image_adjoin"
+    "Jech.Chapter09.lifting_image_adjoin",
+    "Jech.Chapter09.strict_interval_nonempty",
+    "Jech.Chapter09.dense_restrict_order",
+    "Jech.Chapter09.dense_suborder_ccc",
+    "Jech.Chapter09.dense_superorder_ccc",
+    "Jech.Chapter09.interval_basis_order_agreement",
+    "Jech.Chapter09.order_density_agreement",
+    "Jech.Chapter09.order_complete_agreement",
+    "Jech.Chapter09.suslin_omega_mem_omegaOne",
+    "Jech.Chapter09.suslin_level_small",
+    "Jech.Chapter09.pruned_downward",
+    "Jech.Chapter09.suslin_full_size",
+    "Jech.Chapter09.branch_incomparable",
+    "Jech.Chapter09.singleton_chain",
+    "Jech.Chapter09.omegaOneLimit",
+    "Jech.Chapter09.infinite_level_persists",
+    "Jech.Chapter09.suslinHistoryBound_mem",
+    "Jech.Chapter09.suslinHistoryBound_small",
+    "Jech.Chapter09.sampledBase",
+    "Jech.Chapter09.sampledHistory",
+    "Jech.Chapter09.sampledBase_lt",
+    "Jech.Chapter09.sampledHistory_value",
+    "Jech.Chapter09.sampledHistory_mem",
+    "Jech.Chapter09.sampledHistory_restrict",
+    "Jech.Chapter09.sampledTree_structure",
+    "Jech.Chapter09.sampledTree_limit_separation",
+    "Jech.Chapter09.intervalEndpointSet",
+    "Jech.Chapter09.AvoidsClosedInterval",
+    "Jech.Chapter09.pair_coords_mem",
+    "Jech.Chapter09.avoidance_gap",
+    "Jech.Chapter09.endpointSet_countable",
+    "Jech.Chapter09.outside_endpoints",
+    "Jech.Chapter09.IntervalSampling",
+    "Jech.Chapter09.coords_mem",
+    "Jech.Chapter09.interval_code_open_nonempty",
+    "Jech.Chapter09.IntervalSampling.ran_at",
+    "Jech.Chapter09.IntervalSampling.ran_index",
+    "Jech.Chapter09.IntervalSampling.ran_ordered",
+    "Jech.Chapter09.IntervalSampling.open_nonempty",
+    "Jech.Chapter09.IntervalSampling.forward",
+    "Jech.Chapter09.IntervalSampling.injection",
+    "Jech.Chapter09.IntervalSampling.strict_order",
+    "Jech.Chapter09.IntervalSampling.tree",
+    "Jech.Chapter09.disjoint_interval_assignments_countable",
+    "Jech.Chapter09.IntervalSampling.antichains",
+    "Jech.Chapter09.IntervalSampling.chains",
+    "Jech.Chapter09.branch_mem",
+    "Jech.Chapter09.height_mem_branchLength",
+    "Jech.Chapter09.branchNode_before",
+    "Jech.Chapter09.branchNode_agrees_before",
+    "Jech.Chapter09.branches_difference",
+    "Jech.Chapter09.first_branch_difference",
+    "Jech.Chapter09.branch_history_eq",
+    "Jech.Chapter09.first_difference_siblings",
+    "Jech.Chapter09.successorParent_unique",
+    "Jech.Chapter09.suslinBranch_linearOrder",
+    "Jech.Chapter09.branch_through",
+    "Jech.Chapter09.successor_in_branch",
+    "Jech.Chapter09.branches_agree_through",
+    "Jech.Chapter09.prefix_node_comparison",
+    "Jech.Chapter09.cone_in_interval",
+    "Jech.Chapter09.branchCone_convex",
+    "Jech.Chapter09.omegaOne_isLimit",
+    "Jech.Chapter09.suslin_successorLabels",
+    "Jech.Chapter09.suslinBranch_ccc",
+    "Jech.Chapter09.suslinBranch_nonseparable",
+    "Jech.Chapter09.chain_order_agreement"
   ],
   "missing_attached_metadata": [],
   "source_coverage_exact": true,
-  "source_bytes": 1171060,
-  "covered_bytes": 1171060,
+  "source_bytes": 1292153,
+  "covered_bytes": 1292153,
   "source_accounting": "Contiguous, nonoverlapping spans reconstruct every source character exactly; complete original files and exact declaration spans are embedded for copy/download",
   "math_validation": "Complete TeX spans are protected before Markdown/HTML parsing; every source delimiter is accounted for and each exact expression must survive once; browser diagnostics additionally verify KaTeX errors and expected counts",
   "math_coverage": {
     "status": "passed",
     "all_source_math_accounted": true,
     "scope": "Every rendered narrative and attached declaration-metadata Markdown comment; code and escaped/HTML literals are classified separately",
-    "source_expression_count": 1717,
-    "rendered_expression_count": 1717,
+    "source_expression_count": 1730,
+    "rendered_expression_count": 1730,
     "source_dollar_accounting": {
-      "source": 3574,
-      "math": 3574,
+      "source": 3600,
+      "math": 3600,
       "code": 0,
       "html": 0,
       "escaped": 0
@@ -32851,11 +32999,839 @@
         },
         "all_math_accounted": true,
         "expressions": []
+      },
+      {
+        "path": "Jech/Chapter09/SuslinOrderCompletion.lean",
+        "context": "module-jech-chapter09-suslinordercompletion-c61470374c-prose-1",
+        "scope": "narrative",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter09/SuslinOrderCompletion.lean",
+        "context": "decl-Jech.Chapter09.endpointFreeCore-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter09/SuslinOrderCompletion.lean",
+        "context": "decl-Jech.Chapter09.endpointFreeCore_properties-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter09/SuslinOrderCompletion.lean",
+        "context": "decl-Jech.Chapter09.denseSuborder_ccc_iff-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter09/SuslinOrderCompletion.lean",
+        "context": "decl-Jech.Chapter09.denseSuborder_separable_iff-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter09/SuslinOrderCompletion.lean",
+        "context": "decl-Jech.Chapter09.suslin_line_complete_noEndpoints-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter09/SuslinOrderCompletion.lean",
+        "context": "decl-Jech.Chapter09.suslinHypothesis_iff_no_suslin_lines-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter09/SuslinTreePruning.lean",
+        "context": "module-jech-chapter09-suslintreepruning-ae1bbd09cc-prose-1",
+        "scope": "narrative",
+        "inline": 5,
+        "display": 0,
+        "source_expression_count": 5,
+        "rendered_expression_count": 5,
+        "source_dollar_accounting": {
+          "source": 10,
+          "math": 10,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math--suslintreepruning-ae1bbd09cc-prose-1-jechprotectedmath1a4d9eed995e60ffx0end-e068703b39",
+            "start": 421,
+            "end": 431,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\omega_1"
+          },
+          {
+            "id": "math--suslintreepruning-ae1bbd09cc-prose-1-jechprotectedmath1a4d9eed995e60ffx1end-485084a03d",
+            "start": 474,
+            "end": 484,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\aleph_1"
+          },
+          {
+            "id": "math--suslintreepruning-ae1bbd09cc-prose-1-jechprotectedmath1a4d9eed995e60ffx2end-2d8aa1769e",
+            "start": 769,
+            "end": 772,
+            "delimiter": "$",
+            "display": false,
+            "tex": "x"
+          },
+          {
+            "id": "math--suslintreepruning-ae1bbd09cc-prose-1-jechprotectedmath1a4d9eed995e60ffx3end-0d6f03ca8d",
+            "start": 931,
+            "end": 934,
+            "delimiter": "$",
+            "display": false,
+            "tex": "x"
+          },
+          {
+            "id": "math--suslintreepruning-ae1bbd09cc-prose-1-jechprotectedmath1a4d9eed995e60ffx4end-7687aba1f3",
+            "start": 1142,
+            "end": 1145,
+            "delimiter": "$",
+            "display": false,
+            "tex": "x"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter09/SuslinTreePruning.lean",
+        "context": "decl-Jech.Chapter09.omegaOne_countable_strict_bound-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter09/SuslinTreePruning.lean",
+        "context": "decl-Jech.Chapter09.suslinPrunedTree-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter09/SuslinTreePruning.lean",
+        "context": "decl-Jech.Chapter09.suslinPrunedTree_properties-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter09/SuslinTreePruning.lean",
+        "context": "decl-Jech.Chapter09.suslinPrunedTree_infinite_level-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter09/SuslinSampleLevels.lean",
+        "context": "module-jech-chapter09-suslinsamplelevels-e7f49a3bdb-prose-1",
+        "scope": "narrative",
+        "inline": 2,
+        "display": 0,
+        "source_expression_count": 2,
+        "rendered_expression_count": 2,
+        "source_dollar_accounting": {
+          "source": 4,
+          "math": 4,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math-suslinsamplelevels-e7f49a3bdb-prose-1-jechprotectedmatha8a67beeab52d156x0end-ffd5353226",
+            "start": 393,
+            "end": 403,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\omega_1"
+          },
+          {
+            "id": "math-suslinsamplelevels-e7f49a3bdb-prose-1-jechprotectedmatha8a67beeab52d156x1end-3aa062c268",
+            "start": 440,
+            "end": 448,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\alpha"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter09/SuslinSampleLevels.lean",
+        "context": "decl-Jech.Chapter09.suslin_common_splitting_level-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter09/SuslinSampleLevels.lean",
+        "context": "decl-Jech.Chapter09.suslinHistoryBound-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter09/SuslinSampleLevels.lean",
+        "context": "decl-Jech.Chapter09.suslin_sample_levels-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter09/SuslinSampleLevels.lean",
+        "context": "decl-Jech.Chapter09.suslin_sample_below_bound-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter09/SuslinNormalTree.lean",
+        "context": "module-jech-chapter09-suslinnormaltree-0e63604d97-prose-1",
+        "scope": "narrative",
+        "inline": 3,
+        "display": 0,
+        "source_expression_count": 3,
+        "rendered_expression_count": 3,
+        "source_dollar_accounting": {
+          "source": 6,
+          "math": 6,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math-9-suslinnormaltree-0e63604d97-prose-1-jechprotectedmath2cd88bffb47b3354x0end-51b24400d4",
+            "start": 194,
+            "end": 202,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\alpha"
+          },
+          {
+            "id": "math-9-suslinnormaltree-0e63604d97-prose-1-jechprotectedmath2cd88bffb47b3354x1end-1f49a98d2f",
+            "start": 254,
+            "end": 262,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\alpha"
+          },
+          {
+            "id": "math-9-suslinnormaltree-0e63604d97-prose-1-jechprotectedmath2cd88bffb47b3354x2end-74c02983dd",
+            "start": 857,
+            "end": 865,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\alpha"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter09/SuslinNormalTree.lean",
+        "context": "decl-Jech.Chapter09.suslinNormalizedCarrier-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter09/SuslinNormalTree.lean",
+        "context": "decl-Jech.Chapter09.suslin_tree_normalization-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter09/SuslinIntervals.lean",
+        "context": "module-jech-chapter09-suslinintervals-d5718798f4-prose-1",
+        "scope": "narrative",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter09/SuslinIntervals.lean",
+        "context": "decl-Jech.Chapter09.SuslinIntervalLT-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter09/SuslinIntervals.lean",
+        "context": "decl-Jech.Chapter09.suslinOpenInterval-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter09/SuslinIntervals.lean",
+        "context": "decl-Jech.Chapter09.suslin_sample_intervals-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter09/SuslinIntervals.lean",
+        "context": "decl-Jech.Chapter09.suslin_interval_dichotomy-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter09/SuslinIntervals.lean",
+        "context": "decl-Jech.Chapter09.suslinOpenInterval_subset-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter09/SuslinIntervalTree.lean",
+        "context": "module-jech-chapter09-suslinintervaltree-6795e2a1d9-prose-1",
+        "scope": "narrative",
+        "inline": 3,
+        "display": 0,
+        "source_expression_count": 3,
+        "rendered_expression_count": 3,
+        "source_dollar_accounting": {
+          "source": 6,
+          "math": 6,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math-suslinintervaltree-6795e2a1d9-prose-1-jechprotectedmathdd043bac9cb3e15dx0end-a2e768d60f",
+            "start": 929,
+            "end": 939,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\omega_1"
+          },
+          {
+            "id": "math-suslinintervaltree-6795e2a1d9-prose-1-jechprotectedmathdd043bac9cb3e15dx1end-635577f78f",
+            "start": 1014,
+            "end": 1024,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\omega_1"
+          },
+          {
+            "id": "math-suslinintervaltree-6795e2a1d9-prose-1-jechprotectedmathdd043bac9cb3e15dx2end-71d93635e3",
+            "start": 1159,
+            "end": 1169,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\omega_1"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter09/SuslinIntervalTree.lean",
+        "context": "decl-Jech.Chapter09.suslin_tree_of_line-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter09/SuslinBranchLine.lean",
+        "context": "module-jech-chapter09-suslinbranchline-5febdb30f9-prose-1",
+        "scope": "narrative",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter09/SuslinBranchLine.lean",
+        "context": "decl-Jech.Chapter09.suslinBranchCarrier-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter09/SuslinBranchLine.lean",
+        "context": "decl-Jech.Chapter09.SuslinBranchLT-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter09/SuslinBranchLine.lean",
+        "context": "decl-Jech.Chapter09.suslinBranchCone-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter09/SuslinBranchLine.lean",
+        "context": "decl-Jech.Chapter09.normal_suslin_branch_line-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter09/SuslinBranchLine.lean",
+        "context": "decl-Jech.Chapter09.suslin_line_of_normal_tree-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter09/SuslinBranchLine.lean",
+        "context": "decl-Jech.Chapter09.normal_suslin_branch_line_graph-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter09/SuslinEquivalence.lean",
+        "context": "module-jech-chapter09-suslinequivalence-29305b4ba6-prose-1",
+        "scope": "narrative",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter09/SuslinEquivalence.lean",
+        "context": "decl-Jech.Chapter09.suslinTree_relationGraph-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter09/SuslinEquivalence.lean",
+        "context": "decl-Jech.Chapter09.suslin_line_iff_suslin_tree-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter09/SuslinEquivalence.lean",
+        "context": "decl-Jech.Chapter09.suslin_order_graph_iff_suslin_tree_graph-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter09/SuslinEquivalence.lean",
+        "context": "decl-Jech.Chapter09.suslinHypothesis_iff_no_suslin_trees-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
       }
     ],
     "whole_source_dollar_accounting": {
-      "source": 3574,
-      "rendered_markdown": 3574,
+      "source": 3600,
+      "rendered_markdown": 3600,
       "lean_source_or_plain_comments": 0,
       "exact": true
     }
@@ -32863,7 +33839,7 @@
   "compiled_audit_comparison": {
     "status": "passed",
     "audit_status": "passed",
-    "audit_declaration_count": 809,
+    "audit_declaration_count": 841,
     "missing_from_reader": [],
     "reader_only": []
   },
@@ -64926,10 +65902,2515 @@
           "bytes": 19
         }
       ]
+    },
+    {
+      "path": "Jech/Chapter09/SuslinOrderCompletion.lean",
+      "title": "Removing endpoints and completing a Suslin line",
+      "kind": "main",
+      "anchor": "module-jech-chapter09-suslinordercompletion-c61470374c",
+      "source_sha256": "2a39c7c929b594404c0ab2db186fa76e5026385c9d605d0787c02139ac38e6f8",
+      "source_bytes": 19692,
+      "covered_bytes": 19692,
+      "source_characters": 18858,
+      "covered_characters": 18858,
+      "coverage_exact": true,
+      "narrative_blocks": 1,
+      "narrative_word_count": 207,
+      "visible_narrative_word_count": 51,
+      "folded_proof_word_count": 156,
+      "proofs": [
+        {
+          "id": "proof-module-jech-chapter09-suslinordercompletion-c61470374c-prose-1-1-afc94fc951",
+          "summary": "Preserving the countable chain condition and nonseparability",
+          "kind": "Proof",
+          "heading": "Removing endpoints and completing a Suslin line",
+          "closed_by_default": true,
+          "removed_open_attribute": false,
+          "path": "Jech/Chapter09/SuslinOrderCompletion.lean",
+          "context": "module-jech-chapter09-suslinordercompletion-c61470374c-prose-1"
+        }
+      ],
+      "exercises": [],
+      "narrative_math": {
+        "inline": 0,
+        "display": 0
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter09.strict_interval_nonempty",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter09-suslinordercompletion-jech-chapter09-strict-interval-nonempty-cc111bf08c",
+          "private": true,
+          "start": 1670,
+          "end": 1971,
+          "line": 42,
+          "metadata_comments": 0,
+          "exact_code_sha256": "9acd49cf37743acbe5dbadd64aa48efe2be816b84d493fc3adc7688d205f4c4d"
+        },
+        {
+          "name": "Jech.Chapter09.dense_restrict_order",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter09-suslinordercompletion-jech-chapter09-dense-restrict-order-2b8f57a7f7",
+          "private": true,
+          "start": 1971,
+          "end": 2192,
+          "line": 48,
+          "metadata_comments": 0,
+          "exact_code_sha256": "7782b521b4bc4a39d6fd6dafb6150e976b1e2bca25fdf1c1f9cfb4f7637778e2"
+        },
+        {
+          "name": "Jech.Chapter09.endpointFreeCore",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter09.endpointFreeCore",
+          "private": false,
+          "start": 2533,
+          "end": 2668,
+          "line": 57,
+          "metadata_comments": 1,
+          "exact_code_sha256": "773da0f9e7dddac33bce46f91b87d6782975b9feb59ff4c0ae887e1c7504424f"
+        },
+        {
+          "name": "Jech.Chapter09.endpointFreeCore_properties",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter09.endpointFreeCore_properties",
+          "private": false,
+          "start": 3087,
+          "end": 3929,
+          "line": 66,
+          "metadata_comments": 1,
+          "exact_code_sha256": "7458c0e25fd164ea1caca045484ae73f6704d4212730358e1eb3dba24840e408"
+        },
+        {
+          "name": "Jech.Chapter09.dense_suborder_ccc",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter09-suslinordercompletion-jech-chapter09-dense-suborder-ccc-fa1e6c9b50",
+          "private": true,
+          "start": 3929,
+          "end": 7147,
+          "line": 86,
+          "metadata_comments": 0,
+          "exact_code_sha256": "28d56bc530d12f2c24c559e9f61ebb76c46e7d363d1f37cf51b72a80d98edb39"
+        },
+        {
+          "name": "Jech.Chapter09.dense_superorder_ccc",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter09-suslinordercompletion-jech-chapter09-dense-superorder-ccc-199f759831",
+          "private": true,
+          "start": 7147,
+          "end": 9150,
+          "line": 150,
+          "metadata_comments": 0,
+          "exact_code_sha256": "cca7a8e37d0f11abb6d017ac2cfafe1c2b3e585d1ac143c0a056250d5973ccbd"
+        },
+        {
+          "name": "Jech.Chapter09.denseSuborder_ccc_iff",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter09.denseSuborder_ccc_iff",
+          "private": false,
+          "start": 9553,
+          "end": 9833,
+          "line": 198,
+          "metadata_comments": 1,
+          "exact_code_sha256": "6331d4880e3e257030d0b2f975bec9211968356bd55d676ef2c01f186fb7fd77"
+        },
+        {
+          "name": "Jech.Chapter09.denseSuborder_separable_iff",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter09.denseSuborder_separable_iff",
+          "private": false,
+          "start": 10261,
+          "end": 11871,
+          "line": 210,
+          "metadata_comments": 1,
+          "exact_code_sha256": "42c1216201c4373a984388cf3b6da4190ed635a62960090a8f2532451213b844"
+        },
+        {
+          "name": "Jech.Chapter09.interval_basis_order_agreement",
+          "kind": "theorem",
+          "anchor": "decl-hapter09-suslinordercompletion-jech-chapter09-interval-basis-order-agreement-13caa95ac2",
+          "private": true,
+          "start": 11871,
+          "end": 12729,
+          "line": 243,
+          "metadata_comments": 0,
+          "exact_code_sha256": "53ef86de2b95f9a28b7d7bbc29a4b4626501d1b5baf90b32f221d9f6bbffc8b6"
+        },
+        {
+          "name": "Jech.Chapter09.order_density_agreement",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter09-suslinordercompletion-jech-chapter09-order-density-agreement-e26f1f742e",
+          "private": true,
+          "start": 12729,
+          "end": 13107,
+          "line": 263,
+          "metadata_comments": 0,
+          "exact_code_sha256": "5a76d8341cda51f98ee863ad7b4db3576cd15e6a5553f3d1a068f7e2c7b24ad3"
+        },
+        {
+          "name": "Jech.Chapter09.order_complete_agreement",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter09-suslinordercompletion-jech-chapter09-order-complete-agreement-5f86441223",
+          "private": true,
+          "start": 13107,
+          "end": 14196,
+          "line": 271,
+          "metadata_comments": 0,
+          "exact_code_sha256": "04bba222a09cde8bf68e8f6723e359ff044c115bce1f3c51119cffaf72fbab05"
+        },
+        {
+          "name": "Jech.Chapter09.suslin_line_complete_noEndpoints",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter09.suslin_line_complete_noEndpoints",
+          "private": false,
+          "start": 14580,
+          "end": 16829,
+          "line": 301,
+          "metadata_comments": 1,
+          "exact_code_sha256": "b3d8dcca7438085394ee53e00b0909917e54c03fc2c66702495d8ceb708df37a"
+        },
+        {
+          "name": "Jech.Chapter09.suslinHypothesis_iff_no_suslin_lines",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter09.suslinHypothesis_iff_no_suslin_lines",
+          "private": false,
+          "start": 17411,
+          "end": 18839,
+          "line": 354,
+          "metadata_comments": 1,
+          "exact_code_sha256": "201aa93578393d947bba764ba0d07f4992c320cc5bd2e5fae25a421ed82e35eb"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 70,
+          "bytes": 70
+        },
+        {
+          "kind": "narrative",
+          "start": 70,
+          "end": 1483,
+          "bytes": 1413
+        },
+        {
+          "kind": "context",
+          "start": 1483,
+          "end": 1670,
+          "bytes": 187
+        },
+        {
+          "kind": "declaration",
+          "start": 1670,
+          "end": 1971,
+          "bytes": 321
+        },
+        {
+          "kind": "declaration",
+          "start": 1971,
+          "end": 2192,
+          "bytes": 229
+        },
+        {
+          "kind": "metadata",
+          "start": 2192,
+          "end": 2532,
+          "bytes": 340
+        },
+        {
+          "kind": "context",
+          "start": 2532,
+          "end": 2533,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 2533,
+          "end": 2668,
+          "bytes": 155
+        },
+        {
+          "kind": "metadata",
+          "start": 2668,
+          "end": 3086,
+          "bytes": 418
+        },
+        {
+          "kind": "context",
+          "start": 3086,
+          "end": 3087,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3087,
+          "end": 3929,
+          "bytes": 912
+        },
+        {
+          "kind": "declaration",
+          "start": 3929,
+          "end": 7147,
+          "bytes": 3392
+        },
+        {
+          "kind": "declaration",
+          "start": 7147,
+          "end": 9150,
+          "bytes": 2087
+        },
+        {
+          "kind": "metadata",
+          "start": 9150,
+          "end": 9552,
+          "bytes": 402
+        },
+        {
+          "kind": "context",
+          "start": 9552,
+          "end": 9553,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 9553,
+          "end": 9833,
+          "bytes": 290
+        },
+        {
+          "kind": "metadata",
+          "start": 9833,
+          "end": 10260,
+          "bytes": 427
+        },
+        {
+          "kind": "context",
+          "start": 10260,
+          "end": 10261,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 10261,
+          "end": 11871,
+          "bytes": 1686
+        },
+        {
+          "kind": "declaration",
+          "start": 11871,
+          "end": 12729,
+          "bytes": 930
+        },
+        {
+          "kind": "declaration",
+          "start": 12729,
+          "end": 13107,
+          "bytes": 410
+        },
+        {
+          "kind": "declaration",
+          "start": 13107,
+          "end": 14196,
+          "bytes": 1148
+        },
+        {
+          "kind": "metadata",
+          "start": 14196,
+          "end": 14579,
+          "bytes": 383
+        },
+        {
+          "kind": "context",
+          "start": 14579,
+          "end": 14580,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 14580,
+          "end": 16829,
+          "bytes": 2376
+        },
+        {
+          "kind": "metadata",
+          "start": 16829,
+          "end": 17410,
+          "bytes": 581
+        },
+        {
+          "kind": "context",
+          "start": 17410,
+          "end": 17411,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 17411,
+          "end": 18839,
+          "bytes": 1510
+        },
+        {
+          "kind": "context",
+          "start": 18839,
+          "end": 18858,
+          "bytes": 19
+        }
+      ]
+    },
+    {
+      "path": "Jech/Chapter09/SuslinTreePruning.lean",
+      "title": "Pruning a Suslin tree",
+      "kind": "main",
+      "anchor": "module-jech-chapter09-suslintreepruning-ae1bbd09cc",
+      "source_sha256": "0b63df575e8668476e874c8077f7c106d4a92497bec6708cd5be5ad5858b98d1",
+      "source_bytes": 12935,
+      "covered_bytes": 12935,
+      "source_characters": 12524,
+      "covered_characters": 12524,
+      "coverage_exact": true,
+      "narrative_blocks": 1,
+      "narrative_word_count": 194,
+      "visible_narrative_word_count": 39,
+      "folded_proof_word_count": 155,
+      "proofs": [
+        {
+          "id": "proof-module-jech-chapter09-suslintreepruning-ae1bbd09cc-prose-1-1-7ccc39a592",
+          "summary": "Existence of retained extensions and of infinite splitting levels",
+          "kind": "Proof",
+          "heading": "Pruning a Suslin tree",
+          "closed_by_default": true,
+          "removed_open_attribute": false,
+          "path": "Jech/Chapter09/SuslinTreePruning.lean",
+          "context": "module-jech-chapter09-suslintreepruning-ae1bbd09cc-prose-1"
+        }
+      ],
+      "exercises": [],
+      "narrative_math": {
+        "inline": 5,
+        "display": 0
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter09.suslin_omega_mem_omegaOne",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter09-suslintreepruning-jech-chapter09-suslin-omega-mem-omegaone-4c52df360e",
+          "private": true,
+          "start": 1597,
+          "end": 1711,
+          "line": 42,
+          "metadata_comments": 0,
+          "exact_code_sha256": "6bc1b49c4e43d1ca9508987f01f1169ae617850a98e3496b2cb988750c1387f6"
+        },
+        {
+          "name": "Jech.Chapter09.omegaOne_countable_strict_bound",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter09.omegaOne_countable_strict_bound",
+          "private": false,
+          "start": 2086,
+          "end": 3056,
+          "line": 51,
+          "metadata_comments": 1,
+          "exact_code_sha256": "940c3f08df53efb32d88723268881adc68e4ad104fa2ebc85132650a74f7efe6"
+        },
+        {
+          "name": "Jech.Chapter09.suslin_level_small",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter09-suslintreepruning-jech-chapter09-suslin-level-small-612570fa63",
+          "private": true,
+          "start": 3056,
+          "end": 3351,
+          "line": 66,
+          "metadata_comments": 0,
+          "exact_code_sha256": "9e6274b1ff4b55b5f5bd444a34a7e80070ac95dfb848fb8d42ff5192c21ccac1"
+        },
+        {
+          "name": "Jech.Chapter09.suslinPrunedTree",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter09.suslinPrunedTree",
+          "private": false,
+          "start": 3712,
+          "end": 3821,
+          "line": 77,
+          "metadata_comments": 1,
+          "exact_code_sha256": "6ce5836d3571e76cfb28c5c2f5dbd4adf57c2eeb9f260db4477a4f8e88fc2714"
+        },
+        {
+          "name": "Jech.Chapter09.pruned_downward",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter09-suslintreepruning-jech-chapter09-pruned-downward-1769336bbf",
+          "private": true,
+          "start": 3821,
+          "end": 4503,
+          "line": 80,
+          "metadata_comments": 0,
+          "exact_code_sha256": "037c5402f3148cc16152df975ea8e3404b7b6cbd31238c9a9404ae28c14ff455"
+        },
+        {
+          "name": "Jech.Chapter09.suslin_full_size",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter09-suslintreepruning-jech-chapter09-suslin-full-size-83974885b7",
+          "private": true,
+          "start": 4503,
+          "end": 5023,
+          "line": 94,
+          "metadata_comments": 0,
+          "exact_code_sha256": "05c1ffa0f615dbeb854db0ae1ebdd606e64f066f2921f70699d851e28ad38d77"
+        },
+        {
+          "name": "Jech.Chapter09.suslinPrunedTree_properties",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter09.suslinPrunedTree_properties",
+          "private": false,
+          "start": 5557,
+          "end": 8044,
+          "line": 113,
+          "metadata_comments": 1,
+          "exact_code_sha256": "dd30672974e10665882fe5c43d53033611eaea7f81da7aa65055a376a5781fbf"
+        },
+        {
+          "name": "Jech.Chapter09.branch_incomparable",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter09-suslintreepruning-jech-chapter09-branch-incomparable-67a93f7000",
+          "private": true,
+          "start": 8044,
+          "end": 8740,
+          "line": 158,
+          "metadata_comments": 0,
+          "exact_code_sha256": "7806c8e71e9d86c796f9a9fa58dcf893f0eff28802fb2a4450776981885cef69"
+        },
+        {
+          "name": "Jech.Chapter09.singleton_chain",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter09-suslintreepruning-jech-chapter09-singleton-chain-a5eb336401",
+          "private": true,
+          "start": 8740,
+          "end": 9076,
+          "line": 175,
+          "metadata_comments": 0,
+          "exact_code_sha256": "11fd5d486558a691f52ff55a8ab8a684c55ffb9c1c38955b117c0634ccac4d2a"
+        },
+        {
+          "name": "Jech.Chapter09.suslinPrunedTree_infinite_level",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter09.suslinPrunedTree_infinite_level",
+          "private": false,
+          "start": 9586,
+          "end": 12505,
+          "line": 190,
+          "metadata_comments": 1,
+          "exact_code_sha256": "4eebe323c716c769b6d597284867f839caf4782a78deaed40412a87ee2e6ce44"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 114,
+          "bytes": 114
+        },
+        {
+          "kind": "narrative",
+          "start": 114,
+          "end": 1410,
+          "bytes": 1296
+        },
+        {
+          "kind": "context",
+          "start": 1410,
+          "end": 1597,
+          "bytes": 187
+        },
+        {
+          "kind": "declaration",
+          "start": 1597,
+          "end": 1711,
+          "bytes": 117
+        },
+        {
+          "kind": "metadata",
+          "start": 1711,
+          "end": 2085,
+          "bytes": 378
+        },
+        {
+          "kind": "context",
+          "start": 2085,
+          "end": 2086,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 2086,
+          "end": 3056,
+          "bytes": 994
+        },
+        {
+          "kind": "declaration",
+          "start": 3056,
+          "end": 3351,
+          "bytes": 299
+        },
+        {
+          "kind": "metadata",
+          "start": 3351,
+          "end": 3711,
+          "bytes": 360
+        },
+        {
+          "kind": "context",
+          "start": 3711,
+          "end": 3712,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3712,
+          "end": 3821,
+          "bytes": 113
+        },
+        {
+          "kind": "declaration",
+          "start": 3821,
+          "end": 4503,
+          "bytes": 714
+        },
+        {
+          "kind": "declaration",
+          "start": 4503,
+          "end": 5023,
+          "bytes": 526
+        },
+        {
+          "kind": "metadata",
+          "start": 5023,
+          "end": 5556,
+          "bytes": 533
+        },
+        {
+          "kind": "context",
+          "start": 5556,
+          "end": 5557,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 5557,
+          "end": 8044,
+          "bytes": 2603
+        },
+        {
+          "kind": "declaration",
+          "start": 8044,
+          "end": 8740,
+          "bytes": 752
+        },
+        {
+          "kind": "declaration",
+          "start": 8740,
+          "end": 9076,
+          "bytes": 356
+        },
+        {
+          "kind": "metadata",
+          "start": 9076,
+          "end": 9585,
+          "bytes": 509
+        },
+        {
+          "kind": "context",
+          "start": 9585,
+          "end": 9586,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 9586,
+          "end": 12505,
+          "bytes": 3061
+        },
+        {
+          "kind": "context",
+          "start": 12505,
+          "end": 12524,
+          "bytes": 19
+        }
+      ]
+    },
+    {
+      "path": "Jech/Chapter09/SuslinSampleLevels.lean",
+      "title": "Levels that split every retained history",
+      "kind": "main",
+      "anchor": "module-jech-chapter09-suslinsamplelevels-e7f49a3bdb",
+      "source_sha256": "92bf9ff7746e65b09683612848eebc75ea063b790a60450e337fa096aa2becc5",
+      "source_bytes": 9664,
+      "covered_bytes": 9664,
+      "source_characters": 9391,
+      "covered_characters": 9391,
+      "coverage_exact": true,
+      "narrative_blocks": 1,
+      "narrative_word_count": 114,
+      "visible_narrative_word_count": 114,
+      "folded_proof_word_count": 0,
+      "proofs": [],
+      "exercises": [],
+      "narrative_math": {
+        "inline": 2,
+        "display": 0
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter09.omegaOneLimit",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter09-suslinsamplelevels-jech-chapter09-omegaonelimit-743f1547dd",
+          "private": true,
+          "start": 928,
+          "end": 1207,
+          "line": 27,
+          "metadata_comments": 0,
+          "exact_code_sha256": "ce17aa6a4864700f265c1af2a964c571772c5b90405b305e0f1c5cc3fd38751b"
+        },
+        {
+          "name": "Jech.Chapter09.infinite_level_persists",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter09-suslinsamplelevels-jech-chapter09-infinite-level-persists-a1ab68d19a",
+          "private": true,
+          "start": 1207,
+          "end": 2434,
+          "line": 32,
+          "metadata_comments": 0,
+          "exact_code_sha256": "779adaa33e95712596c85512758d97dfd581934bd448d7d4330db676e6e76f9e"
+        },
+        {
+          "name": "Jech.Chapter09.suslin_common_splitting_level",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter09.suslin_common_splitting_level",
+          "private": false,
+          "start": 3015,
+          "end": 4661,
+          "line": 62,
+          "metadata_comments": 1,
+          "exact_code_sha256": "f20c8223bd4ea4ba8c20a61142d1010f0e757258fc780fe7f20576846c017b44"
+        },
+        {
+          "name": "Jech.Chapter09.suslinHistoryBound",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter09.suslinHistoryBound",
+          "private": false,
+          "start": 4982,
+          "end": 5064,
+          "line": 100,
+          "metadata_comments": 1,
+          "exact_code_sha256": "a49fd7f3773f5fec343b9e704d0e0f925ea0ad51a26c123e827452b63d69f053"
+        },
+        {
+          "name": "Jech.Chapter09.suslinHistoryBound_mem",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter09-suslinsamplelevels-jech-chapter09-suslinhistorybound-mem-8ca944fa9d",
+          "private": true,
+          "start": 5064,
+          "end": 5295,
+          "line": 102,
+          "metadata_comments": 0,
+          "exact_code_sha256": "34207c13d0754d902015ec561af5af26093cc37ecb62d9abb82e0c2109132180"
+        },
+        {
+          "name": "Jech.Chapter09.suslinHistoryBound_small",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter09-suslinsamplelevels-jech-chapter09-suslinhistorybound-small-19e06e0055",
+          "private": true,
+          "start": 5295,
+          "end": 6587,
+          "line": 106,
+          "metadata_comments": 0,
+          "exact_code_sha256": "09a83248030c66e0c6226268f8c14779328a6a99f1c675c782bd5b971b953d76"
+        },
+        {
+          "name": "Jech.Chapter09.suslin_sample_levels",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter09.suslin_sample_levels",
+          "private": false,
+          "start": 7067,
+          "end": 8519,
+          "line": 140,
+          "metadata_comments": 1,
+          "exact_code_sha256": "d8bd0249b72ed9c280482491467f969aacf218617fdd21eb1726b5d7071744cc"
+        },
+        {
+          "name": "Jech.Chapter09.suslin_sample_below_bound",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter09.suslin_sample_below_bound",
+          "private": false,
+          "start": 8882,
+          "end": 9372,
+          "line": 177,
+          "metadata_comments": 1,
+          "exact_code_sha256": "50858aa8ce1b4178cb1f6e3ebf0676ea7e4b643155312a9bf389e71b8d49f16d"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 41,
+          "bytes": 41
+        },
+        {
+          "kind": "narrative",
+          "start": 41,
+          "end": 741,
+          "bytes": 700
+        },
+        {
+          "kind": "context",
+          "start": 741,
+          "end": 928,
+          "bytes": 187
+        },
+        {
+          "kind": "declaration",
+          "start": 928,
+          "end": 1207,
+          "bytes": 279
+        },
+        {
+          "kind": "declaration",
+          "start": 1207,
+          "end": 2434,
+          "bytes": 1278
+        },
+        {
+          "kind": "metadata",
+          "start": 2434,
+          "end": 3014,
+          "bytes": 580
+        },
+        {
+          "kind": "context",
+          "start": 3014,
+          "end": 3015,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3015,
+          "end": 4661,
+          "bytes": 1725
+        },
+        {
+          "kind": "metadata",
+          "start": 4661,
+          "end": 4981,
+          "bytes": 320
+        },
+        {
+          "kind": "context",
+          "start": 4981,
+          "end": 4982,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 4982,
+          "end": 5064,
+          "bytes": 82
+        },
+        {
+          "kind": "declaration",
+          "start": 5064,
+          "end": 5295,
+          "bytes": 245
+        },
+        {
+          "kind": "declaration",
+          "start": 5295,
+          "end": 6587,
+          "bytes": 1336
+        },
+        {
+          "kind": "metadata",
+          "start": 6587,
+          "end": 7066,
+          "bytes": 479
+        },
+        {
+          "kind": "context",
+          "start": 7066,
+          "end": 7067,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 7067,
+          "end": 8519,
+          "bytes": 1522
+        },
+        {
+          "kind": "metadata",
+          "start": 8519,
+          "end": 8881,
+          "bytes": 362
+        },
+        {
+          "kind": "context",
+          "start": 8881,
+          "end": 8882,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 8882,
+          "end": 9372,
+          "bytes": 505
+        },
+        {
+          "kind": "context",
+          "start": 9372,
+          "end": 9391,
+          "bytes": 19
+        }
+      ]
+    },
+    {
+      "path": "Jech/Chapter09/SuslinNormalTree.lean",
+      "title": "Lemma 9.13 — Normalization of Suslin trees",
+      "kind": "main",
+      "anchor": "module-jech-chapter09-suslinnormaltree-0e63604d97",
+      "source_sha256": "236aa626953c7c1df7bb0c5443251d2fc00ae6d5a0639a485eeb65db1f43324a",
+      "source_bytes": 17540,
+      "covered_bytes": 17540,
+      "source_characters": 17051,
+      "covered_characters": 17051,
+      "coverage_exact": true,
+      "narrative_blocks": 1,
+      "narrative_word_count": 221,
+      "visible_narrative_word_count": 61,
+      "folded_proof_word_count": 160,
+      "proofs": [
+        {
+          "id": "proof-module-jech-chapter09-suslinnormaltree-0e63604d97-prose-1-1-d1841dc832",
+          "summary": "Proof of Lemma 9.13",
+          "kind": "Proof",
+          "heading": "Lemma 9.13 — Normalization of Suslin trees",
+          "closed_by_default": true,
+          "removed_open_attribute": false,
+          "path": "Jech/Chapter09/SuslinNormalTree.lean",
+          "context": "module-jech-chapter09-suslinnormaltree-0e63604d97-prose-1"
+        }
+      ],
+      "exercises": [],
+      "narrative_math": {
+        "inline": 3,
+        "display": 0
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter09.sampledBase",
+          "kind": "def",
+          "anchor": "decl-jech-chapter09-suslinnormaltree-jech-chapter09-sampledbase-23695defb0",
+          "private": true,
+          "start": 1785,
+          "end": 1875,
+          "line": 47,
+          "metadata_comments": 0,
+          "exact_code_sha256": "48fca75010c53e4a9d0cefd32debe1c9b004d53471896d4dd6e1488b0a5bfde4"
+        },
+        {
+          "name": "Jech.Chapter09.sampledHistory",
+          "kind": "def",
+          "anchor": "decl-jech-chapter09-suslinnormaltree-jech-chapter09-sampledhistory-acea8e3ad8",
+          "private": true,
+          "start": 1875,
+          "end": 2009,
+          "line": 49,
+          "metadata_comments": 0,
+          "exact_code_sha256": "651e83572954e2e62110cf91244cfc404917e472cda67cdfe3c83e7c39b216c0"
+        },
+        {
+          "name": "Jech.Chapter09.suslinNormalizedCarrier",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter09.suslinNormalizedCarrier",
+          "private": false,
+          "start": 2453,
+          "end": 2725,
+          "line": 59,
+          "metadata_comments": 1,
+          "exact_code_sha256": "c4d17204ce4e2430679c52e2fe3fba6aa6c3ed1ac2535c231af9278fbdb2eaba"
+        },
+        {
+          "name": "Jech.Chapter09.sampledBase_lt",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter09-suslinnormaltree-jech-chapter09-sampledbase-lt-8abec685f6",
+          "private": true,
+          "start": 2725,
+          "end": 3109,
+          "line": 64,
+          "metadata_comments": 0,
+          "exact_code_sha256": "fb1f505ce7d24b3ce50c4431829c270e1be3cac90a0ced81f6e9b9eabccb2896"
+        },
+        {
+          "name": "Jech.Chapter09.sampledHistory_value",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter09-suslinnormaltree-jech-chapter09-sampledhistory-value-b4edd79361",
+          "private": true,
+          "start": 3109,
+          "end": 3297,
+          "line": 73,
+          "metadata_comments": 0,
+          "exact_code_sha256": "f47ea1c00f4e7042965bcf1ac89b58db8101a577667ca4056f3f580ab1072304"
+        },
+        {
+          "name": "Jech.Chapter09.sampledHistory_mem",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter09-suslinnormaltree-jech-chapter09-sampledhistory-mem-610706d644",
+          "private": true,
+          "start": 3297,
+          "end": 4127,
+          "line": 77,
+          "metadata_comments": 0,
+          "exact_code_sha256": "d62816325b02175c9badd876140a61b7c9a7059f81ba94d66e5ab6871645ba01"
+        },
+        {
+          "name": "Jech.Chapter09.sampledHistory_restrict",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter09-suslinnormaltree-jech-chapter09-sampledhistory-restrict-3d473fc4c4",
+          "private": true,
+          "start": 4127,
+          "end": 5312,
+          "line": 93,
+          "metadata_comments": 0,
+          "exact_code_sha256": "705d132fb9db8e08f3977a99fb0473f707672ba651cf68ff05c2f07240b3250a"
+        },
+        {
+          "name": "Jech.Chapter09.sampledTree_structure",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter09-suslinnormaltree-jech-chapter09-sampledtree-structure-7e64de40ae",
+          "private": true,
+          "start": 5312,
+          "end": 6985,
+          "line": 113,
+          "metadata_comments": 0,
+          "exact_code_sha256": "0664d173727c3c71d2f7a7b00a9bb19b11e64a710cb55489cce3b47bb61a3d43"
+        },
+        {
+          "name": "Jech.Chapter09.sampledTree_limit_separation",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter09-suslinnormaltree-jech-chapter09-sampledtree-limit-separation-9024d95314",
+          "private": true,
+          "start": 6985,
+          "end": 8412,
+          "line": 144,
+          "metadata_comments": 0,
+          "exact_code_sha256": "dd19af22e16e39f35802b273eba440f5dc983d0b7e24cb12d509fff6d4611b14"
+        },
+        {
+          "name": "Jech.Chapter09.suslin_tree_normalization",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter09.suslin_tree_normalization",
+          "private": false,
+          "start": 8866,
+          "end": 17032,
+          "line": 178,
+          "metadata_comments": 1,
+          "exact_code_sha256": "8c7caf60efb4c5d730d80c4fe10484188a473fa75feea985d20ea22687e35233"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 126,
+          "bytes": 126
+        },
+        {
+          "kind": "narrative",
+          "start": 126,
+          "end": 1598,
+          "bytes": 1474
+        },
+        {
+          "kind": "context",
+          "start": 1598,
+          "end": 1785,
+          "bytes": 187
+        },
+        {
+          "kind": "declaration",
+          "start": 1785,
+          "end": 1875,
+          "bytes": 90
+        },
+        {
+          "kind": "declaration",
+          "start": 1875,
+          "end": 2009,
+          "bytes": 138
+        },
+        {
+          "kind": "metadata",
+          "start": 2009,
+          "end": 2452,
+          "bytes": 443
+        },
+        {
+          "kind": "context",
+          "start": 2452,
+          "end": 2453,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 2453,
+          "end": 2725,
+          "bytes": 285
+        },
+        {
+          "kind": "declaration",
+          "start": 2725,
+          "end": 3109,
+          "bytes": 399
+        },
+        {
+          "kind": "declaration",
+          "start": 3109,
+          "end": 3297,
+          "bytes": 195
+        },
+        {
+          "kind": "declaration",
+          "start": 3297,
+          "end": 4127,
+          "bytes": 859
+        },
+        {
+          "kind": "declaration",
+          "start": 4127,
+          "end": 5312,
+          "bytes": 1219
+        },
+        {
+          "kind": "declaration",
+          "start": 5312,
+          "end": 6985,
+          "bytes": 1739
+        },
+        {
+          "kind": "declaration",
+          "start": 6985,
+          "end": 8412,
+          "bytes": 1461
+        },
+        {
+          "kind": "metadata",
+          "start": 8412,
+          "end": 8865,
+          "bytes": 453
+        },
+        {
+          "kind": "context",
+          "start": 8865,
+          "end": 8866,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 8866,
+          "end": 17032,
+          "bytes": 8451
+        },
+        {
+          "kind": "context",
+          "start": 17032,
+          "end": 17051,
+          "bytes": 19
+        }
+      ]
+    },
+    {
+      "path": "Jech/Chapter09/SuslinIntervals.lean",
+      "title": "Sampled closed intervals of a Suslin line",
+      "kind": "main",
+      "anchor": "module-jech-chapter09-suslinintervals-d5718798f4",
+      "source_sha256": "ed9ddc6d13da423233b126d92873a205f6df85d7dfab61521e872e05a5287ae5",
+      "source_bytes": 10564,
+      "covered_bytes": 10564,
+      "source_characters": 10175,
+      "covered_characters": 10175,
+      "coverage_exact": true,
+      "narrative_blocks": 1,
+      "narrative_word_count": 108,
+      "visible_narrative_word_count": 108,
+      "folded_proof_word_count": 0,
+      "proofs": [],
+      "exercises": [],
+      "narrative_math": {
+        "inline": 0,
+        "display": 0
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter09.SuslinIntervalLT",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter09.SuslinIntervalLT",
+          "private": false,
+          "start": 1300,
+          "end": 1427,
+          "line": 34,
+          "metadata_comments": 1,
+          "exact_code_sha256": "05dba29a12010807b324bfcaeaee6a7ccb6b39b0dd496da9c8ce74214572a1b1"
+        },
+        {
+          "name": "Jech.Chapter09.suslinOpenInterval",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter09.suslinOpenInterval",
+          "private": false,
+          "start": 1729,
+          "end": 1852,
+          "line": 43,
+          "metadata_comments": 1,
+          "exact_code_sha256": "9a91ab8c09be9ca906eb4391d449dd6781d9795bfc1ffcb011a260bdfd04b4bc"
+        },
+        {
+          "name": "Jech.Chapter09.intervalEndpointSet",
+          "kind": "def",
+          "anchor": "decl-jech-chapter09-suslinintervals-jech-chapter09-intervalendpointset-601942a9a5",
+          "private": true,
+          "start": 1852,
+          "end": 1978,
+          "line": 46,
+          "metadata_comments": 0,
+          "exact_code_sha256": "c4801704b812a6a229f6d8be4e5444bf39f07cafc25e5584af8cf37c75c68df1"
+        },
+        {
+          "name": "Jech.Chapter09.AvoidsClosedInterval",
+          "kind": "def",
+          "anchor": "decl-jech-chapter09-suslinintervals-jech-chapter09-avoidsclosedinterval-e30dee6758",
+          "private": true,
+          "start": 1978,
+          "end": 2126,
+          "line": 49,
+          "metadata_comments": 0,
+          "exact_code_sha256": "347a63a7b922f393011067a7fe8ca2ee4d65e4dbc2515b79cbe84143ee0b896d"
+        },
+        {
+          "name": "Jech.Chapter09.pair_coords_mem",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter09-suslinintervals-jech-chapter09-pair-coords-mem-b14df7a874",
+          "private": true,
+          "start": 2126,
+          "end": 2357,
+          "line": 52,
+          "metadata_comments": 0,
+          "exact_code_sha256": "0cff635b10adc63ca88b623a3545ba74d61e438582f6d8f3112c63c65780d0d8"
+        },
+        {
+          "name": "Jech.Chapter09.avoidance_gap",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter09-suslinintervals-jech-chapter09-avoidance-gap-705ae5a9f1",
+          "private": true,
+          "start": 2357,
+          "end": 3510,
+          "line": 57,
+          "metadata_comments": 0,
+          "exact_code_sha256": "f3925fbe5c9a6b5d4710ae3e48a09d265618b7b212d3c8fb2ba162339c6e4a9e"
+        },
+        {
+          "name": "Jech.Chapter09.endpointSet_countable",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter09-suslinintervals-jech-chapter09-endpointset-countable-351fd67e7e",
+          "private": true,
+          "start": 3510,
+          "end": 4380,
+          "line": 88,
+          "metadata_comments": 0,
+          "exact_code_sha256": "141ec23177054e32b03e6783ac2edbb0f3f836832be63298b6509de1dc085812"
+        },
+        {
+          "name": "Jech.Chapter09.suslin_sample_intervals",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter09.suslin_sample_intervals",
+          "private": false,
+          "start": 4913,
+          "end": 7141,
+          "line": 114,
+          "metadata_comments": 1,
+          "exact_code_sha256": "da5ff04d6239bfdc54665fb6a52cbc250abae7d959691c9cf1f893e6cb6fc741"
+        },
+        {
+          "name": "Jech.Chapter09.outside_endpoints",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter09-suslinintervals-jech-chapter09-outside-endpoints-fdd13c54ad",
+          "private": true,
+          "start": 7141,
+          "end": 7666,
+          "line": 157,
+          "metadata_comments": 0,
+          "exact_code_sha256": "08c14ae659a6635de459e270853d40a6ed064c53884f7826de6cdd49b5d84317"
+        },
+        {
+          "name": "Jech.Chapter09.suslin_interval_dichotomy",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter09.suslin_interval_dichotomy",
+          "private": false,
+          "start": 8257,
+          "end": 9386,
+          "line": 180,
+          "metadata_comments": 1,
+          "exact_code_sha256": "84f04f0cbf2ddd928566f6c9148165fa36e2bf850d180b410cb4dddbd3e79434"
+        },
+        {
+          "name": "Jech.Chapter09.suslinOpenInterval_subset",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter09.suslinOpenInterval_subset",
+          "private": false,
+          "start": 9686,
+          "end": 10156,
+          "line": 207,
+          "metadata_comments": 1,
+          "exact_code_sha256": "b5eb0d0214336bd5bd7f936146048ae8711907c920fefe4686944953c175250e"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 68,
+          "bytes": 68
+        },
+        {
+          "kind": "narrative",
+          "start": 68,
+          "end": 766,
+          "bytes": 698
+        },
+        {
+          "kind": "context",
+          "start": 766,
+          "end": 953,
+          "bytes": 187
+        },
+        {
+          "kind": "metadata",
+          "start": 953,
+          "end": 1299,
+          "bytes": 346
+        },
+        {
+          "kind": "context",
+          "start": 1299,
+          "end": 1300,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 1300,
+          "end": 1427,
+          "bytes": 133
+        },
+        {
+          "kind": "metadata",
+          "start": 1427,
+          "end": 1728,
+          "bytes": 303
+        },
+        {
+          "kind": "context",
+          "start": 1728,
+          "end": 1729,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 1729,
+          "end": 1852,
+          "bytes": 127
+        },
+        {
+          "kind": "declaration",
+          "start": 1852,
+          "end": 1978,
+          "bytes": 126
+        },
+        {
+          "kind": "declaration",
+          "start": 1978,
+          "end": 2126,
+          "bytes": 162
+        },
+        {
+          "kind": "declaration",
+          "start": 2126,
+          "end": 2357,
+          "bytes": 246
+        },
+        {
+          "kind": "declaration",
+          "start": 2357,
+          "end": 3510,
+          "bytes": 1239
+        },
+        {
+          "kind": "declaration",
+          "start": 3510,
+          "end": 4380,
+          "bytes": 908
+        },
+        {
+          "kind": "metadata",
+          "start": 4380,
+          "end": 4912,
+          "bytes": 532
+        },
+        {
+          "kind": "context",
+          "start": 4912,
+          "end": 4913,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 4913,
+          "end": 7141,
+          "bytes": 2334
+        },
+        {
+          "kind": "declaration",
+          "start": 7141,
+          "end": 7666,
+          "bytes": 561
+        },
+        {
+          "kind": "metadata",
+          "start": 7666,
+          "end": 8256,
+          "bytes": 590
+        },
+        {
+          "kind": "context",
+          "start": 8256,
+          "end": 8257,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 8257,
+          "end": 9386,
+          "bytes": 1182
+        },
+        {
+          "kind": "metadata",
+          "start": 9386,
+          "end": 9685,
+          "bytes": 299
+        },
+        {
+          "kind": "context",
+          "start": 9685,
+          "end": 9686,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 9686,
+          "end": 10156,
+          "bytes": 499
+        },
+        {
+          "kind": "context",
+          "start": 10156,
+          "end": 10175,
+          "bytes": 19
+        }
+      ]
+    },
+    {
+      "path": "Jech/Chapter09/SuslinIntervalTree.lean",
+      "title": "Lemma 9.14(a) — From a Suslin line to a Suslin tree",
+      "kind": "main",
+      "anchor": "module-jech-chapter09-suslinintervaltree-6795e2a1d9",
+      "source_sha256": "732053a4512a2d1d64b9bfcac00599fff0a394c7d6ac58f1e3817b3a4eb0a6b3",
+      "source_bytes": 15736,
+      "covered_bytes": 15736,
+      "source_characters": 15031,
+      "covered_characters": 15031,
+      "coverage_exact": true,
+      "narrative_blocks": 1,
+      "narrative_word_count": 170,
+      "visible_narrative_word_count": 40,
+      "folded_proof_word_count": 130,
+      "proofs": [
+        {
+          "id": "proof-module-jech-chapter09-suslinintervaltree-6795e2a1d9-prose-1-1-6dd3a5b651",
+          "summary": "Countability of antichains and chains",
+          "kind": "Proof",
+          "heading": "Lemma 9.14(a) — From a Suslin line to a Suslin tree",
+          "closed_by_default": true,
+          "removed_open_attribute": false,
+          "path": "Jech/Chapter09/SuslinIntervalTree.lean",
+          "context": "module-jech-chapter09-suslinintervaltree-6795e2a1d9-prose-1"
+        }
+      ],
+      "exercises": [],
+      "narrative_math": {
+        "inline": 3,
+        "display": 0
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter09.IntervalSampling",
+          "kind": "structure",
+          "anchor": "decl-jech-chapter09-suslinintervaltree-jech-chapter09-intervalsampling-b686ae2c15",
+          "private": true,
+          "start": 1452,
+          "end": 1987,
+          "line": 41,
+          "metadata_comments": 0,
+          "exact_code_sha256": "367d3ea58944d97caa2cf13bde63de317083c4cd76962461b7d3a25421ed92a7"
+        },
+        {
+          "name": "Jech.Chapter09.coords_mem",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter09-suslinintervaltree-jech-chapter09-coords-mem-c569556b2a",
+          "private": true,
+          "start": 1987,
+          "end": 2213,
+          "line": 50,
+          "metadata_comments": 0,
+          "exact_code_sha256": "3df7d356a9659c2fbe00a44d11389a73c494593527852efd81734f9e852994c0"
+        },
+        {
+          "name": "Jech.Chapter09.interval_code_open_nonempty",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter09-suslinintervaltree-jech-chapter09-interval-code-open-nonempty-3f0153a086",
+          "private": true,
+          "start": 2213,
+          "end": 2550,
+          "line": 55,
+          "metadata_comments": 0,
+          "exact_code_sha256": "1f6beb4d30318b48aed2c29be2e97becfa3d444738ff795c9d17be8ae9b6d36d"
+        },
+        {
+          "name": "Jech.Chapter09.IntervalSampling.ran_at",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter09-suslinintervaltree-jech-chapter09-intervalsampling-ran-at-6b53757b6d",
+          "private": true,
+          "start": 2550,
+          "end": 2759,
+          "line": 62,
+          "metadata_comments": 0,
+          "exact_code_sha256": "16c95e125324f1775bd3bac2643b44db7c8af5975804e458f08a5f1141fd7d07"
+        },
+        {
+          "name": "Jech.Chapter09.IntervalSampling.ran_index",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter09-suslinintervaltree-jech-chapter09-intervalsampling-ran-index-cfad6dd22a",
+          "private": true,
+          "start": 2759,
+          "end": 3050,
+          "line": 67,
+          "metadata_comments": 0,
+          "exact_code_sha256": "0332f8fd7ba60b45d5540387248055ad79d47adeab22248a3629bdc7209b6d67"
+        },
+        {
+          "name": "Jech.Chapter09.IntervalSampling.ran_ordered",
+          "kind": "theorem",
+          "anchor": "decl-ech-chapter09-suslinintervaltree-jech-chapter09-intervalsampling-ran-ordered-e5c8c6a6cc",
+          "private": true,
+          "start": 3050,
+          "end": 3280,
+          "line": 73,
+          "metadata_comments": 0,
+          "exact_code_sha256": "fb7a096ab6924c0d1a8d068174dec8e1d9dd83c4e89668fe1b059015366c8211"
+        },
+        {
+          "name": "Jech.Chapter09.IntervalSampling.open_nonempty",
+          "kind": "theorem",
+          "anchor": "decl-h-chapter09-suslinintervaltree-jech-chapter09-intervalsampling-open-nonempty-52e6d950bf",
+          "private": true,
+          "start": 3280,
+          "end": 3548,
+          "line": 78,
+          "metadata_comments": 0,
+          "exact_code_sha256": "f108a5e6357d7803c825532b70124ba3559f403645dd2b38d630afc2b7bc9951"
+        },
+        {
+          "name": "Jech.Chapter09.IntervalSampling.forward",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter09-suslinintervaltree-jech-chapter09-intervalsampling-forward-a3af16ecab",
+          "private": true,
+          "start": 3548,
+          "end": 4109,
+          "line": 83,
+          "metadata_comments": 0,
+          "exact_code_sha256": "679f7d78c7b6d6ebb5480e7a7ce3e2111cd422a65887ffb94bfd655385ad3f87"
+        },
+        {
+          "name": "Jech.Chapter09.IntervalSampling.injection",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter09-suslinintervaltree-jech-chapter09-intervalsampling-injection-be3603422a",
+          "private": true,
+          "start": 4109,
+          "end": 4822,
+          "line": 93,
+          "metadata_comments": 0,
+          "exact_code_sha256": "238a02f6dabfaa2a36174f52f06671218d0a37345cf2430c9dcd5a56195ea9d5"
+        },
+        {
+          "name": "Jech.Chapter09.IntervalSampling.strict_order",
+          "kind": "theorem",
+          "anchor": "decl-ch-chapter09-suslinintervaltree-jech-chapter09-intervalsampling-strict-order-e7ba224678",
+          "private": true,
+          "start": 4822,
+          "end": 5377,
+          "line": 106,
+          "metadata_comments": 0,
+          "exact_code_sha256": "94084bf7b87a79bfdf4236591845bb4d4ab777a54b4cfc46f7f7d9f7c3b565e0"
+        },
+        {
+          "name": "Jech.Chapter09.IntervalSampling.tree",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter09-suslinintervaltree-jech-chapter09-intervalsampling-tree-96e4d84608",
+          "private": true,
+          "start": 5377,
+          "end": 7345,
+          "line": 118,
+          "metadata_comments": 0,
+          "exact_code_sha256": "3f560f41a41eccd975845b35b98a7d53cc1348feb4bd75452299d8c0b686c2d2"
+        },
+        {
+          "name": "Jech.Chapter09.disjoint_interval_assignments_countable",
+          "kind": "theorem",
+          "anchor": "decl-09-suslinintervaltree-jech-chapter09-disjoint-interval-assignments-countable-a274e5c911",
+          "private": true,
+          "start": 7345,
+          "end": 8432,
+          "line": 165,
+          "metadata_comments": 0,
+          "exact_code_sha256": "ab8a293393846d5dc38e7440f19d951a4b317b78cb555cc408b1123222b2c1b1"
+        },
+        {
+          "name": "Jech.Chapter09.IntervalSampling.antichains",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter09-suslinintervaltree-jech-chapter09-intervalsampling-antichains-0d4c6c5312",
+          "private": true,
+          "start": 8432,
+          "end": 9500,
+          "line": 192,
+          "metadata_comments": 0,
+          "exact_code_sha256": "7322db1e44131b3f21a0a487f2d3022fd36971c154c33d93684c32ee1c7ec2da"
+        },
+        {
+          "name": "Jech.Chapter09.IntervalSampling.chains",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter09-suslinintervaltree-jech-chapter09-intervalsampling-chains-6caf29e0ab",
+          "private": true,
+          "start": 9500,
+          "end": 12429,
+          "line": 213,
+          "metadata_comments": 0,
+          "exact_code_sha256": "59688396bf0333c2ffec5092bfd28af8a422f57a68ceca45d62b8f2f475ec2c2"
+        },
+        {
+          "name": "Jech.Chapter09.suslin_tree_of_line",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter09.suslin_tree_of_line",
+          "private": false,
+          "start": 13046,
+          "end": 15012,
+          "line": 283,
+          "metadata_comments": 1,
+          "exact_code_sha256": "877964d8ae2f9bde4c2ffe33b43368bf284791dc2133fd87ce1f5615cb9ce57f"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 76,
+          "bytes": 76
+        },
+        {
+          "kind": "narrative",
+          "start": 76,
+          "end": 1265,
+          "bytes": 1191
+        },
+        {
+          "kind": "context",
+          "start": 1265,
+          "end": 1452,
+          "bytes": 187
+        },
+        {
+          "kind": "declaration",
+          "start": 1452,
+          "end": 1987,
+          "bytes": 566
+        },
+        {
+          "kind": "declaration",
+          "start": 1987,
+          "end": 2213,
+          "bytes": 241
+        },
+        {
+          "kind": "declaration",
+          "start": 2213,
+          "end": 2550,
+          "bytes": 365
+        },
+        {
+          "kind": "declaration",
+          "start": 2550,
+          "end": 2759,
+          "bytes": 221
+        },
+        {
+          "kind": "declaration",
+          "start": 2759,
+          "end": 3050,
+          "bytes": 319
+        },
+        {
+          "kind": "declaration",
+          "start": 3050,
+          "end": 3280,
+          "bytes": 241
+        },
+        {
+          "kind": "declaration",
+          "start": 3280,
+          "end": 3548,
+          "bytes": 280
+        },
+        {
+          "kind": "declaration",
+          "start": 3548,
+          "end": 4109,
+          "bytes": 584
+        },
+        {
+          "kind": "declaration",
+          "start": 4109,
+          "end": 4822,
+          "bytes": 744
+        },
+        {
+          "kind": "declaration",
+          "start": 4822,
+          "end": 5377,
+          "bytes": 581
+        },
+        {
+          "kind": "declaration",
+          "start": 5377,
+          "end": 7345,
+          "bytes": 2084
+        },
+        {
+          "kind": "declaration",
+          "start": 7345,
+          "end": 8432,
+          "bytes": 1174
+        },
+        {
+          "kind": "declaration",
+          "start": 8432,
+          "end": 9500,
+          "bytes": 1098
+        },
+        {
+          "kind": "declaration",
+          "start": 9500,
+          "end": 12429,
+          "bytes": 3119
+        },
+        {
+          "kind": "metadata",
+          "start": 12429,
+          "end": 13045,
+          "bytes": 618
+        },
+        {
+          "kind": "context",
+          "start": 13045,
+          "end": 13046,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 13046,
+          "end": 15012,
+          "bytes": 2027
+        },
+        {
+          "kind": "context",
+          "start": 15012,
+          "end": 15031,
+          "bytes": 19
+        }
+      ]
+    },
+    {
+      "path": "Jech/Chapter09/SuslinBranchLine.lean",
+      "title": "The order of maximal branches of a normal Suslin tree",
+      "kind": "main",
+      "anchor": "module-jech-chapter09-suslinbranchline-5febdb30f9",
+      "source_sha256": "c060b6d2a53c8411342f272dcb5c15647babad7ae7226116c792e4d154c0b527",
+      "source_bytes": 28795,
+      "covered_bytes": 28795,
+      "source_characters": 27707,
+      "covered_characters": 27707,
+      "coverage_exact": true,
+      "narrative_blocks": 1,
+      "narrative_word_count": 78,
+      "visible_narrative_word_count": 78,
+      "folded_proof_word_count": 0,
+      "proofs": [],
+      "exercises": [],
+      "narrative_math": {
+        "inline": 0,
+        "display": 0
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter09.suslinBranchCarrier",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter09.suslinBranchCarrier",
+          "private": false,
+          "start": 1196,
+          "end": 1302,
+          "line": 30,
+          "metadata_comments": 1,
+          "exact_code_sha256": "bf7686baf3af72d7f04854922e22346cf563da7068cbc7627c55ff9f156c953a"
+        },
+        {
+          "name": "Jech.Chapter09.branch_mem",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter09-suslinbranchline-jech-chapter09-branch-mem-370b676370",
+          "private": true,
+          "start": 1302,
+          "end": 1493,
+          "line": 33,
+          "metadata_comments": 0,
+          "exact_code_sha256": "92c93b975021234fe77e41050b6680b8328f3fbd383ae37967477501ebc43539"
+        },
+        {
+          "name": "Jech.Chapter09.height_mem_branchLength",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter09-suslinbranchline-jech-chapter09-height-mem-branchlength-0ff7d6de81",
+          "private": true,
+          "start": 1493,
+          "end": 1748,
+          "line": 37,
+          "metadata_comments": 0,
+          "exact_code_sha256": "52c2195b7d17d1cc1c3e4028d67e077b4e2dcd0eb6c201f92d89f6e19d2ca3c3"
+        },
+        {
+          "name": "Jech.Chapter09.branchNode_before",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter09-suslinbranchline-jech-chapter09-branchnode-before-137c67b4d9",
+          "private": true,
+          "start": 1748,
+          "end": 2316,
+          "line": 42,
+          "metadata_comments": 0,
+          "exact_code_sha256": "62e14694ec30f05201538124e764553b32a28037813448184e712d74b32cb6fd"
+        },
+        {
+          "name": "Jech.Chapter09.branchNode_agrees_before",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter09-suslinbranchline-jech-chapter09-branchnode-agrees-before-f37a0abb6f",
+          "private": true,
+          "start": 2316,
+          "end": 2899,
+          "line": 54,
+          "metadata_comments": 0,
+          "exact_code_sha256": "2685f3a3e9f35b9f8c5fe78c1bd15761c41d242e4448781a61fc5ffe651bbc59"
+        },
+        {
+          "name": "Jech.Chapter09.branches_difference",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter09-suslinbranchline-jech-chapter09-branches-difference-a9b97240ac",
+          "private": true,
+          "start": 2899,
+          "end": 3954,
+          "line": 65,
+          "metadata_comments": 0,
+          "exact_code_sha256": "1f4865d39e2cf04792fbbf8cb7df467754a91e548d128aa5a0c8d94e4edbfbe9"
+        },
+        {
+          "name": "Jech.Chapter09.first_branch_difference",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter09-suslinbranchline-jech-chapter09-first-branch-difference-87b85c0df2",
+          "private": true,
+          "start": 3954,
+          "end": 5026,
+          "line": 90,
+          "metadata_comments": 0,
+          "exact_code_sha256": "1518280d2c5a9c17230341252d5b60eee51a5978bdbf0534db8ff54a6a1110cf"
+        },
+        {
+          "name": "Jech.Chapter09.branch_history_eq",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter09-suslinbranchline-jech-chapter09-branch-history-eq-8aa74a0dac",
+          "private": true,
+          "start": 5026,
+          "end": 6256,
+          "line": 112,
+          "metadata_comments": 0,
+          "exact_code_sha256": "36d42421d373bc987a3683454e508bd030ee06e2ed0091078135131c8b9cae51"
+        },
+        {
+          "name": "Jech.Chapter09.first_difference_siblings",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter09-suslinbranchline-jech-chapter09-first-difference-siblings-b5b9e2715c",
+          "private": true,
+          "start": 6256,
+          "end": 8076,
+          "line": 132,
+          "metadata_comments": 0,
+          "exact_code_sha256": "83e8fe19d83aa15acb4a1cfb2f34588199afbe722c694c29df33d90958353061"
+        },
+        {
+          "name": "Jech.Chapter09.successorParent_unique",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter09-suslinbranchline-jech-chapter09-successorparent-unique-405a61241e",
+          "private": true,
+          "start": 8076,
+          "end": 8491,
+          "line": 165,
+          "metadata_comments": 0,
+          "exact_code_sha256": "cdc23eb4e6eaf7ebfe8af2aa2e06b7db11e5bbb222b339f9e554c83be45d17e0"
+        },
+        {
+          "name": "Jech.Chapter09.SuslinBranchLT",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter09.SuslinBranchLT",
+          "private": false,
+          "start": 8897,
+          "end": 9303,
+          "line": 176,
+          "metadata_comments": 1,
+          "exact_code_sha256": "c410d8829f7d7705714a162dc815855e9769ec89f1e66b8e389b43a8b4e97a93"
+        },
+        {
+          "name": "Jech.Chapter09.suslinBranch_linearOrder",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter09-suslinbranchline-jech-chapter09-suslinbranch-linearorder-f720f376ab",
+          "private": true,
+          "start": 9303,
+          "end": 11625,
+          "line": 183,
+          "metadata_comments": 0,
+          "exact_code_sha256": "ebd5235dd869de497429a14a050c291c885a14e7f8bfbaf7fb54fba1ec49adf0"
+        },
+        {
+          "name": "Jech.Chapter09.branch_through",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter09-suslinbranchline-jech-chapter09-branch-through-2d15ecb1e3",
+          "private": true,
+          "start": 11625,
+          "end": 12153,
+          "line": 223,
+          "metadata_comments": 0,
+          "exact_code_sha256": "b8cc7d8524ac3e2248f44e8ec42c7d1bfbe3b4c40f5b7dc0b4ca7fc6ec039a9f"
+        },
+        {
+          "name": "Jech.Chapter09.successor_in_branch",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter09-suslinbranchline-jech-chapter09-successor-in-branch-540077a25f",
+          "private": true,
+          "start": 12153,
+          "end": 12410,
+          "line": 231,
+          "metadata_comments": 0,
+          "exact_code_sha256": "7a9c98ac1cc142a53ad182af0079886832050467a6b2fd06728d82f05a21a5ff"
+        },
+        {
+          "name": "Jech.Chapter09.branches_agree_through",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter09-suslinbranchline-jech-chapter09-branches-agree-through-85c776789f",
+          "private": true,
+          "start": 12410,
+          "end": 12834,
+          "line": 235,
+          "metadata_comments": 0,
+          "exact_code_sha256": "cff1f7fe8fcf6d1f8ebd1fb3a248eba7c93594ca0608c6ad639cf60cc4bcc6ef"
+        },
+        {
+          "name": "Jech.Chapter09.prefix_node_comparison",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter09-suslinbranchline-jech-chapter09-prefix-node-comparison-3bb85ec031",
+          "private": true,
+          "start": 12834,
+          "end": 13785,
+          "line": 243,
+          "metadata_comments": 0,
+          "exact_code_sha256": "b7580e2052f0090150a94ce72e75f69c975bbbd75569decf9224e3e4d2be0304"
+        },
+        {
+          "name": "Jech.Chapter09.suslinBranchCone",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter09.suslinBranchCone",
+          "private": false,
+          "start": 14113,
+          "end": 14235,
+          "line": 266,
+          "metadata_comments": 1,
+          "exact_code_sha256": "2993a2987c8d3e184829b74ebcfb05030574323e2e31b43769c45a52947c546e"
+        },
+        {
+          "name": "Jech.Chapter09.cone_in_interval",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter09-suslinbranchline-jech-chapter09-cone-in-interval-468b45396d",
+          "private": true,
+          "start": 14235,
+          "end": 15392,
+          "line": 269,
+          "metadata_comments": 0,
+          "exact_code_sha256": "327f822d8787ea8205407725d3c2487994406a844172694353697a6b8383657b"
+        },
+        {
+          "name": "Jech.Chapter09.branchCone_convex",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter09-suslinbranchline-jech-chapter09-branchcone-convex-6a0d76a5e0",
+          "private": true,
+          "start": 15392,
+          "end": 17221,
+          "line": 288,
+          "metadata_comments": 0,
+          "exact_code_sha256": "345ee17cd681b5237a692209d9e6fd3a854109a3aa304ec75dd2ec5c0458c3ef"
+        },
+        {
+          "name": "Jech.Chapter09.omegaOne_isLimit",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter09-suslinbranchline-jech-chapter09-omegaone-islimit-e1b67f2fca",
+          "private": true,
+          "start": 17221,
+          "end": 17498,
+          "line": 322,
+          "metadata_comments": 0,
+          "exact_code_sha256": "36a327706284f23cd2b5ebee8cf843181fcffe53c57c2ca8527b5539e8c093ac"
+        },
+        {
+          "name": "Jech.Chapter09.suslin_successorLabels",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter09-suslinbranchline-jech-chapter09-suslin-successorlabels-59e1e7befa",
+          "private": true,
+          "start": 17498,
+          "end": 18751,
+          "line": 328,
+          "metadata_comments": 0,
+          "exact_code_sha256": "805c070f68d59fb2b28c4dcfbc4907700fd0577c46a7b163ade1323ad8ab9239"
+        },
+        {
+          "name": "Jech.Chapter09.suslinBranch_ccc",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter09-suslinbranchline-jech-chapter09-suslinbranch-ccc-8b9e9af057",
+          "private": true,
+          "start": 18751,
+          "end": 20961,
+          "line": 349,
+          "metadata_comments": 0,
+          "exact_code_sha256": "8c3a2dc25efcebc929f49eca44ca449b5727b6adfdfa4aafa1234bfc3e7c8f27"
+        },
+        {
+          "name": "Jech.Chapter09.suslinBranch_nonseparable",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter09-suslinbranchline-jech-chapter09-suslinbranch-nonseparable-7145cb5ec2",
+          "private": true,
+          "start": 20961,
+          "end": 23145,
+          "line": 390,
+          "metadata_comments": 0,
+          "exact_code_sha256": "2b88e7ddb6a9428093fb538923a74e3f7cf566918a5db5e424673aed71d84842"
+        },
+        {
+          "name": "Jech.Chapter09.normal_suslin_branch_line",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter09.normal_suslin_branch_line",
+          "private": false,
+          "start": 23818,
+          "end": 24457,
+          "line": 433,
+          "metadata_comments": 1,
+          "exact_code_sha256": "920aa8bc34f71db4b1571fd67e2b8245437f54147445225dfaed043ec70cec54"
+        },
+        {
+          "name": "Jech.Chapter09.suslin_line_of_normal_tree",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter09.suslin_line_of_normal_tree",
+          "private": false,
+          "start": 24805,
+          "end": 25140,
+          "line": 448,
+          "metadata_comments": 1,
+          "exact_code_sha256": "c77f4919acd65f68f7182073ef999defd0fb424a44246a2d9eea4626b0c20fb1"
+        },
+        {
+          "name": "Jech.Chapter09.normal_suslin_branch_line_graph",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter09.normal_suslin_branch_line_graph",
+          "private": false,
+          "start": 25618,
+          "end": 27688,
+          "line": 458,
+          "metadata_comments": 1,
+          "exact_code_sha256": "213f878ea578bcf8ccc1a84c67c402d09e4729845826ff42fa13ad6fceaf0c7f"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 214,
+          "bytes": 214
+        },
+        {
+          "kind": "narrative",
+          "start": 214,
+          "end": 693,
+          "bytes": 479
+        },
+        {
+          "kind": "context",
+          "start": 693,
+          "end": 880,
+          "bytes": 187
+        },
+        {
+          "kind": "metadata",
+          "start": 880,
+          "end": 1195,
+          "bytes": 317
+        },
+        {
+          "kind": "context",
+          "start": 1195,
+          "end": 1196,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 1196,
+          "end": 1302,
+          "bytes": 110
+        },
+        {
+          "kind": "declaration",
+          "start": 1302,
+          "end": 1493,
+          "bytes": 208
+        },
+        {
+          "kind": "declaration",
+          "start": 1493,
+          "end": 1748,
+          "bytes": 269
+        },
+        {
+          "kind": "declaration",
+          "start": 1748,
+          "end": 2316,
+          "bytes": 583
+        },
+        {
+          "kind": "declaration",
+          "start": 2316,
+          "end": 2899,
+          "bytes": 596
+        },
+        {
+          "kind": "declaration",
+          "start": 2899,
+          "end": 3954,
+          "bytes": 1097
+        },
+        {
+          "kind": "declaration",
+          "start": 3954,
+          "end": 5026,
+          "bytes": 1135
+        },
+        {
+          "kind": "declaration",
+          "start": 5026,
+          "end": 6256,
+          "bytes": 1272
+        },
+        {
+          "kind": "declaration",
+          "start": 6256,
+          "end": 8076,
+          "bytes": 1904
+        },
+        {
+          "kind": "declaration",
+          "start": 8076,
+          "end": 8491,
+          "bytes": 431
+        },
+        {
+          "kind": "metadata",
+          "start": 8491,
+          "end": 8896,
+          "bytes": 405
+        },
+        {
+          "kind": "context",
+          "start": 8896,
+          "end": 8897,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 8897,
+          "end": 9303,
+          "bytes": 448
+        },
+        {
+          "kind": "declaration",
+          "start": 9303,
+          "end": 11625,
+          "bytes": 2388
+        },
+        {
+          "kind": "declaration",
+          "start": 11625,
+          "end": 12153,
+          "bytes": 562
+        },
+        {
+          "kind": "declaration",
+          "start": 12153,
+          "end": 12410,
+          "bytes": 273
+        },
+        {
+          "kind": "declaration",
+          "start": 12410,
+          "end": 12834,
+          "bytes": 439
+        },
+        {
+          "kind": "declaration",
+          "start": 12834,
+          "end": 13785,
+          "bytes": 982
+        },
+        {
+          "kind": "metadata",
+          "start": 13785,
+          "end": 14112,
+          "bytes": 327
+        },
+        {
+          "kind": "context",
+          "start": 14112,
+          "end": 14113,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 14113,
+          "end": 14235,
+          "bytes": 129
+        },
+        {
+          "kind": "declaration",
+          "start": 14235,
+          "end": 15392,
+          "bytes": 1218
+        },
+        {
+          "kind": "declaration",
+          "start": 15392,
+          "end": 17221,
+          "bytes": 1890
+        },
+        {
+          "kind": "declaration",
+          "start": 17221,
+          "end": 17498,
+          "bytes": 277
+        },
+        {
+          "kind": "declaration",
+          "start": 17498,
+          "end": 18751,
+          "bytes": 1302
+        },
+        {
+          "kind": "declaration",
+          "start": 18751,
+          "end": 20961,
+          "bytes": 2336
+        },
+        {
+          "kind": "declaration",
+          "start": 20961,
+          "end": 23145,
+          "bytes": 2264
+        },
+        {
+          "kind": "metadata",
+          "start": 23145,
+          "end": 23817,
+          "bytes": 674
+        },
+        {
+          "kind": "context",
+          "start": 23817,
+          "end": 23818,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 23818,
+          "end": 24457,
+          "bytes": 677
+        },
+        {
+          "kind": "metadata",
+          "start": 24457,
+          "end": 24804,
+          "bytes": 349
+        },
+        {
+          "kind": "context",
+          "start": 24804,
+          "end": 24805,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 24805,
+          "end": 25140,
+          "bytes": 355
+        },
+        {
+          "kind": "metadata",
+          "start": 25140,
+          "end": 25617,
+          "bytes": 477
+        },
+        {
+          "kind": "context",
+          "start": 25617,
+          "end": 25618,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 25618,
+          "end": 27688,
+          "bytes": 2196
+        },
+        {
+          "kind": "context",
+          "start": 27688,
+          "end": 27707,
+          "bytes": 19
+        }
+      ]
+    },
+    {
+      "path": "Jech/Chapter09/SuslinEquivalence.lean",
+      "title": "Lemma 9.14 — Suslin lines and Suslin trees",
+      "kind": "main",
+      "anchor": "module-jech-chapter09-suslinequivalence-29305b4ba6",
+      "source_sha256": "594b11c2b1badc827cb3f2491b25f6143436d1f45cb29376eed1d97b852e8ea7",
+      "source_bytes": 6167,
+      "covered_bytes": 6167,
+      "source_characters": 5980,
+      "covered_characters": 5980,
+      "coverage_exact": true,
+      "narrative_blocks": 1,
+      "narrative_word_count": 130,
+      "visible_narrative_word_count": 17,
+      "folded_proof_word_count": 113,
+      "proofs": [
+        {
+          "id": "proof-module-jech-chapter09-suslinequivalence-29305b4ba6-prose-1-1-9d05a4ac1c",
+          "summary": "Proof of Lemma 9.14",
+          "kind": "Proof",
+          "heading": "Lemma 9.14 — Suslin lines and Suslin trees",
+          "closed_by_default": true,
+          "removed_open_attribute": false,
+          "path": "Jech/Chapter09/SuslinEquivalence.lean",
+          "context": "module-jech-chapter09-suslinequivalence-29305b4ba6-prose-1"
+        }
+      ],
+      "exercises": [],
+      "narrative_math": {
+        "inline": 0,
+        "display": 0
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter09.chain_order_agreement",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter09-suslinequivalence-jech-chapter09-chain-order-agreement-d714dddec5",
+          "private": true,
+          "start": 1306,
+          "end": 1695,
+          "line": 38,
+          "metadata_comments": 0,
+          "exact_code_sha256": "13a0651084cb169d744b6937fa5754d77692ccc3c2d339484182e85fe93ce3a0"
+        },
+        {
+          "name": "Jech.Chapter09.suslinTree_relationGraph",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter09.suslinTree_relationGraph",
+          "private": false,
+          "start": 2124,
+          "end": 3328,
+          "line": 54,
+          "metadata_comments": 1,
+          "exact_code_sha256": "742bc37646bdc713e22bbde864250081b94eb66d0cf26f4e62597e78c723bcb3"
+        },
+        {
+          "name": "Jech.Chapter09.suslin_line_iff_suslin_tree",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter09.suslin_line_iff_suslin_tree",
+          "private": false,
+          "start": 3711,
+          "end": 4152,
+          "line": 88,
+          "metadata_comments": 1,
+          "exact_code_sha256": "092ad9a6c255b890d7aa158b65ecbfcc2bd75017ff5c6d7e5dfcc110fe192d6b"
+        },
+        {
+          "name": "Jech.Chapter09.suslin_order_graph_iff_suslin_tree_graph",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter09.suslin_order_graph_iff_suslin_tree_graph",
+          "private": false,
+          "start": 4609,
+          "end": 5247,
+          "line": 107,
+          "metadata_comments": 1,
+          "exact_code_sha256": "4287663b791b8ba8fcafddb619fffffcb56be546aa948df817c63efe63055a61"
+        },
+        {
+          "name": "Jech.Chapter09.suslinHypothesis_iff_no_suslin_trees",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter09.suslinHypothesis_iff_no_suslin_trees",
+          "private": false,
+          "start": 5627,
+          "end": 5961,
+          "line": 126,
+          "metadata_comments": 1,
+          "exact_code_sha256": "ae335b3fcbf73a345c9fac469089cf712701316385711dfbfcc1f2dcf0a157f7"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 164,
+          "bytes": 164
+        },
+        {
+          "kind": "narrative",
+          "start": 164,
+          "end": 1119,
+          "bytes": 957
+        },
+        {
+          "kind": "context",
+          "start": 1119,
+          "end": 1306,
+          "bytes": 187
+        },
+        {
+          "kind": "declaration",
+          "start": 1306,
+          "end": 1695,
+          "bytes": 417
+        },
+        {
+          "kind": "metadata",
+          "start": 1695,
+          "end": 2123,
+          "bytes": 430
+        },
+        {
+          "kind": "context",
+          "start": 2123,
+          "end": 2124,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 2124,
+          "end": 3328,
+          "bytes": 1256
+        },
+        {
+          "kind": "metadata",
+          "start": 3328,
+          "end": 3710,
+          "bytes": 384
+        },
+        {
+          "kind": "context",
+          "start": 3710,
+          "end": 3711,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3711,
+          "end": 4152,
+          "bytes": 481
+        },
+        {
+          "kind": "metadata",
+          "start": 4152,
+          "end": 4608,
+          "bytes": 458
+        },
+        {
+          "kind": "context",
+          "start": 4608,
+          "end": 4609,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 4609,
+          "end": 5247,
+          "bytes": 682
+        },
+        {
+          "kind": "metadata",
+          "start": 5247,
+          "end": 5626,
+          "bytes": 379
+        },
+        {
+          "kind": "context",
+          "start": 5626,
+          "end": 5627,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 5627,
+          "end": 5961,
+          "bytes": 349
+        },
+        {
+          "kind": "context",
+          "start": 5961,
+          "end": 5980,
+          "bytes": 19
+        }
+      ]
     }
   ],
-  "html_bytes": 20906520,
-  "html_sha256": "d377539f99e2a4a12dd035597697eff361c68e20f0d746c0f590b385c83b2790",
+  "html_bytes": 23715824,
+  "html_sha256": "2c69c8121abecdec0c39c3a0ea441efbd380167318e042674fa597990357acc0",
   "chapter_progress_status": "in_progress",
-  "progress_ledger_sha256": "52825334d05b96080aebf3fc615bb73f41c3b9f5749ca1172c5f82bb875272e1"
+  "progress_ledger_sha256": "daa14743577de2eef6a295eb1e4242fcbc079ab1c9919ea17678ba91de6e8e4d"
 }

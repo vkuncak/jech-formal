@@ -1,6 +1,6 @@
-Jech audit passed: 9881 public mathematical declarations; kernel axioms [propext,
+Jech audit passed: 10254 public mathematical declarations; kernel axioms [propext,
  Classical.choice,
- Quot.sound]; 8882 retain documented universe-bootstrap paths; zero universe paths survive the bootstrap cut. Report: verification/overall-audit-report.json
+ Quot.sound]; 9254 retain documented universe-bootstrap paths; zero universe paths survive the bootstrap cut. Report: verification/overall-audit-report.json
 Finite-fragment audit passed: 4 roots; no ConLeche or full-foundation dependencies in types or bodies. Report: verification/finite-fragment-audit.json
 Representation audit passed for 8 roots with the documented bootstrap cuts. Excluded [Jech.Chapter05.InternalField,
  Jech.Chapter05.FieldEmbedding,
@@ -16,6 +16,13 @@ Representation audit passed for 8 roots with the documented bootstrap cuts. Excl
  Fin,
  Quotient].
 Representation audit passed for 47 roots with the documented bootstrap cuts. Excluded [Nat,
+ Int,
+ Rat,
+ List,
+ Fin,
+ Quotient,
+ ConLeche.SetTheory.vnat].
+Representation audit passed for 28 roots with the documented bootstrap cuts. Excluded [Nat,
  Int,
  Rat,
  List,

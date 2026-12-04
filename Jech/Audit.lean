@@ -94,6 +94,37 @@ The chapter progress ledger separately records material not yet formalized.
 ] excluding [Nat, Int, Rat, List, Fin, Quotient, ConLeche.SetTheory.vnat]
 
 #audit_set_representations [
+  Jech.Chapter09.suslin_line_complete_noEndpoints,
+  Jech.Chapter09.suslin_tree_normalization,
+  Jech.Chapter09.suslin_tree_of_line,
+  Jech.Chapter09.normal_suslin_branch_line_graph,
+  Jech.Chapter09.suslin_order_graph_iff_suslin_tree_graph,
+  Jech.Chapter10.sigmaSaturatedSetIdealOn_iff_quotient_ccc,
+  Jech.Chapter10.nullBranchPartition,
+  Jech.Chapter10.positiveSplitLevel_countable,
+  Jech.Chapter10.positiveSplitLevel_child_iff,
+  Jech.Chapter10.positiveSplitTree_no_uncountable_branch,
+  Jech.Chapter10.positiveSplitLevel_splits_positive,
+  Jech.Chapter10.countable_sequences_have_eventual_upper,
+  Jech.Chapter10.continuumScale_of_listing,
+  Jech.Chapter10.IsStronglyCompactCardinal.measurable,
+  Jech.Chapter10.fineConeFilter_eq_generatedFilter,
+  Jech.Chapter10.IsStronglyCompactCardinal.exists_fineMeasure,
+  Jech.Chapter10.IsSupercompactCardinal.measurable,
+  Jech.Chapter10.stronglyCompact_of_fineMeasures,
+  Jech.Chapter10.IsSupercompactCardinal.stronglyCompact,
+  Jech.Chapter10.countableTotalMeasureSum,
+  Jech.Chapter10.rationalUnitIntervalCover,
+  Jech.Chapter10.translatedUnitPieceMeasure,
+  Jech.Chapter10.binaryExpansionValue_bounds,
+  Jech.Chapter10.binaryExpansionPrefixes_separated,
+  Jech.Chapter11.lemma_11_15,
+  Jech.Chapter11.kuratowskiUlam,
+  Jech.Chapter11.lemma_11_17,
+  Jech.Chapter11.categoryQuotients_isomorphic
+] excluding [Nat, Int, Rat, List, Fin, Quotient, ConLeche.SetTheory.vnat]
+
+#audit_set_representations [
   Jech.Foundations.FiniteFragment.omegaClass_induction,
   Jech.Foundations.FiniteFragment.omegaClass_size_unique,
   Jech.Foundations.FiniteFragment.infinite_has_counted_subset,
