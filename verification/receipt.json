@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "completed_at_utc": "2026-12-04T13:43:40.259796+00:00",
+  "completed_at_utc": "2026-12-04T15:23:21.867517+00:00",
   "commands": [
     "python3 scripts/check_upstream.py",
     "lake build",
@@ -23,8 +23,8 @@
   "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
   "lake": "Lake version 5.0.0-src+611c117 (Lean version 4.36.0)",
   "upstream_commit": "f619b39396be03e2a51ee96aa9ff20f9df6f3b78",
-  "declaration_count": 8102,
-  "public_source_declaration_count": 8102,
+  "declaration_count": 8564,
+  "public_source_declaration_count": 8564,
   "kernel_axioms": [
     "propext",
     "Classical.choice",
@@ -45,7 +45,7 @@
     "scripts/test_checkpoint_tools.py": "08e3bcb2077e0e614deabd3ae256639631992034a658cc74bfb19ce6a58d99db",
     "scripts/test_render_textbook.py": "6068320a13ad8855bd0bcf50b09a5d08135e78853160c2cf6f1fefdac1dcfb51",
     "scripts/verify.sh": "5c23db4d60c4d9882044307c152eade213c86bccda84216cb8dd36633b5dc753",
-    "Jech/Foundations/AxiomAudit.lean": "f56d7685be551da51982f728b481d80346f7d2155d51dca268419bdd3d3f348b",
-    "Jech/Audit.lean": "61d576d708a2510e5117bbbce01a2c72ab331feb9aed46d2300c7befd863e1ce"
+    "Jech/Foundations/AxiomAudit.lean": "c3f8b9ce87ff5c8bed4171614bc9bb9348e24bcd4c7aca132839d6db75000dcf",
+    "Jech/Audit.lean": "ca4ddfa11993aaca5679269ba300910d5a32a79a26fb22f819b0c228f5ba4c57"
   }
 }

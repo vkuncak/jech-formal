@@ -48,6 +48,22 @@
       "title": "Ordinal arithmetic, associativity, and division"
     },
     {
+      "path": "Jech/Chapter02/BoundedGraphs.lean",
+      "title": "Building functions inside a product bound"
+    },
+    {
+      "path": "Jech/Chapter02/FiniteSequenceFolds.lean",
+      "title": "Finite recursion with actual update graphs"
+    },
+    {
+      "path": "Jech/Chapter02/FiniteOrdinalArithmetic.lean",
+      "title": "Addition of finite ordinals"
+    },
+    {
+      "path": "Jech/Chapter02/FiniteOrdinalReversal.lean",
+      "title": "Reversing a finite ordinal"
+    },
+    {
       "path": "Jech/Chapter02/GeometricOrders.lean",
       "title": "Order sums, products, and the meaning of arithmetic"
     },

@@ -30,10 +30,25 @@ variable uses the ordinal successor to shift the graph and preserves its
 normalized form. [Polynomial graph definitions](PolynomialGraphs.lean) ·
 [Coefficient shift](PolynomialGraphShift.lean)
 
-The two inverse comparison maps connect these graphs to `FieldPolynomial`
-and commute with multiplication by the variable. The numeral translation
-is in the bridge. This lets subsequent algebraic proofs move to graph
-operations one theorem at a time. [Representation bridge](PolynomialGraphBridge.lean)
+Fields are tuples of their carrier, constants, and operation graphs. The
+polynomial arithmetic uses these graphs, and both convolution and Horner
+evaluation use finite graph recursions. Division decreases the coefficient
+domain in omega. It gives Bézout identities and an injection of a nonzero
+polynomial's roots into its degree. [Field codes](FieldGraphs.lean) ·
+[Polynomial division](PolynomialGraphDivision.lean) · [Root bound](PolynomialGraphRootBounds.lean)
+
+Root adjunction forms an actual set of polynomial residue classes, gives
+the base embedding and root, and proves the universal property and
+algebraicity. The comparison with `InternalAdjoinRoot` is an isomorphism
+graph preserving both the base field and the root. [Root quotient](FieldGraphAdjoinRoot.lean) ·
+[Universal property](FieldGraphAdjoinEvaluation.lean) · [Comparison](FieldGraphAdjoinBridge.lean)
+
+The existence and uniqueness arguments use the bounded set of extensions
+and the set of partial embedding graphs, respectively. Their parameters
+and witnesses are sets. The comparison theorems connect the polynomial
+operations, evaluation, algebraicity, and closedness to the typed API.
+[Existence](FieldGraphAlgebraicClosureExistence.lean) ·
+[Uniqueness](FieldGraphAlgebraicClosureUniqueness.lean) · [Algebraicity comparison](FieldGraphAlgebraicityBridge.lean)
 
 ## Source hierarchy
 

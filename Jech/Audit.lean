@@ -21,3 +21,24 @@ The chapter progress ledger separately records material not yet formalized.
   Jech.Foundations.FiniteFragment.finiteSubsetSizes_represents,
   Jech.Foundations.FiniteFragment.infinity_equivalences_without_infinity
 ] "verification/finite-fragment-audit.json"
+
+#audit_set_representations [
+  Jech.Chapter05.FieldGraph.exists_polynomialDivision,
+  Jech.Chapter05.FieldGraph.PolynomialAdjoinData.of_irreducible,
+  Jech.Chapter05.FieldGraph.adjoinRoot_isAlgebraic,
+  Jech.Chapter05.exists_algebraicFieldGraph_extension_with_root,
+  Jech.Chapter05.fieldGraphAlgebraic_cardinalLE_finiteSequences,
+  Jech.Chapter05.IsFieldGraphAlgebraic.comp,
+  Jech.Chapter05.exists_fieldGraphAlgebraicClosure,
+  Jech.Chapter05.fieldGraphAlgebraicClosure_isomorphic_over
+] excluding [
+  Jech.Chapter05.InternalField,
+  Jech.Chapter05.FieldEmbedding,
+  Jech.Chapter05.FieldPolynomial,
+  Jech.Chapter05.FieldLaws,
+  Lean.Grind.Field,
+  Jech.Chapter03.finiteSequenceList,
+  Jech.Chapter04.naturalValue,
+  ConLeche.SetTheory.vnat,
+  Nat, Int, List, Fin, Quotient
+]

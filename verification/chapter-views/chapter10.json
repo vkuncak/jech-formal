@@ -4,8 +4,8 @@
   "chapter": 10,
   "scope": "Manifest-selected view of the passed overall audit; not an independent compilation",
   "parent_audit": "verification/overall-audit-report.json",
-  "parent_audit_sha256": "a9f7cd4e715dc86f7b8ac524b41a143695c96294ec09a07cb46d91e1b6f8c2be",
-  "parent_declaration_count": 8102,
+  "parent_audit_sha256": "e28c00161f765fa2a972e8527716e67c65869ac70f253592dbce35ba3f4f3415",
+  "parent_declaration_count": 8564,
   "declaration_count": 415,
   "declarations": [
     {
@@ -15715,16 +15715,14 @@
       "raw_body_paths": {
         "ConLeche.SetTheory.univChain_tg": [
           "Jech.Chapter10.ennIndexedSum_term_subset",
-          "Jech.Chapter01.value",
-          "ConLeche.SetTheory.sep",
+          "Jech.Chapter03.finiteSet_singleton",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.univChain_tg"
         ],
         "ConLeche.SetTheory.univChain_mem": [
           "Jech.Chapter10.ennIndexedSum_term_subset",
-          "Jech.Chapter01.value",
-          "ConLeche.SetTheory.sep",
+          "Jech.Chapter03.finiteSet_singleton",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.univChain_mem"
@@ -15732,15 +15730,14 @@
         "ConLeche.SetTheory.univChain": [
           "Jech.Chapter10.ennIndexedSum_term_subset",
           "Jech.Chapter03.finiteSet_singleton",
-          "Jech.Chapter01.FiniteSet",
-          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.univChain"
         ],
         "ConLeche.SetTheory.schoice": null,
         "ConLeche.SetTheory.regularity": [
           "Jech.Chapter10.ennIndexedSum_term_subset",
-          "Jech.Chapter01.value",
-          "ConLeche.SetTheory.sep",
+          "Jech.Chapter03.finiteSet_singleton",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.regularity"
@@ -27728,8 +27725,8 @@
         ],
         "ConLeche.SetTheory.mem_image": [
           "Jech.Chapter10.measure_finite_family_add",
-          "Jech.Chapter03.finiteSet_induction",
-          "Jech.Foundations.conLecheFiniteFragment",
+          "Jech.Chapter10.measure_binary_add",
+          "Jech.Chapter10.measurePairSequence_union",
           "ConLeche.SetTheory.mem_image"
         ],
         "ConLeche.SetTheory.image": [
@@ -27761,8 +27758,8 @@
         "ConLeche.SetTheory.regularity": null,
         "ConLeche.SetTheory.mem_image": [
           "Jech.Chapter10.measure_finite_family_add",
-          "Jech.Chapter03.finiteSet_induction",
-          "Jech.Foundations.conLecheFiniteFragment",
+          "Jech.Chapter10.measure_binary_add",
+          "Jech.Chapter10.measurePairSequence_union",
           "ConLeche.SetTheory.mem_image"
         ],
         "ConLeche.SetTheory.image": [
@@ -33916,8 +33913,8 @@
         "ConLeche.SetTheory.mem_image": [
           "Jech.Chapter10.probability_finite_family_sum_le_one",
           "Jech.Chapter10.measure_finite_family_add",
-          "Jech.Chapter03.finiteSet_induction",
-          "Jech.Foundations.conLecheFiniteFragment",
+          "Jech.Chapter10.measure_binary_add",
+          "Jech.Chapter10.measurePairSequence_union",
           "ConLeche.SetTheory.mem_image"
         ],
         "ConLeche.SetTheory.image": [
@@ -33952,8 +33949,8 @@
         "ConLeche.SetTheory.mem_image": [
           "Jech.Chapter10.probability_finite_family_sum_le_one",
           "Jech.Chapter10.measure_finite_family_add",
-          "Jech.Chapter03.finiteSet_induction",
-          "Jech.Foundations.conLecheFiniteFragment",
+          "Jech.Chapter10.measure_binary_add",
+          "Jech.Chapter10.measurePairSequence_union",
           "ConLeche.SetTheory.mem_image"
         ],
         "ConLeche.SetTheory.image": [

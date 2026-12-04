@@ -41,6 +41,54 @@ import Jech.Chapter05.FieldExtensionPoset
 import Jech.Chapter05.AlgebraicClosureExistence
 import Jech.Chapter05.FieldPartialEmbedding
 import Jech.Chapter05.AlgebraicClosureUniqueness
+import Jech.Chapter05.FieldGraphs
+import Jech.Chapter05.FieldGraphEmbeddings
+import Jech.Chapter05.FieldGraphBridge
+import Jech.Chapter05.FieldGraphEmbeddingBridge
+import Jech.Chapter05.PolynomialGraphArithmetic
+import Jech.Chapter05.PolynomialGraphDegree
+import Jech.Chapter05.FieldGraphFiniteSums
+import Jech.Chapter05.PolynomialGraphMultiplication
+import Jech.Chapter05.PolynomialGraphEvaluation
+import Jech.Chapter05.PolynomialGraphEvaluationLaws
+import Jech.Chapter05.PolynomialGraphEvaluationMultiplicative
+import Jech.Chapter05.PolynomialGraphArithmeticBridge
+import Jech.Chapter05.PolynomialGraphEvaluationBridge
+import Jech.Chapter05.PolynomialGraphDivision
+import Jech.Chapter05.PolynomialGraphMinimal
+import Jech.Chapter05.PolynomialGraphRootBounds
+import Jech.Chapter05.PolynomialGraphBezout
+import Jech.Chapter05.PolynomialGraphQuotient
+import Jech.Chapter05.PrincipalGraphCongruence
+import Jech.Chapter05.PrincipalGraphField
+import Jech.Chapter05.FieldGraphRingMap
+import Jech.Chapter05.FieldGraphAdjoinRoot
+import Jech.Chapter05.PolynomialGraphRingConditions
+import Jech.Chapter05.PolynomialGraphAdjoinIrreducible
+import Jech.Chapter05.FieldGraphAdjoinEvaluation
+import Jech.Chapter05.FieldGraphAdjoinBridge
+import Jech.Chapter05.FieldGraphAlgebraicity
+import Jech.Chapter05.PolynomialGraphTransport
+import Jech.Chapter05.PolynomialGraphTransportEvaluation
+import Jech.Chapter05.FieldGraphAlgebraicityBridge
+import Jech.Chapter05.FieldGraphFiniteSpans
+import Jech.Chapter05.FieldGraphSpanDependence
+import Jech.Chapter05.FieldGraphLinearDependence
+import Jech.Chapter05.FieldGraphAdjoinSpan
+import Jech.Chapter05.FieldGraphPolynomialSpans
+import Jech.Chapter05.FieldGraphAdjoinAlgebraic
+import Jech.Chapter05.FieldGraphAlgebraicRootExtension
+import Jech.Chapter05.FieldGraphAlgebraicInverse
+import Jech.Chapter05.FieldGraphSubfields
+import Jech.Chapter05.FieldGraphSetSpans
+import Jech.Chapter05.FieldGraphAlgebraicTower
+import Jech.Chapter05.FiniteFiberBounds
+import Jech.Chapter05.FieldGraphChainFunctions
+import Jech.Chapter05.FieldGraphExtensionPoset
+import Jech.Chapter05.FieldGraphTransport
+import Jech.Chapter05.FieldGraphReservoir
+import Jech.Chapter05.FieldGraphAlgebraicClosureExistence
+import Jech.Chapter05.FieldGraphAlgebraicClosureUniqueness
 import Jech.Chapter05.RealVectorSpaces
 import Jech.Chapter05.LinearFunctionals
 import Jech.Chapter05.LinearOnePointExtension
@@ -89,5 +137,5 @@ import Jech.Chapter05.HistoricalNotes
 
 Every numbered result 5.1–5.22, equation (5.1)–(5.23), and all twenty-nine exercises remain checked. Actual arbitrary-field vector-space bases and arbitrary compact products are retained. The Hahn–Banach application now proves the real dominated extension theorem and its seminorm/norm corollaries, with an actual operator-norm construction and an exactly norm-preserving extension. The zero-domain boundary is included and completeness of the vector space is unnecessary. This is the real-scalar formulation; a complex-scalar variant is not claimed.
 
-For every internal field, adjoining a root of an irreducible polynomial gives an actual quotient field and an embedding of the base. The size bound on algebraic extensions puts the candidates for Zorn’s lemma inside an internal set. Its maximal field is an algebraic closure. A second application of Zorn’s lemma to partial embeddings gives an isomorphism of any two such closures over their common base.
+For a field given by a tuple of sets, adjoining a root of an irreducible polynomial graph gives a field of actual residue classes and an embedding graph of the base. The size bound on algebraic extensions puts the candidates for Zorn’s lemma inside an internal set. Its maximal field is an algebraic closure. A second application of Zorn’s lemma to partial embedding graphs gives an isomorphism over the common base. The comparison theorems connect these constructions to the typed field and polynomial APIs.
 -/

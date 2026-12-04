@@ -333,4 +333,33 @@ elab "#audit_finite_fragment " "[" roots:ident,* "] " output:str : command => do
   logInfo m!"Finite-fragment audit passed: {roots.size} roots; no ConLeche or \
     full-foundation dependencies in types or bodies. Report: {path}"
 
+/-- Check that migrated declarations use none of the listed representation
+names or their namespace members in their compiled types and bodies. Follow
+resolved projections and binder types. The existing ConLeche bootstrap
+boundaries are left in place, and the ordinary universe audit still checks
+the raw paths to them. -/
+elab "#audit_set_representations " "[" roots:ident,* "] "
+    " excluding " "[" excluded:ident,* "]" : command => do
+  let env := (← getEnv).setExporting false
+  let roots := roots.getElems.map (·.getId)
+  let excluded := excluded.getElems.map (·.getId)
+  if roots.isEmpty || excluded.isEmpty then
+    throwError "Representation audit: supply roots and excluded names"
+  let graph := buildFullGraph env roots.toList
+  unless graph.missingDecls.isEmpty do
+    throwError "Representation audit: missing constants {graph.missingDecls.toArray}"
+  let forbidden := (graph.edges.toList.map Prod.fst).toArray.filter fun name =>
+    excluded.any (·.isPrefixOf (privateToUserName name))
+  let mut faults : Array String := #[]
+  for name in roots do
+    let paths := pathsFrom graph name bootstrapBoundaries forbidden
+    for namePrefix in excluded do
+      let hits := paths.toList.filter (fun (target, _) => namePrefix.isPrefixOf (privateToUserName target))
+      if let some (_, path) := (hits.toArray.qsort (fun a b => a.2.size < b.2.size))[0]? then
+        faults := faults.push (pathString path)
+  unless faults.isEmpty do
+    throwError "Representation audit: excluded dependencies:\n{String.intercalate "\n" faults.toList}"
+  logInfo m!"Representation audit passed for {roots.size} roots with the documented bootstrap cuts. \
+    Excluded {excluded.toList}."
+
 end Jech.Audit
