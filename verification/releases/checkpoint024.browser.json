@@ -1,0 +1,188 @@
+{
+  "status": "passed",
+  "chapters": [
+    {
+      "chapter": 5,
+      "html_sha256": "b43d7e9dd9ce53ef3110fc71303cb206d51d058dfb8d07ddf258098c3b668cfb",
+      "entry_mode": "file://, network offline",
+      "diagnostics": {
+        "mathErrors": [],
+        "mathCount": 1332,
+        "expectedMathCount": 1332,
+        "mathCoverageMatches": true,
+        "sourceFiles": 54,
+        "searchItems": 1128,
+        "proofCount": 106,
+        "expectedProofCount": 106,
+        "solutionCount": 29
+      },
+      "proof_panels": 106,
+      "initially_open_proofs": 0,
+      "initially_open_formalizations": 0,
+      "exercise_headings": [
+        "Exercise 5.2: counting finite subsets of an infinite set",
+        "Exercise 5.1: a continuum-sized set with no perfect subset",
+        "Exercise 5.1: protecting two selections at every stage",
+        "Exercise 5.3: how large can the whole order be?",
+        "Exercise 5.4: a linear order on a power set",
+        "Exercise 5.5: partial choice functions ordered by extension",
+        "Exercise 5.6: making finite witnesses simultaneous",
+        "Exercise 5.7: extending finite selections",
+        "Exercise 5.9: replacing disjoint fibres",
+        "Exercise 5.10: replacing product fibres",
+        "Exercise 5.11: a product of growing finite factors",
+        "Exercise 5.12: the first omega many alephs",
+        "Exercise 5.13: two consecutive countable blocks",
+        "Exercise 5.16: an uncountable block with a countable tail",
+        "Exercise 5.17: the exact indexed sum",
+        "Exercise 5.15: a uniform continuum offset is finite",
+        "Exercise 5.15: a uniform shift must be finite",
+        "Exercise 5.14",
+        "Exercise 5.21",
+        "Exercise 5.22",
+        "Exercise 5.23",
+        "Exercise 5.18",
+        "Exercise 5.19",
+        "Exercise 5.20",
+        "Exercise 5.24",
+        "Exercise 5.25",
+        "Exercise 5.26",
+        "Exercise 5.27",
+        "Exercise 5.28",
+        "Exercise 5.29",
+        "Exercise 5.8: the actual Milner\u2013Rado ordinal cover",
+        "Exercise 5.8: the Milner\u2013Rado paradox"
+      ],
+      "heading_weights": [
+        "700"
+      ],
+      "missing_anchor_targets": [],
+      "search_opens_lean": true,
+      "mobile_document_width": 390,
+      "javascript_errors": [],
+      "external_requests": [],
+      "status": "passed"
+    },
+    {
+      "chapter": 9,
+      "html_sha256": "e899595e43cdc429ce52ac05efe59e002a6c4b5968788bff377be3c0e08b81ad",
+      "entry_mode": "file://, network offline",
+      "diagnostics": {
+        "mathErrors": [],
+        "mathCount": 1681,
+        "expectedMathCount": 1681,
+        "mathCoverageMatches": true,
+        "sourceFiles": 88,
+        "searchItems": 1623,
+        "proofCount": 114,
+        "expectedProofCount": 114,
+        "solutionCount": 14
+      },
+      "proof_panels": 114,
+      "initially_open_proofs": 0,
+      "initially_open_formalizations": 0,
+      "exercise_headings": [
+        "Exercise 9.1(i)",
+        "Exercise 9.1(ii)",
+        "Exercise 9.13: the simultaneous relation fails on omega",
+        "Exercise 9.5 \u2014 K\u00f6nig's lemma",
+        "Exercise 9.7",
+        "Exercise 9.6",
+        "Exercise 9.8",
+        "Exercise 9.11",
+        "Exercise 9.12: the stationary almost-disjoint family",
+        "Exercise 9.10",
+        "Exercise 9.9",
+        "Exercise 9.4",
+        "Exercise 9.3",
+        "Exercise 9.2"
+      ],
+      "heading_weights": [
+        "700"
+      ],
+      "missing_anchor_targets": [],
+      "search_opens_lean": true,
+      "mobile_document_width": 390,
+      "javascript_errors": [],
+      "external_requests": [],
+      "status": "passed"
+    },
+    {
+      "chapter": 10,
+      "html_sha256": "e7da5e66cb564d32cfd5cc235890e4f3db272f45d0d6815cdb3c9437680aaaf7",
+      "entry_mode": "file://, network offline",
+      "diagnostics": {
+        "mathErrors": [],
+        "mathCount": 900,
+        "expectedMathCount": 900,
+        "mathCoverageMatches": true,
+        "sourceFiles": 63,
+        "searchItems": 913,
+        "proofCount": 63,
+        "expectedProofCount": 63,
+        "solutionCount": 3
+      },
+      "proof_panels": 63,
+      "initially_open_proofs": 0,
+      "initially_open_formalizations": 0,
+      "exercise_headings": [
+        "Exercise 10.4: two-valued measures and complete ultrafilters",
+        "Exercise 10.4 \u2014 The measure and ultrafilter forms agree",
+        "The set in Exercise 10.1",
+        "Assembling the family used in Exercise 10.1",
+        "Exercise 10.1: a Vitali set is not Lebesgue measurable",
+        "Exercise 10.1 \u2014 A Vitali set is not Lebesgue measurable",
+        "Exercise 10.5: the diagonal function characterizes normality",
+        "Exercise 10.5"
+      ],
+      "heading_weights": [
+        "700"
+      ],
+      "missing_anchor_targets": [],
+      "search_opens_lean": true,
+      "mobile_document_width": 390,
+      "javascript_errors": [],
+      "external_requests": [],
+      "status": "passed"
+    },
+    {
+      "chapter": 11,
+      "html_sha256": "ba9df1565ef7ab19037d3bbf81bd78737deb1b3062ef5a1f6b7e4cab774c46e9",
+      "entry_mode": "file://, network offline",
+      "diagnostics": {
+        "mathErrors": [],
+        "mathCount": 274,
+        "expectedMathCount": 274,
+        "mathCoverageMatches": true,
+        "sourceFiles": 26,
+        "searchItems": 595,
+        "proofCount": 30,
+        "expectedProofCount": 30,
+        "solutionCount": 0
+      },
+      "proof_panels": 30,
+      "initially_open_proofs": 0,
+      "initially_open_formalizations": 0,
+      "exercise_headings": [],
+      "heading_weights": [
+        "700"
+      ],
+      "missing_anchor_targets": [],
+      "search_opens_lean": true,
+      "mobile_document_width": 390,
+      "javascript_errors": [],
+      "external_requests": [],
+      "status": "passed"
+    }
+  ],
+  "archive_sha256": "019fe15a6df2a3d871695f211193b30fd3030df004c35e737bd6ebe428f762b4",
+  "checkpoint_label": "bases-products-aronszajn-normal-suslin-024",
+  "visual_review": {
+    "status": "passed",
+    "screenshots": [
+      "chapter05-mobile.png",
+      "chapter09-desktop.png"
+    ],
+    "findings": "Readable bold headings, correct mathematical display, closed formal layer, and no clipping at the inspected desktop and mobile widths."
+  }
+}

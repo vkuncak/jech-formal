@@ -21,6 +21,18 @@ import Jech.Chapter09.SpecialTrees
 import Jech.Chapter09.NormalTreeBranches
 import Jech.Chapter09.TreeHistories
 import Jech.Chapter09.NormalTreeRepresentation
+import Jech.Chapter09.RationalTreeSequences
+import Jech.Chapter09.RationalSequenceUnions
+import Jech.Chapter09.RationalLimitBranches
+import Jech.Chapter09.RationalLevelSelections
+import Jech.Chapter09.RationalLimitSelections
+import Jech.Chapter09.Aronszajn
+import Jech.Chapter09.AronszajnRealLabels
+import Jech.Chapter09.CountableNodeRecursion
+import Jech.Chapter09.RationalSupremumLabels
+import Jech.Chapter09.RationalSupremumBranches
+import Jech.Chapter09.RationalSupremumCandidates
+import Jech.Chapter09.SpecialAronszajn
 import Jech.Chapter09.AlmostDisjoint
 import Jech.Chapter09.BinaryPrefixFamilies
 import Jech.Chapter09.AlmostDisjointFunctions
@@ -81,13 +93,12 @@ import Jech.Chapter09.ErdosRadoLifting
 import Jech.Chapter09.ErdosRado
 
 /-!
-# Chapter 9: Erdos–Rado and finite partition relations
+# Chapter 9: Rational-valued special Aronszajn trees
 
-The full finite-arity Erdos–Rado theorem is proved using actual reflection closures, reflected endpoint graphs, the lifting argument, and finite binary-power induction. Exercise 9.2, the exact continuum threshold for the uncountable pair relation, one-point/cofinality boundaries, and all higher finite-arity consequences of weak compactness are included. The full Dushnik–Miller theorem and both directions of the weak-compactness/tree-property equivalence remain included. All selection and cardinal-normalization hypotheses remain explicit.
+The actual Aronszajn tree and the real-valued Exercise 9.8 map are retained. A separate exact-supremum rational-sequence construction now proves the unnumbered special-Aronszajn refinement: an actual Aronszajn tree has a strictly order-preserving rational-valued graph. Countable limit construction schedules both earlier levels and rational bounds. All source exercises and the earlier partition and weak-compactness results remain checked. The Suslin line/tree equivalence and its source convention normalization remain explicit obligations.
 
 ## Remaining scope
 
-- Suslin-line normalization and the Suslin line/tree equivalence, the actual Aronszajn construction, and all associated source constructions.
-- Exercise 9.8 with every subpart and exact strict-upper-bound requirements.
-- Final comparison of every numbered display and unnumbered assertion, and remaining historical exposition.
+- Theorems 9.13–9.14: Suslin-line normalization and the Suslin line/tree equivalence, with the Chapter 4 source convention normalized explicitly.
+- Final comparison of all displays and unnumbered assertions, and remaining historical exposition.
 -/

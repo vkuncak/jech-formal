@@ -51,18 +51,34 @@ import Jech.Chapter10.LocalTranslations
 import Jech.Chapter10.DyadicTranslateFamilies
 import Jech.Chapter10.InvariantNullSets
 import Jech.Chapter10.TranslationObstruction
+import Jech.Chapter10.CompleteUltrafilterUnions
+import Jech.Chapter10.MeasuredTreeCones
+import Jech.Chapter10.MeasurableTreeProperty
+import Jech.Chapter10.NormalMeasures
+import Jech.Chapter10.MeasureFunctionOrder
+import Jech.Chapter10.MeasureFunctionWellFounded
+import Jech.Chapter10.MeasureFunctionQuotient
+import Jech.Chapter10.UnboundedMeasureFunctions
+import Jech.Chapter10.NormalMeasureConstruction
+import Jech.Chapter10.DiagonalNormality
+import Jech.Chapter10.NormalMeasureCofinality
+import Jech.Chapter10.MeasurableMahlo
+import Jech.Chapter10.NormalPartitionTools
+import Jech.Chapter10.NormalMeasureRamsey
+import Jech.Chapter10.RegressiveFiniteColorings
+import Jech.Chapter10.FineMeasures
+import Jech.Chapter10.NormalFineMeasures
 
 /-!
-# Chapter 10: Vitali sets and the translation-invariance obstruction
+# Chapter 10: Mahlo, Ramsey and normal fine measures
 
-The actual interval-cover construction proves translation invariance of Lebesgue outer measure and the measurable-set/measure graph. Zorn constructs maximal rationally separated unit subsets; bounded rational translates prove full Exercise 10.1 and existence of a non-Lebesgue-measurable unit subset. A separate local argument proves that no total probability on the unit interval can satisfy translation invariance: actual dyadic translates force separated sets to be null, and clipped rational translates form a countable null cover of the interval. This argument never evaluates a hypothetical unit measure outside its carrier and does not assume agreement with Lebesgue measure. Earlier additivity, Ulam matrix and weak-inaccessibility results remain included.
+Lemma 10.21 now proves that singular cardinals are null for a normal measure, regular and inaccessible cardinals form large sets, and every measurable cardinal is Mahlo. Theorem 10.22 constructs one large set homogeneous at all finite arities and derives the Ramsey property. Exercise 10.6 gives the full regressive-coloring version with the exact minimum equivalence and empty-configuration boundary. Fine measures use the actual small-subset space; small-cone fineness, nonprincipality and both directions of the generalized normality criterion are proved. Exercise 10.7 constructs a normal fine measure by pushing a normal measure along the actual ordinal-point graph. All earlier measure, additivity, Ulam, Vitali, tree-property and normalization developments remain included.
 
 ## Remaining scope
 
 - Theorem 10.1, Lemma 10.9 and Corollary 10.10 with actual splitting trees, branch-null partitions and induced atomless measures.
 - Literal-disjoint sigma-saturation versus Boolean quotient antichains.
-- Exact halving trees, Lebesgue extension, scale matrix and Lemma 10.16/Corollary 10.17.
-- Measurable-tree, normal quotient, Mahlo and Ramsey results 10.18–10.22.
-- Strong compactness and supercompactness with fine normal measures 10.23–10.24 and stated consequences.
-- Exercises 10.2–10.3 and 10.5–10.7, remaining displayed constructions, continuity and historical exposition.
+- Exact halving trees, Lebesgue extension, the scale matrix and Lemma 10.16/Corollary 10.17.
+- Strong compactness and supercompactness 10.23–10.24, the canonical fine cone filter, and their stated consequences.
+- Exercises 10.2–10.3, remaining displayed constructions, continuity and historical exposition.
 -/

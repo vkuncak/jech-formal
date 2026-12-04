@@ -1,64 +1,188 @@
 {
-  "title": "Chapter 11 — Borel hierarchy and universal sets",
+  "title": "Chapter 11 — Borel and Analytic Sets (through projective sets)",
   "chapter": "11",
   "modules": [
     {
       "path": "Jech/Chapter11/PolishPreliminaries.lean",
-      "title": "PolishPreliminaries"
+      "title": "Polish preliminaries"
     },
     {
       "path": "Jech/Chapter11/BorelOperations.lean",
-      "title": "BorelOperations"
+      "title": "Countable Borel operations"
     },
     {
       "path": "Jech/Chapter11/BorelHierarchy.lean",
-      "title": "BorelHierarchy"
+      "title": "The Borel hierarchy"
     },
     {
       "path": "Jech/Chapter11/BorelRanks.lean",
-      "title": "BorelRanks"
+      "title": "Countable Borel ranks"
     },
     {
       "path": "Jech/Chapter11/PolishProducts.lean",
-      "title": "PolishProducts"
+      "title": "Products of Polish spaces"
     },
     {
       "path": "Jech/Chapter11/BorelClosure.lean",
-      "title": "BorelClosure"
+      "title": "Closure properties of Borel levels"
     },
     {
       "path": "Jech/Chapter11/BorelSections.lean",
-      "title": "BorelSections"
+      "title": "Sections and diagonal sets"
     },
     {
       "path": "Jech/Chapter11/UniversalOpen.lean",
-      "title": "UniversalOpen"
+      "title": "A universal open set"
     },
     {
       "path": "Jech/Chapter11/BaireCoordinates.lean",
-      "title": "BaireCoordinates"
+      "title": "Coding Baire coordinates"
     },
     {
       "path": "Jech/Chapter11/UniversalUnion.lean",
-      "title": "UniversalUnion"
+      "title": "Unions of universal sections"
     },
     {
       "path": "Jech/Chapter11/BorelSchedules.lean",
-      "title": "BorelSchedules"
+      "title": "Cofinal schedules of Borel ranks"
     },
     {
       "path": "Jech/Chapter11/UniversalBorel.lean",
-      "title": "UniversalBorel"
+      "title": "Universal Borel sets"
     },
     {
       "path": "Jech/Chapter11/BorelSubspaces.lean",
-      "title": "BorelSubspaces"
+      "title": "Borel sets in subspaces"
     },
     {
       "path": "Jech/Chapter11/BorelStrictPolish.lean",
-      "title": "BorelStrictPolish"
+      "title": "Strictness on uncountable Polish spaces"
+    },
+    {
+      "path": "Jech/Chapter11/ProductMaps.lean",
+      "title": "Coordinate maps of products"
+    },
+    {
+      "path": "Jech/Chapter11/AnalyticSets.lean",
+      "title": "Analytic sets and projections"
+    },
+    {
+      "path": "Jech/Chapter11/BaireUnionParameters.lean",
+      "title": "Coding a union witness"
+    },
+    {
+      "path": "Jech/Chapter11/ClosedProjectionOperations.lean",
+      "title": "Countable operations on closed projections"
+    },
+    {
+      "path": "Jech/Chapter11/BorelAnalytic.lean",
+      "title": "Borel sets are analytic"
+    },
+    {
+      "path": "Jech/Chapter11/AnalyticPreimages.lean",
+      "title": "Continuous inverse images of analytic sets"
+    },
+    {
+      "path": "Jech/Chapter11/AnalyticFamilies.lean",
+      "title": "Combining analytic families"
+    },
+    {
+      "path": "Jech/Chapter11/SuslinOperation.lean",
+      "title": "The Suslin operation"
+    },
+    {
+      "path": "Jech/Chapter11/SuslinClosed.lean",
+      "title": "Closed schemes give analytic sets"
+    },
+    {
+      "path": "Jech/Chapter11/ContinuousImageSchemes.lean",
+      "title": "Continuous images and their finite observations"
+    },
+    {
+      "path": "Jech/Chapter11/SuslinRepresentation.lean",
+      "title": "The closed Suslin representation theorem"
+    },
+    {
+      "path": "Jech/Chapter11/SuslinAnalytic.lean",
+      "title": "Analytic schemes and Suslin closure"
+    },
+    {
+      "path": "Jech/Chapter11/SuslinBasicExercises.lean",
+      "title": "Countable operations as Suslin schemes"
+    },
+    {
+      "path": "Jech/Chapter11/DisjointSuslinSchemes.lean",
+      "title": "Disjoint sibling schemes"
+    },
+    {
+      "path": "Jech/Chapter11/CylinderImageChildren.lean",
+      "title": "Immediate continuations of cylinder images"
+    },
+    {
+      "path": "Jech/Chapter11/BorelSeparation.lean",
+      "title": "Borel separators and countable families"
+    },
+    {
+      "path": "Jech/Chapter11/BairePrefixLimits.lean",
+      "title": "Coherent finite prefixes and their limits"
+    },
+    {
+      "path": "Jech/Chapter11/SeparationBranches.lean",
+      "title": "Least inseparable continuations"
+    },
+    {
+      "path": "Jech/Chapter11/AnalyticSeparation.lean",
+      "title": "Analytic separation and Suslin’s theorem"
+    },
+    {
+      "path": "Jech/Chapter11/DisjointAnalyticSupersets.lean",
+      "title": "Disjoint Borel enlargements"
+    },
+    {
+      "path": "Jech/Chapter11/ProjectiveHierarchy.lean",
+      "title": "Alternating projection and complement"
+    },
+    {
+      "path": "Jech/Chapter11/ProjectivePreimages.lean",
+      "title": "Continuous coordinate changes preserve projective levels"
+    },
+    {
+      "path": "Jech/Chapter11/BaireProductBridge.lean",
+      "title": "The two Baire-square topologies agree"
+    },
+    {
+      "path": "Jech/Chapter11/ProjectiveUniversalMaps.lean",
+      "title": "Coding witnesses and retaining parameters"
+    },
+    {
+      "path": "Jech/Chapter11/UniversalProjective.lean",
+      "title": "Universal projective sets and their diagonals"
+    },
+    {
+      "path": "Jech/Chapter11/ProjectiveInclusions.lean",
+      "title": "Adjacent projective levels"
+    },
+    {
+      "path": "Jech/Chapter11/ProjectiveClosure.lean",
+      "title": "Countable operations at a fixed projective level"
+    },
+    {
+      "path": "Jech/Chapter11/ProjectiveFiniteOperations.lean",
+      "title": "Finite operations including empty families"
+    },
+    {
+      "path": "Jech/Chapter11/ProjectiveBorel.lean",
+      "title": "The first ambiguous level is exactly Borel"
+    },
+    {
+      "path": "Jech/Chapter11/ProjectiveStrictness.lean",
+      "title": "The strict projective hierarchy on Baire space"
     }
   ],
-  "expected_exercises": [],
-  "subtitle": "Chapter 11 · Universal Borel sets at every countable rank · Work in progress"
+  "expected_exercises": [
+    "11.1",
+    "11.2",
+    "11.3"
+  ],
+  "subtitle": "Chapter 11 · Analytic separation and the projective hierarchy · Work in progress"
 }

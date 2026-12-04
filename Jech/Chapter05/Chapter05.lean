@@ -11,6 +11,23 @@ import Jech.Chapter05.PowerSetOrder
 import Jech.Chapter05.UnionBounds
 import Jech.Chapter05.Zorn
 import Jech.Chapter05.ZornConverse
+import Jech.Chapter05.FiniteCharacter
+import Jech.Chapter05.FieldVectorSpaces
+import Jech.Chapter05.LinearSpans
+import Jech.Chapter05.OneVectorExtensions
+import Jech.Chapter05.LinearIndependence
+import Jech.Chapter05.HamelBases
+import Jech.Chapter05.RealVectorSpaces
+import Jech.Chapter05.LinearFunctionals
+import Jech.Chapter05.LinearOnePointExtension
+import Jech.Chapter05.HahnBanachBounds
+import Jech.Chapter05.HahnBanach
+import Jech.Chapter05.HahnBanachNormBounds
+import Jech.Chapter05.FunctionalNorms
+import Jech.Chapter05.SubbasisTopologies
+import Jech.Chapter05.IndexedProductTopologies
+import Jech.Chapter05.UltrafilterCompactness
+import Jech.Chapter05.Tychonoff
 import Jech.Chapter05.CountableChoiceConsequences
 import Jech.Chapter05.CountableChoiceReals
 import Jech.Chapter05.CountableChoiceBorel
@@ -44,14 +61,11 @@ import Jech.Chapter05.MilnerRado
 import Jech.Chapter05.HistoricalNotes
 
 /-!
-# Chapter 5: all numbered results, equations, and exercises
+# Chapter 5: Hahn–Banach and the named Choice applications
 
-All results 5.1–5.22, equations (5.1)–(5.23), and Exercises 5.1–5.29
-have checked proofs with every subpart. This includes the actual Bernstein
-construction, Milner–Rado ordinal cover, finite continuum-offset result,
-and short-sum singularity characterization. Historical notes are included.
-The named Zorn applications to vector spaces, algebraic closure, Hahn–Banach,
-and compact products remain explicitly pending; the chapter is not yet
-marked complete. Choice and cardinal hypotheses remain explicit.
+Every numbered result 5.1–5.22, equation (5.1)–(5.23), and all twenty-nine exercises remain checked. Actual arbitrary-field vector-space bases and arbitrary compact products are retained. The Hahn–Banach application now proves the real dominated extension theorem and its seminorm/norm corollaries, with an actual operator-norm construction and an exactly norm-preserving extension. The zero-domain boundary is included and completeness of the vector space is unnecessary. This is the real-scalar formulation; a complex-scalar variant is not claimed. Algebraic closure and uniqueness up to base-field isomorphism remain explicit obligations.
 
+## Remaining scope
+
+- Named Zorn application: algebraic closure and uniqueness up to base-field isomorphism, with actual field-extension constructions.
 -/

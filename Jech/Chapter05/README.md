@@ -10,10 +10,14 @@ obligations; a partial proof does not complete its parent item.
 equations **(5.1)–(5.23)**, and all **29 exercises** now compile,
 including every subpart. The Bernstein, Milner–Rado and finite-offset
 constructions, the actual short-sum singularity bridge, and historical
-narrative are included. The named applications of Zorn to vector-space
-bases, algebraic closure up to base-field isomorphism, Hahn–Banach,
-and compact products remain pending. They are not counted as proved
-applications. The reader and progress ledger retain this boundary.
+narrative are included. The named vector-space basis application and
+Tychonoff theorem now have actual constructions and proofs, including
+arbitrary internal fields, independent-set extension, the least product
+topology, non-Hausdorff factors, and empty boundaries. Algebraic closure
+up to base-field isomorphism remains pending. The real Hahn–Banach dominated
+extension and norm-preserving corollary are now checked, including the actual
+operator norm, the zero domain and spaces without completeness. The reader
+and progress ledger retain this boundary.
 
 ## Source hierarchy
 
@@ -102,7 +106,7 @@ must state the necessary infinitude hypotheses instead of relying on context.
 | Reals are well-orderable under AC, continuum is an aleph and at least aleph_1. | Checked in `EarlyChoiceConsequences.lean`, with explicit AC for well-orderability |
 | Every infinite set has a countable subset under AC; finite and Dedekind finite coincide under AC. | Checked with the weaker CC hypothesis in `CountableSubsets.lean` |
 | Union of aleph_alpha many sets of cardinal aleph_alpha has that cardinal. | Checked in `UnionBounds.lean` |
-| Named Zorn applications: vector-space bases, algebraic closure up to base-field isomorphism, Hahn–Banach, compact products. Exact hypotheses and proof/bridge coverage must be explicit. | Contextual examples; no completed formal application is claimed |
+| Named Zorn applications: vector-space bases, algebraic closure up to base-field isomorphism, Hahn–Banach, compact products. Exact hypotheses and proof/bridge coverage must be explicit. | Vector-space bases: checked in the six finite-character/span/Hamel modules. Compact products: checked in the four subbasis/product/ultrafilter/Tychonoff modules. Hahn–Banach: the real dominated extension, actual operator norm and norm-preserving corollary are checked in the seven real-vector-space/functional modules. Algebraic closure remains pending. |
 | Countable Choice in omega-indexed and countable-family forms, including finite/empty boundary cases. | Checked in `CountableChoiceConsequences.lean` |
 | Countable Choice implies countable-union theorem, real-line nondecomposition into countable sets, regularity of aleph_1, and closure of F_sigma under countable union. | Checked in `CountableChoiceConsequences.lean`, `CountableChoiceReals.lean`, and `CountableChoiceBorel.lean`, under CC alone |
 | Internal DC definition and AC implies DC. | Checked in `DependentChoice.lean` |
