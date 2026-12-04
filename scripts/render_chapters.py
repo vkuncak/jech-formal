@@ -181,7 +181,7 @@ def render_all(progress_path: Path, audit_path: Path, output_dir: Path,
                 raise reader.RenderError(f"Reader source is not covered by the current source audit: {module.path}")
         names = {decl.qualified_name for module in modules for decl in module.declarations if not decl.is_private}
         covered |= names
-        chapters.append((row, manifest_path, names))
+        chapters.append((row, manifest_path, names, (manifest, modules)))
     if covered != by_name.keys():
         missing = set(by_name) - covered
         extra = covered - by_name.keys()
@@ -189,14 +189,17 @@ def render_all(progress_path: Path, audit_path: Path, output_dir: Path,
     output_dir.mkdir(parents=True, exist_ok=True)
     views = root / "verification" / "chapter-views"
     views.mkdir(parents=True, exist_ok=True)
+    references = reader.ReferenceIndex([(f"Chapter{row['chapter']:02d}.html", modules)
+                                        for row, _, _, (_, modules) in chapters])
     reports = {}
-    for row, manifest_path, names in chapters:
+    for row, manifest_path, names, loaded in chapters:
         number = row["chapter"]
         view = audit_view(audit, by_name, names, number, audit_path, root)
         view_path = views / f"chapter{number:02d}.json"
         view_path.write_text(json.dumps(view, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         output = output_dir / f"Chapter{number:02d}.html"
-        report = reader.build(manifest_path, output, check=check, strict=True, audit_path=view_path, project_root=root)
+        report = reader.build(manifest_path, output, check=check, strict=True, audit_path=view_path,
+                              project_root=root, loaded=loaded, references=references)
         report["chapter_progress_status"] = row["status"]
         report["progress_ledger_sha256"] = digest(progress_path)
         output.with_suffix(".render-report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
