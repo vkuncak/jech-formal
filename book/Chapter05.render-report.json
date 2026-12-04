@@ -2,15 +2,15 @@
   "status": "passed",
   "renderer_version": "1.2.0",
   "manifest": "book/chapter05.json",
-  "manifest_sha256": "f5b95beb552d3adba4e1b106a6c2a9e7d72a154fe53e6ac8b05c3fe64fadbfd6",
+  "manifest_sha256": "2cd71fad251be2aaccb3e4568920f505df93e6799fbf59279c423e37b2fd9125",
   "html_generated": true,
-  "module_count": 82,
-  "narrative_word_count": 24368,
-  "visible_narrative_word_count": 14548,
+  "module_count": 85,
+  "narrative_word_count": 24594,
+  "visible_narrative_word_count": 14774,
   "folded_proof_word_count": 9820,
   "word_count_method": "All narrative Unicode word tokens, excluding mathematical spans, code, and declaration metadata; default-visible text and folded proof text are also counted separately",
-  "narrative_block_count": 145,
-  "formal_group_count": 224,
+  "narrative_block_count": 148,
+  "formal_group_count": 230,
   "proof_disclosure_count": 117,
   "solution_disclosure_count": 29,
   "proof_disclosures": [
@@ -1605,8 +1605,8 @@
       }
     ]
   },
-  "public_declaration_count": 752,
-  "private_declaration_count": 225,
+  "public_declaration_count": 771,
+  "private_declaration_count": 238,
   "public_declarations": [
     "Jech.Chapter05.IsChoiceFunction",
     "Jech.Chapter05.AxiomOfChoice",
@@ -1855,6 +1855,25 @@
     "Jech.Chapter05.FieldPolynomial.irreducible_not_dvd_one",
     "Jech.Chapter05.FieldPolynomial.bezout_of_irreducible",
     "Jech.Chapter05.FieldPolynomial.exists_irreducible_factor",
+    "Jech.Chapter05.IsPolynomialCode",
+    "Jech.Chapter05.polynomialGraphSet",
+    "Jech.Chapter05.mem_polynomialGraphSet",
+    "Jech.Chapter05.polynomialGraphCoefficient",
+    "Jech.Chapter05.IsPolynomialCode.domain",
+    "Jech.Chapter05.polynomialGraph_ext",
+    "Jech.Chapter05.polynomialGraphCoefficient_mem",
+    "Jech.Chapter05.polynomialGraphMulVariable",
+    "Jech.Chapter05.polynomialGraphMulVariable_isPolynomialCode",
+    "Jech.Chapter05.polynomialGraphMulVariable_coefficient_zero",
+    "Jech.Chapter05.polynomialGraphMulVariable_coefficient_succ",
+    "Jech.Chapter05.PolynomialGraph",
+    "Jech.Chapter05.PolynomialGraph.toFieldPolynomial",
+    "Jech.Chapter05.PolynomialGraph.ofFieldPolynomial",
+    "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_ofFieldPolynomial",
+    "Jech.Chapter05.PolynomialGraph.ofFieldPolynomial_toFieldPolynomial",
+    "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_bijective",
+    "Jech.Chapter05.PolynomialGraph.mulVariable",
+    "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_mulVariable",
     "Jech.Chapter05.FieldPolynomial.linear_factor_of_root",
     "Jech.Chapter05.FieldPolynomial.roots_length_lt_size",
     "Jech.Chapter05.FieldPolynomial.minimal_annihilator",
@@ -2452,6 +2471,19 @@
     "Jech.Chapter05.FieldPolynomial.eq_C_add_X_tail",
     "Jech.Chapter05.FieldPolynomial.mul_top_and_above",
     "Jech.Chapter05.FieldPolynomial.unit_of_size_le_one",
+    "Jech.Chapter05.longer_code_has_nonzero_coefficient",
+    "Jech.Chapter05.shiftIndex_iff",
+    "Jech.Chapter05.shiftedValue",
+    "Jech.Chapter05.shiftGraph",
+    "Jech.Chapter05.shiftedValue_mem",
+    "Jech.Chapter05.kpair_mem_shiftGraph",
+    "Jech.Chapter05.kpair_shiftedValue_mem",
+    "Jech.Chapter05.shiftGraph_isFunction",
+    "Jech.Chapter05.shiftGraph_isFunctionFrom",
+    "Jech.Chapter05.shiftGraph_value_on",
+    "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_injective",
+    "Jech.Chapter05.PolynomialGraph.supportGraph",
+    "Jech.Chapter05.PolynomialGraph.supportGraph_isPolynomialCode",
     "Jech.Chapter05.principalSetoid",
     "Jech.Chapter05.PrincipalQuotient.inv",
     "Jech.Chapter05.FieldPolynomial.AdjoinRoot.laws",
@@ -2590,19 +2622,19 @@
   ],
   "missing_attached_metadata": [],
   "source_coverage_exact": true,
-  "source_bytes": 1009992,
-  "covered_bytes": 1009992,
+  "source_bytes": 1032813,
+  "covered_bytes": 1032813,
   "source_accounting": "Contiguous, nonoverlapping spans reconstruct every source character exactly; complete original files and exact declaration spans are embedded for copy/download",
   "math_validation": "Complete TeX spans are protected before Markdown/HTML parsing; every source delimiter is accounted for and each exact expression must survive once; browser diagnostics additionally verify KaTeX errors and expected counts",
   "math_coverage": {
     "status": "passed",
     "all_source_math_accounted": true,
     "scope": "Every rendered narrative and attached declaration-metadata Markdown comment; code and escaped/HTML literals are classified separately",
-    "source_expression_count": 1456,
-    "rendered_expression_count": 1456,
+    "source_expression_count": 1458,
+    "rendered_expression_count": 1458,
     "source_dollar_accounting": {
-      "source": 3044,
-      "math": 3044,
+      "source": 3048,
+      "math": 3048,
       "code": 0,
       "html": 0,
       "escaped": 0
@@ -10773,6 +10805,420 @@
       {
         "path": "Jech/Chapter05/FieldPolynomials.lean",
         "context": "decl-Jech.Chapter05.FieldPolynomial.exists_irreducible_factor-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/PolynomialGraphs.lean",
+        "context": "module-jech-chapter05-polynomialgraphs-6765c1f1c2-prose-1",
+        "scope": "narrative",
+        "inline": 1,
+        "display": 0,
+        "source_expression_count": 1,
+        "rendered_expression_count": 1,
+        "source_dollar_accounting": {
+          "source": 2,
+          "math": 2,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math-5-polynomialgraphs-6765c1f1c2-prose-1-jechprotectedmath6b402a7e85773489x0end-3007a424f4",
+            "start": 547,
+            "end": 555,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\omega"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter05/PolynomialGraphs.lean",
+        "context": "decl-Jech.Chapter05.IsPolynomialCode-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/PolynomialGraphs.lean",
+        "context": "decl-Jech.Chapter05.polynomialGraphSet-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/PolynomialGraphs.lean",
+        "context": "decl-Jech.Chapter05.mem_polynomialGraphSet-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/PolynomialGraphs.lean",
+        "context": "decl-Jech.Chapter05.polynomialGraphCoefficient-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/PolynomialGraphs.lean",
+        "context": "decl-Jech.Chapter05.IsPolynomialCode.domain-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/PolynomialGraphs.lean",
+        "context": "decl-Jech.Chapter05.polynomialGraph_ext-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/PolynomialGraphs.lean",
+        "context": "decl-Jech.Chapter05.polynomialGraphCoefficient_mem-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/PolynomialGraphShift.lean",
+        "context": "module-jech-chapter05-polynomialgraphshift-c9a24a5f94-prose-1",
+        "scope": "narrative",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/PolynomialGraphShift.lean",
+        "context": "decl-Jech.Chapter05.polynomialGraphMulVariable-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/PolynomialGraphShift.lean",
+        "context": "decl-Jech.Chapter05.polynomialGraphMulVariable_isPolynomialCode-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/PolynomialGraphShift.lean",
+        "context": "decl-Jech.Chapter05.polynomialGraphMulVariable_coefficient_zero-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/PolynomialGraphShift.lean",
+        "context": "decl-Jech.Chapter05.polynomialGraphMulVariable_coefficient_succ-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/PolynomialGraphBridge.lean",
+        "context": "module-jech-chapter05-polynomialgraphbridge-fe2e79124b-prose-1",
+        "scope": "narrative",
+        "inline": 1,
+        "display": 0,
+        "source_expression_count": 1,
+        "rendered_expression_count": 1,
+        "source_dollar_accounting": {
+          "source": 2,
+          "math": 2,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math-ynomialgraphbridge-fe2e79124b-prose-1-jechprotectedmathcbcbdac2099d2699x0end-3f83f7c699",
+            "start": 563,
+            "end": 571,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\omega"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter05/PolynomialGraphBridge.lean",
+        "context": "decl-Jech.Chapter05.PolynomialGraph-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/PolynomialGraphBridge.lean",
+        "context": "decl-Jech.Chapter05.PolynomialGraph.toFieldPolynomial-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/PolynomialGraphBridge.lean",
+        "context": "decl-Jech.Chapter05.PolynomialGraph.ofFieldPolynomial-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/PolynomialGraphBridge.lean",
+        "context": "decl-Jech.Chapter05.PolynomialGraph.toFieldPolynomial_ofFieldPolynomial-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/PolynomialGraphBridge.lean",
+        "context": "decl-Jech.Chapter05.PolynomialGraph.ofFieldPolynomial_toFieldPolynomial-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/PolynomialGraphBridge.lean",
+        "context": "decl-Jech.Chapter05.PolynomialGraph.toFieldPolynomial_bijective-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/PolynomialGraphBridge.lean",
+        "context": "decl-Jech.Chapter05.PolynomialGraph.mulVariable-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter05/PolynomialGraphBridge.lean",
+        "context": "decl-Jech.Chapter05.PolynomialGraph.toFieldPolynomial_mulVariable-notes",
         "scope": "declaration metadata",
         "inline": 0,
         "display": 0,
@@ -30580,8 +31026,8 @@
       }
     ],
     "whole_source_dollar_accounting": {
-      "source": 3044,
-      "rendered_markdown": 3044,
+      "source": 3048,
+      "rendered_markdown": 3048,
       "lean_source_or_plain_comments": 0,
       "exact": true
     }
@@ -30589,7 +31035,7 @@
   "compiled_audit_comparison": {
     "status": "passed",
     "audit_status": "passed",
-    "audit_declaration_count": 752,
+    "audit_declaration_count": 771,
     "missing_from_reader": [],
     "reader_only": []
   },
@@ -41080,6 +41526,934 @@
           "start": 17805,
           "end": 17840,
           "bytes": 35
+        }
+      ]
+    },
+    {
+      "path": "Jech/Chapter05/PolynomialGraphs.lean",
+      "title": "Normalized finite coefficient graphs",
+      "kind": "main",
+      "anchor": "module-jech-chapter05-polynomialgraphs-6765c1f1c2",
+      "source_sha256": "2c756aa56579501596131ff2146242f1b2b8a6b4674033e6eba4157c75e23bcd",
+      "source_bytes": 6110,
+      "covered_bytes": 6110,
+      "source_characters": 5993,
+      "covered_characters": 5993,
+      "coverage_exact": true,
+      "narrative_blocks": 1,
+      "narrative_word_count": 85,
+      "visible_narrative_word_count": 85,
+      "folded_proof_word_count": 0,
+      "proofs": [],
+      "exercises": [],
+      "narrative_math": {
+        "inline": 1,
+        "display": 0
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter05.IsPolynomialCode",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter05.IsPolynomialCode",
+          "private": false,
+          "start": 1204,
+          "end": 1335,
+          "line": 30,
+          "metadata_comments": 1,
+          "exact_code_sha256": "8a4f2ce265cc51c18222ad756083b7dfaaf01620795670780fdfcdbdff5be7eb"
+        },
+        {
+          "name": "Jech.Chapter05.polynomialGraphSet",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter05.polynomialGraphSet",
+          "private": false,
+          "start": 1651,
+          "end": 1755,
+          "line": 38,
+          "metadata_comments": 1,
+          "exact_code_sha256": "c9dff4836669cd6bb06dbc68ba15f994a02aaedf063a83a278081b3e93b5b932"
+        },
+        {
+          "name": "Jech.Chapter05.mem_polynomialGraphSet",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter05.mem_polynomialGraphSet",
+          "private": false,
+          "start": 2072,
+          "end": 2239,
+          "line": 45,
+          "metadata_comments": 1,
+          "exact_code_sha256": "4d261a3d5fd4719387f66ce2654348bcf54baa8db76ac79b693e6741467d3859"
+        },
+        {
+          "name": "Jech.Chapter05.polynomialGraphCoefficient",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter05.polynomialGraphCoefficient",
+          "private": false,
+          "start": 2564,
+          "end": 2688,
+          "line": 54,
+          "metadata_comments": 1,
+          "exact_code_sha256": "1c6fe4660615e88319b098c2de0222b212ec3f77e0d1b6c774720341a33a24a9"
+        },
+        {
+          "name": "Jech.Chapter05.IsPolynomialCode.domain",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter05.IsPolynomialCode.domain",
+          "private": false,
+          "start": 3015,
+          "end": 3235,
+          "line": 62,
+          "metadata_comments": 1,
+          "exact_code_sha256": "83ecbf1fbaeaea981a7b275d2c116b184e84b6b5e4b1764fc706c3b735014b7a"
+        },
+        {
+          "name": "Jech.Chapter05.longer_code_has_nonzero_coefficient",
+          "kind": "theorem",
+          "anchor": "decl-hapter05-polynomialgraphs-jech-chapter05-longer-code-has-nonzero-coefficient-11d40b79b0",
+          "private": true,
+          "start": 3235,
+          "end": 3959,
+          "line": 68,
+          "metadata_comments": 0,
+          "exact_code_sha256": "6258117ee4c067429fd5fbf330807dc5fb848ab187da4d9831295fd9f79eb74f"
+        },
+        {
+          "name": "Jech.Chapter05.polynomialGraph_ext",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter05.polynomialGraph_ext",
+          "private": false,
+          "start": 4391,
+          "end": 5268,
+          "line": 90,
+          "metadata_comments": 1,
+          "exact_code_sha256": "c69702d67d4cfb0e98e2f067f8aaf1bfaab8f143c451e09dd2b9ae7dc12b41bd"
+        },
+        {
+          "name": "Jech.Chapter05.polynomialGraphCoefficient_mem",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter05.polynomialGraphCoefficient_mem",
+          "private": false,
+          "start": 5589,
+          "end": 5974,
+          "line": 114,
+          "metadata_comments": 1,
+          "exact_code_sha256": "4859a2823875a3ccda9f7bfdfa986aeff53e5d8bdc514afb07ce8caa79f5381a"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 36,
+          "bytes": 36
+        },
+        {
+          "kind": "narrative",
+          "start": 36,
+          "end": 599,
+          "bytes": 563
+        },
+        {
+          "kind": "context",
+          "start": 599,
+          "end": 754,
+          "bytes": 155
+        },
+        {
+          "kind": "metadata",
+          "start": 754,
+          "end": 1203,
+          "bytes": 449
+        },
+        {
+          "kind": "context",
+          "start": 1203,
+          "end": 1204,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 1204,
+          "end": 1335,
+          "bytes": 147
+        },
+        {
+          "kind": "metadata",
+          "start": 1335,
+          "end": 1650,
+          "bytes": 315
+        },
+        {
+          "kind": "context",
+          "start": 1650,
+          "end": 1651,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 1651,
+          "end": 1755,
+          "bytes": 104
+        },
+        {
+          "kind": "metadata",
+          "start": 1755,
+          "end": 2071,
+          "bytes": 316
+        },
+        {
+          "kind": "context",
+          "start": 2071,
+          "end": 2072,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 2072,
+          "end": 2239,
+          "bytes": 180
+        },
+        {
+          "kind": "metadata",
+          "start": 2239,
+          "end": 2563,
+          "bytes": 324
+        },
+        {
+          "kind": "context",
+          "start": 2563,
+          "end": 2564,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 2564,
+          "end": 2688,
+          "bytes": 127
+        },
+        {
+          "kind": "metadata",
+          "start": 2688,
+          "end": 3014,
+          "bytes": 326
+        },
+        {
+          "kind": "context",
+          "start": 3014,
+          "end": 3015,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3015,
+          "end": 3235,
+          "bytes": 233
+        },
+        {
+          "kind": "declaration",
+          "start": 3235,
+          "end": 3959,
+          "bytes": 762
+        },
+        {
+          "kind": "metadata",
+          "start": 3959,
+          "end": 4390,
+          "bytes": 431
+        },
+        {
+          "kind": "context",
+          "start": 4390,
+          "end": 4391,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 4391,
+          "end": 5268,
+          "bytes": 900
+        },
+        {
+          "kind": "metadata",
+          "start": 5268,
+          "end": 5588,
+          "bytes": 320
+        },
+        {
+          "kind": "context",
+          "start": 5588,
+          "end": 5589,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 5589,
+          "end": 5974,
+          "bytes": 396
+        },
+        {
+          "kind": "context",
+          "start": 5974,
+          "end": 5993,
+          "bytes": 19
+        }
+      ]
+    },
+    {
+      "path": "Jech/Chapter05/PolynomialGraphShift.lean",
+      "title": "Multiplying a coefficient graph by the variable",
+      "kind": "main",
+      "anchor": "module-jech-chapter05-polynomialgraphshift-c9a24a5f94",
+      "source_sha256": "a5b674521ba7ab96d573c959b44aa5309419eef6b3ddbe4f256c592163f6e8db",
+      "source_bytes": 7981,
+      "covered_bytes": 7981,
+      "source_characters": 7842,
+      "covered_characters": 7842,
+      "coverage_exact": true,
+      "narrative_blocks": 1,
+      "narrative_word_count": 51,
+      "visible_narrative_word_count": 51,
+      "folded_proof_word_count": 0,
+      "proofs": [],
+      "exercises": [],
+      "narrative_math": {
+        "inline": 0,
+        "display": 0
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter05.shiftIndex_iff",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter05-polynomialgraphshift-jech-chapter05-shiftindex-iff-60fdbdb2e2",
+          "private": true,
+          "start": 533,
+          "end": 724,
+          "line": 20,
+          "metadata_comments": 0,
+          "exact_code_sha256": "5dd47b90b4d180a17a6745db00893b59ef647c4109f11cff118d9e7e1ccaec0d"
+        },
+        {
+          "name": "Jech.Chapter05.shiftedValue",
+          "kind": "def",
+          "anchor": "decl-jech-chapter05-polynomialgraphshift-jech-chapter05-shiftedvalue-2724cd68c2",
+          "private": true,
+          "start": 724,
+          "end": 850,
+          "line": 24,
+          "metadata_comments": 0,
+          "exact_code_sha256": "14b01c0d5c0ab72399bb4636e634285b3e4b06b089af4063abe41bede539ab9d"
+        },
+        {
+          "name": "Jech.Chapter05.shiftGraph",
+          "kind": "def",
+          "anchor": "decl-jech-chapter05-polynomialgraphshift-jech-chapter05-shiftgraph-20d04cdcde",
+          "private": true,
+          "start": 850,
+          "end": 995,
+          "line": 28,
+          "metadata_comments": 0,
+          "exact_code_sha256": "bf2bb8c4b9790512c360a9c1e8f73d921f0500e432c4a83d5551eab6462c9bb3"
+        },
+        {
+          "name": "Jech.Chapter05.polynomialGraphMulVariable",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter05.polynomialGraphMulVariable",
+          "private": false,
+          "start": 1421,
+          "end": 1555,
+          "line": 37,
+          "metadata_comments": 1,
+          "exact_code_sha256": "efdbaa9c70e304ae1d876aa06b4081081ad8523ca8b7d88cf8452ad98842ddaf"
+        },
+        {
+          "name": "Jech.Chapter05.shiftedValue_mem",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter05-polynomialgraphshift-jech-chapter05-shiftedvalue-mem-d400e1b913",
+          "private": true,
+          "start": 1555,
+          "end": 2179,
+          "line": 41,
+          "metadata_comments": 0,
+          "exact_code_sha256": "b6d088cd95afe2760571720030a81d5321876ed6ed2765ce4a603462cdc30176"
+        },
+        {
+          "name": "Jech.Chapter05.kpair_mem_shiftGraph",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter05-polynomialgraphshift-jech-chapter05-kpair-mem-shiftgraph-1a4d9fca71",
+          "private": true,
+          "start": 2179,
+          "end": 2423,
+          "line": 57,
+          "metadata_comments": 0,
+          "exact_code_sha256": "a6ab513e27e6bfcf66d891d32b4b418ba538cc836f7b6b98c749dba2eff08eca"
+        },
+        {
+          "name": "Jech.Chapter05.kpair_shiftedValue_mem",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter05-polynomialgraphshift-jech-chapter05-kpair-shiftedvalue-mem-8b9e8d5c3e",
+          "private": true,
+          "start": 2423,
+          "end": 2675,
+          "line": 62,
+          "metadata_comments": 0,
+          "exact_code_sha256": "9b9c726ddf1a5f6e6823e002ffe8d67d3fceebbe95b37457af2f4f94fb973211"
+        },
+        {
+          "name": "Jech.Chapter05.shiftGraph_isFunction",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter05-polynomialgraphshift-jech-chapter05-shiftgraph-isfunction-b7c52effb8",
+          "private": true,
+          "start": 2675,
+          "end": 2980,
+          "line": 67,
+          "metadata_comments": 0,
+          "exact_code_sha256": "25b57f2859141f2444f89c5c83b1c35a8de22a6c3fd2fc00e2dfc9e1c2714f9e"
+        },
+        {
+          "name": "Jech.Chapter05.shiftGraph_isFunctionFrom",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter05-polynomialgraphshift-jech-chapter05-shiftgraph-isfunctionfrom-3a3e83b72e",
+          "private": true,
+          "start": 2980,
+          "end": 3498,
+          "line": 75,
+          "metadata_comments": 0,
+          "exact_code_sha256": "1a524d6c344b1f01aeaad5fca0686d6820708c8e0655fa9716d0127f73da4b10"
+        },
+        {
+          "name": "Jech.Chapter05.shiftGraph_value_on",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter05-polynomialgraphshift-jech-chapter05-shiftgraph-value-on-1cfe7c8179",
+          "private": true,
+          "start": 3498,
+          "end": 3755,
+          "line": 91,
+          "metadata_comments": 0,
+          "exact_code_sha256": "bedafd3c0d1a9928d793144fa24ede385c3b79d484147d6b1adb25fbbd12aa6f"
+        },
+        {
+          "name": "Jech.Chapter05.polynomialGraphMulVariable_isPolynomialCode",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter05.polynomialGraphMulVariable_isPolynomialCode",
+          "private": false,
+          "start": 4257,
+          "end": 5269,
+          "line": 104,
+          "metadata_comments": 1,
+          "exact_code_sha256": "a5bc231495a40e5e8e867e1b2998a9063b17daca76e1390e05e2a9e167fee2ad"
+        },
+        {
+          "name": "Jech.Chapter05.polynomialGraphMulVariable_coefficient_zero",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter05.polynomialGraphMulVariable_coefficient_zero",
+          "private": false,
+          "start": 5658,
+          "end": 6370,
+          "line": 137,
+          "metadata_comments": 1,
+          "exact_code_sha256": "ca157430e7a82ccb79b7422473e4daf0d55790da2b0ae9da818e1768e359b076"
+        },
+        {
+          "name": "Jech.Chapter05.polynomialGraphMulVariable_coefficient_succ",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter05.polynomialGraphMulVariable_coefficient_succ",
+          "private": false,
+          "start": 6853,
+          "end": 7823,
+          "line": 159,
+          "metadata_comments": 1,
+          "exact_code_sha256": "164b77857dcdc4f009be5e27d0aace0c705852c98c1cc9149a96380a134b741b"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 40,
+          "bytes": 40
+        },
+        {
+          "kind": "narrative",
+          "start": 40,
+          "end": 377,
+          "bytes": 337
+        },
+        {
+          "kind": "context",
+          "start": 377,
+          "end": 533,
+          "bytes": 156
+        },
+        {
+          "kind": "declaration",
+          "start": 533,
+          "end": 724,
+          "bytes": 201
+        },
+        {
+          "kind": "declaration",
+          "start": 724,
+          "end": 850,
+          "bytes": 126
+        },
+        {
+          "kind": "declaration",
+          "start": 850,
+          "end": 995,
+          "bytes": 145
+        },
+        {
+          "kind": "metadata",
+          "start": 995,
+          "end": 1420,
+          "bytes": 425
+        },
+        {
+          "kind": "context",
+          "start": 1420,
+          "end": 1421,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 1421,
+          "end": 1555,
+          "bytes": 134
+        },
+        {
+          "kind": "declaration",
+          "start": 1555,
+          "end": 2179,
+          "bytes": 647
+        },
+        {
+          "kind": "declaration",
+          "start": 2179,
+          "end": 2423,
+          "bytes": 259
+        },
+        {
+          "kind": "declaration",
+          "start": 2423,
+          "end": 2675,
+          "bytes": 269
+        },
+        {
+          "kind": "declaration",
+          "start": 2675,
+          "end": 2980,
+          "bytes": 315
+        },
+        {
+          "kind": "declaration",
+          "start": 2980,
+          "end": 3498,
+          "bytes": 541
+        },
+        {
+          "kind": "declaration",
+          "start": 3498,
+          "end": 3755,
+          "bytes": 263
+        },
+        {
+          "kind": "metadata",
+          "start": 3755,
+          "end": 4256,
+          "bytes": 501
+        },
+        {
+          "kind": "context",
+          "start": 4256,
+          "end": 4257,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 4257,
+          "end": 5269,
+          "bytes": 1029
+        },
+        {
+          "kind": "metadata",
+          "start": 5269,
+          "end": 5657,
+          "bytes": 388
+        },
+        {
+          "kind": "context",
+          "start": 5657,
+          "end": 5658,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 5658,
+          "end": 6370,
+          "bytes": 717
+        },
+        {
+          "kind": "metadata",
+          "start": 6370,
+          "end": 6852,
+          "bytes": 482
+        },
+        {
+          "kind": "context",
+          "start": 6852,
+          "end": 6853,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 6853,
+          "end": 7823,
+          "bytes": 983
+        },
+        {
+          "kind": "context",
+          "start": 7823,
+          "end": 7842,
+          "bytes": 19
+        }
+      ]
+    },
+    {
+      "path": "Jech/Chapter05/PolynomialGraphBridge.lean",
+      "title": "Comparing polynomial graphs and coefficient functions",
+      "kind": "main",
+      "anchor": "module-jech-chapter05-polynomialgraphbridge-fe2e79124b",
+      "source_sha256": "08b6826d9215342ff0bc43973273fb965a6b389a330fc621abc8b86e57cbb2d8",
+      "source_bytes": 8730,
+      "covered_bytes": 8730,
+      "source_characters": 8658,
+      "covered_characters": 8658,
+      "coverage_exact": true,
+      "narrative_blocks": 1,
+      "narrative_word_count": 90,
+      "visible_narrative_word_count": 90,
+      "folded_proof_word_count": 0,
+      "proofs": [],
+      "exercises": [],
+      "narrative_math": {
+        "inline": 1,
+        "display": 0
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter05.PolynomialGraph",
+          "kind": "abbrev",
+          "anchor": "decl-Jech.Chapter05.PolynomialGraph",
+          "private": false,
+          "start": 1275,
+          "end": 1389,
+          "line": 34,
+          "metadata_comments": 1,
+          "exact_code_sha256": "0c55a3a5075f031bb4edfa9f596a57256c723889716eecf03765976f283188a1"
+        },
+        {
+          "name": "Jech.Chapter05.PolynomialGraph.toFieldPolynomial",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter05.PolynomialGraph.toFieldPolynomial",
+          "private": false,
+          "start": 1758,
+          "end": 2472,
+          "line": 45,
+          "metadata_comments": 1,
+          "exact_code_sha256": "437c3e90c271f7f7f9da80eae8b6d8a9809fb9704e2cde0be21d6fb1bddc102a"
+        },
+        {
+          "name": "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_injective",
+          "kind": "theorem",
+          "anchor": "decl-nomialgraphbridge-jech-chapter05-polynomialgraph-tofieldpolynomial-injective-3003f10b2d",
+          "private": true,
+          "start": 2472,
+          "end": 2849,
+          "line": 59,
+          "metadata_comments": 0,
+          "exact_code_sha256": "274e5a965cd7d6079f7d8d46c9b6bc14d2a31a5a95f5631be03d61b0860da5bd"
+        },
+        {
+          "name": "Jech.Chapter05.PolynomialGraph.supportGraph",
+          "kind": "def",
+          "anchor": "decl--chapter05-polynomialgraphbridge-jech-chapter05-polynomialgraph-supportgraph-91f2d210d8",
+          "private": true,
+          "start": 2849,
+          "end": 2990,
+          "line": 69,
+          "metadata_comments": 0,
+          "exact_code_sha256": "c5a32343f893c63785ac1cb721c74d490ecc443fbb2d449b222e68ad78d4eaf4"
+        },
+        {
+          "name": "Jech.Chapter05.PolynomialGraph.supportGraph_isPolynomialCode",
+          "kind": "theorem",
+          "anchor": "decl-mialgraphbridge-jech-chapter05-polynomialgraph-supportgraph-ispolynomialcode-eaa341da48",
+          "private": true,
+          "start": 2990,
+          "end": 3960,
+          "line": 72,
+          "metadata_comments": 0,
+          "exact_code_sha256": "5d371b5cbfb8beb004079fb72022341efbc3e6be4a0dbcf41339702cc94e3100"
+        },
+        {
+          "name": "Jech.Chapter05.PolynomialGraph.ofFieldPolynomial",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter05.PolynomialGraph.ofFieldPolynomial",
+          "private": false,
+          "start": 4342,
+          "end": 4513,
+          "line": 97,
+          "metadata_comments": 1,
+          "exact_code_sha256": "2dace1035d4e258571e0e686ae0ebf540650753fa3253ece7ce8dea417819098"
+        },
+        {
+          "name": "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_ofFieldPolynomial",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter05.PolynomialGraph.toFieldPolynomial_ofFieldPolynomial",
+          "private": false,
+          "start": 4889,
+          "end": 5780,
+          "line": 105,
+          "metadata_comments": 1,
+          "exact_code_sha256": "e437504a13ccc19e81c9e013c9661e3f6f57ced290c61802be7c3c6a517de4d3"
+        },
+        {
+          "name": "Jech.Chapter05.PolynomialGraph.ofFieldPolynomial_toFieldPolynomial",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter05.PolynomialGraph.ofFieldPolynomial_toFieldPolynomial",
+          "private": false,
+          "start": 6186,
+          "end": 6394,
+          "line": 129,
+          "metadata_comments": 1,
+          "exact_code_sha256": "d2f9bd263222cc612fceecdfda2324aaf14fa221f51c3dabee729f76719cd5aa"
+        },
+        {
+          "name": "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_bijective",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter05.PolynomialGraph.toFieldPolynomial_bijective",
+          "private": false,
+          "start": 6756,
+          "end": 7010,
+          "line": 137,
+          "metadata_comments": 1,
+          "exact_code_sha256": "178b9de8e1dfc38f8f54845c0430dd1cc8655f4d8928c28de03406cc8b2fe705"
+        },
+        {
+          "name": "Jech.Chapter05.PolynomialGraph.mulVariable",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter05.PolynomialGraph.mulVariable",
+          "private": false,
+          "start": 7325,
+          "end": 7614,
+          "line": 146,
+          "metadata_comments": 1,
+          "exact_code_sha256": "48cdb1859f617fc0edad054efa4fc44d327d658770e9f118a747592ce7338d42"
+        },
+        {
+          "name": "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_mulVariable",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter05.PolynomialGraph.toFieldPolynomial_mulVariable",
+          "private": false,
+          "start": 8044,
+          "end": 8619,
+          "line": 158,
+          "metadata_comments": 1,
+          "exact_code_sha256": "79b7a0c06b09f473804b97796bc676224561a529454a69841ecb4824f3339a7a"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 151,
+          "bytes": 151
+        },
+        {
+          "kind": "narrative",
+          "start": 151,
+          "end": 730,
+          "bytes": 579
+        },
+        {
+          "kind": "context",
+          "start": 730,
+          "end": 916,
+          "bytes": 186
+        },
+        {
+          "kind": "metadata",
+          "start": 916,
+          "end": 1274,
+          "bytes": 358
+        },
+        {
+          "kind": "context",
+          "start": 1274,
+          "end": 1275,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 1275,
+          "end": 1389,
+          "bytes": 117
+        },
+        {
+          "kind": "context",
+          "start": 1389,
+          "end": 1448,
+          "bytes": 59
+        },
+        {
+          "kind": "metadata",
+          "start": 1448,
+          "end": 1757,
+          "bytes": 309
+        },
+        {
+          "kind": "context",
+          "start": 1757,
+          "end": 1758,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 1758,
+          "end": 2472,
+          "bytes": 730
+        },
+        {
+          "kind": "declaration",
+          "start": 2472,
+          "end": 2849,
+          "bytes": 381
+        },
+        {
+          "kind": "declaration",
+          "start": 2849,
+          "end": 2990,
+          "bytes": 141
+        },
+        {
+          "kind": "declaration",
+          "start": 2990,
+          "end": 3960,
+          "bytes": 987
+        },
+        {
+          "kind": "metadata",
+          "start": 3960,
+          "end": 4341,
+          "bytes": 381
+        },
+        {
+          "kind": "context",
+          "start": 4341,
+          "end": 4342,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 4342,
+          "end": 4513,
+          "bytes": 175
+        },
+        {
+          "kind": "metadata",
+          "start": 4513,
+          "end": 4888,
+          "bytes": 375
+        },
+        {
+          "kind": "context",
+          "start": 4888,
+          "end": 4889,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 4889,
+          "end": 5780,
+          "bytes": 905
+        },
+        {
+          "kind": "metadata",
+          "start": 5780,
+          "end": 6185,
+          "bytes": 405
+        },
+        {
+          "kind": "context",
+          "start": 6185,
+          "end": 6186,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 6186,
+          "end": 6394,
+          "bytes": 208
+        },
+        {
+          "kind": "metadata",
+          "start": 6394,
+          "end": 6755,
+          "bytes": 361
+        },
+        {
+          "kind": "context",
+          "start": 6755,
+          "end": 6756,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 6756,
+          "end": 7010,
+          "bytes": 264
+        },
+        {
+          "kind": "metadata",
+          "start": 7010,
+          "end": 7324,
+          "bytes": 314
+        },
+        {
+          "kind": "context",
+          "start": 7324,
+          "end": 7325,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 7325,
+          "end": 7614,
+          "bytes": 293
+        },
+        {
+          "kind": "metadata",
+          "start": 7614,
+          "end": 8043,
+          "bytes": 429
+        },
+        {
+          "kind": "context",
+          "start": 8043,
+          "end": 8044,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 8044,
+          "end": 8619,
+          "bytes": 575
+        },
+        {
+          "kind": "context",
+          "start": 8619,
+          "end": 8658,
+          "bytes": 39
         }
       ]
     },
@@ -62972,8 +64346,8 @@
       ]
     }
   ],
-  "html_bytes": 18760922,
-  "html_sha256": "4cc5841175eead9398c0370ee57964c2100e1d46e55321fc796c55b37dfd846a",
+  "html_bytes": 19181335,
+  "html_sha256": "5eb72aa8b51a4c50935717a858072c7358f761ae2faa8b8cc5bb3eefc6460d14",
   "chapter_progress_status": "completed",
   "progress_ledger_sha256": "1b493f9c5bf291f2d198e2c3837eaf7aafadd4e16fd6d7817ca990a39a83b6a6"
 }

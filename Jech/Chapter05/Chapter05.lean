@@ -22,6 +22,9 @@ import Jech.Chapter05.FieldLaws
 import Jech.Chapter05.InternalFields
 import Jech.Chapter05.FieldPolynomialRing
 import Jech.Chapter05.FieldPolynomials
+import Jech.Chapter05.PolynomialGraphs
+import Jech.Chapter05.PolynomialGraphShift
+import Jech.Chapter05.PolynomialGraphBridge
 import Jech.Chapter05.FieldPolynomialRoots
 import Jech.Chapter05.AdjoinRingQuotient
 import Jech.Chapter05.AdjoinFieldRoot

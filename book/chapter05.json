@@ -131,6 +131,18 @@
       "title": "Division and irreducible polynomials"
     },
     {
+      "path": "Jech/Chapter05/PolynomialGraphs.lean",
+      "title": "Normalized finite coefficient graphs"
+    },
+    {
+      "path": "Jech/Chapter05/PolynomialGraphShift.lean",
+      "title": "Multiplying a coefficient graph by the variable"
+    },
+    {
+      "path": "Jech/Chapter05/PolynomialGraphBridge.lean",
+      "title": "Comparing polynomial graphs and coefficient functions"
+    },
+    {
       "path": "Jech/Chapter05/FieldPolynomialRoots.lean",
       "title": "Root bounds and minimal polynomials"
     },

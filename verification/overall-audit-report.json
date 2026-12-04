@@ -527,8 +527,8 @@
     "_private.Jech.Chapter05.FieldExtensionPoset.0.Jech.Chapter05.FieldCode.Extends.multiplication",
     "_private.Jech.Chapter05.FieldExtensionPoset.0.Jech.Chapter05.FieldCode.Extends.negation"
   ],
-  "declarations_with_regularity_outside_bootstrap": 91,
-  "declarations_with_raw_universe_paths": 7147,
+  "declarations_with_regularity_outside_bootstrap": 96,
+  "declarations_with_raw_universe_paths": 7166,
   "declarations": [
     {
       "raw_body_paths": {
@@ -322017,6 +322017,105 @@
     },
     {
       "raw_body_paths": {
+        "ConLeche.SetTheory.univChain_tg": [
+          "Jech.Chapter05.IsPolynomialCode",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.Inductive",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_tg"
+        ],
+        "ConLeche.SetTheory.univChain_mem": [
+          "Jech.Chapter05.IsPolynomialCode",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.Inductive",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_mem"
+        ],
+        "ConLeche.SetTheory.univChain": [
+          "Jech.Chapter05.IsPolynomialCode",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.univChain"
+        ],
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": [
+          "Jech.Chapter05.IsPolynomialCode",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.Inductive",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.regularity"
+        ],
+        "ConLeche.SetTheory.mem_image": null,
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter05.IsPolynomialCode",
+          "Jech.Chapter03.finiteSequences",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter05.IsPolynomialCode",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.sep",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter05.IsPolynomialCode",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.sep",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter05.IsPolynomialCode",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.sep",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "paths_outside_bootstrap": {
+        "ConLeche.SetTheory.univChain_tg": null,
+        "ConLeche.SetTheory.univChain_mem": null,
+        "ConLeche.SetTheory.univChain": null,
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": null,
+        "ConLeche.SetTheory.mem_image": null,
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter05.IsPolynomialCode",
+          "Jech.Chapter03.finiteSequences",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter05.IsPolynomialCode",
+          "Jech.Chapter01.dom",
+          "ConLeche.SetTheory.sep",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter05.IsPolynomialCode",
+          "Jech.Chapter01.dom",
+          "ConLeche.SetTheory.sep",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter05.IsPolynomialCode",
+          "Jech.Chapter01.dom",
+          "ConLeche.SetTheory.sep",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "name": "Jech.Chapter05.IsPolynomialCode",
+      "kind": "definition",
+      "kernel_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "documented": true
+    },
+    {
+      "raw_body_paths": {
         "ConLeche.SetTheory.univChain_tg": null,
         "ConLeche.SetTheory.univChain_mem": null,
         "ConLeche.SetTheory.univChain": null,
@@ -322495,6 +322594,109 @@
       "name": "Jech.Chapter05.IsVectorSubspace",
       "kind": "inductive",
       "kernel_axioms": [],
+      "documented": true
+    },
+    {
+      "raw_body_paths": {
+        "ConLeche.SetTheory.univChain_tg": [
+          "Jech.Chapter05.PolynomialGraph",
+          "Jech.Chapter05.polynomialGraphSet",
+          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_tg"
+        ],
+        "ConLeche.SetTheory.univChain_mem": [
+          "Jech.Chapter05.PolynomialGraph",
+          "Jech.Chapter05.polynomialGraphSet",
+          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_mem"
+        ],
+        "ConLeche.SetTheory.univChain": [
+          "Jech.Chapter05.PolynomialGraph",
+          "Jech.Chapter05.polynomialGraphSet",
+          "Jech.Chapter03.finiteSequences",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.univChain"
+        ],
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": [
+          "Jech.Chapter05.PolynomialGraph",
+          "Jech.Chapter05.polynomialGraphSet",
+          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.regularity"
+        ],
+        "ConLeche.SetTheory.mem_image": null,
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter05.PolynomialGraph",
+          "Jech.Chapter05.polynomialGraphSet",
+          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter05.PolynomialGraph",
+          "Jech.Chapter05.polynomialGraphSet",
+          "ConLeche.SetTheory.sep",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter05.PolynomialGraph",
+          "Jech.Chapter05.polynomialGraphSet",
+          "ConLeche.SetTheory.sep",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter05.PolynomialGraph",
+          "Jech.Chapter05.polynomialGraphSet",
+          "ConLeche.SetTheory.sep",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "paths_outside_bootstrap": {
+        "ConLeche.SetTheory.univChain_tg": null,
+        "ConLeche.SetTheory.univChain_mem": null,
+        "ConLeche.SetTheory.univChain": null,
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": null,
+        "ConLeche.SetTheory.mem_image": null,
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter05.PolynomialGraph",
+          "Jech.Chapter05.polynomialGraphSet",
+          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter05.PolynomialGraph",
+          "Jech.Chapter05.polynomialGraphSet",
+          "ConLeche.SetTheory.sep",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter05.PolynomialGraph",
+          "Jech.Chapter05.polynomialGraphSet",
+          "ConLeche.SetTheory.sep",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter05.PolynomialGraph",
+          "Jech.Chapter05.polynomialGraphSet",
+          "ConLeche.SetTheory.sep",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "name": "Jech.Chapter05.PolynomialGraph",
+      "kind": "definition",
+      "kernel_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
       "documented": true
     },
     {
@@ -361617,6 +361819,104 @@
     {
       "raw_body_paths": {
         "ConLeche.SetTheory.univChain_tg": [
+          "Jech.Chapter05.mem_polynomialGraphSet",
+          "ConLeche.SetTheory.mem_sep",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_tg"
+        ],
+        "ConLeche.SetTheory.univChain_mem": [
+          "Jech.Chapter05.mem_polynomialGraphSet",
+          "ConLeche.SetTheory.mem_sep",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_mem"
+        ],
+        "ConLeche.SetTheory.univChain": [
+          "Jech.Chapter05.mem_polynomialGraphSet",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.univChain"
+        ],
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": [
+          "Jech.Chapter05.mem_polynomialGraphSet",
+          "ConLeche.SetTheory.mem_sep",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.regularity"
+        ],
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter05.mem_polynomialGraphSet",
+          "ConLeche.SetTheory.mem_sep",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter05.mem_polynomialGraphSet",
+          "ConLeche.SetTheory.mem_sep",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter05.mem_polynomialGraphSet",
+          "ConLeche.SetTheory.mem_sep",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter05.mem_polynomialGraphSet",
+          "ConLeche.SetTheory.mem_sep",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter05.mem_polynomialGraphSet",
+          "ConLeche.SetTheory.mem_sep",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "paths_outside_bootstrap": {
+        "ConLeche.SetTheory.univChain_tg": null,
+        "ConLeche.SetTheory.univChain_mem": null,
+        "ConLeche.SetTheory.univChain": null,
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": null,
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter05.mem_polynomialGraphSet",
+          "ConLeche.SetTheory.mem_sep",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter05.mem_polynomialGraphSet",
+          "ConLeche.SetTheory.mem_sep",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter05.mem_polynomialGraphSet",
+          "ConLeche.SetTheory.mem_sep",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter05.mem_polynomialGraphSet",
+          "ConLeche.SetTheory.mem_sep",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter05.mem_polynomialGraphSet",
+          "ConLeche.SetTheory.mem_sep",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "name": "Jech.Chapter05.mem_polynomialGraphSet",
+      "kind": "theorem",
+      "kernel_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "documented": true
+    },
+    {
+      "raw_body_paths": {
+        "ConLeche.SetTheory.univChain_tg": [
           "Jech.Chapter05.mem_smallCardinalSubsets",
           "ConLeche.SetTheory.mem_sep",
           "ConLeche.SetTheory.empty",
@@ -364213,6 +364513,769 @@
         ]
       },
       "name": "Jech.Chapter05.perfectRealSets_size",
+      "kind": "theorem",
+      "kernel_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "documented": true
+    },
+    {
+      "raw_body_paths": {
+        "ConLeche.SetTheory.univChain_tg": [
+          "Jech.Chapter05.polynomialGraphCoefficient",
+          "Jech.Chapter01.dom",
+          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_tg"
+        ],
+        "ConLeche.SetTheory.univChain_mem": [
+          "Jech.Chapter05.polynomialGraphCoefficient",
+          "Jech.Chapter01.dom",
+          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_mem"
+        ],
+        "ConLeche.SetTheory.univChain": [
+          "Jech.Chapter05.polynomialGraphCoefficient",
+          "Jech.Chapter01.dom",
+          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain"
+        ],
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": [
+          "Jech.Chapter05.polynomialGraphCoefficient",
+          "Jech.Chapter01.dom",
+          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.regularity"
+        ],
+        "ConLeche.SetTheory.mem_image": null,
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter05.polynomialGraphCoefficient",
+          "Jech.Chapter01.dom",
+          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter05.polynomialGraphCoefficient",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter05.polynomialGraphCoefficient",
+          "Jech.Chapter01.dom",
+          "ConLeche.SetTheory.sep",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter05.polynomialGraphCoefficient",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "paths_outside_bootstrap": {
+        "ConLeche.SetTheory.univChain_tg": null,
+        "ConLeche.SetTheory.univChain_mem": null,
+        "ConLeche.SetTheory.univChain": null,
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": null,
+        "ConLeche.SetTheory.mem_image": null,
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter05.polynomialGraphCoefficient",
+          "Jech.Chapter01.dom",
+          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter05.polynomialGraphCoefficient",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter05.polynomialGraphCoefficient",
+          "Jech.Chapter01.dom",
+          "ConLeche.SetTheory.sep",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter05.polynomialGraphCoefficient",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "name": "Jech.Chapter05.polynomialGraphCoefficient",
+      "kind": "definition",
+      "kernel_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "documented": true
+    },
+    {
+      "raw_body_paths": {
+        "ConLeche.SetTheory.univChain_tg": [
+          "Jech.Chapter05.polynomialGraphCoefficient_mem",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.Inductive",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_tg"
+        ],
+        "ConLeche.SetTheory.univChain_mem": [
+          "Jech.Chapter05.polynomialGraphCoefficient_mem",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.Inductive",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_mem"
+        ],
+        "ConLeche.SetTheory.univChain": [
+          "Jech.Chapter05.polynomialGraphCoefficient_mem",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.univChain"
+        ],
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": [
+          "Jech.Chapter05.polynomialGraphCoefficient_mem",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.Inductive",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.regularity"
+        ],
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter05.polynomialGraphCoefficient_mem",
+          "Jech.Chapter05.IsPolynomialCode.domain",
+          "Jech.Chapter03.mem_finiteSequences",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter05.polynomialGraphCoefficient_mem",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter05.polynomialGraphCoefficient_mem",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter05.polynomialGraphCoefficient_mem",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.sep",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter05.polynomialGraphCoefficient_mem",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "paths_outside_bootstrap": {
+        "ConLeche.SetTheory.univChain_tg": null,
+        "ConLeche.SetTheory.univChain_mem": null,
+        "ConLeche.SetTheory.univChain": null,
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": null,
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter05.polynomialGraphCoefficient_mem",
+          "Jech.Chapter05.IsPolynomialCode.domain",
+          "Jech.Chapter03.mem_finiteSequences",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter05.polynomialGraphCoefficient_mem",
+          "Jech.Chapter01.dom",
+          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter05.polynomialGraphCoefficient_mem",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter05.polynomialGraphCoefficient_mem",
+          "Jech.Chapter01.dom",
+          "ConLeche.SetTheory.sep",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter05.polynomialGraphCoefficient_mem",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "name": "Jech.Chapter05.polynomialGraphCoefficient_mem",
+      "kind": "theorem",
+      "kernel_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "documented": true
+    },
+    {
+      "raw_body_paths": {
+        "ConLeche.SetTheory.univChain_tg": [
+          "Jech.Chapter05.polynomialGraphMulVariable",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_tg"
+        ],
+        "ConLeche.SetTheory.univChain_mem": [
+          "Jech.Chapter05.polynomialGraphMulVariable",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_mem"
+        ],
+        "ConLeche.SetTheory.univChain": [
+          "Jech.Chapter05.polynomialGraphMulVariable",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain"
+        ],
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": [
+          "Jech.Chapter05.polynomialGraphMulVariable",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.regularity"
+        ],
+        "ConLeche.SetTheory.mem_image": null,
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter05.polynomialGraphMulVariable",
+          "Jech.Chapter01.dom",
+          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter05.polynomialGraphMulVariable",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter05.polynomialGraphMulVariable",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter05.polynomialGraphMulVariable",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "paths_outside_bootstrap": {
+        "ConLeche.SetTheory.univChain_tg": null,
+        "ConLeche.SetTheory.univChain_mem": null,
+        "ConLeche.SetTheory.univChain": null,
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": null,
+        "ConLeche.SetTheory.mem_image": null,
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter05.polynomialGraphMulVariable",
+          "Jech.Chapter01.dom",
+          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter05.polynomialGraphMulVariable",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter05.polynomialGraphMulVariable",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter05.polynomialGraphMulVariable",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "name": "Jech.Chapter05.polynomialGraphMulVariable",
+      "kind": "definition",
+      "kernel_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "documented": true
+    },
+    {
+      "raw_body_paths": {
+        "ConLeche.SetTheory.univChain_tg": [
+          "Jech.Chapter05.polynomialGraphMulVariable_coefficient_succ",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_tg"
+        ],
+        "ConLeche.SetTheory.univChain_mem": [
+          "Jech.Chapter05.polynomialGraphMulVariable_coefficient_succ",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_mem"
+        ],
+        "ConLeche.SetTheory.univChain": [
+          "Jech.Chapter05.polynomialGraphMulVariable_coefficient_succ",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.univChain"
+        ],
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": [
+          "Jech.Chapter05.polynomialGraphMulVariable_coefficient_succ",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.regularity"
+        ],
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter05.polynomialGraphMulVariable_coefficient_succ",
+          "Jech.Chapter02.ordinal_natural",
+          "ConLeche.SetTheory.mem_sep",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter05.polynomialGraphMulVariable_coefficient_succ",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter05.polynomialGraphMulVariable_coefficient_succ",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter05.polynomialGraphMulVariable_coefficient_succ",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter05.polynomialGraphMulVariable_coefficient_succ",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "paths_outside_bootstrap": {
+        "ConLeche.SetTheory.univChain_tg": null,
+        "ConLeche.SetTheory.univChain_mem": null,
+        "ConLeche.SetTheory.univChain": null,
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": null,
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter05.polynomialGraphMulVariable_coefficient_succ",
+          "Jech.Chapter02.ordinal_natural",
+          "ConLeche.SetTheory.mem_sep",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter05.polynomialGraphMulVariable_coefficient_succ",
+          "Jech.Chapter01.dom",
+          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter05.polynomialGraphMulVariable_coefficient_succ",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter05.polynomialGraphMulVariable_coefficient_succ",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter05.polynomialGraphMulVariable_coefficient_succ",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "name": "Jech.Chapter05.polynomialGraphMulVariable_coefficient_succ",
+      "kind": "theorem",
+      "kernel_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "documented": true
+    },
+    {
+      "raw_body_paths": {
+        "ConLeche.SetTheory.univChain_tg": [
+          "Jech.Chapter05.polynomialGraphMulVariable_coefficient_zero",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_tg"
+        ],
+        "ConLeche.SetTheory.univChain_mem": [
+          "Jech.Chapter05.polynomialGraphMulVariable_coefficient_zero",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_mem"
+        ],
+        "ConLeche.SetTheory.univChain": [
+          "Jech.Chapter05.polynomialGraphMulVariable_coefficient_zero",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.univChain"
+        ],
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": [
+          "Jech.Chapter05.polynomialGraphMulVariable_coefficient_zero",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.regularity"
+        ],
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter05.polynomialGraphMulVariable_coefficient_zero",
+          "Jech.Chapter02.ordinal_natural",
+          "ConLeche.SetTheory.mem_sep",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter05.polynomialGraphMulVariable_coefficient_zero",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter05.polynomialGraphMulVariable_coefficient_zero",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter05.polynomialGraphMulVariable_coefficient_zero",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter05.polynomialGraphMulVariable_coefficient_zero",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "paths_outside_bootstrap": {
+        "ConLeche.SetTheory.univChain_tg": null,
+        "ConLeche.SetTheory.univChain_mem": null,
+        "ConLeche.SetTheory.univChain": null,
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": null,
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter05.polynomialGraphMulVariable_coefficient_zero",
+          "Jech.Chapter02.ordinal_natural",
+          "ConLeche.SetTheory.mem_sep",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter05.polynomialGraphMulVariable_coefficient_zero",
+          "Jech.Chapter01.dom",
+          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter05.polynomialGraphMulVariable_coefficient_zero",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter05.polynomialGraphMulVariable_coefficient_zero",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter05.polynomialGraphMulVariable_coefficient_zero",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "name": "Jech.Chapter05.polynomialGraphMulVariable_coefficient_zero",
+      "kind": "theorem",
+      "kernel_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "documented": true
+    },
+    {
+      "raw_body_paths": {
+        "ConLeche.SetTheory.univChain_tg": [
+          "Jech.Chapter05.polynomialGraphMulVariable_isPolynomialCode",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_tg"
+        ],
+        "ConLeche.SetTheory.univChain_mem": [
+          "Jech.Chapter05.polynomialGraphMulVariable_isPolynomialCode",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_mem"
+        ],
+        "ConLeche.SetTheory.univChain": [
+          "Jech.Chapter05.polynomialGraphMulVariable_isPolynomialCode",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.univChain"
+        ],
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": [
+          "Jech.Chapter05.polynomialGraphMulVariable_isPolynomialCode",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.regularity"
+        ],
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter05.polynomialGraphMulVariable_isPolynomialCode",
+          "Jech.Chapter03.mem_finiteSequences",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter05.polynomialGraphMulVariable_isPolynomialCode",
+          "Jech.Chapter03.finiteSequences",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter05.polynomialGraphMulVariable_isPolynomialCode",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter05.polynomialGraphMulVariable_isPolynomialCode",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter05.polynomialGraphMulVariable_isPolynomialCode",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "paths_outside_bootstrap": {
+        "ConLeche.SetTheory.univChain_tg": null,
+        "ConLeche.SetTheory.univChain_mem": null,
+        "ConLeche.SetTheory.univChain": null,
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": null,
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter05.polynomialGraphMulVariable_isPolynomialCode",
+          "Jech.Chapter03.mem_finiteSequences",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter05.polynomialGraphMulVariable_isPolynomialCode",
+          "Jech.Chapter03.finiteSequences",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter05.polynomialGraphMulVariable_isPolynomialCode",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter05.polynomialGraphMulVariable_isPolynomialCode",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter05.polynomialGraphMulVariable_isPolynomialCode",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "name": "Jech.Chapter05.polynomialGraphMulVariable_isPolynomialCode",
+      "kind": "theorem",
+      "kernel_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "documented": true
+    },
+    {
+      "raw_body_paths": {
+        "ConLeche.SetTheory.univChain_tg": [
+          "Jech.Chapter05.polynomialGraphSet",
+          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_tg"
+        ],
+        "ConLeche.SetTheory.univChain_mem": [
+          "Jech.Chapter05.polynomialGraphSet",
+          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_mem"
+        ],
+        "ConLeche.SetTheory.univChain": [
+          "Jech.Chapter05.polynomialGraphSet",
+          "Jech.Chapter03.finiteSequences",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.univChain"
+        ],
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": [
+          "Jech.Chapter05.polynomialGraphSet",
+          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.regularity"
+        ],
+        "ConLeche.SetTheory.mem_image": null,
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter05.polynomialGraphSet",
+          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter05.polynomialGraphSet",
+          "ConLeche.SetTheory.sep",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter05.polynomialGraphSet",
+          "ConLeche.SetTheory.sep",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter05.polynomialGraphSet",
+          "ConLeche.SetTheory.sep",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "paths_outside_bootstrap": {
+        "ConLeche.SetTheory.univChain_tg": null,
+        "ConLeche.SetTheory.univChain_mem": null,
+        "ConLeche.SetTheory.univChain": null,
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": null,
+        "ConLeche.SetTheory.mem_image": null,
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter05.polynomialGraphSet",
+          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter05.polynomialGraphSet",
+          "ConLeche.SetTheory.sep",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter05.polynomialGraphSet",
+          "ConLeche.SetTheory.sep",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter05.polynomialGraphSet",
+          "ConLeche.SetTheory.sep",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "name": "Jech.Chapter05.polynomialGraphSet",
+      "kind": "definition",
+      "kernel_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "documented": true
+    },
+    {
+      "raw_body_paths": {
+        "ConLeche.SetTheory.univChain_tg": [
+          "Jech.Chapter05.polynomialGraph_ext",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.Inductive",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_tg"
+        ],
+        "ConLeche.SetTheory.univChain_mem": [
+          "Jech.Chapter05.polynomialGraph_ext",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.Inductive",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_mem"
+        ],
+        "ConLeche.SetTheory.univChain": [
+          "Jech.Chapter05.polynomialGraph_ext",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.univChain"
+        ],
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": [
+          "Jech.Chapter05.polynomialGraph_ext",
+          "_private.Jech.Chapter05.PolynomialGraphs.0.Jech.Chapter05.longer_code_has_nonzero_coefficient",
+          "ConLeche.SetTheory.not_mem_self",
+          "ConLeche.SetTheory.regularity"
+        ],
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter05.polynomialGraph_ext",
+          "Jech.Chapter02.ordinal_natural",
+          "ConLeche.SetTheory.mem_sep",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter05.polynomialGraph_ext",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter05.polynomialGraph_ext",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter05.polynomialGraph_ext",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.sep",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter05.polynomialGraph_ext",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "paths_outside_bootstrap": {
+        "ConLeche.SetTheory.univChain_tg": null,
+        "ConLeche.SetTheory.univChain_mem": null,
+        "ConLeche.SetTheory.univChain": null,
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": [
+          "Jech.Chapter05.polynomialGraph_ext",
+          "_private.Jech.Chapter05.PolynomialGraphs.0.Jech.Chapter05.longer_code_has_nonzero_coefficient",
+          "ConLeche.SetTheory.not_mem_self",
+          "ConLeche.SetTheory.regularity"
+        ],
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter05.polynomialGraph_ext",
+          "Jech.Chapter02.ordinal_natural",
+          "ConLeche.SetTheory.mem_sep",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter05.polynomialGraph_ext",
+          "Jech.Chapter01.dom",
+          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter05.polynomialGraph_ext",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter05.polynomialGraph_ext",
+          "Jech.Chapter01.dom",
+          "ConLeche.SetTheory.sep",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter05.polynomialGraph_ext",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "name": "Jech.Chapter05.polynomialGraph_ext",
       "kind": "theorem",
       "kernel_axioms": [
         "propext",
@@ -729617,6 +730680,113 @@
     {
       "raw_body_paths": {
         "ConLeche.SetTheory.univChain_tg": [
+          "Jech.Chapter05.IsPolynomialCode.domain",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.Inductive",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_tg"
+        ],
+        "ConLeche.SetTheory.univChain_mem": [
+          "Jech.Chapter05.IsPolynomialCode.domain",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.Inductive",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_mem"
+        ],
+        "ConLeche.SetTheory.univChain": [
+          "Jech.Chapter05.IsPolynomialCode.domain",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.univChain"
+        ],
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": [
+          "Jech.Chapter05.IsPolynomialCode.domain",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.Inductive",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.regularity"
+        ],
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter05.IsPolynomialCode.domain",
+          "Jech.Chapter03.mem_finiteSequences",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter05.IsPolynomialCode.domain",
+          "Jech.Chapter03.finiteSequences",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter05.IsPolynomialCode.domain",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.sep",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter05.IsPolynomialCode.domain",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.sep",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter05.IsPolynomialCode.domain",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.sep",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "paths_outside_bootstrap": {
+        "ConLeche.SetTheory.univChain_tg": null,
+        "ConLeche.SetTheory.univChain_mem": null,
+        "ConLeche.SetTheory.univChain": null,
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": null,
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter05.IsPolynomialCode.domain",
+          "Jech.Chapter03.mem_finiteSequences",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter05.IsPolynomialCode.domain",
+          "Jech.Chapter03.finiteSequences",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter05.IsPolynomialCode.domain",
+          "Jech.Chapter01.dom",
+          "ConLeche.SetTheory.sep",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter05.IsPolynomialCode.domain",
+          "Jech.Chapter01.dom",
+          "ConLeche.SetTheory.sep",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter05.IsPolynomialCode.domain",
+          "Jech.Chapter01.dom",
+          "ConLeche.SetTheory.sep",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "name": "Jech.Chapter05.IsPolynomialCode.domain",
+      "kind": "theorem",
+      "kernel_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "documented": true
+    },
+    {
+      "raw_body_paths": {
+        "ConLeche.SetTheory.univChain_tg": [
           "Jech.Chapter05.IsRealLinearFunctional.point",
           "Jech.Chapter01.value",
           "ConLeche.SetTheory.sep",
@@ -732027,6 +733197,796 @@
         ]
       },
       "name": "Jech.Chapter05.IsVectorSubspace.span_eq",
+      "kind": "theorem",
+      "kernel_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "documented": true
+    },
+    {
+      "raw_body_paths": {
+        "ConLeche.SetTheory.univChain_tg": [
+          "Jech.Chapter05.PolynomialGraph.mulVariable",
+          "Jech.Chapter05.polynomialGraphMulVariable",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_tg"
+        ],
+        "ConLeche.SetTheory.univChain_mem": [
+          "Jech.Chapter05.PolynomialGraph.mulVariable",
+          "Jech.Chapter05.polynomialGraphMulVariable",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_mem"
+        ],
+        "ConLeche.SetTheory.univChain": [
+          "Jech.Chapter05.PolynomialGraph.mulVariable",
+          "Jech.Chapter05.polynomialGraphMulVariable",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain"
+        ],
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": [
+          "Jech.Chapter05.PolynomialGraph.mulVariable",
+          "Jech.Chapter05.polynomialGraphMulVariable",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.regularity"
+        ],
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter05.PolynomialGraph.mulVariable",
+          "Jech.Chapter05.PolynomialGraph.mulVariable._proof_1",
+          "Jech.Chapter05.mem_polynomialGraphSet",
+          "ConLeche.SetTheory.mem_sep",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter05.PolynomialGraph.mulVariable",
+          "Jech.Chapter05.polynomialGraphSet",
+          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter05.PolynomialGraph.mulVariable",
+          "Jech.Chapter05.polynomialGraphMulVariable",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter05.PolynomialGraph.mulVariable",
+          "Jech.Chapter05.polynomialGraphMulVariable",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter05.PolynomialGraph.mulVariable",
+          "Jech.Chapter05.polynomialGraphMulVariable",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "paths_outside_bootstrap": {
+        "ConLeche.SetTheory.univChain_tg": null,
+        "ConLeche.SetTheory.univChain_mem": null,
+        "ConLeche.SetTheory.univChain": null,
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": null,
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter05.PolynomialGraph.mulVariable",
+          "Jech.Chapter05.PolynomialGraph.mulVariable._proof_1",
+          "Jech.Chapter05.mem_polynomialGraphSet",
+          "ConLeche.SetTheory.mem_sep",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter05.PolynomialGraph.mulVariable",
+          "Jech.Chapter05.polynomialGraphSet",
+          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter05.PolynomialGraph.mulVariable",
+          "Jech.Chapter05.polynomialGraphMulVariable",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter05.PolynomialGraph.mulVariable",
+          "Jech.Chapter05.polynomialGraphMulVariable",
+          "ConLeche.SetTheory.empty",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter05.PolynomialGraph.mulVariable",
+          "Jech.Chapter05.polynomialGraphMulVariable",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "name": "Jech.Chapter05.PolynomialGraph.mulVariable",
+      "kind": "definition",
+      "kernel_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "documented": true
+    },
+    {
+      "raw_body_paths": {
+        "ConLeche.SetTheory.univChain_tg": [
+          "Jech.Chapter05.PolynomialGraph.ofFieldPolynomial",
+          "Jech.Chapter05.polynomialGraphSet",
+          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_tg"
+        ],
+        "ConLeche.SetTheory.univChain_mem": [
+          "Jech.Chapter05.PolynomialGraph.ofFieldPolynomial",
+          "Jech.Chapter05.polynomialGraphSet",
+          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_mem"
+        ],
+        "ConLeche.SetTheory.univChain": [
+          "Jech.Chapter05.PolynomialGraph.ofFieldPolynomial",
+          "Jech.Chapter05.polynomialGraphSet",
+          "Jech.Chapter03.finiteSequences",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.univChain"
+        ],
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": [
+          "Jech.Chapter05.PolynomialGraph.ofFieldPolynomial",
+          "Jech.Chapter05.polynomialGraphSet",
+          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.regularity"
+        ],
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter05.PolynomialGraph.ofFieldPolynomial",
+          "Jech.Chapter05.PolynomialGraph.ofFieldPolynomial._proof_1",
+          "Jech.Chapter05.mem_polynomialGraphSet",
+          "ConLeche.SetTheory.mem_sep",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter05.PolynomialGraph.ofFieldPolynomial",
+          "Jech.Chapter05.polynomialGraphSet",
+          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter05.PolynomialGraph.ofFieldPolynomial",
+          "Jech.Chapter05.polynomialGraphSet",
+          "ConLeche.SetTheory.sep",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter05.PolynomialGraph.ofFieldPolynomial",
+          "Jech.Chapter05.polynomialGraphSet",
+          "ConLeche.SetTheory.sep",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter05.PolynomialGraph.ofFieldPolynomial",
+          "Jech.Chapter05.polynomialGraphSet",
+          "ConLeche.SetTheory.sep",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "paths_outside_bootstrap": {
+        "ConLeche.SetTheory.univChain_tg": null,
+        "ConLeche.SetTheory.univChain_mem": null,
+        "ConLeche.SetTheory.univChain": null,
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": [
+          "Jech.Chapter05.PolynomialGraph.ofFieldPolynomial",
+          "Jech.Chapter05.PolynomialGraph.ofFieldPolynomial._proof_1",
+          "_private.Jech.Chapter05.PolynomialGraphBridge.0.Jech.Chapter05.PolynomialGraph.supportGraph_isPolynomialCode",
+          "ConLeche.SetTheory.vnat_inj",
+          "ConLeche.SetTheory.not_mem_self",
+          "ConLeche.SetTheory.regularity"
+        ],
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter05.PolynomialGraph.ofFieldPolynomial",
+          "Jech.Chapter05.PolynomialGraph.ofFieldPolynomial._proof_1",
+          "Jech.Chapter05.mem_polynomialGraphSet",
+          "ConLeche.SetTheory.mem_sep",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter05.PolynomialGraph.ofFieldPolynomial",
+          "Jech.Chapter05.polynomialGraphSet",
+          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter05.PolynomialGraph.ofFieldPolynomial",
+          "Jech.Chapter05.polynomialGraphSet",
+          "ConLeche.SetTheory.sep",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter05.PolynomialGraph.ofFieldPolynomial",
+          "Jech.Chapter05.polynomialGraphSet",
+          "ConLeche.SetTheory.sep",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter05.PolynomialGraph.ofFieldPolynomial",
+          "Jech.Chapter05.polynomialGraphSet",
+          "ConLeche.SetTheory.sep",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "name": "Jech.Chapter05.PolynomialGraph.ofFieldPolynomial",
+      "kind": "definition",
+      "kernel_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "documented": true
+    },
+    {
+      "raw_body_paths": {
+        "ConLeche.SetTheory.univChain_tg": [
+          "Jech.Chapter05.PolynomialGraph.ofFieldPolynomial_toFieldPolynomial",
+          "_private.Jech.Chapter05.PolynomialGraphBridge.0.Jech.Chapter05.PolynomialGraph.toFieldPolynomial_injective",
+          "ConLeche.SetTheory.mem_omega_iff",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_tg"
+        ],
+        "ConLeche.SetTheory.univChain_mem": [
+          "Jech.Chapter05.PolynomialGraph.ofFieldPolynomial_toFieldPolynomial",
+          "_private.Jech.Chapter05.PolynomialGraphBridge.0.Jech.Chapter05.PolynomialGraph.toFieldPolynomial_injective",
+          "ConLeche.SetTheory.mem_omega_iff",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_mem"
+        ],
+        "ConLeche.SetTheory.univChain": [
+          "Jech.Chapter05.PolynomialGraph.ofFieldPolynomial_toFieldPolynomial",
+          "_private.Jech.Chapter05.PolynomialGraphBridge.0.Jech.Chapter05.PolynomialGraph.toFieldPolynomial_injective",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.univChain"
+        ],
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": [
+          "Jech.Chapter05.PolynomialGraph.ofFieldPolynomial_toFieldPolynomial",
+          "_private.Jech.Chapter05.PolynomialGraphBridge.0.Jech.Chapter05.PolynomialGraph.toFieldPolynomial_injective",
+          "ConLeche.SetTheory.mem_omega_iff",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.regularity"
+        ],
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter05.PolynomialGraph.ofFieldPolynomial_toFieldPolynomial",
+          "_private.Jech.Chapter05.PolynomialGraphBridge.0.Jech.Chapter05.PolynomialGraph.toFieldPolynomial_injective",
+          "ConLeche.SetTheory.mem_omega_iff",
+          "ConLeche.SetTheory.mem_sep",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter05.PolynomialGraph.ofFieldPolynomial_toFieldPolynomial",
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_ofFieldPolynomial",
+          "Jech.Chapter01.graph",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter05.PolynomialGraph.ofFieldPolynomial_toFieldPolynomial",
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_ofFieldPolynomial",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter05.PolynomialGraph.ofFieldPolynomial_toFieldPolynomial",
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_ofFieldPolynomial",
+          "Jech.Chapter04.naturalValue",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter05.PolynomialGraph.ofFieldPolynomial_toFieldPolynomial",
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_ofFieldPolynomial",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "paths_outside_bootstrap": {
+        "ConLeche.SetTheory.univChain_tg": null,
+        "ConLeche.SetTheory.univChain_mem": null,
+        "ConLeche.SetTheory.univChain": null,
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": [
+          "Jech.Chapter05.PolynomialGraph.ofFieldPolynomial_toFieldPolynomial",
+          "_private.Jech.Chapter05.PolynomialGraphBridge.0.Jech.Chapter05.PolynomialGraph.toFieldPolynomial_injective",
+          "Jech.Chapter05.polynomialGraph_ext",
+          "_private.Jech.Chapter05.PolynomialGraphs.0.Jech.Chapter05.longer_code_has_nonzero_coefficient",
+          "ConLeche.SetTheory.not_mem_self",
+          "ConLeche.SetTheory.regularity"
+        ],
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter05.PolynomialGraph.ofFieldPolynomial_toFieldPolynomial",
+          "_private.Jech.Chapter05.PolynomialGraphBridge.0.Jech.Chapter05.PolynomialGraph.toFieldPolynomial_injective",
+          "ConLeche.SetTheory.mem_omega_iff",
+          "ConLeche.SetTheory.mem_sep",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter05.PolynomialGraph.ofFieldPolynomial_toFieldPolynomial",
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_ofFieldPolynomial",
+          "Jech.Chapter01.graph",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter05.PolynomialGraph.ofFieldPolynomial_toFieldPolynomial",
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_ofFieldPolynomial",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter05.PolynomialGraph.ofFieldPolynomial_toFieldPolynomial",
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_ofFieldPolynomial",
+          "Jech.Chapter04.naturalValue",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter05.PolynomialGraph.ofFieldPolynomial_toFieldPolynomial",
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_ofFieldPolynomial",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "name": "Jech.Chapter05.PolynomialGraph.ofFieldPolynomial_toFieldPolynomial",
+      "kind": "theorem",
+      "kernel_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "documented": true
+    },
+    {
+      "raw_body_paths": {
+        "ConLeche.SetTheory.univChain_tg": [
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial",
+          "ConLeche.SetTheory.vnat",
+          "ConLeche.SetTheory.vnat._f",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_tg"
+        ],
+        "ConLeche.SetTheory.univChain_mem": [
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial",
+          "ConLeche.SetTheory.vnat",
+          "ConLeche.SetTheory.vnat._f",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_mem"
+        ],
+        "ConLeche.SetTheory.univChain": [
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial",
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial._proof_2",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.univChain"
+        ],
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": [
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial",
+          "ConLeche.SetTheory.vnat",
+          "ConLeche.SetTheory.vnat._f",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.regularity"
+        ],
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial",
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial._proof_1",
+          "Jech.Chapter05.mem_polynomialGraphSet",
+          "ConLeche.SetTheory.mem_sep",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial",
+          "Jech.Chapter05.polynomialGraphSet",
+          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial",
+          "Jech.Chapter05.polynomialGraphCoefficient",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial",
+          "Jech.Chapter05.polynomialGraphSet",
+          "ConLeche.SetTheory.sep",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial",
+          "Jech.Chapter05.polynomialGraphCoefficient",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "paths_outside_bootstrap": {
+        "ConLeche.SetTheory.univChain_tg": null,
+        "ConLeche.SetTheory.univChain_mem": null,
+        "ConLeche.SetTheory.univChain": null,
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": null,
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial",
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial._proof_1",
+          "Jech.Chapter05.mem_polynomialGraphSet",
+          "ConLeche.SetTheory.mem_sep",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial",
+          "Jech.Chapter05.polynomialGraphSet",
+          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial",
+          "Jech.Chapter05.polynomialGraphCoefficient",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial",
+          "Jech.Chapter05.polynomialGraphSet",
+          "ConLeche.SetTheory.sep",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial",
+          "Jech.Chapter05.polynomialGraphCoefficient",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "name": "Jech.Chapter05.PolynomialGraph.toFieldPolynomial",
+      "kind": "definition",
+      "kernel_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "documented": true
+    },
+    {
+      "raw_body_paths": {
+        "ConLeche.SetTheory.univChain_tg": [
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_bijective",
+          "_private.Jech.Chapter05.PolynomialGraphBridge.0.Jech.Chapter05.PolynomialGraph.toFieldPolynomial_injective",
+          "ConLeche.SetTheory.mem_omega_iff",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_tg"
+        ],
+        "ConLeche.SetTheory.univChain_mem": [
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_bijective",
+          "_private.Jech.Chapter05.PolynomialGraphBridge.0.Jech.Chapter05.PolynomialGraph.toFieldPolynomial_injective",
+          "ConLeche.SetTheory.mem_omega_iff",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_mem"
+        ],
+        "ConLeche.SetTheory.univChain": [
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_bijective",
+          "_private.Jech.Chapter05.PolynomialGraphBridge.0.Jech.Chapter05.PolynomialGraph.toFieldPolynomial_injective",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.univChain"
+        ],
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": [
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_bijective",
+          "_private.Jech.Chapter05.PolynomialGraphBridge.0.Jech.Chapter05.PolynomialGraph.toFieldPolynomial_injective",
+          "ConLeche.SetTheory.mem_omega_iff",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.regularity"
+        ],
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_bijective",
+          "_private.Jech.Chapter05.PolynomialGraphBridge.0.Jech.Chapter05.PolynomialGraph.toFieldPolynomial_injective",
+          "ConLeche.SetTheory.mem_omega_iff",
+          "ConLeche.SetTheory.mem_sep",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_bijective",
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_ofFieldPolynomial",
+          "Jech.Chapter01.graph",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_bijective",
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_ofFieldPolynomial",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_bijective",
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_ofFieldPolynomial",
+          "Jech.Chapter04.naturalValue",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_bijective",
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_ofFieldPolynomial",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "paths_outside_bootstrap": {
+        "ConLeche.SetTheory.univChain_tg": null,
+        "ConLeche.SetTheory.univChain_mem": null,
+        "ConLeche.SetTheory.univChain": null,
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": [
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_bijective",
+          "_private.Jech.Chapter05.PolynomialGraphBridge.0.Jech.Chapter05.PolynomialGraph.toFieldPolynomial_injective",
+          "Jech.Chapter05.polynomialGraph_ext",
+          "_private.Jech.Chapter05.PolynomialGraphs.0.Jech.Chapter05.longer_code_has_nonzero_coefficient",
+          "ConLeche.SetTheory.not_mem_self",
+          "ConLeche.SetTheory.regularity"
+        ],
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_bijective",
+          "_private.Jech.Chapter05.PolynomialGraphBridge.0.Jech.Chapter05.PolynomialGraph.toFieldPolynomial_injective",
+          "ConLeche.SetTheory.mem_omega_iff",
+          "ConLeche.SetTheory.mem_sep",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_bijective",
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_ofFieldPolynomial",
+          "Jech.Chapter01.graph",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_bijective",
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_ofFieldPolynomial",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_bijective",
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_ofFieldPolynomial",
+          "Jech.Chapter04.naturalValue",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_bijective",
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_ofFieldPolynomial",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "name": "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_bijective",
+      "kind": "theorem",
+      "kernel_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "documented": true
+    },
+    {
+      "raw_body_paths": {
+        "ConLeche.SetTheory.univChain_tg": [
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_mulVariable",
+          "Jech.Chapter05.polynomialGraphMulVariable_coefficient_succ",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_tg"
+        ],
+        "ConLeche.SetTheory.univChain_mem": [
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_mulVariable",
+          "Jech.Chapter05.polynomialGraphMulVariable_coefficient_succ",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_mem"
+        ],
+        "ConLeche.SetTheory.univChain": [
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_mulVariable",
+          "ConLeche.SetTheory.vnat_mem_omega",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.univChain"
+        ],
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": [
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_mulVariable",
+          "Jech.Chapter05.polynomialGraphMulVariable_coefficient_succ",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.regularity"
+        ],
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_mulVariable",
+          "Jech.Chapter05.mem_polynomialGraphSet",
+          "ConLeche.SetTheory.mem_sep",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_mulVariable",
+          "Jech.Chapter05.IsPolynomialCode",
+          "Jech.Chapter03.finiteSequences",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_mulVariable",
+          "Jech.Chapter05.polynomialGraphMulVariable_coefficient_succ",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_mulVariable",
+          "Jech.Chapter05.mem_polynomialGraphSet",
+          "ConLeche.SetTheory.mem_sep",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_mulVariable",
+          "Jech.Chapter05.polynomialGraphMulVariable_coefficient_succ",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "paths_outside_bootstrap": {
+        "ConLeche.SetTheory.univChain_tg": null,
+        "ConLeche.SetTheory.univChain_mem": null,
+        "ConLeche.SetTheory.univChain": null,
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": null,
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_mulVariable",
+          "Jech.Chapter05.mem_polynomialGraphSet",
+          "ConLeche.SetTheory.mem_sep",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_mulVariable",
+          "Jech.Chapter05.IsPolynomialCode",
+          "Jech.Chapter03.finiteSequences",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_mulVariable",
+          "Jech.Chapter05.polynomialGraphMulVariable_coefficient_succ",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_mulVariable",
+          "Jech.Chapter05.mem_polynomialGraphSet",
+          "ConLeche.SetTheory.mem_sep",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_mulVariable",
+          "Jech.Chapter05.polynomialGraphMulVariable_coefficient_succ",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "name": "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_mulVariable",
+      "kind": "theorem",
+      "kernel_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "documented": true
+    },
+    {
+      "raw_body_paths": {
+        "ConLeche.SetTheory.univChain_tg": [
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_ofFieldPolynomial",
+          "ConLeche.SetTheory.vnat",
+          "ConLeche.SetTheory.vnat._f",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_tg"
+        ],
+        "ConLeche.SetTheory.univChain_mem": [
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_ofFieldPolynomial",
+          "ConLeche.SetTheory.vnat",
+          "ConLeche.SetTheory.vnat._f",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_mem"
+        ],
+        "ConLeche.SetTheory.univChain": [
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_ofFieldPolynomial",
+          "Jech.Chapter02.finiteOrdinal_mem_iff",
+          "ConLeche.SetTheory.vnat_mem_omega",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.univChain"
+        ],
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": [
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_ofFieldPolynomial",
+          "ConLeche.SetTheory.vnat",
+          "ConLeche.SetTheory.vnat._f",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.regularity"
+        ],
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_ofFieldPolynomial",
+          "Jech.Chapter01.dom_graph",
+          "Jech.Chapter01.kpair_mem_graph",
+          "Jech.Chapter01.mem_graph",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_ofFieldPolynomial",
+          "Jech.Chapter01.graph",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_ofFieldPolynomial",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_ofFieldPolynomial",
+          "Jech.Chapter04.naturalValue",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_ofFieldPolynomial",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "paths_outside_bootstrap": {
+        "ConLeche.SetTheory.univChain_tg": null,
+        "ConLeche.SetTheory.univChain_mem": null,
+        "ConLeche.SetTheory.univChain": null,
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": [
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_ofFieldPolynomial",
+          "Jech.Chapter05.PolynomialGraph.ofFieldPolynomial",
+          "Jech.Chapter05.PolynomialGraph.ofFieldPolynomial._proof_1",
+          "_private.Jech.Chapter05.PolynomialGraphBridge.0.Jech.Chapter05.PolynomialGraph.supportGraph_isPolynomialCode",
+          "ConLeche.SetTheory.vnat_inj",
+          "ConLeche.SetTheory.not_mem_self",
+          "ConLeche.SetTheory.regularity"
+        ],
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_ofFieldPolynomial",
+          "Jech.Chapter01.dom_graph",
+          "Jech.Chapter01.kpair_mem_graph",
+          "Jech.Chapter01.mem_graph",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_ofFieldPolynomial",
+          "Jech.Chapter01.graph",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_ofFieldPolynomial",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_ofFieldPolynomial",
+          "Jech.Chapter04.naturalValue",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_ofFieldPolynomial",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "name": "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_ofFieldPolynomial",
       "kind": "theorem",
       "kernel_axioms": [
         "propext",
@@ -799603,7 +801563,7 @@
       "documented": true
     }
   ],
-  "declaration_count": 8083,
+  "declaration_count": 8102,
   "compiled_audit_status": "passed",
   "bootstrap_boundaries": [
     "ConLeche.SetTheory.empty_exists",
@@ -799611,7 +801571,7 @@
     "ConLeche.SetTheory.mem_omega",
     "ConLeche.SetTheory.univChain_one_inductive"
   ],
-  "body_graph_node_count": 15909,
+  "body_graph_node_count": 15955,
   "source_audit": {
     "status": "passed",
     "entry_module": null,
@@ -799830,6 +801790,9 @@
       "Jech/Chapter05/MilnerRado.lean",
       "Jech/Chapter05/OneVectorExtensions.lean",
       "Jech/Chapter05/PolynomialFieldSpans.lean",
+      "Jech/Chapter05/PolynomialGraphBridge.lean",
+      "Jech/Chapter05/PolynomialGraphShift.lean",
+      "Jech/Chapter05/PolynomialGraphs.lean",
       "Jech/Chapter05/PowerSetOrder.lean",
       "Jech/Chapter05/RealVectorSpaces.lean",
       "Jech/Chapter05/SingularCardinalHypothesis.lean",
@@ -800432,7 +802395,7 @@
       "Jech/Chapter05/CardinalArithmeticSubsets.lean": "aadd12b5609581840b804b48a07fff27acbec27dbfad08cf67698dc2ad3ad405",
       "Jech/Chapter05/CardinalExponentiation.lean": "33cc69f3c772f6a3c533fdd8678325714d8e1f55091c8bb2d115ddb699b5639e",
       "Jech/Chapter05/Cardinality.lean": "382f527e392491ea91b7d1bf219e9d5048131229a1dbea0579ba41e1bfe45fdd",
-      "Jech/Chapter05/Chapter05.lean": "453a7ec763fc69f785c4aff2fbc14056dcfdfb6feb01bd4c7c3ccb4fcbe4f74e",
+      "Jech/Chapter05/Chapter05.lean": "12a77a8f5c53c5405843327dc29f79ec5b9a45c1af8c6fe1bc0299f5bd16dba9",
       "Jech/Chapter05/ChoicePrinciple.lean": "bc0e506ad410d63cbaf3211175da7526531b0a6785f9003547941f96aef61133",
       "Jech/Chapter05/ContinuumFunction.lean": "5d9cadd774ae45720030ec1c8c51fcf1465d3cc55c543758efaac8b58b009e56",
       "Jech/Chapter05/ContinuumLimits.lean": "5913210b793309610b89fd1753f10aa4bcfa449a958a8d18cd98f3a43372636b",
@@ -800480,6 +802443,9 @@
       "Jech/Chapter05/MilnerRado.lean": "1ffdbbc812e2007ba957327a7f0eb38543dae17f8ed5a5958b6d67995a22e57b",
       "Jech/Chapter05/OneVectorExtensions.lean": "d29bc189628def6c566d085fa6337d91051c7493451ed03ecaaadfd4916f0d63",
       "Jech/Chapter05/PolynomialFieldSpans.lean": "134f79bea3511ea5f873bbd678d9ed047e5306eb294ad818bb5b998d5ff426ed",
+      "Jech/Chapter05/PolynomialGraphBridge.lean": "08b6826d9215342ff0bc43973273fb965a6b389a330fc621abc8b86e57cbb2d8",
+      "Jech/Chapter05/PolynomialGraphShift.lean": "a5b674521ba7ab96d573c959b44aa5309419eef6b3ddbe4f256c592163f6e8db",
+      "Jech/Chapter05/PolynomialGraphs.lean": "2c756aa56579501596131ff2146242f1b2b8a6b4674033e6eba4157c75e23bcd",
       "Jech/Chapter05/PowerSetOrder.lean": "65f1261c240d9d09febd4a2e81203fdb317f876d6c1f00f6eb6ccf04d92c4d36",
       "Jech/Chapter05/RealVectorSpaces.lean": "6393010e228990efa6b7a8cf8b0792625355a5c25d32853904389097334e7927",
       "Jech/Chapter05/SingularCardinalHypothesis.lean": "d21323c1387dc865096f6d22dad9feccaf16ad9d1ce71a357df059b5daf68cd1",
@@ -800916,8 +802882,8 @@
       "Jech/Foundations/UniverseFirewall.lean": "3cd69a27f4aa1f8a2d37058e309f12a0a935eeb569a155f4943b6a1b1c5dd516",
       "Jech/Foundations/ZFBridge.lean": "3fe1348071c0ebb23ed0c933eb5379e568ef5a429d903e60bf56578ed118de3d"
     },
-    "mathematical_source_declaration_count": 8083,
-    "unique_mathematical_source_declaration_count": 8083,
+    "mathematical_source_declaration_count": 8102,
+    "unique_mathematical_source_declaration_count": 8102,
     "duplicate_public_declarations": [],
     "prohibited_code_tokens": "\\b(?:sorry|admit|axiom|unsafe|partial|opaque|native_decide|implemented_by|extern|ofReduceBool|ofReduceNat|trustCompiler)\\b|debug\\.skipKernelTC",
     "direct_chapter_universe_references": 0,
@@ -801120,6 +803086,9 @@
       "Jech.Chapter05.InternalFields",
       "Jech.Chapter05.FieldPolynomialRing",
       "Jech.Chapter05.FieldPolynomials",
+      "Jech.Chapter05.PolynomialGraphs",
+      "Jech.Chapter05.PolynomialGraphShift",
+      "Jech.Chapter05.PolynomialGraphBridge",
       "Jech.Chapter05.FieldPolynomialRoots",
       "Jech.Chapter05.AdjoinRingQuotient",
       "Jech.Chapter05.AdjoinFieldRoot",
@@ -854528,6 +856497,253 @@
         "kind": "theorem",
         "file": "Jech/Chapter05/PolynomialFieldSpans.lean",
         "line": 136,
+        "documented": true,
+        "documentation_components": {
+          "source": true,
+          "statement_or_definition": true,
+          "proof_or_rationale": true,
+          "formalization_notes": true
+        }
+      },
+      {
+        "name": "Jech.Chapter05.PolynomialGraph",
+        "kind": "abbrev",
+        "file": "Jech/Chapter05/PolynomialGraphBridge.lean",
+        "line": 34,
+        "documented": true,
+        "documentation_components": {
+          "source": true,
+          "statement_or_definition": true,
+          "proof_or_rationale": true,
+          "formalization_notes": true
+        }
+      },
+      {
+        "name": "Jech.Chapter05.PolynomialGraph.toFieldPolynomial",
+        "kind": "def",
+        "file": "Jech/Chapter05/PolynomialGraphBridge.lean",
+        "line": 45,
+        "documented": true,
+        "documentation_components": {
+          "source": true,
+          "statement_or_definition": true,
+          "proof_or_rationale": true,
+          "formalization_notes": true
+        }
+      },
+      {
+        "name": "Jech.Chapter05.PolynomialGraph.ofFieldPolynomial",
+        "kind": "def",
+        "file": "Jech/Chapter05/PolynomialGraphBridge.lean",
+        "line": 97,
+        "documented": true,
+        "documentation_components": {
+          "source": true,
+          "statement_or_definition": true,
+          "proof_or_rationale": true,
+          "formalization_notes": true
+        }
+      },
+      {
+        "name": "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_ofFieldPolynomial",
+        "kind": "theorem",
+        "file": "Jech/Chapter05/PolynomialGraphBridge.lean",
+        "line": 105,
+        "documented": true,
+        "documentation_components": {
+          "source": true,
+          "statement_or_definition": true,
+          "proof_or_rationale": true,
+          "formalization_notes": true
+        }
+      },
+      {
+        "name": "Jech.Chapter05.PolynomialGraph.ofFieldPolynomial_toFieldPolynomial",
+        "kind": "theorem",
+        "file": "Jech/Chapter05/PolynomialGraphBridge.lean",
+        "line": 129,
+        "documented": true,
+        "documentation_components": {
+          "source": true,
+          "statement_or_definition": true,
+          "proof_or_rationale": true,
+          "formalization_notes": true
+        }
+      },
+      {
+        "name": "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_bijective",
+        "kind": "theorem",
+        "file": "Jech/Chapter05/PolynomialGraphBridge.lean",
+        "line": 137,
+        "documented": true,
+        "documentation_components": {
+          "source": true,
+          "statement_or_definition": true,
+          "proof_or_rationale": true,
+          "formalization_notes": true
+        }
+      },
+      {
+        "name": "Jech.Chapter05.PolynomialGraph.mulVariable",
+        "kind": "def",
+        "file": "Jech/Chapter05/PolynomialGraphBridge.lean",
+        "line": 146,
+        "documented": true,
+        "documentation_components": {
+          "source": true,
+          "statement_or_definition": true,
+          "proof_or_rationale": true,
+          "formalization_notes": true
+        }
+      },
+      {
+        "name": "Jech.Chapter05.PolynomialGraph.toFieldPolynomial_mulVariable",
+        "kind": "theorem",
+        "file": "Jech/Chapter05/PolynomialGraphBridge.lean",
+        "line": 158,
+        "documented": true,
+        "documentation_components": {
+          "source": true,
+          "statement_or_definition": true,
+          "proof_or_rationale": true,
+          "formalization_notes": true
+        }
+      },
+      {
+        "name": "Jech.Chapter05.polynomialGraphMulVariable",
+        "kind": "def",
+        "file": "Jech/Chapter05/PolynomialGraphShift.lean",
+        "line": 37,
+        "documented": true,
+        "documentation_components": {
+          "source": true,
+          "statement_or_definition": true,
+          "proof_or_rationale": true,
+          "formalization_notes": true
+        }
+      },
+      {
+        "name": "Jech.Chapter05.polynomialGraphMulVariable_isPolynomialCode",
+        "kind": "theorem",
+        "file": "Jech/Chapter05/PolynomialGraphShift.lean",
+        "line": 104,
+        "documented": true,
+        "documentation_components": {
+          "source": true,
+          "statement_or_definition": true,
+          "proof_or_rationale": true,
+          "formalization_notes": true
+        }
+      },
+      {
+        "name": "Jech.Chapter05.polynomialGraphMulVariable_coefficient_zero",
+        "kind": "theorem",
+        "file": "Jech/Chapter05/PolynomialGraphShift.lean",
+        "line": 137,
+        "documented": true,
+        "documentation_components": {
+          "source": true,
+          "statement_or_definition": true,
+          "proof_or_rationale": true,
+          "formalization_notes": true
+        }
+      },
+      {
+        "name": "Jech.Chapter05.polynomialGraphMulVariable_coefficient_succ",
+        "kind": "theorem",
+        "file": "Jech/Chapter05/PolynomialGraphShift.lean",
+        "line": 159,
+        "documented": true,
+        "documentation_components": {
+          "source": true,
+          "statement_or_definition": true,
+          "proof_or_rationale": true,
+          "formalization_notes": true
+        }
+      },
+      {
+        "name": "Jech.Chapter05.IsPolynomialCode",
+        "kind": "def",
+        "file": "Jech/Chapter05/PolynomialGraphs.lean",
+        "line": 30,
+        "documented": true,
+        "documentation_components": {
+          "source": true,
+          "statement_or_definition": true,
+          "proof_or_rationale": true,
+          "formalization_notes": true
+        }
+      },
+      {
+        "name": "Jech.Chapter05.polynomialGraphSet",
+        "kind": "def",
+        "file": "Jech/Chapter05/PolynomialGraphs.lean",
+        "line": 38,
+        "documented": true,
+        "documentation_components": {
+          "source": true,
+          "statement_or_definition": true,
+          "proof_or_rationale": true,
+          "formalization_notes": true
+        }
+      },
+      {
+        "name": "Jech.Chapter05.mem_polynomialGraphSet",
+        "kind": "theorem",
+        "file": "Jech/Chapter05/PolynomialGraphs.lean",
+        "line": 45,
+        "documented": true,
+        "documentation_components": {
+          "source": true,
+          "statement_or_definition": true,
+          "proof_or_rationale": true,
+          "formalization_notes": true
+        }
+      },
+      {
+        "name": "Jech.Chapter05.polynomialGraphCoefficient",
+        "kind": "def",
+        "file": "Jech/Chapter05/PolynomialGraphs.lean",
+        "line": 54,
+        "documented": true,
+        "documentation_components": {
+          "source": true,
+          "statement_or_definition": true,
+          "proof_or_rationale": true,
+          "formalization_notes": true
+        }
+      },
+      {
+        "name": "Jech.Chapter05.IsPolynomialCode.domain",
+        "kind": "theorem",
+        "file": "Jech/Chapter05/PolynomialGraphs.lean",
+        "line": 62,
+        "documented": true,
+        "documentation_components": {
+          "source": true,
+          "statement_or_definition": true,
+          "proof_or_rationale": true,
+          "formalization_notes": true
+        }
+      },
+      {
+        "name": "Jech.Chapter05.polynomialGraph_ext",
+        "kind": "theorem",
+        "file": "Jech/Chapter05/PolynomialGraphs.lean",
+        "line": 90,
+        "documented": true,
+        "documentation_components": {
+          "source": true,
+          "statement_or_definition": true,
+          "proof_or_rationale": true,
+          "formalization_notes": true
+        }
+      },
+      {
+        "name": "Jech.Chapter05.polynomialGraphCoefficient_mem",
+        "kind": "theorem",
+        "file": "Jech/Chapter05/PolynomialGraphs.lean",
+        "line": 114,
         "documented": true,
         "documentation_components": {
           "source": true,

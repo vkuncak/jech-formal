@@ -4,13 +4,13 @@ Overall status: **PASSED**.
 
 ## Compiled mathematical declarations
 
-The Lean audit checked 8083 public mathematical definitions and theorems.
+The Lean audit checked 8102 public mathematical definitions and theorems.
 Its kernel axiom union is `propext`, `Classical.choice`, `Quot.sound`.
 No project axiom, placeholder axiom, unsafe dependency, or partial mathematical declaration is permitted.
 
 ## Universe and Regularity dependencies
 
-7147 declarations have raw body paths to the universe chain.
+7166 declarations have raw body paths to the universe chain.
 These inherited dependencies are retained in the JSON report; they have not been eliminated.
 0 such paths survive the explicitly permitted bootstrap boundaries:
 
@@ -26,6 +26,7 @@ Declarations with Regularity paths outside the bootstrap boundary:
 
 - `Jech.Chapter05.exists_algebraicPointInjection`
 - `Jech.Chapter05.exists_internalAlgebraicClosure`
+- `Jech.Chapter05.polynomialGraph_ext`
 - `Jech.Chapter06.HereditarilyIn`
 - `Jech.Chapter06.classCollapse_injective`
 - `Jech.Chapter06.classCollapse_isomorphism`
@@ -114,12 +115,16 @@ Declarations with Regularity paths outside the bootstrap boundary:
 - `Jech.Chapter06.transitive_class_isomorphism_classes_eq`
 - `Jech.Chapter06.transitive_class_isomorphism_identity`
 - `Jech.Foundations.regularity_jech`
+- `Jech.Chapter05.PolynomialGraph.ofFieldPolynomial`
+- `Jech.Chapter05.PolynomialGraph.ofFieldPolynomial_toFieldPolynomial`
+- `Jech.Chapter05.PolynomialGraph.toFieldPolynomial_bijective`
+- `Jech.Chapter05.PolynomialGraph.toFieldPolynomial_ofFieldPolynomial`
 - `Jech.Chapter06.HereditarilyIn.mem`
 
 ## Source and coverage checks
 
 Source audit: **PASSED**.
-Checked 648 mathematical/audit-entry source files and 8083 public source declarations.
+Checked 651 mathematical/audit-entry source files and 8102 public source declarations.
 Checks cover documentation structure, prohibited code constructs, direct chapter use of the universe chain, acyclic local imports, and inclusion in the compiled audit.
 
 ## Limits of the evidence
@@ -3304,6 +3309,7 @@ Checks cover documentation structure, prohibited code constructs, direct chapter
 | `Jech.Chapter05.IsLinearlyIndependent` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.IsMilnerRadoCover` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.IsNonemptyChain` | definition |  | None in body graph |
+| `Jech.Chapter05.IsPolynomialCode` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.IsRealLinearFunctional` | inductive | propext, Classical.choice, Quot.sound | None in body graph |
 | `Jech.Chapter05.IsRealNormOn` | inductive | propext, Classical.choice, Quot.sound | None in body graph |
 | `Jech.Chapter05.IsRealSeminormOn` | inductive | propext, Classical.choice, Quot.sound | None in body graph |
@@ -3313,6 +3319,7 @@ Checks cover documentation structure, prohibited code constructs, direct chapter
 | `Jech.Chapter05.IsTopologicalFamily` | inductive | propext, Classical.choice, Quot.sound | None in body graph |
 | `Jech.Chapter05.IsVectorSpaceOn` | inductive |  | None in body graph |
 | `Jech.Chapter05.IsVectorSubspace` | inductive |  | None in body graph |
+| `Jech.Chapter05.PolynomialGraph` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.PowerSetLexLT` | definition |  | None in body graph |
 | `Jech.Chapter05.PrincipalQuotient` | definition | propext, Classical.choice, Quot.sound | None in body graph |
 | `Jech.Chapter05.RealVectorPoint` | inductive | propext, Classical.choice, Quot.sound | None in body graph |
@@ -3683,6 +3690,7 @@ Checks cover documentation structure, prohibited code constructs, direct chapter
 | `Jech.Chapter05.mem_nonemptySubsets` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.mem_onePointVectorSpan` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.mem_perfectRealSets` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.mem_polynomialGraphSet` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.mem_smallCardinalSubsets` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.mem_strictUpperChoices` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.memberCardinalSup` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
@@ -3708,6 +3716,14 @@ Checks cover documentation structure, prohibited code constructs, direct chapter
 | `Jech.Chapter05.partialChoiceFunctions` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.perfectRealSets` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.perfectRealSets_size` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.polynomialGraphCoefficient` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.polynomialGraphCoefficient_mem` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.polynomialGraphMulVariable` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.polynomialGraphMulVariable_coefficient_succ` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.polynomialGraphMulVariable_coefficient_zero` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.polynomialGraphMulVariable_isPolynomialCode` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.polynomialGraphSet` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.polynomialGraph_ext` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.powerSetLexLT_linear` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.powerTower` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.powerTowerLimit` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
@@ -7393,6 +7409,7 @@ Checks cover documentation structure, prohibited code constructs, direct chapter
 | `Jech.Chapter05.IsLinearlyIndependent.extends_basis` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.IsLinearlyIndependent.mono` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.IsLinearlyIndependent.zero_not_mem` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.IsPolynomialCode.domain` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.IsRealLinearFunctional.point` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.IsRealLinearFunctional.point_add` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.IsRealLinearFunctional.point_neg` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
@@ -7421,6 +7438,13 @@ Checks cover documentation structure, prohibited code constructs, direct chapter
 | `Jech.Chapter05.IsVectorSpaceOn.zero_smul` | theorem |  | None in body graph |
 | `Jech.Chapter05.IsVectorSubspace.neg_mem` | theorem |  | None in body graph |
 | `Jech.Chapter05.IsVectorSubspace.span_eq` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.PolynomialGraph.mulVariable` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.PolynomialGraph.ofFieldPolynomial` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.PolynomialGraph.ofFieldPolynomial_toFieldPolynomial` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.PolynomialGraph.toFieldPolynomial` | definition | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.PolynomialGraph.toFieldPolynomial_bijective` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.PolynomialGraph.toFieldPolynomial_mulVariable` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
+| `Jech.Chapter05.PolynomialGraph.toFieldPolynomial_ofFieldPolynomial` | theorem | propext, Classical.choice, Quot.sound | Documented bootstrap |
 | `Jech.Chapter05.PrincipalQuotient.add` | definition | propext, Classical.choice, Quot.sound | None in body graph |
 | `Jech.Chapter05.PrincipalQuotient.exists_inverse` | theorem | propext, Classical.choice, Quot.sound | None in body graph |
 | `Jech.Chapter05.PrincipalQuotient.fieldLaws` | definition | propext, Classical.choice, Quot.sound | None in body graph |
