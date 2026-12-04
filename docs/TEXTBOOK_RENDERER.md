@@ -123,6 +123,8 @@ The renderer recognizes these bold metadata labels and presents each field as a 
 
 Both colon and full-stop forms are accepted, including labels embedded inline in older comments. This formatting is a derived display operation. The original docstring is retained byte-for-byte in the complete source, and the renderer never rewrites a `.lean` file.
 
+For a numbered lemma or theorem, give the declaration for the full result a direct source citation such as `Jech, Chapter 2, p. 18, Lemma 2.4.` Qualify citations for intermediate steps so the renderer can distinguish them. If citations alone leave the match ambiguous or the formalization spans several declarations, list their fully qualified names in statement order in `book/numbered-lemmas.json`. The link still opens the numbered result in the prose.
+
 A constructor's docstring belongs to its enclosing inductive declaration. For example, the comments on the constructors of `Formula` remain inside the displayed `Formula` code. They are not misclassified as independent textbook declarations. Private helpers are also retained and labeled as helpers.
 
 Imports, namespace commands, variables, attributes, trailing checks, and other code outside declarations remain accessible in “Lean context” disclosures. Every module additionally has a “Complete Lean source” disclosure, a copy button, and a download button for the exact original file.
@@ -150,12 +152,16 @@ The optional `expected_exercises` field is a list of exercise numbers, for examp
 
 ## Reader controls
 
-The contents link in each chapter returns to `index.html`. The lemma
-index lists the checked results with their English statements and Lean
-signatures and links each result to its declaration. Hover over a lemma
-reference or focus it with the keyboard to preview both statements.
-Follow the link to open the declaration, or press Escape to dismiss the
-preview. Previews work from the local HTML pages.
+The book link returns to `index.html`. The chapter title and its
+lemma index stay at the top of the reading pane while you scroll. The
+chapter index is open initially and can be filtered by name or collapsed
+to make more room for the text. The full lemma index covers every chapter
+and lists the English statement and Lean signature of each result.
+
+Hover over a linked lemma or focus it with the keyboard to preview both
+statements. Press Escape to dismiss the preview, or follow the link to
+jump to its original destination. Both indexes and previews work from
+the local HTML pages.
 
 The contents panel includes both module titles and narrative headings. It stays alongside the text on a wide screen and becomes a native collapsible panel on a small screen.
 
@@ -166,6 +172,10 @@ Public declarations have stable anchors of the exact form `decl-<fully.qualified
 In narrative and declaration notes, a Lean name in backticks links to its public declaration when the name is fully qualified or has a unique match. Qualify single-character declaration names to distinguish them from mathematical variables. Fully qualified names also link from the displayed Lean declarations and proofs. A Markdown link to a public `#decl-…` anchor works across chapters. When a declaration is printed in several chapters, the renderer prefers the current chapter and otherwise uses its first appearance in the book.
 
 Prose citations such as `Theorem 2.12` link to an identically numbered visible heading or bold statement label such as `**Theorem 2.12.**`. The same rule covers definitions, lemmas, propositions, corollaries, and roman-numbered subparts. A heading takes precedence over a repeated statement label. Ambiguous or unavailable citations stay as text. Fenced code, math, and existing links retain their contents.
+Numbered previews use direct source citations to identify a checked theorem.
+`book/numbered-lemmas.json` records reviewed matches where the citation
+alone is ambiguous or where several Lean declarations establish different
+parts of the statement. These matches preserve the reader's destination.
 
 Run `python3 -I -S scripts/render_chapters.py` to regenerate the complete set and keep the `ChapterNN.html` files together. Each link uses a fragment on the current page or a relative link to a sibling chapter, so the links work offline. Building one of the numbered manifests in `book/` still indexes the other chapter manifests and assumes their standard filenames when linking to them.
 

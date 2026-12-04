@@ -43,13 +43,16 @@ try:
 except ImportError as exc:
     raise SystemExit("Textbook dependency unavailable. Run: python3 -m pip install -r scripts/requirements-textbook.txt\n" + str(exc)) from exc
 
-RENDERER_VERSION = "1.3.0"
+RENDERER_VERSION = "1.4.0"
 BOOK_TITLE = "Jech Set Theory Formal Companion"
 LEMMA_INDEX_PAGE = "lemma-index.html"
 
 NUMBERED_RESULT = re.compile(
     r"\b(?:Definition|Lemma|Theorem|Proposition|Corollary)\s+\d+\.\d+(?:\([ivxlcdm]+\))?"
     r"(?![\w(]|\.\d)")
+NUMBERED_LEMMA_OVERRIDES = "numbered-lemmas.json"
+SOURCE_LOCATION = re.compile(
+    r"Jech|Chapters?\s+\d+(?:\s*[–-]\s*\d+)?|(?:pp?\.\s*)?\d+(?:\s*[–-]\s*\d+)?", re.IGNORECASE)
 RESULT_LABEL = re.compile(r"^[ ]{0,3}(?:#{1,6}[ \t]+|\*\*)" + NUMBERED_RESULT.pattern, re.MULTILINE)
 CHAPTER_MANIFEST = re.compile(r"chapter([0-9]+)\.json")
 QUALIFIED_LEAN_NAME = re.compile(r"(?<![\w'.!?])(?:[^\W\d][\w'!?]*\.)+[^\W\d][\w'!?]*")
@@ -417,6 +420,32 @@ def lean_statement(module: ParsedModule, declaration: Declaration) -> str:
 
 def result_name(match: re.Match) -> str:
     return " ".join(match[0].split())
+
+
+def is_direct_result_citation(source: str, match: re.Match) -> bool:
+    """Accept a citation consisting of the result label and bibliographic locations."""
+    location = source[:match.start()] + "," + source[match.end():]
+    parts = (part.strip(" .") for part in location.split(","))
+    return all(SOURCE_LOCATION.fullmatch(part) for part in parts if part)
+
+
+def load_numbered_lemma_overrides(project_root: Path) -> dict[str, list[str]]:
+    path = project_root / "book" / NUMBERED_LEMMA_OVERRIDES
+    if not path.exists():
+        return {}
+    try:
+        overrides = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise RenderError(f"Cannot read numbered lemma mappings from {path}: {exc}") from exc
+    if not isinstance(overrides, dict):
+        raise RenderError(f"Expected an object in {path}")
+    for name, declarations in overrides.items():
+        if (not NUMBERED_RESULT.fullmatch(name) or name.startswith("Definition ") or
+                not isinstance(declarations, list) or not declarations or
+                any(not isinstance(decl, str) or not QUALIFIED_LEAN_NAME.fullmatch(decl)
+                    for decl in declarations) or len(set(declarations)) != len(declarations)):
+            raise RenderError(f"Invalid numbered lemma mapping for {name!r} in {path}")
+    return overrides
 
 
 @dataclass(frozen=True)
@@ -901,14 +930,18 @@ def source_locator(module: ParsedModule, start: int, end: int) -> str:
 
 
 class ReferenceIndex:
-    def __init__(self, pages: list[tuple[str, list[ParsedModule]]]):
+    def __init__(self, pages: list[tuple[str, list[ParsedModule]]],
+                 numbered_lemma_overrides: dict[str, list[str]] | None = None):
         self.declarations: dict[str, list[ReferenceTarget]] = {}
         self.names: dict[str, str | None] = {}
         self.pages = {page for page, _ in pages}
         self.used_lemmas: dict[str, set[str]] = {}
         lemma_candidates: dict[str, dict[tuple[str, int], LemmaEntry]] = {}
-        lemma_labels: dict[str, set[str]] = {}
+        direct_citations: dict[str, set[str]] = {}
+        cited_lemmas: dict[str, set[str]] = {}
+        lemma_modules: dict[str, str] = {}
         candidates: dict[str, dict[ReferenceTarget, bool]] = {}
+        result_modules: dict[ReferenceTarget, str] = {}
         for page, modules in pages:
             for module in modules:
                 for decl in module.declarations:
@@ -929,9 +962,14 @@ class ReferenceIndex:
                             statement = (statements[0] or None) if len(statements) == 1 else None
                             copies[position] = LemmaEntry(decl.qualified_name, target, statement,
                                                          lean_statement(module, decl))
+                            lemma_modules[decl.anchor] = module.path
                             for source in fields.get("source", []):
+                                source = " ".join(source.split())
                                 for label in NUMBERED_RESULT.finditer(source):
-                                    lemma_labels.setdefault(result_name(label), set()).add(decl.anchor)
+                                    name = result_name(label)
+                                    cited_lemmas.setdefault(name, set()).add(decl.anchor)
+                                    if is_direct_result_citation(source, label):
+                                        direct_citations.setdefault(name, set()).add(decl.anchor)
                 narratives = (span for span in module.spans if span.kind == "narrative")
                 for index, span in enumerate(narratives, 1):
                     text = comment_body(module.source, span)
@@ -940,20 +978,47 @@ class ReferenceIndex:
                     context_id = f"{module.anchor}-prose-{index}"
                     _, _, _, stats = render_markdown(text, module.anchor, context_id=context_id)
                     for name, (anchor, heading) in stats["results"].items():
-                        candidates.setdefault(name, {})[ReferenceTarget(page, anchor)] = heading
+                        target = ReferenceTarget(page, anchor)
+                        candidates.setdefault(name, {})[target] = heading
+                        result_modules[target] = module.path
         self.lemmas = {anchor: next(iter(copies.values())) for anchor, copies in lemma_candidates.items()
                        if len(copies) == 1}
+        anchors_by_name = {entry.name: anchor for anchor, entry in self.lemmas.items()}
         self.results: dict[str, list[ReferenceTarget]] = {}
         self.result_lemmas: dict[str, str] = {}
+        self.numbered_lemma_labels: dict[str, list[str]] = {}
+        self.grouped_lemmas: dict[str, tuple[str, list[LemmaEntry]]] = {}
+        overrides = numbered_lemma_overrides or {}
         for name, targets in candidates.items():
             preferred = [target for target, heading in targets.items() if heading] or list(targets)
-            if len({target.anchor for target in preferred}) == 1:
-                self.results[name] = preferred
-                associated = lemma_labels.get(name, set())
-                if len(associated) == 1:
-                    anchor = next(iter(associated))
-                    if anchor in self.lemmas:
-                        self.result_lemmas[preferred[0].anchor] = anchor
+            if len({target.anchor for target in preferred}) != 1:
+                continue
+            self.results[name] = preferred
+            if name.startswith("Definition "):
+                continue
+            target = preferred[0]
+            if name in overrides:
+                unknown = [decl for decl in overrides[name] if decl not in anchors_by_name]
+                if unknown:
+                    raise RenderError(f"Unknown numbered lemma for {name}: {', '.join(unknown)}")
+                associated = [anchors_by_name[decl] for decl in overrides[name]]
+            else:
+                numbered_name = "_".join(re.findall(r"[a-z]+|\d+", name.lower()))
+                same_name = [anchor for anchor in cited_lemmas.get(name, ())
+                             if anchor in self.lemmas and self.lemmas[anchor].name.rsplit(".", 1)[-1] == numbered_name]
+                direct = [anchor for anchor in direct_citations.get(name, ()) if anchor in self.lemmas]
+                associated = same_name or direct
+                if len(associated) > 1:
+                    associated = [anchor for anchor in associated if lemma_modules[anchor] == result_modules[target]]
+                if len(associated) != 1:
+                    continue
+            for anchor in associated:
+                self.numbered_lemma_labels.setdefault(anchor, []).append(name)
+            if len(associated) == 1:
+                self.result_lemmas[target.anchor] = associated[0]
+            else:
+                self.result_lemmas[target.anchor] = target.anchor
+                self.grouped_lemmas[target.anchor] = (name, [self.lemmas[anchor] for anchor in associated])
 
     def declaration_href(self, anchor: str, page: str) -> str | None:
         return self.target_href(self.declarations.get(anchor, []), page)
@@ -975,14 +1040,30 @@ class ReferenceIndex:
         anchor = unquote(parsed.fragment)
         anchor = self.result_lemmas.get(anchor, anchor)
         entry = self.lemmas.get(anchor)
-        if entry is None:
+        group = self.grouped_lemmas.get(anchor)
+        if entry is None and group is None:
             return ""
+        name = entry.name if entry is not None else f"numbered:{group[0]}"
         self.used_lemmas.setdefault(page, set()).add(anchor)
-        return f' data-lemma="{html.escape(entry.name, quote=True)}"'
+        return f' data-lemma="{html.escape(name, quote=True)}"'
 
     def lemma_previews(self, page: str) -> dict:
-        return {self.lemmas[anchor].name: self.lemmas[anchor].preview()
-                for anchor in sorted(self.used_lemmas.get(page, set()))}
+        previews = {}
+        for anchor in sorted(self.used_lemmas.get(page, ())):
+            if anchor in self.lemmas:
+                entry = self.lemmas[anchor]
+                previews[entry.name] = entry.preview()
+                continue
+            name, entries = self.grouped_lemmas[anchor]
+            statements = [f"{entry.name}\n{entry.statement}" for entry in entries if entry.statement]
+            rendered = [f"<p><code>{html.escape(entry.name)}</code></p>{entry.statement_html}"
+                        for entry in entries if entry.statement_html]
+            previews[f"numbered:{name}"] = {
+                "statement": "\n\n".join(statements) or None,
+                "statementHtml": "\n".join(rendered) or None,
+                "lean": "\n\n".join(entry.lean for entry in entries if entry.lean),
+            }
+        return previews
 
     @staticmethod
     def target_href(targets: list[ReferenceTarget], page: str) -> str | None:
@@ -1321,6 +1402,32 @@ def dependency_report() -> dict:
             "manifest_sha256": hashlib.sha256(manifest.read_bytes()).hexdigest()}
 
 
+def render_chapter_lemma_index(renderer: BookRenderer) -> str:
+    entries = sorted(
+        (entry for entry in renderer.references.lemmas.values() if entry.target.page == renderer.page),
+        key=lambda entry: entry.name.casefold(),
+    )
+    links = []
+    for entry in entries:
+        href = entry.target.href(renderer.page)
+        preview = renderer.references.lemma_attribute(href, renderer.page)
+        short_name = entry.name.split(".", 2)[-1]
+        labels = renderer.references.numbered_lemma_labels.get(entry.target.anchor, [])
+        label = (f'<span class="chapter-lemma-number">{html.escape(" / ".join(labels))}</span> '
+                 if labels else "")
+        links.append(f'<li><a href="{html.escape(href)}"{preview}>{label}{html.escape(short_name)}</a></li>')
+    return f"""<details class="chapter-lemma-index" id="chapter-lemma-index" open>
+  <summary>Chapter lemma index</summary>
+  <div class="chapter-lemma-controls">
+    <label class="sr-only" for="chapter-lemma-filter">Filter chapter lemmas</label>
+    <input class="search-input" id="chapter-lemma-filter" type="search" placeholder="Find a lemma in this chapter"
+      autocomplete="off" spellcheck="false" aria-controls="chapter-lemma-matches" hidden>
+    <span class="chapter-lemma-count" id="chapter-lemma-count" role="status">{len(entries)} statements</span>
+  </div>
+  <ul id="chapter-lemma-matches" aria-label="Chapter lemmas">{"".join(links)}</ul>
+</details>"""
+
+
 def make_html(manifest: dict, renderer: BookRenderer, body: str) -> str:
     title = html.escape(manifest["title"])
     subtitle = html.escape(manifest.get("subtitle", ""))
@@ -1334,6 +1441,7 @@ def make_html(manifest: dict, renderer: BookRenderer, body: str) -> str:
                       "expectedMathCount": sum(item["source_expression_count"] for item in renderer.math_reports),
                       "proofCount": len(renderer.proofs),
                       "solutionCount": sum(proof["kind"] == "Solution" for proof in renderer.proofs)})
+    chapter_lemma_index = render_chapter_lemma_index(renderer)
     previews = safe_json(renderer.references.lemma_previews(renderer.page))
     license_text = "\n\n".join(path.read_text(encoding="utf-8") for path in sorted((ASSETS / "licenses").glob("*")))
     license_text += "\n\nKaTeX:\n" + (ASSETS / "katex" / "LICENSE").read_text(encoding="utf-8")
@@ -1353,10 +1461,15 @@ def make_html(manifest: dict, renderer: BookRenderer, body: str) -> str:
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to the chapter</a>
-<header class="reader-toolbar"><div class="toolbar-inner"><nav class="book-navigation" aria-label="Book navigation"><a href="index.html" class="brand">{BOOK_TITLE}</a><a href="{LEMMA_INDEX_PAGE}" class="lemma-index-link">Lemma index</a></nav><div class="toolbar-actions"><button type="button" id="expand-formal">Open formal layer</button><button type="button" id="collapse-formal">Read prose</button><button type="button" id="print-prose" class="print-button">Print prose</button></div></div></header>
+<header class="reader-toolbar"><div class="toolbar-inner"><nav class="book-navigation" aria-label="Book navigation"><a href="index.html" class="brand">{BOOK_TITLE}</a><a href="{LEMMA_INDEX_PAGE}" class="lemma-index-link">Full lemma index</a></nav><div class="toolbar-actions"><button type="button" id="expand-formal">Open formal layer</button><button type="button" id="collapse-formal">Read prose</button><button type="button" id="print-prose" class="print-button">Print prose</button></div></div></header>
 <div class="book-layout">
 <aside class="sidebar"><details class="contents-panel" id="contents-panel" open><summary>Contents and search</summary><div class="contents-inner"><p class="contents-title">In this chapter</p><label for="chapter-search" class="search-label">Find in the full text</label><div class="search-wrap"><input id="chapter-search" class="search-input" type="search" placeholder="A topic, theorem, or Lean name" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-describedby="search-hint"></div><p class="search-hint" id="search-hint">Search prose, proof notes, and Lean. Press / to focus.</p><p id="search-status" class="search-status" role="status" aria-live="polite"></p><div id="search-navigation" class="search-nav" hidden><button id="previous-result" type="button" aria-label="Previous search result">Previous</button><button id="next-result" type="button" aria-label="Next search result">Next</button></div><ul id="search-results" class="search-results" aria-label="Search results"></ul><nav aria-label="Chapter contents">{renderer.render_toc()}</nav></div></details></aside>
-<main class="book-main" id="main-content"><header class="book-front"><p class="chapter-eyebrow">Chapter {chapter}</p><h1 class="book-title">{title}</h1><p class="book-subtitle">{subtitle}</p></header><noscript><p class="no-js-note">The prose and Lean disclosures work without JavaScript. Enable JavaScript for typeset mathematics, search, and copy buttons.</p></noscript>{body}<footer class="reader-footer">The Lean source is the primary text. Formal statements and proofs can be opened where they occur; every source file is available intact.</footer></main>
+<main class="book-main" id="main-content">
+<header class="chapter-navigation" id="chapter-navigation">
+  <h1 class="book-title"><span class="chapter-eyebrow">Chapter {chapter}</span> {title}</h1>
+  {chapter_lemma_index}
+</header>
+<p class="book-subtitle">{subtitle}</p><noscript><p class="no-js-note">The prose and Lean disclosures work without JavaScript. Enable JavaScript for typeset mathematics, search, and copy buttons.</p></noscript>{body}<footer class="reader-footer">The Lean source is the primary text. Formal statements and proofs can be opened where they occur; every source file is available intact.</footer></main>
 </div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script id="reader-data" type="application/json">{data}</script>
@@ -1380,7 +1493,7 @@ def build(manifest_path: Path, output: Path, check: bool = False, strict: bool =
         pages = [(chapter_page(path), modules if path.resolve() == manifest_path.resolve()
                   else load_manifest(path, project_root)[1])
                  for path in sorted(book.glob("chapter*.json")) if chapter_page(path)]
-        references = ReferenceIndex(pages)
+        references = ReferenceIndex(pages, load_numbered_lemma_overrides(project_root))
     renderer = BookRenderer(modules, references, page)
     body = renderer.render_body()
     public = [decl.qualified_name for module in modules for decl in module.declarations if not decl.is_private]

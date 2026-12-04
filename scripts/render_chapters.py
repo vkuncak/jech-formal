@@ -293,7 +293,8 @@ def render_all(progress_path: Path, audit_path: Path, output_dir: Path,
     views = root / "verification" / "chapter-views"
     views.mkdir(parents=True, exist_ok=True)
     references = reader.ReferenceIndex([(f"Chapter{row['chapter']:02d}.html", modules)
-                                        for row, _, _, (_, modules) in chapters])
+                                        for row, _, _, (_, modules) in chapters],
+                                       reader.load_numbered_lemma_overrides(root))
     expected_lemmas = {decl.qualified_name for _, _, _, (_, modules) in chapters
                        for module in modules for decl in module.declarations
                        if not decl.is_private and decl.kind in {"theorem", "lemma"}}
