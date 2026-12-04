@@ -70,6 +70,11 @@ end Jech.Chapter01
         chapter = (self.root / "book/Chapter01.html").read_text()
         self.assertIn('href="index.html" class="brand"', chapter)
         self.assertIn('href="lemma-index.html" class="lemma-index-link"', chapter)
+        self.assertIn('<header class="chapter-navigation" id="chapter-navigation">', chapter)
+        self.assertIn('<h1 class="book-title"><span class="chapter-eyebrow">Chapter 1</span>', chapter)
+        self.assertIn('<details class="chapter-lemma-index" id="chapter-lemma-index" open>', chapter)
+        self.assertIn('aria-controls="chapter-lemma-matches"', chapter)
+        self.assertIn('href="#decl-Jech.Chapter01.example" data-lemma="Jech.Chapter01.example"', chapter)
         view = json.loads((self.root / "verification/chapter-views/chapter01.json").read_text())
         self.assertEqual(view["parent_audit_sha256"], hashlib.sha256(self.audit_path.read_bytes()).hexdigest())
 

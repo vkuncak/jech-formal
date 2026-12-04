@@ -1,0 +1,52 @@
+{
+  "Theorem 2.12": ["Jech.Chapter02.wellOrder_unique_ordinal"],
+  "Theorem 2.15": ["Jech.Chapter02.transfinite_recursion_exists_unique"],
+  "Lemma 2.25(ii)": ["Jech.Chapter02.ordinalAdd_remainder"],
+  "Theorem 2.27": ["Jech.Chapter02.wellFounded_rank_exists_unique"],
+  "Theorem 3.1": ["Jech.Chapter03.cantor"],
+  "Theorem 3.2": ["Jech.Chapter03.cantor_bernstein"],
+  "Lemma 3.3": ["Jech.Chapter03.powerSet_equinumerous_binaryFunctions"],
+  "Lemma 3.6": ["Jech.Chapter03.cofinality_idempotent"],
+  "Lemma 3.7(i)": ["Jech.Chapter03.cofinality_le_orderType"],
+  "Lemma 3.8": ["Jech.Chapter03.cofinality_regular"],
+  "Lemma 3.9": ["Jech.Chapter03.small_subset_bounded", "Jech.Chapter03.small_domain_bounded"],
+  "Theorem 4.4": ["Jech.Chapter04.dedekind_completion"],
+  "Theorem 4.8": ["Jech.Chapter04.real_baire_category"],
+  "Theorem 5.1": ["Jech.Chapter05.well_ordering_principle"],
+  "Lemma 5.7": ["Jech.Chapter05.cardinality_cardinalSubsets"],
+  "Lemma 5.8": ["Jech.Chapter05.indexedCardinalSum_eq_product_sup"],
+  "Theorem 5.10": ["Jech.Chapter05.konig_cardinal"],
+  "Theorem 5.20": ["Jech.Chapter05.cardinal_exponentiation_cases"],
+  "Theorem 5.22(i)": ["Jech.Chapter05.sch_continuum_cases"],
+  "Theorem 5.22(ii)": ["Jech.Chapter05.sch_cardinal_exponentiation"],
+  "Lemma 6.1": [
+    "Jech.Chapter06.subset_transitiveClosure",
+    "Jech.Chapter06.transitive_transitiveClosure",
+    "Jech.Chapter06.transitiveClosure_minimal"
+  ],
+  "Lemma 6.3": ["Jech.Chapter06.cumulativeHierarchy_exhausts"],
+  "Theorem 6.4": ["Jech.Chapter06.membership_class_induction"],
+  "Theorem 6.5": ["Jech.Chapter06.membership_recursion_exists_unique"],
+  "Theorem 6.7": ["Jech.Chapter06.membership_isomorphism_rigidity"],
+  "Theorem 6.11": ["Jech.Chapter06.class_recursion_exists_unique"],
+  "Theorem 7.5": ["Jech.Chapter07.ultrafilter_extension"],
+  "Theorem 7.6": ["Jech.Chapter07.pospisil_uniform_ultrafilter_count"],
+  "Lemma 8.2": ["Jech.Chapter08.IsClub.inter"],
+  "Corollary 8.5": ["Jech.Chapter08.clubFilter_normal"],
+  "Theorem 8.7": ["Jech.Chapter08.fodor"],
+  "Theorem 8.10": ["Jech.Chapter08.solovay_stationary_partition"],
+  "Lemma 8.19": [
+    "Jech.Chapter08.stationaryBelow_trace",
+    "Jech.Chapter08.StationaryBelow.trans",
+    "Jech.Chapter08.StationaryBelow.congr"
+  ],
+  "Theorem 8.27": ["Jech.Chapter08.theorem_8_27_i", "Jech.Chapter08.theorem_8_27_ii"],
+  "Theorem 9.1": ["Jech.Chapter09.ramsey"],
+  "Lemma 11.6": [
+    "Jech.Chapter11.analytic_iff_closedProjection",
+    "Jech.Chapter11.borelImage_analytic",
+    "Jech.Chapter11.analytic_borelImage",
+    "Jech.Chapter11.borelProjection_analytic",
+    "Jech.Chapter11.analytic_borelProjection"
+  ]
+}

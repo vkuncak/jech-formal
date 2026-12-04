@@ -14,6 +14,42 @@
   if(compact.matches)panel.open=false;
   const normalize=s=>s.normalize('NFKC').toLocaleLowerCase();
   const indexed=data.search.map(item=>Object.assign({},item,{normalized:normalize(item.text)}));
+  const toolbar=document.querySelector('.reader-toolbar');
+  const chapterNavigation=document.getElementById('chapter-navigation');
+  const lemmaFilter=document.getElementById('chapter-lemma-filter');
+  const lemmaCount=document.getElementById('chapter-lemma-count');
+  const lemmaLinks=document.getElementById('chapter-lemma-matches');
+  if(lemmaFilter&&lemmaCount&&lemmaLinks){
+    const lemmas=Array.from(lemmaLinks.querySelectorAll('li'),row=>{
+      const link=row.querySelector('a');
+      return {row, searchable:normalize((link.dataset.lemma||'')+' '+link.textContent)};
+    });
+    lemmaFilter.hidden=false;
+    lemmaFilter.addEventListener('input',()=>{
+      const query=normalize(lemmaFilter.value.trim());
+      let count=0;
+      for(const {row,searchable} of lemmas){
+        row.hidden=!searchable.includes(query);
+        if(!row.hidden)count++;
+      }
+      lemmaLinks.scrollTop=0;
+      lemmaCount.textContent=count+' '+(count===1?'statement':'statements');
+    });
+  }
+  function measureHeaders(){
+    const style=document.documentElement.style;
+    style.setProperty('--toolbar-height',Math.ceil(toolbar.getBoundingClientRect().height)+'px');
+    style.setProperty('--chapter-navigation-height',Math.ceil(chapterNavigation.getBoundingClientRect().height)+'px');
+  }
+  measureHeaders();
+  if('ResizeObserver' in window){
+    const headers=new ResizeObserver(measureHeaders);
+    headers.observe(toolbar);
+    headers.observe(chapterNavigation);
+  }else{
+    window.addEventListener('resize',measureHeaders);
+    document.getElementById('chapter-lemma-index').addEventListener('toggle',measureHeaders);
+  }
   function announce(message){toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2200);}
   function reveal(id,openContents){
     const target=document.getElementById(id);
@@ -152,15 +188,26 @@
       if(!active)return;
       const anchor=active.getBoundingClientRect();
       const margin=12, gap=8;
-      const {width,height}=popup.getBoundingClientRect();
       const viewportWidth=document.documentElement.clientWidth;
       const viewportHeight=document.documentElement.clientHeight;
-      if(anchor.bottom<0||anchor.top>viewportHeight){hide();return;}
-      const below=anchor.bottom+gap;
+      const navigationBottom=chapterNavigation.getBoundingClientRect().bottom;
+      const inIndex=chapterNavigation.contains(active);
+      const list=active.closest('#chapter-lemma-matches');
+      if(list){
+        const listRect=list.getBoundingClientRect();
+        if(anchor.bottom<=listRect.top||anchor.top>=listRect.bottom){hide();return;}
+      }
+      if((!inIndex&&anchor.bottom<=navigationBottom)||anchor.top>=viewportHeight){hide();return;}
+      const top=Math.max(margin,navigationBottom+gap);
+      const space=viewportHeight-top-margin;
+      if(space<48){hide();return;}
+      popup.style.maxHeight=Math.min(space,viewportHeight*.62,480)+'px';
+      const {width,height}=popup.getBoundingClientRect();
+      const below=Math.max(top,anchor.bottom+gap);
       const above=anchor.top-gap-height;
-      const preferred=below+height<=viewportHeight-margin||above<margin?below:above;
+      const preferred=below+height<=viewportHeight-margin||above<top?below:above;
       popup.style.left=Math.max(margin,Math.min(anchor.left,viewportWidth-width-margin))+'px';
-      popup.style.top=Math.max(margin,Math.min(preferred,viewportHeight-height-margin))+'px';
+      popup.style.top=Math.max(top,Math.min(preferred,viewportHeight-height-margin))+'px';
     }
     function addStatement(label,body){
       const section=document.createElement('section');
@@ -215,12 +262,20 @@
     document.addEventListener('pointerout',event=>{
       if(active&&(active.contains(event.target)||popup.contains(event.target)))closeOutside(event.relatedTarget);
     });
+    document.addEventListener('click',event=>{
+      if(event.target.closest('a[data-lemma]'))hide();
+    });
     document.addEventListener('focusin',event=>show(event.target.closest('a[data-lemma]')));
     document.addEventListener('focusout',event=>{
       if(active===event.target)closeOutside(event.relatedTarget);
     });
-    document.addEventListener('keydown',event=>{if(event.key==='Escape'&&active)hide();});
-    window.addEventListener('scroll',position,{passive:true});
+    document.addEventListener('keydown',event=>{
+      if(event.key==='Escape'&&active){
+        event.preventDefault();
+        hide();
+      }
+    });
+    window.addEventListener('scroll',position,{passive:true,capture:true});
     window.addEventListener('resize',position);
   }
   installLemmaPreviews();

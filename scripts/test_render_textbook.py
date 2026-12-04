@@ -555,6 +555,9 @@ end Here
 ''')
         target = reader.parse_module("Jech/There.lean", "There", '''namespace There
 /-! **Lemma 2.1.** The result. -/
+/-- **Source:** Jech, Lemma 2.1, auxiliary step.
+**Statement:** Only part of the result. -/
+theorem helper : True := by trivial
 /-- **Source:** Jech, Lemma 2.1. **Statement:** A **statement**, with $x$.
 **Proof:** Should never enter the preview. -/
 theorem same : True := by trivial
@@ -574,12 +577,39 @@ end There
         self.assertNotIn("forged", {name for _, name in parsed.lemma_links})
         self.assertIn("<code>same</code>", body)
         previews = json.loads("".join(parsed.preview_parts))
-        self.assertEqual(set(previews), {"Here.same", "There.same"})
+        self.assertEqual(set(previews), {"Here.same", "Here.uses", "There.same"})
         self.assertEqual(previews["There.same"]["statement"], "A **statement**, with $x$.")
         self.assertEqual(previews["There.same"]["lean"], "theorem same : True")
         self.assertIn("<strong>statement</strong>", previews["There.same"]["statementHtml"])
         self.assertIn('data-tex="x"', previews["There.same"]["statementHtml"])
         self.assertNotIn("Should never enter", json.dumps(previews))
+
+    def test_compound_numbered_preview_preserves_original_prose_href(self):
+        source = reader.parse_module("Jech/Here.lean", "Here", "/-! See Lemma 2.2. -/")
+        target = reader.parse_module("Jech/There.lean", "There", '''namespace There
+/-! **Lemma 2.2.** This result has two parts. -/
+/-- **Source:** Jech, Lemma 2.2, first part. **Statement:** The first part. -/
+theorem first : True := by trivial
+/-- **Source:** Jech, Lemma 2.2, second part. **Statement:** The second part. -/
+theorem second : True := by trivial
+end There
+''')
+        page = "Chapter01.html"
+        pages = [(page, [source]), ("Chapter02.html", [target])]
+        bare = reader.ReferenceIndex(pages)
+        href = bare.result_href("Lemma 2.2", page)
+        self.assertTrue(href.startswith("Chapter02.html#result-"))
+        self.assertEqual(bare.lemma_attribute(href, page), "")
+        path = self.root / "book" / reader.NUMBERED_LEMMA_OVERRIDES
+        path.write_text(json.dumps({"Lemma 2.2": ["There.first", "There.second"]}), encoding="utf-8")
+        references = reader.ReferenceIndex(pages, reader.load_numbered_lemma_overrides(self.root))
+        body = reader.BookRenderer([source], references, page).render_body()
+        self.assertIn(f'<a href="{href}" data-lemma="numbered:Lemma 2.2">Lemma 2.2</a>', body)
+        self.assertEqual(references.numbered_lemma_labels["decl-There.first"], ["Lemma 2.2"])
+        preview = references.lemma_previews(page)["numbered:Lemma 2.2"]
+        self.assertIn("<p>The first part.</p>", preview["statementHtml"])
+        self.assertIn("<p>The second part.</p>", preview["statementHtml"])
+        self.assertEqual(preview["lean"], "theorem first : True\n\ntheorem second : True")
 
     def test_check_mode_writes_no_html(self):
         output = self.root / "book/no.html"
@@ -692,6 +722,24 @@ Its argument.
 
 
 class ActualChapterTests(unittest.TestCase):
+    def test_corollary_2_5_proof_previews_the_full_lemma_2_4(self):
+        manifest = reader.PROJECT_ROOT / "book/chapter02.json"
+        if not manifest.exists():
+            self.skipTest("Full chapter not present in this checkout")
+        _, modules = reader.load_manifest(manifest)
+        page = reader.chapter_page(manifest)
+        # This match comes from the theorem's direct source citation, without an override.
+        renderer = reader.BookRenderer(modules, page=page)
+        body = renderer.render_body()
+        name = "Jech.Chapter02.increasing_ge_self"
+        href = renderer.references.result_href("Lemma 2.4", page)
+        self.assertTrue(href.startswith("#result-"))
+        self.assertIn(f'Apply <a href="{href}" data-lemma="{name}">Lemma 2.4</a> to an automorphism', body)
+        preview = renderer.references.lemma_previews(page)[name]
+        self.assertIn("Each member of a well-order is equal to or below its image", preview["statement"])
+        self.assertIn(": x = value f x ∨ r x (value f x)", preview["lean"])
+        self.assertNotIn(":= by", preview["lean"])
+
     def test_every_actual_markdown_math_delimiter_preserves_its_payload(self):
         manifest = reader.PROJECT_ROOT / "book/chapter01.json"
         if not manifest.exists():
