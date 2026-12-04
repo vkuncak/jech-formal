@@ -14,12 +14,13 @@ from dataclasses import dataclass, field
 import hashlib
 import html
 from html.parser import HTMLParser
+from itertools import groupby
 import json
 from pathlib import Path
 import re
 import sys
 from typing import Any
-from urllib.parse import urlparse
+from urllib.parse import quote, unquote, urlparse
 from xml.etree.ElementTree import Element
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -41,7 +42,14 @@ try:
 except ImportError as exc:
     raise SystemExit("Textbook dependency unavailable. Run: python3 -m pip install -r scripts/requirements-textbook.txt\n" + str(exc)) from exc
 
-RENDERER_VERSION = "1.1.0"
+RENDERER_VERSION = "1.2.0"
+
+NUMBERED_RESULT = re.compile(
+    r"\b(?:Definition|Lemma|Theorem|Proposition|Corollary)\s+\d+\.\d+(?:\([ivxlcdm]+\))?"
+    r"(?![\w(]|\.\d)")
+RESULT_LABEL = re.compile(r"^[ ]{0,3}(?:#{1,6}[ \t]+|\*\*)" + NUMBERED_RESULT.pattern, re.MULTILINE)
+CHAPTER_MANIFEST = re.compile(r"chapter([0-9]+)\.json")
+QUALIFIED_LEAN_NAME = re.compile(r"(?<![\w'.!?])(?:[^\W\d][\w'!?]*\.)+[^\W\d][\w'!?]*")
 
 
 class RenderError(ValueError):
@@ -91,6 +99,15 @@ class ParsedModule:
     declarations: list[Declaration]
     spans: list[Span]
     sha256: str
+
+
+@dataclass(frozen=True)
+class ReferenceTarget:
+    page: str
+    anchor: str
+
+    def href(self, current_page: str) -> str:
+        return (self.page if self.page != current_page else "") + "#" + quote(self.anchor, safe="")
 
 
 def identifier_char(c: str) -> bool:
@@ -332,6 +349,10 @@ def comment_body(source: str, token: Token | Span) -> str:
     return source[token.start + 3:token.end - 2].strip()
 
 
+def result_name(match: re.Match) -> str:
+    return " ".join(match[0].split())
+
+
 @dataclass(frozen=True)
 class MathExpression:
     start: int
@@ -481,6 +502,7 @@ class SafeMathAndHeadings(Treeprocessor):
         self.protected, self.context_id = protected, context_id
         self.headings: list[dict] = []
         self.proofs: list[dict] = []
+        self.results: dict[str, tuple[str, bool]] = {}
         self.events: list[dict] = []
         self.math_seen: list[str] = []
         self.math_inline = 0
@@ -549,6 +571,13 @@ class SafeMathAndHeadings(Treeprocessor):
             if element.tag == "strong" and not inside_proof and not is_proof:
                 if re.fullmatch(r"Statement[.:]?", "".join(element.itertext()).strip(), re.IGNORECASE):
                     self.events.append({"kind": "statement"})
+            if not inside_proof and not is_proof:
+                if element.get("id") in heading_by_id:
+                    self.record_result(element, "".join(element.itertext()), heading=True)
+                elif (element.tag == "p" and not (element.text or "").strip() and len(element)
+                      and element[0].tag == "strong"):
+                    label = element[0]
+                    self.record_result(label, "".join(label.itertext()), heading=False)
             for child in element:
                 visit(child, inside_proof or is_proof)
 
@@ -585,6 +614,24 @@ class SafeMathAndHeadings(Treeprocessor):
                         paragraph.extend(list(current))
         return root
 
+    def record_result(self, element: Element, text: str, heading: bool) -> None:
+        match = NUMBERED_RESULT.match(text)
+        if not match or (not heading and not re.match(r"(?:\s+\([^)]*\))?[.:]", text[match.end():])):
+            return
+        name = result_name(match)
+        if name in self.results and (self.results[name][1] or not heading):
+            return
+        kind = "heading" if heading else "statement"
+        anchor = stable_anchor("result", f"{self.context_id}:{kind}:{name}")
+        if heading:
+            # Keep the contents link on the heading itself.
+            marker = Element("span", {"id": anchor})
+            marker.tail, element.text = element.text, None
+            element.insert(0, marker)
+        else:
+            element.set("id", anchor)
+        self.results[name] = (anchor, heading)
+
 
 class ReaderMarkdownExtension(Extension):
     def __init__(self, prefix: str, heading_ids: dict[str, int], collect: bool,
@@ -612,14 +659,24 @@ class SafeHtml(HTMLParser):
                "tr", "th", "td", "del", "sup", "sub", "span", "div", "details", "summary"}
     void = {"hr", "br"}
 
-    def __init__(self):
+    def __init__(self, references: ReferenceIndex | None = None, page: str = "",
+                 result_anchors: set[str] | None = None):
         super().__init__(convert_charrefs=False)
         self.parts: list[str] = []
+        self.references = references
+        self.page = page
+        self.result_anchors = result_anchors or set()
+        self.stack: list[tuple[str, bool]] = []
 
     def handle_starttag(self, tag, attrs):
         if tag not in self.allowed:
             self.parts.append(html.escape(self.get_starttag_text()))
             return
+        attributes = dict(attrs)
+        if tag not in self.void:
+            blocked = (tag in {"a", "pre", "summary", "h1", "h2", "h3", "h4", "h5", "h6"}
+                       or "data-tex" in attributes or attributes.get("id") in self.result_anchors)
+            self.stack.append((tag, blocked or bool(self.stack and self.stack[-1][1])))
         safe = []
         for name, value in attrs:
             value = value or ""
@@ -631,6 +688,8 @@ class SafeHtml(HTMLParser):
             elif name == "href":
                 scheme = urlparse(value.strip()).scheme.lower()
                 if scheme in {"", "http", "https", "mailto"} and not value.strip().startswith("//"):
+                    if tag == "a" and value.startswith("#decl-") and self.references:
+                        value = self.references.declaration_href(unquote(value[1:]), self.page) or value
                     safe.append((name, value))
         self.parts.append("<" + tag + "".join(f' {name}="{html.escape(value, quote=True)}"' for name, value in safe) + ">")
 
@@ -640,10 +699,29 @@ class SafeHtml(HTMLParser):
             self.handle_endtag(tag)
 
     def handle_endtag(self, tag):
+        if self.stack and self.stack[-1][0] == tag:
+            self.stack.pop()
         self.parts.append(f"</{tag}>" if tag in self.allowed else html.escape(f"</{tag}>"))
 
     def handle_data(self, data):
-        self.parts.append(html.escape(data, quote=False))
+        if not self.references or (self.stack and self.stack[-1][1]):
+            self.parts.append(html.escape(data, quote=False))
+            return
+        if self.stack and self.stack[-1][0] == "code":
+            self.add_reference(data, self.references.name_href(data, self.page))
+            return
+        cursor = 0
+        for match in NUMBERED_RESULT.finditer(data):
+            href = self.references.result_href(result_name(match), self.page)
+            if href:
+                self.parts.append(html.escape(data[cursor:match.start()], quote=False))
+                self.add_reference(match[0], href)
+                cursor = match.end()
+        self.parts.append(html.escape(data[cursor:], quote=False))
+
+    def add_reference(self, label: str, href: str | None) -> None:
+        label = html.escape(label, quote=False)
+        self.parts.append(f'<a href="{html.escape(href)}">{label}</a>' if href else label)
 
     def handle_entityref(self, name):
         self.parts.append(f"&{name};")
@@ -701,14 +779,16 @@ def count_words(text: str) -> int:
 
 
 def render_markdown(text: str, prefix: str, heading_ids: dict[str, int] | None = None,
-                    collect: bool = True, context_id: str | None = None) -> tuple[str, list[dict], int, dict]:
+                    collect: bool = True, context_id: str | None = None,
+                    references: ReferenceIndex | None = None, page: str = "") -> tuple[str, list[dict], int, dict]:
     protected = protect_markdown_math(text)
     context_id = context_id or prefix
     ext = ReaderMarkdownExtension(prefix, heading_ids if heading_ids is not None else {}, collect, protected, context_id)
     md = markdown.Markdown(extensions=["markdown.extensions.fenced_code", "markdown.extensions.tables", "markdown.extensions.sane_lists",
                                      "markdown.extensions.md_in_html", MathExtension(enable_dollar_delimiter=True), ext], output_format="html")
     rendered = md.convert(protected.text)
-    safe = SafeHtml()
+    result_anchors = {anchor for anchor, _ in ext.processor.results.values()}
+    safe = SafeHtml(references, page, result_anchors)
     safe.feed(rendered)
     safe.close()
     result = "".join(safe.parts)
@@ -734,7 +814,7 @@ def render_markdown(text: str, prefix: str, heading_ids: dict[str, int] | None =
         "expressions": [{"id": expected_math[index][0], "start": entry.start, "end": entry.end,
                          "delimiter": entry.delimiter, "display": entry.display, "tex": entry.tex}
                         for index, entry in enumerate(protected.expressions)],
-        "proofs": ext.processor.proofs, "events": ext.processor.events,
+        "proofs": ext.processor.proofs, "events": ext.processor.events, "results": ext.processor.results,
         "visible_text": " ".join(visible_text.parts),
         "visible_word_count": count_words("".join(visible_words.parts)),
     }
@@ -749,9 +829,58 @@ def source_locator(module: ParsedModule, start: int, end: int) -> str:
     return f"{module.path}:{a}" if a == b else f"{module.path}:{a}–{b}"
 
 
+class ReferenceIndex:
+    def __init__(self, pages: list[tuple[str, list[ParsedModule]]]):
+        self.declarations: dict[str, list[ReferenceTarget]] = {}
+        self.names: dict[str, str | None] = {}
+        candidates: dict[str, dict[ReferenceTarget, bool]] = {}
+        for page, modules in pages:
+            for module in modules:
+                for decl in module.declarations:
+                    if decl.is_private:
+                        continue
+                    self.declarations.setdefault(decl.anchor, []).append(ReferenceTarget(page, decl.anchor))
+                    if self.names.setdefault(decl.name, decl.anchor) != decl.anchor:
+                        self.names[decl.name] = None
+                narratives = (span for span in module.spans if span.kind == "narrative")
+                for index, span in enumerate(narratives, 1):
+                    text = comment_body(module.source, span)
+                    if not RESULT_LABEL.search(text):
+                        continue
+                    context_id = f"{module.anchor}-prose-{index}"
+                    _, _, _, stats = render_markdown(text, module.anchor, context_id=context_id)
+                    for name, (anchor, heading) in stats["results"].items():
+                        candidates.setdefault(name, {})[ReferenceTarget(page, anchor)] = heading
+        self.results: dict[str, list[ReferenceTarget]] = {}
+        for name, targets in candidates.items():
+            preferred = [target for target, heading in targets.items() if heading] or list(targets)
+            if len({target.anchor for target in preferred}) == 1:
+                self.results[name] = preferred
+
+    def declaration_href(self, anchor: str, page: str) -> str | None:
+        return self.target_href(self.declarations.get(anchor, []), page)
+
+    def name_href(self, name: str, page: str) -> str | None:
+        name = re.sub(r"«([^»]+)»", r"\1", name)
+        anchor = "decl-" + name.removeprefix("_root_.")
+        alias = self.names.get(name)
+        return self.declaration_href(anchor, page) or (self.declaration_href(alias, page) if alias else None)
+
+    def result_href(self, name: str, page: str) -> str | None:
+        return self.target_href(self.results.get(name, []), page)
+
+    @staticmethod
+    def target_href(targets: list[ReferenceTarget], page: str) -> str | None:
+        if targets:
+            return next((target for target in targets if target.page == page), targets[0]).href(page)
+        return None
+
+
 class BookRenderer:
-    def __init__(self, modules: list[ParsedModule]):
+    def __init__(self, modules: list[ParsedModule], references: ReferenceIndex | None = None, page: str = ""):
         self.modules = modules
+        self.page = page
+        self.references = references if references is not None else ReferenceIndex([(page, modules)])
         self.code: dict[str, str] = {}
         self.files: dict[str, dict] = {}
         self.search: list[dict] = []
@@ -770,9 +899,41 @@ class BookRenderer:
                                   **{key: stats[key] for key in ("inline", "display", "source_expression_count",
                                      "rendered_expression_count", "source_dollar_accounting", "all_math_accounted", "expressions")}})
 
-    def code_panel(self, code_id: str, code: str, locator: str) -> str:
+    def highlight_declaration(self, code: str, declaration: Declaration) -> str:
+        if not QUALIFIED_LEAN_NAME.search(code):
+            return highlight(code, self.lexer, self.formatter)
+        visual_code = code.replace("\r\n", "\n").replace("\r", "\n")
+        masked, _ = lex_lean(visual_code)
+        refs = []
+        for match in QUALIFIED_LEAN_NAME.finditer(masked):
+            anchor = "decl-" + match[0].removeprefix("_root_.")
+            href = self.references.declaration_href(anchor, self.page)
+            if href and anchor != declaration.anchor:
+                refs.append((match.start(), match.end(), href))
+        if not refs:
+            return highlight(code, self.lexer, self.formatter)
+        starts = [start for start, _, _ in refs]
+
+        def reference_at(token):
+            index = bisect.bisect_right(starts, token[0]) - 1
+            return index if index >= 0 and token[0] < refs[index][1] else None
+
+        parts = []
+        tokens = self.lexer.get_tokens_unprocessed(visual_code)
+        for index, group in groupby(tokens, reference_at):
+            chunk = [(kind, text) for _, kind, text in group]
+            markup = pygments.format(chunk, self.formatter)
+            if not chunk[-1][1].endswith("\n"):
+                markup = markup.removesuffix("\n")
+            if index is not None:
+                markup = f'<a href="{html.escape(refs[index][2])}">{markup}</a>'
+            parts.append(markup)
+        return "".join(parts)
+
+    def code_panel(self, code_id: str, code: str, locator: str, declaration: Declaration | None = None) -> str:
         self.code[code_id] = code
-        highlighted = highlight(code, self.lexer, self.formatter)
+        highlighted = (self.highlight_declaration(code, declaration) if declaration is not None
+                       else highlight(code, self.lexer, self.formatter))
         return (f'<div class="code-tools"><span class="code-locator">{html.escape(locator)}</span>'
                 f'<button type="button" class="copy-code" data-copy="{html.escape(code_id)}">Copy Lean</button></div>'
                 f'<div class="code-pane"><pre><code class="language-lean">{highlighted}</code></pre></div>')
@@ -805,12 +966,14 @@ class BookRenderer:
                 metadata = "\n\n".join(comment_body(module.source, token) for token in decl.docs)
                 if metadata:
                     note_html, _, _, note_stats = render_markdown(metadata, decl.anchor, collect=False,
-                                                                 context_id=decl.anchor + "-notes")
+                                                                 context_id=decl.anchor + "-notes",
+                                                                 references=self.references, page=self.page)
                     self.record_math(module, decl.anchor + "-notes", "declaration metadata", note_stats)
                     body.append(f'<details class="declaration-notes" id="{anchor_attribute}-notes"><summary>Source and proof notes</summary>'
                                 f'<div class="metadata-body">{note_html}</div></details>')
                 body.append(f'<details class="lean-code" id="{html.escape(code_id)}"><summary>Lean declaration and proof</summary>'
-                            + self.code_panel(code_id, text, source_locator(module, span.start, span.end)) + '</details></article>')
+                            + self.code_panel(code_id, text, source_locator(module, span.start, span.end), decl)
+                            + '</details></article>')
                 self.search.append({"id": decl.anchor, "title": decl.qualified_name, "kind": "Lean declaration",
                                     "section": module.title, "text": decl.qualified_name + "\n" + metadata + "\n" + text})
             else:
@@ -858,7 +1021,8 @@ class BookRenderer:
             narrative_id = f"{module.anchor}-prose-{narrative_index}"
             text = comment_body(module.source, span)
             rendered, headings, words, math = render_markdown(text, module.anchor, self.heading_ids,
-                                                            context_id=narrative_id)
+                                                            context_id=narrative_id,
+                                                            references=self.references, page=self.page)
             narrative_words += words
             visible_words += math["visible_word_count"]
             self.record_math(module, narrative_id, "narrative", math)
@@ -1016,6 +1180,11 @@ def load_manifest(path: Path, project_root: Path = PROJECT_ROOT) -> tuple[dict, 
     return manifest, modules
 
 
+def chapter_page(path: Path) -> str:
+    match = CHAPTER_MANIFEST.fullmatch(path.name)
+    return f"Chapter{int(match[1]):02d}.html" if match else ""
+
+
 def dependency_report() -> dict:
     manifest = ASSETS / "dependencies.json"
     if not manifest.exists():
@@ -1079,10 +1248,18 @@ def make_html(manifest: dict, renderer: BookRenderer, body: str) -> str:
 
 
 def build(manifest_path: Path, output: Path, check: bool = False, strict: bool = False,
-          audit_path: Path | None = None, project_root: Path = PROJECT_ROOT) -> dict:
+          audit_path: Path | None = None, project_root: Path = PROJECT_ROOT,
+          loaded: tuple[dict, list[ParsedModule]] | None = None, references: ReferenceIndex | None = None) -> dict:
     dependencies = dependency_report()
-    manifest, modules = load_manifest(manifest_path, project_root)
-    renderer = BookRenderer(modules)
+    manifest, modules = loaded if loaded is not None else load_manifest(manifest_path, project_root)
+    page = f"Chapter{int(manifest['chapter']):02d}.html" if references is not None else chapter_page(manifest_path)
+    book = project_root / "book"
+    if references is None and page and manifest_path.resolve().parent == book.resolve():
+        pages = [(chapter_page(path), modules if path.resolve() == manifest_path.resolve()
+                  else load_manifest(path, project_root)[1])
+                 for path in sorted(book.glob("chapter*.json")) if chapter_page(path)]
+        references = ReferenceIndex(pages)
+    renderer = BookRenderer(modules, references, page)
     body = renderer.render_body()
     public = [decl.qualified_name for module in modules for decl in module.declarations if not decl.is_private]
     private = [decl.qualified_name for module in modules for decl in module.declarations if decl.is_private]

@@ -156,6 +156,12 @@ Search covers narrative, headings, natural proofs and solutions, declaration nam
 
 Public declarations have stable anchors of the exact form `decl-<fully.qualified.Lean.name>`. For example, `[checked Russell argument](#decl-Jech.Chapter01.russell_no_set)` links directly to the chapter's theorem. Private helpers include their module in a hashed anchor key to avoid collisions. A direct hash link to a declaration opens its formal group, notes, and code. Adding or changing narrative before a declaration does not change its anchor.
 
+In narrative and declaration notes, a Lean name in backticks links to its public declaration when the name is fully qualified or has a unique match. Fully qualified names also link from the displayed Lean declarations and proofs. A Markdown link to a public `#decl-…` anchor works across chapters. When a declaration is printed in several chapters, the renderer prefers the current chapter and otherwise uses its first appearance in the book.
+
+Prose citations such as `Theorem 2.12` link to an identically numbered visible heading or bold statement label such as `**Theorem 2.12.**`. The same rule covers definitions, lemmas, propositions, corollaries, and roman-numbered subparts. A heading takes precedence over a repeated statement label. Ambiguous or unavailable citations stay as text. Fenced code, math, and existing links retain their contents.
+
+Run `python3 -I -S scripts/render_chapters.py` to regenerate the complete set and keep the `ChapterNN.html` files together. Each link uses a fragment on the current page or a relative link to a sibling chapter, so the links work offline. Building one of the numbered manifests in `book/` still indexes the other chapter manifests and assumes their standard filenames when linking to them.
+
 “Open formal layer” opens formal groups and Lean proof code while leaving natural-language solutions closed. “Read prose” closes natural proofs and solutions, the formal layer, and complete-source disclosures. Individual summaries remain ordinary keyboard-accessible HTML disclosure controls.
 
 “Print prose” prints the continuous text and mathematics, omitting navigation and formal disclosures. Closed natural proofs and solutions are omitted; any that the reader explicitly opened remain in the printout. Use “Read prose” before printing if no solutions should appear. To retain formal code as an artifact, use the Lean files themselves.

@@ -12,6 +12,7 @@ from pathlib import Path
 import re
 import tempfile
 import unittest
+from urllib.parse import unquote, urlsplit
 
 import render_textbook as reader
 
@@ -422,6 +423,75 @@ end Test
         self.assertIn('decl-Test.quote"&name', parser.ids)
         self.assertIn('decl-Test.quote"&name-code', parser.copy_keys)
         self.assertIn('id="decl-Test.quote&quot;&amp;name"', body)
+
+    def test_chapter_build_links_numbered_results_and_lean_names(self):
+        (self.root / "Jech/Test.lean").write_text(r'''namespace Test
+/-!
+## Definition 1.1 — an example
+
+See Lemma 2.1(i), Definition 1.1, and Theorem 9.99.
+See `Next.«définition»`, `exported`, `duplicate`, and `helper`.
+See [the checked definition](#decl-Next.exported) and [Lemma 2.1(i)](https://example.com).
+
+`Lemma 2.1(i)` is an example of reference syntax. $\text{Lemma 2.1(i)}$ is TeX.
+
+```lean
+exported
+```
+-/
+def duplicate := 1
+def via_other := Next.exported
+def quoted_mention := "Next.exported" -- Next.exported
+end Test
+''', encoding="utf-8")
+        (self.root / "Jech/Next.lean").write_text('''namespace Next
+/-!
+**Lemma 2.1(i).** An example.
+
+See Definition 1.1 and `Next.exported`.
+-/
+def «définition» := 1
+def exported := 1
+def duplicate := 1
+private def helper := 1
+end Next
+''', encoding="utf-8")
+        outputs = {}
+        for chapter, module in ((1, "Test"), (2, "Next")):
+            manifest = self.root / "book" / f"chapter{chapter:02d}.json"
+            spec = {**self.manifest, "chapter": str(chapter),
+                    "modules": [{"path": f"Jech/{module}.lean", "title": module}]}
+            manifest.write_text(json.dumps(spec), encoding="utf-8")
+        for chapter in (1, 2):
+            page = f"Chapter{chapter:02d}.html"
+            manifest = self.root / "book" / f"chapter{chapter:02d}.json"
+            output = self.root / "book" / page
+            reader.build(manifest, output, project_root=self.root)
+            contents = output.read_text(encoding="utf-8")
+            parser = DataScript()
+            parser.feed(contents)
+            outputs[page] = contents, parser
+
+        first, first_parser = outputs["Chapter01.html"]
+        second, _ = outputs["Chapter02.html"]
+        self.assertRegex(first, r'<a href="Chapter02\.html#result-[^"]+">Lemma 2\.1\(i\)</a>')
+        self.assertRegex(first, r'<a href="#result-[^"]+">Definition 1\.1</a>')
+        self.assertRegex(second, r'<a href="Chapter01\.html#result-[^"]+">Definition 1\.1</a>')
+        self.assertIn('<code><a href="Chapter02.html#decl-Next.exported">exported</a></code>', first)
+        self.assertIn('<a href="Chapter02.html#decl-Next.exported">the checked definition</a>', first)
+        self.assertEqual(first_parser.links.count('Chapter02.html#decl-Next.exported'), 3)
+        self.assertIn('<a href="https://example.com">Lemma 2.1(i)</a>', first)
+        self.assertIn('<code>duplicate</code>, and <code>helper</code>', first)
+        self.assertIn('<code>Lemma 2.1(i)</code>', first)
+        self.assertIn('<pre><code class="language-lean">exported\n</code></pre>', first)
+        self.assertNotIn('>Theorem 9.99</a>', first)
+        self.assertIn('Chapter02.html#decl-Next.d%C3%A9finition', first_parser.links)
+        for page, (_, parser) in outputs.items():
+            for link in parser.links:
+                path = urlsplit(link)
+                if not path.scheme:
+                    ids = outputs[path.path or page][1].ids
+                    self.assertEqual(ids.count(unquote(path.fragment)), 1, link)
 
     def test_check_mode_writes_no_html(self):
         output = self.root / "book/no.html"

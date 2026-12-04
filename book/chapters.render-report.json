@@ -13,77 +13,77 @@
       "chapter": 1,
       "status": "completed",
       "public_declarations": 304,
-      "html_sha256": "d5498f8f24c53717f0608db6457ca41bb06cfb99e99c210a18fecd2ea9ad1824",
+      "html_sha256": "d64c866faa494452fdf97e5c7ff8fa707b64f65c42773f60afe7fe6aa6461d0b",
       "source_bytes": 325728
     },
     {
       "chapter": 2,
       "status": "completed",
       "public_declarations": 609,
-      "html_sha256": "f084197cfd6c069a9e020a49e4e095e90bfaab3f022b2dff93043199fad0db1f",
+      "html_sha256": "51a05a0ea08e9f6b475795994788e8b3ca20d511247680f89eb925be47ed1c20",
       "source_bytes": 620517
     },
     {
       "chapter": 3,
       "status": "completed",
       "public_declarations": 458,
-      "html_sha256": "bc02cb26aab3a98b37a217d3d7b9ba888a9b268f931cfd7c494e8a2be9832e6e",
+      "html_sha256": "7ad8c436bea28d54c0648658a66e81ab15bd74c8e4cb8cd80f884088b555303e",
       "source_bytes": 493922
     },
     {
       "chapter": 4,
       "status": "completed",
       "public_declarations": 2146,
-      "html_sha256": "9765ec1216b30234f7d9f8b1caed534a6fa4ab7933ad5ad9c306e743569a9554",
+      "html_sha256": "edc4c7cf6f5db4dd0e48bcb73e6dcda823a4f5c6e3f850e8d6ca78c4893f56e3",
       "source_bytes": 2249001
     },
     {
       "chapter": 5,
       "status": "in_progress",
       "public_declarations": 538,
-      "html_sha256": "eae8f14625c731d5812d5d122ec487f7b77f8483b8ef7376ffbbbb0be4163811",
+      "html_sha256": "398bcb720599ea46e094cb85dfb07eeb685b68169f65f4c93b6be027c13b10d5",
       "source_bytes": 762035
     },
     {
       "chapter": 6,
       "status": "completed",
       "public_declarations": 199,
-      "html_sha256": "ccff86101ccf6278283c1ba0abcdffda08f154e90a1ca0c1285614b628f0865f",
+      "html_sha256": "ef8ecec1228926f2d16f99fb8c23d300f26f8a0c44fc2b3e571f86dd3f20b597",
       "source_bytes": 207914
     },
     {
       "chapter": 7,
       "status": "completed",
       "public_declarations": 1317,
-      "html_sha256": "5ca5f7df237e9b84ff772375b7567e6af7dadebb6b464b8d71af4def5c3435e5",
+      "html_sha256": "0f8292d1e99bafc1e0b361efbf15ed030a705edaa406f286ff8008b2118f156b",
       "source_bytes": 1603950
     },
     {
       "chapter": 8,
       "status": "completed",
       "public_declarations": 631,
-      "html_sha256": "389c7444e63e92d8601f342b9424d10ef32496ee6ffbddd7803ac95acde8e070",
+      "html_sha256": "696871d5890b916e6a3e19a675ce660e742a044c07783fb8a754d57bdd2615fb",
       "source_bytes": 889353
     },
     {
       "chapter": 9,
       "status": "in_progress",
       "public_declarations": 777,
-      "html_sha256": "43677af222ba09a558c375186f7e4e4b11b30cc393635b433688b5a44deb4d22",
+      "html_sha256": "503493c2eee568ff0353b32468d6925a094cd23ce1f0c5b724e1812292d02449",
       "source_bytes": 1139842
     },
     {
       "chapter": 10,
       "status": "in_progress",
       "public_declarations": 415,
-      "html_sha256": "fe655e3e3d6d9ed175d0c80bdd715788737943cc01d434aa1cfd76ff1abcdbe1",
+      "html_sha256": "8876d4cb1a0900962c10b885620eaf093bded6717dde36fae585e66261eb889f",
       "source_bytes": 611441
     },
     {
       "chapter": 11,
       "status": "in_progress",
       "public_declarations": 475,
-      "html_sha256": "284f04fdddb3abeb083cd35dc08c6a71223d5c95d3be6d29698c26b1cf24541a",
+      "html_sha256": "cbc94ac26625cdc9d4c2dfe4dfe43ff1bd2cd3895471b11b8c9d44765dab8f04",
       "source_bytes": 527015
     }
   ]
