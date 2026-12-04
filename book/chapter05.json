@@ -563,6 +563,42 @@
       "title": "Exercise 5.8: the actual Milner–Rado ordinal cover"
     },
     {
+      "path": "Jech/Chapter05/VectorSpaceGraphs.lean",
+      "title": "Vector spaces as sets of operation graphs"
+    },
+    {
+      "path": "Jech/Chapter05/VectorSpaceGraphBases.lean",
+      "title": "Spans and bases of a coded vector space"
+    },
+    {
+      "path": "Jech/Chapter05/GraphLinearFunctionals.lean",
+      "title": "Linear functionals and one-vector extensions"
+    },
+    {
+      "path": "Jech/Chapter05/GraphHahnBanachBounds.lean",
+      "title": "One-vector domination over a complete ordered field"
+    },
+    {
+      "path": "Jech/Chapter05/VectorSpaceGraphCombinations.lean",
+      "title": "Finite combinations in coded vector spaces"
+    },
+    {
+      "path": "Jech/Chapter05/GraphHahnBanach.lean",
+      "title": "Hahn–Banach for coded vector spaces"
+    },
+    {
+      "path": "Jech/Chapter05/GraphHahnBanachReal.lean",
+      "title": "Hahn–Banach over the ordinal real field"
+    },
+    {
+      "path": "Jech/Chapter05/GraphHahnBanachRealBridge.lean",
+      "title": "Comparing the real Hahn–Banach formulations"
+    },
+    {
+      "path": "Jech/Chapter05/GraphHahnBanachNorms.lean",
+      "title": "Seminorm bounds and least operator norms"
+    },
+    {
       "path": "Jech/Chapter05/HistoricalNotes.lean",
       "title": "Historical perspective and the transition to Regularity"
     }

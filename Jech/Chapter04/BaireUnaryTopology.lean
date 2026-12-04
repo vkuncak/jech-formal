@@ -49,6 +49,45 @@ open ConLeche ConLeche.SetTheory Jech.Chapter01 Jech.Chapter02 Jech.Chapter03
 universe u
 variable {V : Type u} [SetTheory V]
 
+/-- **Source:** Jech, Chapter 4, eventual-zero exceptional set for equation (4.10), p.44.
+**Statement:** A binary point is eventually zero exactly when it vanishes at every natural position at or after some natural cutoff.
+**Proof:** A zero completion vanishes past its prefix. Conversely the cutoff prefix has an identical zero completion.
+**Formalization:** The cutoff and all positions in the tail are internal natural ordinals. -/
+theorem mem_cantorEventuallyZero_iff_ordinal {g : V} :
+    g ∈ˢ (cantorEventuallyZero : V) ↔ g ∈ˢ (cantorSpace : V) ∧
+      ∃ N, N ∈ˢ (omega : V) ∧ ∀ n, n ∈ˢ (omega : V) → N ⊆ˢ n → value g n = empty := by
+  classical
+  constructor
+  · intro hg
+    obtain ⟨s, hs, rfl⟩ := mem_image.mp hg
+    obtain ⟨N, hN, hsN⟩ := mem_finiteSequences.mp hs
+    refine ⟨cantorZeroExtend_mem hs, N, hN, ?_⟩
+    intro n hn hNn
+    rw [baireExtend_value _ _ hn, hsN.2.1,
+      ite_eq_right (fun h => (ordinal_natural hn).not_mem_self (hNn n h))]
+  · rintro ⟨hg, N, hN, htail⟩
+    let s := bairePrefix g N
+    have hs : s ∈ˢ finiteSequences (vnat 2 : V) := cantorPrefix_mem hg hN
+    have he : g = baireExtend s empty := by
+      have hG := mem_cantorSpace.mp hg
+      have hE := mem_cantorSpace.mp (cantorZeroExtend_mem hs)
+      have hS := cantorPrefix_function hg hN
+      apply function_ext hG.1 hE.1 (hG.2.1.trans hE.2.1.symm)
+      intro n hn
+      have hnω := hG.2.1 ▸ hn
+      rw [baireExtend_value _ _ hnω, hS.2.1]
+      by_cases hnN : n ∈ˢ N
+      · rw [ite_eq_left hnN]
+        exact (bairePrefix_value (cantor_subset_baire g hg) hN hnN).symm
+      · rw [ite_eq_right hnN]
+        apply htail n hnω
+        rcases (ordinal_natural hnω).trichotomy (ordinal_natural hN) with hlt | he | hlt
+        · exact (hnN hlt).elim
+        · rw [he]
+          exact Subset.refl _
+        · exact (ordinal_natural hnω).subset_of_mem hlt
+    exact mem_image.mpr ⟨s, hs, he⟩
+
 /-- **Source:** Jech, Chapter 4, eventual-zero exceptional set in the unary model of (4.10), p.44.
 **Statement:** Eventual-zero Cantor points are exactly the binary points whose values are zero at all sufficiently large numeral positions.
 **Proof:** Evaluate a zero completion in one direction; in the other, complete the point's prefix at the stated cutoff and prove graph equality.
@@ -56,34 +95,16 @@ variable {V : Type u} [SetTheory V]
 theorem mem_cantorEventuallyZero_iff {g : V} :
     g ∈ˢ (cantorEventuallyZero : V) ↔ g ∈ˢ (cantorSpace : V) ∧
       ∃ N : Nat, ∀ n, N ≤ n → value g (vnat n) = empty := by
-  classical
+  rw [mem_cantorEventuallyZero_iff_ordinal]
   constructor
-  · intro hg
-    obtain ⟨s, hs, rfl⟩ := mem_image.mp hg
-    obtain ⟨N, hN, hsN⟩ := mem_finiteSequences.mp hs
+  · rintro ⟨hg, N, hN, htail⟩
     obtain ⟨N, rfl⟩ := mem_omega_iff.mp hN
-    refine ⟨cantorZeroExtend_mem hs, N, ?_⟩
-    intro n hNn
-    rw [baireExtend_value _ _ (vnat_mem_omega n), hsN.2.1,
-      ite_eq_right (fun h => Nat.not_lt_of_ge hNn (finiteOrdinal_mem_iff.mp h))]
+    exact ⟨hg, N, fun n hn => htail (vnat n) (vnat_mem_omega n) (unary_vnat_subset_iff.mpr hn)⟩
   · rintro ⟨hg, N, htail⟩
-    let s := bairePrefix g (vnat N)
-    have hs : s ∈ˢ finiteSequences (vnat 2 : V) := cantorPrefix_mem hg (vnat_mem_omega N)
-    have he : g = baireExtend s empty := by
-      have hG := mem_cantorSpace.mp hg
-      have hE := mem_cantorSpace.mp (cantorZeroExtend_mem hs)
-      have hS := cantorPrefix_function hg (vnat_mem_omega N)
-      apply function_ext hG.1 hE.1 (hG.2.1.trans hE.2.1.symm)
-      intro n hn
-      have hnω := hG.2.1 ▸ hn
-      obtain ⟨n, rfl⟩ := mem_omega_iff.mp hnω
-      rw [baireExtend_value _ _ (vnat_mem_omega n), hS.2.1]
-      by_cases hnN : (vnat n : V) ∈ˢ vnat N
-      · rw [ite_eq_left hnN]
-        exact (bairePrefix_value (cantor_subset_baire g hg) (vnat_mem_omega N) hnN).symm
-      · rw [ite_eq_right hnN]
-        exact htail n (Nat.le_of_not_gt (fun h => hnN (finiteOrdinal_mem_iff.mpr h)))
-    exact mem_image.mpr ⟨s, hs, he⟩
+    refine ⟨hg, vnat N, vnat_mem_omega N, ?_⟩
+    intro n hn hNn
+    obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
+    exact htail n (unary_vnat_subset_iff.mp hNn)
 
 /-- **Source:** Jech, Chapter 4, exceptional binary sequences in the unary realization of (4.10), p.44.
 **Statement:** The complement of the infinitely-many-ones carrier inside Cantor space is exactly the eventual-zero carrier.
@@ -97,29 +118,30 @@ theorem cantorInfinitelyManyOnes_complement :
   constructor
   · intro hg
     have h := mem_diff.mp hg
-    have hcut : ∃ N : Nat, ∀ n, N ≤ n → ¬ binaryMarks g n := by
+    have hcut : ∃ N, N ∈ˢ (omega : V) ∧
+        ∀ n, n ∈ˢ (omega : V) → N ⊆ˢ n → value g n ≠ vsucc empty := by
       apply Classical.byContradiction
       intro hnone
       apply h.2
-      apply (cantorInfinitelyManyOnes_iff_marks h.1).mpr
-      intro N
+      refine mem_cantorInfinitelyManyOnes.mpr ⟨h.1, ?_⟩
+      intro N hN
       apply Classical.byContradiction
       intro hno
-      exact hnone ⟨N, fun n hNn hn => hno ⟨n, hNn, hn⟩⟩
-    obtain ⟨N, hN⟩ := hcut
-    apply mem_cantorEventuallyZero_iff.mpr
-    refine ⟨h.1, N, ?_⟩
-    intro n hNn
-    rcases mem_two_iff.mp (function_value_mem (mem_cantorSpace.mp h.1) (vnat_mem_omega n)) with he | he
+      exact hnone ⟨N, hN, fun n hn hNn hmark => hno ⟨n, hn, hNn, hmark⟩⟩
+    obtain ⟨N, hN, hcut⟩ := hcut
+    apply mem_cantorEventuallyZero_iff_ordinal.mpr
+    refine ⟨h.1, N, hN, ?_⟩
+    intro n hn hNn
+    rcases mem_two_iff.mp (function_value_mem (mem_cantorSpace.mp h.1) hn) with he | he
     · exact he
-    · exact (hN n hNn he).elim
+    · exact (hcut n hn hNn he).elim
   · intro hg
-    obtain ⟨hgc, N, hN⟩ := mem_cantorEventuallyZero_iff.mp hg
+    obtain ⟨hgc, N, hN, htail⟩ := mem_cantorEventuallyZero_iff_ordinal.mp hg
     apply mem_diff.mpr
     refine ⟨hgc, ?_⟩
     intro hgI
-    obtain ⟨n, hNn, hn⟩ := binaryMarks_unbounded hgI N
-    exact vsucc_ne_empty empty (hn.symm.trans (hN n hNn))
+    obtain ⟨n, hn, hNn, hmark⟩ := (mem_cantorInfinitelyManyOnes.mp hgI).2 N hN
+    exact vsucc_ne_empty empty (hmark.symm.trans (htail n hn hNn))
 
 /-- **Source:** Jech, Chapter 4, countable exceptional set for unary probability transfer, p.44.
 **Statement:** The Cantor-space complement of the unary range is at most countable.
@@ -145,16 +167,6 @@ theorem cantorInfinitelyManyOnes_isTopology :
     IsTopologyOn (cantorInfinitelyManyOnesTopology : V) cantorInfinitelyManyOnes :=
   subspaceTopology_isTopology cantor_isTopology sep_subset
 
-private theorem prefix_mono_numeral (f : V) {m n : Nat} (hmn : m ≤ n) :
-    bairePrefix f (vnat m) ⊆ˢ bairePrefix f (vnat n) := by
-  have hs : (vnat m : V) ⊆ˢ vnat n := by
-    intro i hi
-    obtain ⟨i, him, rfl⟩ := mem_finiteOrdinal_iff.mp hi
-    exact finiteOrdinal_mem_iff.mpr (Nat.lt_of_lt_of_le him hmn)
-  change restrict f (vnat m) ⊆ˢ restrict f (vnat n)
-  rw [← restrict_restrict_subset f hs]
-  exact restrict_subset _ _
-
 /-- **Source:** Jech, Chapter 4, topology of explicit unary coding, pp.42–44.
 **Statement:** The internal unary map is continuous from Baire space into its inherited Cantor subspace.
 **Proof:** A binary prefix of length n is determined by the first n complete unary blocks, whose total length is at least n.
@@ -171,22 +183,27 @@ theorem baireUnaryMap_continuous :
   have h := (preimage_mem_iff hmap).mp hf
   rw [baireUnaryMap_value h.1] at h
   obtain ⟨n, hn, hC⟩ := cantor_open_prefix hO (mem_inter.mp h.2).2
-  obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
-  let s := bairePrefix f (vnat n)
-  have hs : s ∈ˢ finiteSequences (omega : V) := bairePrefix_mem h.1 (vnat_mem_omega n)
+  let s := bairePrefix f n
+  have hs : s ∈ˢ finiteSequences (omega : V) := bairePrefix_mem h.1 hn
   refine ⟨baireCylinder s, baireCylinder_open hs, bairePrefix_self_mem h.1, ?_⟩
   intro g hg
   have hgB := (mem_baireCylinder.mp hg).1
   have hgC := (unaryFinite_cylinder_iff hs hgB).mpr hg
   have hsub := (mem_cantorCylinder.mp hgC).2
-  change unaryFinite (bairePrefix f (vnat n)) ⊆ˢ baireUnary g at hsub
-  rw [unaryFinite_prefix h.1 n] at hsub
+  change unaryFinite (bairePrefix f n) ⊆ˢ baireUnary g at hsub
+  rw [unaryFinite_prefix_ordinal h.1 hn] at hsub
+  have hprefix : bairePrefix (baireUnary f) n ⊆ˢ
+      bairePrefix (baireUnary f) (ordinalUnaryOffset (unaryOrdinalDigit f) n) := by
+    change restrict (baireUnary f) n ⊆ˢ
+      restrict (baireUnary f) (ordinalUnaryOffset (unaryOrdinalDigit f) n)
+    rw [← restrict_restrict_subset _
+      (ordinalUnaryOffset_lower (fun i _ => unaryOrdinalDigit_mem f i) hn)]
+    exact restrict_subset _ _
   apply (preimage_mem_iff hmap).mpr
   refine ⟨hgB, ?_⟩
   rw [baireUnaryMap_value hgB]
   exact mem_inter.mpr ⟨baireUnary_mem g, hC _ (mem_cantorCylinder.mpr
-    ⟨baireUnary_mem_cantor g, Subset.trans
-      (prefix_mono_numeral (baireUnary f) (unaryOffset_lower (unaryDigits f) n)) hsub⟩)⟩
+    ⟨baireUnary_mem_cantor g, hprefix.trans hsub⟩)⟩
 
 /-- **Source:** Jech, Chapter 4, continuity of the unary run-length inverse, pp.42–44.
 **Statement:** The actual inverse unary graph is continuous from the infinitely-many-ones subspace to Baire space.

@@ -1,4 +1,5 @@
 import Jech.Chapter04.CantorSpace
+import Jech.Chapter04.UnaryOrdinalArithmetic
 
 /-!
 # Arithmetic of the unary block code
@@ -22,10 +23,10 @@ the source. The construction here establishes the coding laws;
 the measure construction separately proves that these weights extend
 to an actual measure.
 
-The arithmetic is first proved for ordinary natural-number positions.
-The next module transports every sequence and prefix to an actual
-graph on the internal natural ordinal. This numerical presentation
-does not replace the set-theoretic sequence carrier.
+Finite-ordinal histories construct the unary graphs and determine
+their exact prefix lengths. The numerical offsets below agree with
+those histories at every natural numeral. This comparison supplies
+the exponents in the cylinder probability formula.
 
 <details class="proof" markdown="1">
 <summary>Offsets, separators, and canonical decoding</summary>
@@ -398,5 +399,103 @@ theorem unaryOffset_finiteSum (a : Nat → Nat) (n : Nat) :
     simp only [List.foldl_cons, List.foldl_nil]
     rw [← ih]
     rfl
+
+open ConLeche ConLeche.SetTheory Jech.Chapter01 Jech.Chapter02
+
+universe u
+variable {V : Type u} [SetTheory V]
+
+/-- **Source:** Jech, Chapter 4, comparison for the unary construction of equation (4.10), p.44.
+**Statement:** Inclusion between finite numerals agrees with their numerical order.
+**Proof:** Ordinal inclusion is equality or membership, and both have finite numeral equivalents.
+**Formalization:** This transports order only at the interface with the numerical version. -/
+theorem unary_vnat_subset_iff {m n : Nat} : (vnat m : V) ⊆ˢ vnat n ↔ m ≤ n := by
+  rw [(ordinal_natural (vnat_mem_omega m)).subset_iff (ordinal_natural (vnat_mem_omega n)),
+    finiteOrdinal_eq_iff, finiteOrdinal_mem_iff]
+  omega
+
+/-- **Source:** Jech, Chapter 4, comparison of unary offsets for equation (4.10), p.44.
+**Statement:** The internal offset is the numeral of the numerical offset at the same index.
+**Proof:** Both begin at zero and obey the same successor equation under finite ordinal addition.
+**Formalization:** Provides the length conversion for the numerical cylinder weight formula. -/
+theorem ordinalUnaryOffset_vnat {a : V → V}
+    (ha : ∀ i, i ∈ˢ (omega : V) → a i ∈ˢ (omega : V)) (n : Nat) :
+    ordinalUnaryOffset a (vnat n) =
+      vnat (unaryOffset (fun i => naturalValue (a (vnat i))) n) := by
+  induction n with
+  | zero => exact ordinalUnaryOffset_zero a
+  | succ n ih =>
+    let b := fun i : Nat => naturalValue (a (vnat i))
+    change ordinalUnaryOffset a (vsucc (vnat n)) = vnat (unaryOffset b n + b n + 1)
+    rw [ordinalUnaryOffset_succ ha (vnat_mem_omega n), ih]
+    change vsucc (ordinalAdd (vnat (unaryOffset b n)) (a (vnat n))) = _
+    rw [← vnat_naturalValue (ha _ (vnat_mem_omega n)), ordinalAdd_vnat]
+    rfl
+
+/-- **Source:** Jech, Chapter 4, comparison of unary separator predicates for equation (4.10), p.44.
+**Statement:** A numeral is an internal separator exactly when the corresponding index is a numerical separator.
+**Proof:** Translate the block index and its offset through the finite numeral equations.
+**Formalization:** The result compares pointwise marking predicates. -/
+theorem ordinalUnaryPosition_vnat {a : V → V}
+    (ha : ∀ i, i ∈ˢ (omega : V) → a i ∈ˢ (omega : V)) (m : Nat) :
+    OrdinalUnaryPosition a (vnat m) ↔ UnaryPosition (fun i => naturalValue (a (vnat i))) m := by
+  let b := fun i : Nat => naturalValue (a (vnat i))
+  have he (n : Nat) : ordinalAdd (ordinalUnaryOffset a (vnat n)) (a (vnat n)) =
+      vnat (unaryOffset b n + b n) := by
+    rw [ordinalUnaryOffset_vnat ha n, ← vnat_naturalValue (ha _ (vnat_mem_omega n)), ordinalAdd_vnat]
+  constructor
+  · rintro ⟨n, hn, hm⟩
+    obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
+    exact ⟨n, finiteOrdinal_eq_iff.mp (hm.trans (he n))⟩
+  · rintro ⟨n, rfl⟩
+    exact ⟨vnat n, vnat_mem_omega n, (he n).symm⟩
+
+private theorem ordinalUnaryNext_vnat (P : V → Prop) (k : Nat) :
+    ordinalUnaryNext P (vnat k) = vnat (unaryNextPosition (fun i => P (vnat i)) k) := by
+  let Q := fun i : Nat => P (vnat i)
+  by_cases h : ∃ m, k ≤ m ∧ Q m
+  · have ho := unaryNextPosition_spec h
+    have hnew : ∃ m, m ∈ˢ (omega : V) ∧ (vnat k : V) ⊆ˢ m ∧ P m :=
+      ⟨vnat (unaryNextPosition Q k), vnat_mem_omega _, unary_vnat_subset_iff.mpr ho.1, ho.2.1⟩
+    have hs := ordinalUnaryNext_spec hnew
+    obtain ⟨j, hj⟩ := mem_omega_iff.mp hs.1
+    rw [hj]
+    rw [hj] at hs
+    apply congrArg (vnat : Nat → V)
+    exact Nat.le_antisymm (unary_vnat_subset_iff.mp
+      (hs.2.2.2 _ (vnat_mem_omega _) (unary_vnat_subset_iff.mpr ho.1) ho.2.1))
+      (ho.2.2 j (unary_vnat_subset_iff.mp hs.2.1) hs.2.2.1)
+  · have hnew : ¬ ∃ m, m ∈ˢ (omega : V) ∧ (vnat k : V) ⊆ˢ m ∧ P m := by
+      rintro ⟨m, hm, hkm, hpm⟩
+      obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
+      exact h ⟨m, unary_vnat_subset_iff.mp hkm, hpm⟩
+    classical
+    rw [ordinalUnaryNext_of_no_mark hnew, unaryNextPosition, dite_eq_right h]
+
+private theorem ordinalUnaryStart_vnat (P : V → Prop) (n : Nat) :
+    ordinalUnaryStart P (vnat n) = vnat (unaryDecodeStart (fun i => P (vnat i)) n) := by
+  induction n with
+  | zero => exact ordinalUnaryStart_zero P
+  | succ n ih =>
+    let Q := fun i : Nat => P (vnat i)
+    change ordinalUnaryStart P (vsucc (vnat n)) = vsucc (vnat (unaryNextPosition Q (unaryDecodeStart Q n)))
+    rw [ordinalUnaryStart_succ P (vnat_mem_omega n), ih, ordinalUnaryNext_vnat]
+
+/-- **Source:** Jech, Chapter 4, comparison of unary run lengths for equation (4.10), p.44.
+**Statement:** The internal run is the numeral of the corresponding numerical run, including when no subsequent mark exists.
+**Proof:** Compare the recursively determined starts and least marks. Left cancellation identifies the internal remainder with the numeral of their difference.
+**Formalization:** The numerical subtraction appears only in this comparison. -/
+theorem ordinalUnaryRun_vnat (P : V → Prop) (n : Nat) :
+    ordinalUnaryRun P (vnat n) = vnat (unaryRun (fun i => P (vnat i)) n) := by
+  let Q := fun i : Nat => P (vnat i)
+  let k := unaryDecodeStart Q n
+  have hs := ordinalUnaryRun_spec P (vnat_mem_omega n)
+  have he := hs.2
+  rw [ordinalUnaryStart_vnat, ordinalUnaryNext_vnat] at he
+  apply ordinalAdd_left_cancel (ordinal_natural (vnat_mem_omega k))
+    (ordinal_natural hs.1) (ordinal_natural (vnat_mem_omega (unaryRun Q n)))
+  rw [he, ordinalAdd_vnat]
+  change vnat (unaryNextPosition Q k) = (vnat (k + (unaryNextPosition Q k - k)) : V)
+  rw [Nat.add_sub_of_le (unaryNextPosition_ge Q k)]
 
 end Jech.Chapter04

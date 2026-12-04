@@ -167,7 +167,7 @@ private theorem chosen_point_pair {k f i j : V} (hk : IsOrdinal k)
 theorem large_forward_point_omega {k f : V} (hk : IsOrdinal k)
     (hlarge : HasLargeForwardPoint k f) :
     ∃ H, H ⊆ˢ k ∧ OrderIsomorphic Mem Mem H omega ∧
-      IsMonochromaticOn f H (vnat 2) (vsucc empty) := by
+      IsMonochromaticOn f H (vsucc (vsucc empty)) (vsucc empty) := by
   let P : V → V := fun n => largeForwardPoint k f (value (forwardReservoirs k f) n)
   let H := image P omega
   have hPk : ∀ n, n ∈ˢ (omega : V) → P n ∈ˢ k := by

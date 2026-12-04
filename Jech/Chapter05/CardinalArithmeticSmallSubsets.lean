@@ -90,10 +90,10 @@ theorem cardinality_smallCardinalSubsets (hAC : AxiomOfChoice V) {A k : V}
     have hm := (finiteSet_iff_cardinality_mem_omega hAC).mp hfin
     exact (cardinality_isCardinal hAC A).ordinal.not_mem_self (hAk _ (hω _ hm))
   have hAS : CardinalLE A S :=
-    (base_cardinalLE_power (B := vnat 1) (vsucc_ne_empty empty)).trans
-      ((cardinality_equinumerous hAC (cardinalPowerCarrier A (vnat 1))).cardinalLE.trans
+    (base_cardinalLE_power (B := vsucc empty) (vsucc_ne_empty empty)).trans
+      ((cardinality_equinumerous hAC (cardinalPowerCarrier A (vsucc empty))).cardinalLE.trans
         (cardinalLE_of_subset (cardinalPow_le_below hAC (vnat_isCardinal 1)
-          (hω _ (vnat_mem_omega 1)))))
+          (hω _ (vsucc_mem_omega empty_mem_omega)))))
   have hkS : k ⊆ˢ S := (cardinalLE_iff_subset_of_cardinals hk hS).mp (hle.trans hAS)
   have hωS : (omega : V) ⊆ˢ S := Subset.trans hω hkS
   have hsize : ∀ m, IsCardinal m → m ∈ˢ k →

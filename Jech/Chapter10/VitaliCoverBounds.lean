@@ -1,3 +1,4 @@
+import Jech.Chapter10.OrdinalVitaliFamilies
 import Jech.Chapter10.VitaliTranslations
 
 /-!
@@ -66,14 +67,44 @@ noncomputable def vitaliTranslateFamily (M : V) : V :=
 **Rationale:** Its finite length will bound the total measure of all translates.
 **Formalization:** Uses the earlier exact closed-interval construction. -/
 noncomputable def vitaliBoundingInterval : V :=
-  closedOrderInterval RealLT realSet (realNeg realOne) (realOfRat 2)
+  closedOrderInterval RealLT realSet (realNeg realOne) (realOrdinalNat (vsucc (vsucc empty)))
+
+/-- **Source:** Jech, Chapter 10, bounded translates in Exercise 10.1, p. 137.
+**Statement:** The ordinal and existing Vitali translate families agree exactly.
+**Proof:** Their shift carriers and individual translates agree.
+**Formalization:** The equality compares the internal families of translated sets. -/
+theorem ordinalVitaliTranslateFamily_eq (M : V) :
+    ordinalVitaliTranslateFamily M = vitaliTranslateFamily M := by
+  simp only [ordinalVitaliTranslateFamily, vitaliTranslateFamily, ordinalRationalShiftParameters_eq,
+    ordinalRealTranslate_eq_realTranslate]
+
+/-- **Source:** Jech, Chapter 10, bounded translates in Exercise 10.1, p. 137.
+**Statement:** The ordinal bounding interval equals the existing interval from minus one to two.
+**Proof:** The two expressions for each endpoint agree in the same cut order.
+**Formalization:** This identifies their actual interval sets. -/
+theorem ordinalVitaliBoundingInterval_eq : (ordinalVitaliBoundingInterval : V) = vitaliBoundingInterval := by
+  unfold ordinalVitaliBoundingInterval vitaliBoundingInterval
+  rw [realOrdinalNeg_eq, realOrdinalOne_eq, realOrdinalSet_eq_realSet,
+    realOrdinalAdd_eq,
+    realOrdinalNat_succ (vsucc_mem_omega empty_mem_omega), realOrdinalNat_one]
+  rfl
+
+/-- **Source:** Jech, Chapter 10, distinct translates in Exercise 10.1, p. 137.
+**Statement:** The ordinal rational translate graph is exactly the graph of the existing shift map.
+**Proof:** Each shift belongs to the same domain and produces the same translated set.
+**Formalization:** Equality concerns the actual graph of the shift-to-translate map. -/
+theorem ordinalVitaliTranslateGraph_eq (M : V) :
+    ordinalVitaliTranslateGraph M = graph rationalShiftParameters (fun q => realTranslate q M) := by
+  unfold ordinalVitaliTranslateGraph ordinalVitaliTranslateFamily
+  rw [boundedGraph_eq_graph (fun q hq => mem_image.mpr ⟨q, hq, rfl⟩)]
+  simp only [ordinalRationalShiftParameters_eq, ordinalRealTranslate_eq_realTranslate]
 
 /-- **Source:** Jech, Chapter 10, countable family of rational translates in Exercise 10.1, p.137.
 **Statement:** The translate family is at most countable for every M.
 **Proof:** Images preserve at most countability, and the allowed shift set is at most countable.
 **Formalization:** Does not assume that the parameter map is injective. -/
 theorem vitaliTranslateFamily_countable (M : V) : AtMostCountable (vitaliTranslateFamily M) :=
-  atMostCountable_image rationalShiftParameters_countable (fun q => realTranslate q M)
+  ordinalVitaliTranslateFamily_eq M ▸ ordinalVitaliTranslateFamily_countable M
 
 /-- **Source:** Jech, Chapter 10, disjointness of the family in Exercise 10.1, p.137.
 **Statement:** The translate family of a Vitali representative set is pairwise disjoint.
@@ -81,12 +112,8 @@ theorem vitaliTranslateFamily_countable (M : V) : AtMostCountable (vitaliTransla
 **Formalization:** Disjointness is verified for the actual set family, not just for a formal list of shifts. -/
 theorem vitaliTranslateFamily_disjoint {M : V} (hM : IsVitaliRepresentative M) :
     PairwiseDisjoint (vitaliTranslateFamily M) := by
-  intro A B hA hB hne
-  obtain ⟨r, hr, rfl⟩ := mem_image.mp hA
-  obtain ⟨s, hs, rfl⟩ := mem_image.mp hB
-  exact rational_translates_disjoint hM.2.1 (Subset.trans hM.1 unitInterval_subset)
-    (mem_rationalShiftParameters.mp hr).1 (mem_rationalShiftParameters.mp hs).1
-    (fun he => hne (congrArg (fun t => realTranslate t M) he))
+  simpa only [ordinalVitaliTranslateFamily_eq] using
+    ordinalVitaliTranslateFamily_disjoint (isOrdinalVitaliRepresentative_iff.mpr hM)
 
 /-- **Source:** Jech, Chapter 10, the first inclusion in the hint to Exercise 10.1, p.137.
 **Statement:** The union of the bounded rational translates covers the whole unit interval.
@@ -94,20 +121,8 @@ theorem vitaliTranslateFamily_disjoint {M : V} (hM : IsVitaliRepresentative M) :
 **Formalization:** Constructs the actual translate witnessing each point's membership. -/
 theorem vitaliTranslateFamily_covers {M : V} (hM : IsVitaliRepresentative M) :
     (unitInterval : V) ⊆ˢ sUnion (vitaliTranslateFamily M) := by
-  intro x hx
-  obtain ⟨y, hy, hq⟩ := IsVitaliRepresentative.rational_cover hM hx
-  have hbounds := unit_difference_bounds hx (hM.1 y hy)
-  have hpar : realSub x y ∈ˢ (rationalShiftParameters : V) :=
-    mem_rationalShiftParameters.mpr ⟨hq, hbounds⟩
-  refine mem_sUnion.mpr ⟨realTranslate (realSub x y) M, mem_image.mpr ⟨_, hpar, rfl⟩, ?_⟩
-  apply mem_image.mpr
-  refine ⟨y, hy, ?_⟩
-  rw [realAdd_comm y (realSub x y)]
-  exact (realSub_add_cancel (unitInterval_subset x hx) (unitInterval_subset y (hM.1 y hy))).symm
-
-private theorem add_mono_left {a b c : V} (hab : a ⊆ˢ b) : realAdd c a ⊆ˢ realAdd c b := by
-  rw [realAdd_comm c a, realAdd_comm c b]
-  exact realAdd_mono_right hab
+  simpa only [ordinalUnitInterval_eq, ordinalVitaliTranslateFamily_eq] using
+    ordinalVitaliTranslateFamily_covers (isOrdinalVitaliRepresentative_iff.mpr hM)
 
 /-- **Source:** Jech, Chapter 10, the second inclusion in the hint to Exercise 10.1, p.137.
 **Statement:** Every bounded rational translate of a unit-interval subset lies in the closed interval from minus one to two.
@@ -115,27 +130,9 @@ private theorem add_mono_left {a b c : V} (hab : a ⊆ˢ b) : realAdd c a ⊆ˢ 
 **Formalization:** Establishes the containing-set hypothesis for the finite-mass contradiction. -/
 theorem vitaliTranslateFamily_bounded {M : V} (hM : M ⊆ˢ unitInterval) :
     sUnion (vitaliTranslateFamily M) ⊆ˢ (vitaliBoundingInterval : V) := by
-  intro x hx
-  obtain ⟨A, hA, hxA⟩ := mem_sUnion.mp hx
-  obtain ⟨q, hq, rfl⟩ := mem_image.mp hA
-  obtain ⟨y, hy, rfl⟩ := mem_image.mp hxA
-  have h := mem_unitInterval.mp (hM y hy)
-  have h' := mem_rationalShiftParameters.mp hq
-  have hqR := rationalRealImage_dense.1 q h'.1
-  have hlo : realNeg realOne ⊆ˢ realAdd y q := by
-    have hle : realAdd realZero (realNeg realOne) ⊆ˢ realAdd y (realNeg realOne) :=
-      realAdd_mono_right h.2.1
-    rw [realZero_add (realNeg_mem_realSet real_zero_one_mem.2)] at hle
-    exact Subset.trans hle (add_mono_left h'.2.1)
-  have hhi : realAdd y q ⊆ˢ realOfRat 2 := by
-    have he : realAdd (realOne : V) realOne = realOfRat 2 := by
-      have hr : (1 : Rat) + 1 = 2 := (Rat.natCast_add 1 1).symm
-      change realAdd (realOfRat 1 : V) (realOfRat 1) = realOfRat 2
-      rw [realAdd_realOfRat, hr]
-    rw [← he]
-    exact Subset.trans (realAdd_mono_right h.2.2) (add_mono_left h'.2.2)
-  exact mem_closedOrderInterval.mpr ⟨realAdd_mem_realSet h.1 hqR,
-    (cut_le_iff.mpr hlo).elim Or.inr Or.inl, (cut_le_iff.mpr hhi).elim Or.inr Or.inl⟩
+  have hI := ordinalUnitInterval_eq (V := V)
+  simpa only [ordinalVitaliBoundingInterval_eq, ordinalVitaliTranslateFamily_eq] using
+    ordinalVitaliTranslateFamily_bounded (hI.symm ▸ hM)
 
 /-- **Source:** Jech, Chapter 10, distinctness of the nonempty translates in Exercise 10.1, p.137.
 **Statement:** For a Vitali representative set the shift-to-translate graph is injective on the allowed parameters.
@@ -144,17 +141,8 @@ theorem vitaliTranslateFamily_bounded {M : V} (hM : M ⊆ˢ unitInterval) :
 theorem vitaliShift_injection {M : V} (hM : IsVitaliRepresentative M) :
     IsInjectionFrom (graph rationalShiftParameters (fun q => realTranslate q M))
       rationalShiftParameters (vitaliTranslateFamily M) := by
-  obtain ⟨x, hx, _⟩ := IsVitaliRepresentative.rational_cover hM unitInterval_zero_one.1
-  apply graph_isInjectionFrom
-  · intro q hq
-    exact mem_image.mpr ⟨q, hq, rfl⟩
-  · intro r s hr hs he
-    apply Classical.byContradiction
-    intro hne
-    have hd := rational_translates_disjoint hM.2.1 (Subset.trans hM.1 unitInterval_subset)
-      (mem_rationalShiftParameters.mp hr).1 (mem_rationalShiftParameters.mp hs).1 hne
-    have hp : realAdd x r ∈ˢ realTranslate r M := mem_image.mpr ⟨x, hx, rfl⟩
-    exact hd _ hp (he ▸ hp)
+  simpa only [ordinalVitaliTranslateGraph_eq, ordinalRationalShiftParameters_eq, ordinalVitaliTranslateFamily_eq] using
+    ordinalVitaliTranslateGraph_injection (isOrdinalVitaliRepresentative_iff.mpr hM)
 
 /-- **Source:** Jech, Chapter 10, infinitely many disjoint translates in Exercise 10.1, p.137.
 **Statement:** The bounded translate family of a Vitali representative set is infinite.
@@ -162,9 +150,7 @@ theorem vitaliShift_injection {M : V} (hM : IsVitaliRepresentative M) :
 **Formalization:** Proves the cardinal witness rather than inferring infinitude merely from an infinite parameter set. -/
 theorem vitaliTranslateFamily_infinite {M : V} (hM : IsVitaliRepresentative M) :
     InfiniteSet (vitaliTranslateFamily M) := by
-  have hle : CardinalLE (omega : V) (vitaliTranslateFamily M) :=
-    (show CardinalLE (omega : V) rationalShiftParameters from ⟨_, dyadicShift_injection⟩).trans
-      ⟨_, vitaliShift_injection hM⟩
-  exact (dedekindInfinite_of_omega_cardinalLE hle).infinite
+  simpa only [ordinalVitaliTranslateFamily_eq] using
+    ordinalVitaliTranslateFamily_infinite (isOrdinalVitaliRepresentative_iff.mpr hM)
 
 end Jech.Chapter10

@@ -555,6 +555,58 @@
       "title": "Countable powers of complete algebras"
     },
     {
+      "path": "Jech/Chapter07/BooleanGraphs.lean",
+      "title": "Boolean algebras coded by graphs"
+    },
+    {
+      "path": "Jech/Chapter07/BooleanGraphBridge.lean",
+      "title": "Comparing Boolean operation presentations"
+    },
+    {
+      "path": "Jech/Chapter07/BooleanGraphBounded.lean",
+      "title": "Bounded Boolean operation graphs"
+    },
+    {
+      "path": "Jech/Chapter07/BooleanGraphHomomorphisms.lean",
+      "title": "Homomorphisms of Boolean algebra codes"
+    },
+    {
+      "path": "Jech/Chapter07/BooleanGraphCompletion.lean",
+      "title": "Completion of a coded Boolean algebra"
+    },
+    {
+      "path": "Jech/Chapter07/BooleanGraphQuotient.lean",
+      "title": "Boolean quotients coded by graphs"
+    },
+    {
+      "path": "Jech/Chapter07/BooleanGraphRelative.lean",
+      "title": "Relative algebras of Boolean codes"
+    },
+    {
+      "path": "Jech/Chapter07/BooleanGraphStone.lean",
+      "title": "Stone representation of a Boolean code"
+    },
+    {
+      "path": "Jech/Chapter07/NaturalOrdinalDynamics.lean",
+      "title": "Iteration and first exits on the internal omega"
+    },
+    {
+      "path": "Jech/Chapter07/OrdinalDensityCounts.lean",
+      "title": "Ordinal initial segment counts"
+    },
+    {
+      "path": "Jech/Chapter07/OrdinalDensityZero.lean",
+      "title": "Density zero in the ordinal rational field"
+    },
+    {
+      "path": "Jech/Chapter07/NaturalOrdinalOrbitParity.lean",
+      "title": "Alternating parity for coalescing internal orbits"
+    },
+    {
+      "path": "Jech/Chapter07/OrdinalDensityBridge.lean",
+      "title": "Comparison with the numerical density condition"
+    },
+    {
       "path": "Jech/Chapter07/HistoricalNotes.lean",
       "title": "Historical notes and the next chapter"
     }

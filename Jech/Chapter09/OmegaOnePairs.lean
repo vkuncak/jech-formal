@@ -90,10 +90,10 @@ theorem finite_predecessor_family_constant (hAC : AxiomOfChoice V) {F : V}
 **Proof:** A color-one pair would allow its earlier endpoint to be adjoined to the later endpoint's maximal clique; the common clique is already compatible with both endpoints.
 **Formalization:** The enlarged clique is an actual union with a singleton, and binary range typing supplies the remaining color. -/
 theorem constant_maximal_apex_cliques_zero {k f I R : V}
-    (hk : IsOrdinal k) (hf : IsColoring f k (vnat 2) (vnat 2)) (hI : I ⊆ˢ k)
+    (hk : IsOrdinal k) (hf : IsColoring f k (vsucc (vsucc empty)) (vsucc (vsucc empty))) (hI : I ⊆ˢ k)
     (hclique : ∀ a, a ∈ˢ I → IsApexClique f a (vsucc empty) R)
     (hmax : ∀ a, a ∈ˢ I → ∀ L, IsApexClique f a (vsucc empty) L → R ⊆ˢ L → L = R) :
-    IsMonochromaticOn f I (vnat 2) empty := by
+    IsMonochromaticOn f I (vsucc (vsucc empty)) empty := by
   have hforward : ∀ x, x ∈ˢ I → ∀ y, y ∈ˢ I → x ∈ˢ y →
       value f (upair x y) = empty := by
     intro x hx y hy hxy
@@ -106,7 +106,7 @@ theorem constant_maximal_apex_cliques_zero {k f I R : V}
         rcases mem_binUnion.mp hz with hz | hz
         · exact (hclique y hy).1 z hz
         · exact (mem_sing.mp hz) ▸ hxy
-      have hLmono : IsMonochromaticOn f L (vnat 2) (vsucc empty) :=
+      have hLmono : IsMonochromaticOn f L (vsucc (vsucc empty)) (vsucc empty) :=
         (hclique x hx).2
       have hlink : ∀ z, z ∈ˢ L → z ≠ y → value f (upair z y) = vsucc empty := by
         intro z hz hzy
@@ -138,7 +138,7 @@ theorem constant_maximal_apex_cliques_zero {k f I R : V}
 **Proof:** Select maximal apex cliques; an infinite one gives the successor-type target, while finite ones have a common value on a full-sized index family by the checked Fodor thinning. Maximality makes that family color zero.
 **Formalization:** Both alternatives return internal subsets and exact order-isomorphism graphs, with all choices passed through the explicit premise. -/
 theorem exercise_9_3 (hAC : AxiomOfChoice V) :
-    AsymmetricPartitionRelation (hartogs (omega : V)) (hartogs omega) (vsucc omega) (vnat 2) := by
+    AsymmetricPartitionRelation (hartogs (omega : V)) (hartogs omega) (vsucc omega) (vsucc (vsucc empty)) := by
   classical
   intro f hf
   let k : V := hartogs omega

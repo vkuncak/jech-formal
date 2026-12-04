@@ -150,14 +150,14 @@ theorem realizedConfigurationProfiles_cardinalLE (hAC : AxiomOfChoice V)
     obtain ⟨u, hu, hnot, rfl⟩ := mem_realizedConfigurationProfiles.mp hp
     exact mem_functionSet.mpr (configurationProfile_function_fresh hf hn hCk hu hnot)
   have hdom := subsetsOfSize_cardinalLE_infinite hl hω hn hCl
-  have h2 : CardinalLE (vnat 2 : V) l :=
-    cardinalLE_of_subset (Subset.trans (ordinal_omega.subset_of_mem (vnat_mem_omega 2)) hω)
+  have h2 : CardinalLE (vsucc (vsucc empty) : V) l :=
+    cardinalLE_of_subset (Subset.trans (ordinal_omega.subset_of_mem (vsucc_mem_omega (vsucc_mem_omega empty_mem_omega))) hω)
   have hbinary := power_equinumerous_binary_of_bounds hl hω h2 (cardinal_lt_binary_power l).1
   have hexp : CardinalLE (functionSet (subsetsOfSize C n) l) (functionSet l l) :=
     cardinalPower_mono_exponent_nonempty_base (ne_empty_of_mem (hω _ empty_mem_omega)) hdom
   exact (cardinalLE_of_subset hsub).trans ((cardinalPower_mono_base hI).trans
     (hexp.trans (hbinary.cardinalLE.trans
-      (cardinality_equinumerous hAC (cardinalPowerCarrier (vnat 2) l)).cardinalLE)))
+      (cardinality_equinumerous hAC (cardinalPowerCarrier (vsucc (vsucc empty)) l)).cardinalLE)))
 
 /-- **Source:** Jech, Chapter 9, support-count estimate in Theorem 9.6 and Exercise 9.2, pp.111,121.
 **Statement:** On a set of size two to an infinite cardinal l, the eligible supports of size at most l also have size at most two to l.
@@ -173,11 +173,11 @@ theorem reflectionSupports_cardinalLE (hAC : AxiomOfChoice V) {k l A : V}
     (cardinalSuccessor_isCardinal l).ordinal.subset_of_mem (cardinalSuccessor_gt hl.ordinal)
   have hsA : CardinalLE (cardinalSuccessor l) A :=
     (cardinalLE_of_subset (cardinalSuccessor_minimal hm hlm)).trans hA.symm.cardinalLE
-  have h2A : CardinalLE (vnat 2 : V) A :=
-    (cardinalLE_of_subset (Subset.trans (ordinal_omega.subset_of_mem (vnat_mem_omega 2))
+  have h2A : CardinalLE (vsucc (vsucc empty) : V) A :=
+    (cardinalLE_of_subset (Subset.trans (ordinal_omega.subset_of_mem (vsucc_mem_omega (vsucc_mem_omega empty_mem_omega)))
       (Subset.trans hω (hm.ordinal.subset_of_mem hlm)))).trans hA.symm.cardinalLE
-  have hApow : CardinalLE A (cardinalPowerCarrier (vnat 2) l) :=
-    hA.cardinalLE.trans (cardinality_equinumerous hAC (cardinalPowerCarrier (vnat 2) l)).symm.cardinalLE
+  have hApow : CardinalLE A (cardinalPowerCarrier (vsucc (vsucc empty)) l) :=
+    hA.cardinalLE.trans (cardinality_equinumerous hAC (cardinalPowerCarrier (vsucc (vsucc empty)) l)).symm.cardinalLE
   have hAn : A ≠ empty := by
     obtain ⟨e, he⟩ := hA.symm
     have hz := function_value_mem he.1 (hm.ordinal.transitive _ _ hlm (hω _ empty_mem_omega))

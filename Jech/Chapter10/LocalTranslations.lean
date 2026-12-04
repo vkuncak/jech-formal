@@ -1,3 +1,4 @@
+import Jech.Chapter10.OrdinalDyadicTranslateFamilies
 import Jech.Chapter10.VitaliTranslations
 import Jech.Chapter10.TotalMeasures
 
@@ -83,11 +84,9 @@ theorem IsRationallySeparated.subset {M N : V} (hM : IsRationallySeparated M)
 theorem IsRationallySeparated.translate {M t : V} (hM : IsRationallySeparated M)
     (hMR : M ⊆ˢ realSet) (ht : t ∈ˢ (realSet : V)) :
     IsRationallySeparated (realTranslate t M) := by
-  intro x hx y hy hq
-  obtain ⟨a, ha, rfl⟩ := mem_image.mp hx
-  obtain ⟨b, hb, rfl⟩ := mem_image.mp hy
-  rw [realSub_add_both (hMR b hb) (hMR a ha) ht] at hq
-  exact congrArg (fun z => realAdd z t) (hM a ha b hb hq)
+  have hR := realOrdinalSet_eq_realSet (V := V)
+  simpa only [isOrdinalRationallySeparated_iff, ordinalRealTranslate_eq_realTranslate] using
+    (isOrdinalRationallySeparated_iff.mpr hM).translate (hR.symm ▸ hMR) (hR.symm ▸ ht)
 
 /-- **Source:** Jech, Chapter 10, bounded translates in the proof of the obstruction after (10.2), p.125.
 **Definition:** The half-unit interval is the separated subset of the unit interval bounded by the first dyadic radius.
@@ -95,17 +94,22 @@ theorem IsRationallySeparated.translate {M t : V} (hM : IsRationallySeparated M)
 **Formalization:** The endpoint is the actual previously constructed cut for one half. -/
 noncomputable def halfUnitInterval : V := sep unitInterval (fun x => x ⊆ˢ dyadicRadius empty)
 
+/-- **Source:** Jech, Chapter 10, the half-interval reduction after (10.2), p. 125.
+**Statement:** The ordinal half-unit interval equals the existing half-unit interval.
+**Proof:** The unit intervals and first dyadic radius agree.
+**Formalization:** The equality is between the actual Separation subsets. -/
+theorem ordinalHalfUnitInterval_eq : (ordinalHalfUnitInterval : V) = halfUnitInterval := by
+  simp only [ordinalHalfUnitInterval, halfUnitInterval, ordinalUnitInterval_eq,
+    dyadicOrdinalRadius_eq (empty_mem_omega (V := V))]
+
 /-- **Source:** Jech, Chapter 10, half-interval reduction for (10.2), p.125.
 **Statement:** Twice the first dyadic radius is one.
-**Proof:** Transfer the rational equality one half plus one half equals one through the arithmetic embedding.
+**Proof:** Compare the two descriptions of the first cut, then double the ordinal dyadic radius.
 **Formalization:** Proves the equality of actual real cuts. -/
 theorem firstDyadic_double :
     realAdd (dyadicRadius (empty : V)) (dyadicRadius empty) = realOne := by
-  have hr : dyadicRational 0 + dyadicRational 0 = 1 := by
-    change (1 : Rat) / 2 + 1 / 2 = 1
-    grind
-  change realAdd (dyadicRadius (vnat 0 : V)) (dyadicRadius (vnat 0 : V)) = realOfRat 1
-  rw [dyadicRadius_vnat, realAdd_realOfRat, hr]
+  simpa only [realOrdinalAdd_eq, realOrdinalOne_eq, dyadicOrdinalRadius_eq (empty_mem_omega (V := V))]
+    using (ordinalFirstDyadic_double (V := V))
 
 /-- **Source:** Jech, Chapter 10, half-interval reduction for (10.2), p.125.
 **Statement:** A half-unit point translated by a real between zero and one half remains in the unit interval.
@@ -114,20 +118,12 @@ theorem firstDyadic_double :
 theorem halfUnit_translate_subset {N q : V} (hN : N ⊆ˢ halfUnitInterval)
     (hq : q ∈ˢ (realSet : V)) (hq0 : realZero ⊆ˢ q)
     (hqh : q ⊆ˢ dyadicRadius empty) : realTranslate q N ⊆ˢ unitInterval := by
-  intro z hz
-  obtain ⟨x, hx, rfl⟩ := mem_image.mp hz
-  have h := mem_sep.mp (hN x hx)
-  have hxI := mem_unitInterval.mp h.1
-  refine mem_unitInterval.mpr ⟨realAdd_mem_realSet hxI.1 hq, ?_, ?_⟩
-  · have ha : realAdd realZero q ⊆ˢ realAdd x q := realAdd_mono_right hxI.2.1
-    rw [realZero_add hq] at ha
-    exact Subset.trans hq0 ha
-  · have ha : realAdd x q ⊆ˢ realAdd (dyadicRadius empty) q := realAdd_mono_right h.2
-    have hb : realAdd (dyadicRadius empty) q ⊆ˢ
-        realAdd (dyadicRadius empty) (dyadicRadius empty) := by
-      rw [realAdd_comm (dyadicRadius empty) q]
-      exact realAdd_mono_right hqh
-    exact Subset.trans ha (firstDyadic_double (V := V) ▸ hb)
+  have hH := ordinalHalfUnitInterval_eq (V := V)
+  have hR := realOrdinalSet_eq_realSet (V := V)
+  have h0 := realOrdinalZero_eq (V := V)
+  have hh := dyadicOrdinalRadius_eq (empty_mem_omega (V := V))
+  simpa only [ordinalRealTranslate_eq_realTranslate, ordinalUnitInterval_eq] using
+    ordinalHalfUnit_translate_subset (hH.symm ▸ hN) (hR.symm ▸ hq) (h0.symm ▸ hq0) (hh.symm ▸ hqh)
 
 /-- **Source:** Jech, Chapter 10, upper-half reduction for the translation-invariance obstruction, p.125.
 **Statement:** Translating a unit subset whose points lie above one half by negative one half puts it inside the half-unit interval.
@@ -136,23 +132,10 @@ theorem halfUnit_translate_subset {N q : V} (hN : N ⊆ˢ halfUnitInterval)
 theorem upperHalf_translate_subset {N : V} (hN : N ⊆ˢ unitInterval)
     (hlo : ∀ x, x ∈ˢ N → dyadicRadius empty ⊆ˢ x) :
     realTranslate (realNeg (dyadicRadius empty)) N ⊆ˢ (halfUnitInterval : V) := by
-  intro z hz
-  obtain ⟨x, hx, rfl⟩ := mem_image.mp hz
-  have h := mem_unitInterval.mp (hN x hx)
-  have hh : dyadicRadius (empty : V) ∈ˢ realSet := dyadicRadius_mem empty
-  have hzR := realAdd_mem_realSet h.1 (realNeg_mem_realSet hh)
-  have hz0 : realZero ⊆ˢ realAdd x (realNeg (dyadicRadius empty)) := by
-    have ha := realAdd_mono_right (z := realNeg (dyadicRadius empty)) (hlo x hx)
-    rw [realAdd_neg_cancel hh] at ha
-    exact ha
-  have hzh : realAdd x (realNeg (dyadicRadius empty)) ⊆ˢ dyadicRadius empty := by
-    have ha := realAdd_mono_right (z := realNeg (dyadicRadius empty)) h.2.2
-    have he : realAdd realOne (realNeg (dyadicRadius (empty : V))) = dyadicRadius empty := by
-      rw [← firstDyadic_double (V := V), realAdd_assoc, realAdd_neg_cancel hh, realAdd_zero hh]
-    rw [he] at ha
-    exact ha
-  have hh1 : dyadicRadius (empty : V) ⊆ˢ realOne :=
-    (mem_rationalShiftParameters.mp (dyadicRadius_mem_shiftParameters empty_mem_omega)).2.2
-  exact mem_sep.mpr ⟨mem_unitInterval.mpr ⟨hzR, hz0, Subset.trans hzh hh1⟩, hzh⟩
+  have hI := ordinalUnitInterval_eq (V := V)
+  have hh := dyadicOrdinalRadius_eq (empty_mem_omega (V := V))
+  have h := ordinalUpperHalf_translate_subset (hI.symm ▸ hN) (fun x hx => hh.symm ▸ hlo x hx)
+  rw [hh] at h
+  simpa only [ordinalRealTranslate_eq_realTranslate, realOrdinalNeg_eq, ordinalHalfUnitInterval_eq] using h
 
 end Jech.Chapter10

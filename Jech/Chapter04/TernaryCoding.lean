@@ -1,5 +1,11 @@
+import Jech.Chapter02.BoundedGraphs
 import Jech.Chapter04.Reals
 import Jech.Chapter04.BaireCategory
+import Jech.Chapter04.TernaryOrdinalArithmetic
+import Jech.Chapter04.RationalOrdinalOrderBridge
+import Jech.Chapter04.RationalOrdinalReciprocalBridge
+import Jech.Chapter04.RealOrdinalAdditiveLaws
+import Jech.Chapter04.RealOrdinalCutsBridge
 
 /-!
 # Binary sequences inside the real line
@@ -22,9 +28,9 @@ $$
 $$
 Their endpoints are still rational. Consequently the entire construction
 can be performed with the rational carrier already built inside our
-universe. The finite arithmetic calculations below use its verified
-correspondence with Lean's rational arithmetic; the resulting endpoint
-pairs and sequences are internal sets.
+universe. Adding a third of the width once or twice to the left
+endpoint gives the inner endpoints. The resulting pairs use reduced
+ordinal rational codes.
 
 <details class="proof" markdown="1">
 <summary>Proof of the separation and nesting properties</summary>
@@ -58,18 +64,21 @@ noncomputable def rationalIntervalCode (a b : Rat) : V :=
 /-- **Source:** Jech, Chapter 4, ternary coding, pp.37,44.
 **Definition:** Replace a rational endpoint pair by its left-third pair.
 **Rationale:** A zero digit retains the left third.
-**Formalization:** The operation decodes and recodes the two rational coordinates. -/
+**Formalization:** Both arithmetic operations return reduced ordinal rational codes. -/
 noncomputable def ternaryLeft (p : V) : V :=
-  rationalIntervalCode (rationalValue (pairFirst p))
-    ((2 * rationalValue (pairFirst p) + rationalValue (pairSecond p)) / 3)
+  let a := rationalOrdinalCodeOrZero (pairFirst p)
+  let b := rationalOrdinalCodeOrZero (pairSecond p)
+  kpair a (rationalOrdinalAdd a (ternaryOrdinalThird a b))
 
 /-- **Source:** Jech, Chapter 4, ternary coding, pp.37,44.
 **Definition:** Replace a rational endpoint pair by its right-third pair.
 **Rationale:** A one digit retains the right third.
-**Formalization:** The operation is an assignment on internal endpoint codes. -/
+**Formalization:** The left coordinate advances by two successive third-width additions. -/
 noncomputable def ternaryRight (p : V) : V :=
-  rationalIntervalCode ((rationalValue (pairFirst p) + 2 * rationalValue (pairSecond p)) / 3)
-    (rationalValue (pairSecond p))
+  let a := rationalOrdinalCodeOrZero (pairFirst p)
+  let b := rationalOrdinalCodeOrZero (pairSecond p)
+  let t := ternaryOrdinalThird a b
+  kpair (rationalOrdinalAdd (rationalOrdinalAdd a t) t) b
 
 /-- **Source:** Jech, Chapter 4, rational endpoints in ternary coding, pp.37,44.
 **Statement:** An ordered rational pair is a valid interval code.
@@ -94,13 +103,24 @@ theorem rationalIntervalCode_representation {p : V}
   refine ⟨a, b, ?_, rfl⟩
   simpa only [pairFirst_kpair, pairSecond_kpair, rationalCode_lt_iff] using hp.2
 
+private theorem ternaryOrdinalThird_code (a b : Rat) :
+    ternaryOrdinalThird (rationalCode a : V) (rationalCode b) = rationalCode ((b-a)/3) := by
+  have h3 : (ternaryOrdinalThree : V) = rationalCode 3 := rfl
+  rw [ternaryOrdinalThird, h3, rationalOrdinalInv_code, rationalOrdinalNeg_code,
+    rationalOrdinalAdd_code, rationalOrdinalMul_code]
+  congr 1
+  grind
+
 /-- **Source:** Jech, Chapter 4, left-third construction, pp.37,44.
 **Statement:** The left successor has the stated rational endpoints.
 **Proof:** Evaluate the coordinate decoders.
 **Formalization:** This is the exact arithmetic recurrence on internal codes. -/
 theorem ternaryLeft_code (a b : Rat) :
     ternaryLeft (rationalIntervalCode a b : V) = rationalIntervalCode a ((2*a+b)/3) := by
-  simp only [ternaryLeft, rationalIntervalCode, pairFirst_kpair, pairSecond_kpair, rationalValue_code]
+  simp only [ternaryLeft, rationalIntervalCode, pairFirst_kpair, pairSecond_kpair, rationalOrdinalCodeOrZero_eq_code,
+    rationalValue_code, ternaryOrdinalThird_code, rationalOrdinalAdd_code]
+  congr 2
+  grind
 
 /-- **Source:** Jech, Chapter 4, right-third construction, pp.37,44.
 **Statement:** The right successor has the stated rational endpoints.
@@ -108,7 +128,10 @@ theorem ternaryLeft_code (a b : Rat) :
 **Formalization:** This is the exact arithmetic recurrence on internal codes. -/
 theorem ternaryRight_code (a b : Rat) :
     ternaryRight (rationalIntervalCode a b : V) = rationalIntervalCode ((a+2*b)/3) b := by
-  simp only [ternaryRight, rationalIntervalCode, pairFirst_kpair, pairSecond_kpair, rationalValue_code]
+  simp only [ternaryRight, rationalIntervalCode, pairFirst_kpair, pairSecond_kpair, rationalOrdinalCodeOrZero_eq_code,
+    rationalValue_code, ternaryOrdinalThird_code, rationalOrdinalAdd_code]
+  congr 2
+  grind
 
 /-- **Source:** Jech, Chapter 4, middle-thirds inequalities, pp.37,44.
 **Statement:** The two third-points lie strictly between the endpoints, in order.
@@ -118,75 +141,187 @@ theorem ternary_third_inequalities {a b : Rat} (hab : a < b) :
     a < (2*a+b)/3 ∧ (2*a+b)/3 < (a+2*b)/3 ∧ (a+2*b)/3 < b := by
   grind
 
-/-- **Source:** Jech, Chapter 4, closed real intervals with rational endpoints,
-pp.37,44. **Definition:** Interpret a rational endpoint code as a closed real interval.
-**Rationale:** Nested completeness acts on real cuts rather than rational points.
-**Formalization:** Both endpoints are sent through the established rational embedding. -/
-noncomputable def ternaryClosedInterval (p : V) : V :=
-  closedOrderInterval RealLT realSet (rationalReal (pairFirst p)) (rationalReal (pairSecond p))
+/-- **Source:** Jech, Chapter 4, closed real intervals with rational endpoints, pp. 37, 44.
+**Definition:** Interpret an endpoint as the ordinal rational principal cut of its totalized code.
+**Rationale:** Nested completeness acts on real cuts.
+**Formalization:** A malformed endpoint receives the same zero fallback as the previous rational decoder. -/
+noncomputable def ternaryEndpoint (q : V) : V := rationalOrdinalReal (rationalOrdinalCodeOrZero q)
 
-/-- **Source:** Jech, Chapter 4, real interpretation of rational intervals, pp.37,44.
+/-- **Source:** Jech, Chapter 4, real interpretation of rational intervals, pp. 37, 44.
+**Statement:** The ordinal principal cut of a ternary endpoint equals its earlier interpretation.
+**Proof:** Compare cut membership using the exact rational order bridge.
+**Formalization:** Totalization gives exact agreement on arbitrary endpoint inputs. -/
+theorem ternaryEndpoint_eq_rationalReal (q : V) : ternaryEndpoint q = rationalReal q := by
+  apply ext
+  intro x
+  rw [ternaryEndpoint, rationalOrdinalReal, mem_principalCut, mem_rationalReal, rationalOrdinalSet_eq_rationalSet]
+  constructor
+  · rintro ⟨hx, hl⟩
+    have hx' : x ∈ˢ rationalOrdinalSet := (rationalOrdinalSet_eq_rationalSet (V := V)).symm ▸ hx
+    have he : rationalOrdinalCodeOrZero x = x := by
+      classical
+      rw [rationalOrdinalCodeOrZero, ite_eq_left hx']
+    exact ⟨hx, rationalLT_iff_ordinalCodeOrZero.mpr (he.symm ▸ hl)⟩
+  · rintro ⟨hx, hl⟩
+    have hx' : x ∈ˢ rationalOrdinalSet := (rationalOrdinalSet_eq_rationalSet (V := V)).symm ▸ hx
+    exact ⟨hx, by
+      have h := rationalLT_iff_ordinalCodeOrZero.mp hl
+      classical
+      rw [rationalOrdinalCodeOrZero, ite_eq_left hx'] at h
+      exact h⟩
+
+/-- **Source:** Jech, Chapter 4, closed real intervals with rational endpoints, pp. 37, 44.
+**Definition:** Interpret a rational endpoint code as a closed interval of ordinal rational cuts.
+**Rationale:** This is the real set retained at each stage.
+**Formalization:** The interval is separated from the actual cut carrier. -/
+noncomputable def ternaryClosedInterval (p : V) : V :=
+  closedOrderInterval CutLT realOrdinalSet (ternaryEndpoint (pairFirst p)) (ternaryEndpoint (pairSecond p))
+
+/-- **Source:** Jech, Chapter 4, real interpretation of rational intervals, pp. 37, 44.
+**Statement:** The internal interval has the same endpoints and points as the established real interpretation.
+**Proof:** Its principal cuts and ambient carrier coincide with the established constructions.
+**Formalization:** The entire closed interval set is equal even for malformed endpoint codes. -/
+theorem ternaryClosedInterval_eq (p : V) : ternaryClosedInterval p =
+    closedOrderInterval RealLT realSet (rationalReal (pairFirst p)) (rationalReal (pairSecond p)) := by
+  rw [ternaryClosedInterval, realOrdinalSet_eq_realSet, ternaryEndpoint_eq_rationalReal,
+    ternaryEndpoint_eq_rationalReal]
+  rfl
+
+/-- **Source:** Jech, Chapter 4, real interpretation of rational intervals, pp. 37, 44.
 **Statement:** The interpreted interval has the corresponding real rational endpoints.
 **Proof:** Evaluate the pair coordinates and the definition of realOfRat.
 **Formalization:** Makes the bridge to the concrete cut carrier explicit. -/
 theorem ternaryClosedInterval_code (a b : Rat) :
     ternaryClosedInterval (rationalIntervalCode a b : V) =
       closedOrderInterval RealLT realSet (realOfRat a) (realOfRat b) := by
-  simp only [ternaryClosedInterval, rationalIntervalCode, pairFirst_kpair, pairSecond_kpair, realOfRat]
+  simp only [ternaryClosedInterval_eq, rationalIntervalCode, pairFirst_kpair, pairSecond_kpair, realOfRat]
 
-/-- **Source:** Jech, Chapter 4, ternary interval invariants, pp.37,44.
+private theorem ternaryOrdinalSuccessors {a b : V} (ha : a ∈ˢ (rationalOrdinalSet : V))
+    (hb : b ∈ˢ rationalOrdinalSet) :
+    let t := ternaryOrdinalThird a b
+    ternaryLeft (kpair a b) = kpair a (rationalOrdinalAdd a t) ∧
+      ternaryRight (kpair a b) = kpair (rationalOrdinalAdd (rationalOrdinalAdd a t) t) b := by
+  classical
+  simp only [ternaryLeft, ternaryRight, pairFirst_kpair, pairSecond_kpair,
+    rationalOrdinalCodeOrZero, ite_eq_left ha, ite_eq_left hb, and_self]
+
+private theorem ternaryOrdinalInterval_data {p : V}
+    (hp : IsIntervalCode RationalOrdinalLT rationalOrdinalSet p) :
+    ∃ a b l r : V, p = kpair a b ∧ ternaryLeft p = kpair a l ∧ ternaryRight p = kpair r b ∧
+      a ∈ˢ rationalOrdinalSet ∧ b ∈ˢ rationalOrdinalSet ∧ l ∈ˢ rationalOrdinalSet ∧ r ∈ˢ rationalOrdinalSet ∧
+      RationalOrdinalLT a l ∧ RationalOrdinalLT l r ∧ RationalOrdinalLT r b := by
+  obtain ⟨a, ha, b, hb, rfl⟩ := mem_prod.mp hp.1
+  have hab : RationalOrdinalLT a b := by
+    simpa only [pairFirst_kpair, pairSecond_kpair] using hp.2
+  let t := ternaryOrdinalThird a b
+  let l := rationalOrdinalAdd a t
+  let r := rationalOrdinalAdd l t
+  have ht : t ∈ˢ rationalOrdinalSet := (ternaryOrdinalThird_spec ha hb hab).1
+  have hl : l ∈ˢ rationalOrdinalSet := rationalOrdinalAdd_mem ha ht
+  have hr : r ∈ˢ rationalOrdinalSet := rationalOrdinalAdd_mem hl ht
+  obtain ⟨heLeft, heRight⟩ := ternaryOrdinalSuccessors ha hb
+  refine ⟨a, b, l, r, rfl, heLeft, heRight, ha, hb, hl, hr, ?_⟩
+  exact ternaryOrdinalThird_bounds ha hb hab
+
+private theorem ternaryPair_valid {a b : V} (ha : a ∈ˢ (rationalOrdinalSet : V))
+    (hb : b ∈ˢ rationalOrdinalSet) (hab : RationalOrdinalLT a b) :
+    IsIntervalCode RationalOrdinalLT rationalOrdinalSet (kpair a b) :=
+  ⟨kpair_mem_prod.mpr ⟨ha, hb⟩, by simpa only [pairFirst_kpair, pairSecond_kpair] using hab⟩
+
+private theorem ternaryValidity_iff {p : V} :
+    IsIntervalCode RationalOrdinalLT rationalOrdinalSet p ↔ IsIntervalCode RationalLT rationalSet p := by
+  rw [IsIntervalCode, IsIntervalCode, rationalOrdinalSet_eq_rationalSet]
+  constructor <;> rintro ⟨hp, hl⟩ <;> refine ⟨hp, ?_⟩
+  · exact (rationalOrdinalLT_iff (interval_pair_coordinates hp).1 (interval_pair_coordinates hp).2).mp hl
+  · exact (rationalOrdinalLT_iff (interval_pair_coordinates hp).1 (interval_pair_coordinates hp).2).mpr hl
+
+private theorem ternary_successors_native_valid {p : V}
+    (hp : IsIntervalCode RationalOrdinalLT rationalOrdinalSet p) :
+    IsIntervalCode RationalOrdinalLT rationalOrdinalSet (ternaryLeft p) ∧
+      IsIntervalCode RationalOrdinalLT rationalOrdinalSet (ternaryRight p) := by
+  obtain ⟨a, b, l, r, _, hleft, hright, ha, hb, hl, hr, hal, _, hrb⟩ := ternaryOrdinalInterval_data hp
+  rw [hleft, hright]
+  exact ⟨ternaryPair_valid ha hl hal, ternaryPair_valid hr hb hrb⟩
+
+/-- **Source:** Jech, Chapter 4, ternary interval invariants, pp. 37, 44.
 **Statement:** Both successors of a valid interval are valid.
-**Proof:** Apply the third-point inequalities to the decoded endpoints.
-**Formalization:** The recursion therefore remains within the rational carrier square. -/
+**Proof:** The ordinal rational third-points strictly separate the endpoints.
+**Formalization:** The recursion remains within the actual rational carrier square. -/
 theorem ternary_successors_valid {p : V} (hp : IsIntervalCode RationalLT rationalSet p) :
     IsIntervalCode RationalLT rationalSet (ternaryLeft p) ∧
       IsIntervalCode RationalLT rationalSet (ternaryRight p) := by
-  obtain ⟨a, b, hab, rfl⟩ := rationalIntervalCode_representation hp
-  rw [ternaryLeft_code, ternaryRight_code]
-  exact ⟨rationalIntervalCode_valid (ternary_third_inequalities hab).1,
-    rationalIntervalCode_valid (ternary_third_inequalities hab).2.2⟩
+  have h := ternary_successors_native_valid (ternaryValidity_iff.mpr hp)
+  exact ⟨ternaryValidity_iff.mp h.1, ternaryValidity_iff.mp h.2⟩
 
-/-- **Source:** Jech, Chapter 4, nested ternary intervals, pp.37,44.
+/-- **Source:** Jech, Chapter 4, ternary interval endpoints, pp. 37, 44.
+**Statement:** On a reduced ordinal rational, the ternary endpoint is its principal cut.
+**Proof:** On the carrier the totalized code returns the original input.
+**Formalization:** Both sides are equal as real cuts. -/
+theorem ternaryEndpoint_eq_cut {q : V} (hq : q ∈ˢ (rationalOrdinalSet : V)) :
+    ternaryEndpoint q = rationalOrdinalReal q := by
+  classical
+  rw [ternaryEndpoint, rationalOrdinalCodeOrZero, ite_eq_left hq]
+
+private theorem ternaryClosedInterval_pair {a b : V} (ha : a ∈ˢ (rationalOrdinalSet : V))
+    (hb : b ∈ˢ rationalOrdinalSet) : ternaryClosedInterval (kpair a b) =
+      closedOrderInterval CutLT realOrdinalSet (rationalOrdinalReal a) (rationalOrdinalReal b) := by
+  rw [ternaryClosedInterval, pairFirst_kpair, pairSecond_kpair, ternaryEndpoint_eq_cut ha, ternaryEndpoint_eq_cut hb]
+
+private theorem ternary_successors_native_nested {p : V}
+    (hp : IsIntervalCode RationalOrdinalLT rationalOrdinalSet p) :
+    ternaryClosedInterval (ternaryLeft p) ⊆ˢ ternaryClosedInterval p ∧
+      ternaryClosedInterval (ternaryRight p) ⊆ˢ ternaryClosedInterval p := by
+  obtain ⟨a, b, l, r, hpair, hleft, hright, ha, hb, hl, hr, hal, hlr, hrb⟩ := ternaryOrdinalInterval_data hp
+  rw [hleft, hright, hpair, ternaryClosedInterval_pair ha hl, ternaryClosedInterval_pair hr hb,
+    ternaryClosedInterval_pair ha hb]
+  have horder := rationalOrdinalLT_linearOrder (V := V)
+  have hlb := horder.trans hl hr hb hlr hrb
+  have har := horder.trans ha hl hr hal hlr
+  constructor
+  · exact closedOrderInterval_mono realOrdinalSet_complete.toIsStrictOrderOn
+      (rationalOrdinalReal_mem ha) (rationalOrdinalReal_mem hb) (rationalOrdinalReal_mem ha) (rationalOrdinalReal_mem hl)
+      (Or.inr rfl) (Or.inl ((principalCut_order_iff horder hl hb).mp hlb))
+  · exact closedOrderInterval_mono realOrdinalSet_complete.toIsStrictOrderOn
+      (rationalOrdinalReal_mem ha) (rationalOrdinalReal_mem hb) (rationalOrdinalReal_mem hr) (rationalOrdinalReal_mem hb)
+      (Or.inl ((principalCut_order_iff horder ha hr).mp har)) (Or.inr rfl)
+
+/-- **Source:** Jech, Chapter 4, nested ternary intervals, pp. 37, 44.
 **Statement:** Both successor closed intervals lie in their parent interval.
-**Proof:** Compare endpoints using the strict third-point inequalities.
+**Proof:** Compare principal cuts at the ordinal rational third-points.
 **Formalization:** The containment concerns actual sets of real cuts. -/
 theorem ternary_successors_nested {p : V} (hp : IsIntervalCode RationalLT rationalSet p) :
     ternaryClosedInterval (ternaryLeft p) ⊆ˢ ternaryClosedInterval p ∧
-      ternaryClosedInterval (ternaryRight p) ⊆ˢ ternaryClosedInterval p := by
-  obtain ⟨a, b, hab, rfl⟩ := rationalIntervalCode_representation hp
-  rw [ternaryLeft_code, ternaryRight_code, ternaryClosedInterval_code,
-    ternaryClosedInterval_code, ternaryClosedInterval_code]
-  have h := ternary_third_inequalities hab
-  constructor
-  · exact closedOrderInterval_mono real_complete.toIsStrictOrderOn
-      (realOfRat_mem a) (realOfRat_mem b) (realOfRat_mem a) (realOfRat_mem _)
-      (Or.inr rfl) (Or.inl ((realOfRat_lt_iff _ _).mpr (show (2*a+b)/3 < b by grind)))
-  · exact closedOrderInterval_mono real_complete.toIsStrictOrderOn
-      (realOfRat_mem a) (realOfRat_mem b) (realOfRat_mem _) (realOfRat_mem b)
-      (Or.inl ((realOfRat_lt_iff _ _).mpr (show a < (a+2*b)/3 by grind))) (Or.inr rfl)
+      ternaryClosedInterval (ternaryRight p) ⊆ˢ ternaryClosedInterval p :=
+  ternary_successors_native_nested (ternaryValidity_iff.mpr hp)
 
-/-- **Source:** Jech, Chapter 4, distinctness of ternary codes, pp.37,44.
-**Statement:** Every point of the left successor is strictly below every point
-of the right successor. **Proof:** Their facing endpoints are strictly ordered;
-compose that comparison with the two weak interval bounds.
+private theorem ternary_successors_native_separated {p x y : V}
+    (hp : IsIntervalCode RationalOrdinalLT rationalOrdinalSet p)
+    (hx : x ∈ˢ ternaryClosedInterval (ternaryLeft p))
+    (hy : y ∈ˢ ternaryClosedInterval (ternaryRight p)) : CutLT x y := by
+  obtain ⟨a, b, l, r, _, hleft, hright, ha, hb, hl, hr, _, hlr, _⟩ := ternaryOrdinalInterval_data hp
+  rw [hleft, ternaryClosedInterval_pair ha hl] at hx
+  rw [hright, ternaryClosedInterval_pair hr hb] at hy
+  obtain ⟨hxR, _, hxle⟩ := mem_closedOrderInterval.mp hx
+  obtain ⟨hyR, hyle, _⟩ := mem_closedOrderInterval.mp hy
+  have hgap : CutLT (rationalOrdinalReal l) (rationalOrdinalReal r) :=
+    (principalCut_order_iff rationalOrdinalLT_linearOrder hl hr).mp hlr
+  have hxy : CutLT x (rationalOrdinalReal r) := by
+    rcases hxle with h | h
+    · exact realOrdinalSet_complete.trans hxR (rationalOrdinalReal_mem hl) (rationalOrdinalReal_mem hr) h hgap
+    · exact h ▸ hgap
+  rcases hyle with h | h
+  · exact realOrdinalSet_complete.trans hxR (rationalOrdinalReal_mem hr) hyR hxy h
+  · exact h ▸ hxy
+
+/-- **Source:** Jech, Chapter 4, distinctness of ternary codes, pp. 37, 44.
+**Statement:** Every point of the left successor is strictly below every point of the right successor.
+**Proof:** The facing principal cuts are separated by the positive third-width.
 **Formalization:** In particular the two closed successor sets are disjoint. -/
 theorem ternary_successors_separated {p x y : V}
     (hp : IsIntervalCode RationalLT rationalSet p)
     (hx : x ∈ˢ ternaryClosedInterval (ternaryLeft p))
-    (hy : y ∈ˢ ternaryClosedInterval (ternaryRight p)) : RealLT x y := by
-  obtain ⟨a, b, hab, rfl⟩ := rationalIntervalCode_representation hp
-  rw [ternaryLeft_code, ternaryClosedInterval_code] at hx
-  rw [ternaryRight_code, ternaryClosedInterval_code] at hy
-  obtain ⟨hxR, _, hxle⟩ := mem_closedOrderInterval.mp hx
-  obtain ⟨hyR, hyle, _⟩ := mem_closedOrderInterval.mp hy
-  have hgap := (realOfRat_lt_iff (V := V) _ _).mpr (ternary_third_inequalities hab).2.1
-  have hxy : RealLT x (realOfRat ((a+2*b)/3)) := by
-    rcases hxle with h | h
-    · exact real_complete.trans hxR (realOfRat_mem _) (realOfRat_mem _) h hgap
-    · exact h ▸ hgap
-  rcases hyle with h | h
-  · exact real_complete.trans hxR (realOfRat_mem _) hyR hxy h
-  · exact h ▸ hxy
+    (hy : y ∈ˢ ternaryClosedInterval (ternaryRight p)) : RealLT x y :=
+  ternary_successors_native_separated (ternaryValidity_iff.mpr hp) hx hy
 
 /-!
 ## Following an infinite binary instruction sequence
@@ -237,7 +372,7 @@ noncomputable def ternaryStep (f z : V) : V :=
 **Rationale:** The stage-zero interval precedes all digit choices.
 **Formalization:** Uses the internal omega-iteration graph proved in Chapter 2. -/
 noncomputable def ternaryStates (f : V) : V :=
-  omegaIteration (ternaryStep f) (kpair empty (rationalIntervalCode 0 1))
+  omegaIteration (ternaryStep f) (kpair empty (kpair rationalOrdinalZero rationalOrdinalOne))
 
 /-- **Source:** Jech, Chapter 4, stage index in ternary coding, p.37.
 **Statement:** The counter in the nth recursive state equals n.
@@ -260,13 +395,21 @@ theorem ternaryStates_counter (f : V) {n : V} (hn : n ∈ˢ (omega : V)) :
 noncomputable def ternaryIntervalAt (f n : V) : V :=
   pairSecond (value (ternaryStates f) n)
 
-/-- **Source:** Jech, Chapter 4, initial ternary interval, p.37.
-**Statement:** The interval at zero has endpoints zero and one.
+/-- **Source:** Jech, Chapter 4, initial ternary interval, p. 37.
+**Statement:** The interval at zero has the ordinal rational endpoints zero and one.
 **Proof:** Evaluate the initial state.
 **Formalization:** No digit is read at stage zero. -/
-theorem ternaryIntervalAt_zero (f : V) :
-    ternaryIntervalAt f empty = rationalIntervalCode 0 1 := by
+theorem ternaryIntervalAt_zero_native (f : V) :
+    ternaryIntervalAt f empty = kpair rationalOrdinalZero rationalOrdinalOne := by
   rw [ternaryIntervalAt, ternaryStates, omegaIteration_zero, pairSecond_kpair]
+
+/-- **Source:** Jech, Chapter 4, initial ternary interval, p. 37.
+**Statement:** The interval at zero equals the earlier rational code for the pair zero and one.
+**Proof:** Both presentations of the ordinal fraction constants use the same codes.
+**Formalization:** The comparison preserves the existing initial-value equation. -/
+theorem ternaryIntervalAt_zero (f : V) :
+    ternaryIntervalAt f empty = rationalIntervalCode 0 1 :=
+  (ternaryIntervalAt_zero_native f).trans rfl
 
 /-- **Source:** Jech, Chapter 4, ternary successor recurrence, p.37.
 **Statement:** Stage n+1 applies the nth digit to the stage-n interval.
@@ -285,18 +428,26 @@ theorem ternaryIntervalAt_succ (f : V) {n : V} (hn : n ∈ˢ (omega : V)) :
 **Proof:** The initial endpoints are ordered and each of the two successors
 preserves validity. **Formalization:** This holds even before f is restricted
 to a binary function. -/
-theorem ternaryIntervalAt_valid (f : V) {n : V} (hn : n ∈ˢ (omega : V)) :
-    IsIntervalCode RationalLT rationalSet (ternaryIntervalAt f n) := by
+theorem ternaryIntervalAt_native_valid (f : V) {n : V} (hn : n ∈ˢ (omega : V)) :
+    IsIntervalCode RationalOrdinalLT rationalOrdinalSet (ternaryIntervalAt f n) := by
   classical
-  apply natural_induction (fun n => IsIntervalCode RationalLT rationalSet (ternaryIntervalAt f n)) _ _ hn
-  · rw [ternaryIntervalAt_zero]
-    exact rationalIntervalCode_valid (by decide)
+  apply natural_induction (fun n => IsIntervalCode RationalOrdinalLT rationalOrdinalSet (ternaryIntervalAt f n)) _ _ hn
+  · rw [ternaryIntervalAt_zero_native]
+    exact ternaryPair_valid rationalOrdinalZero_mem rationalOrdinalOne_mem rationalOrdinalZero_lt_one
   · intro n hn ih
     rw [ternaryIntervalAt_succ f hn]
     unfold ternaryNext
     split
-    · exact (ternary_successors_valid ih).1
-    · exact (ternary_successors_valid ih).2
+    · exact (ternary_successors_native_valid ih).1
+    · exact (ternary_successors_native_valid ih).2
+
+/-- **Source:** Jech, Chapter 4, ternary interval invariants, p. 37.
+**Statement:** At each natural stage the interval has ordered endpoints in the established rational carrier.
+**Proof:** Transfer the ordinal interval validity across the equality of the carriers and their orders.
+**Formalization:** This retains the earlier validity interface. -/
+theorem ternaryIntervalAt_valid (f : V) {n : V} (hn : n ∈ˢ (omega : V)) :
+    IsIntervalCode RationalLT rationalSet (ternaryIntervalAt f n) :=
+  ternaryValidity_iff.mp (ternaryIntervalAt_native_valid f hn)
 
 /-- **Source:** Jech, Chapter 4, nested ternary intervals, p.37.
 **Statement:** The real interval at each successor is contained in its predecessor.
@@ -309,72 +460,157 @@ theorem ternaryIntervalAt_nested (f : V) {n : V} (hn : n ∈ˢ (omega : V)) :
   rw [ternaryIntervalAt_succ f hn]
   unfold ternaryNext
   split
-  · exact (ternary_successors_nested (ternaryIntervalAt_valid f hn)).1
-  · exact (ternary_successors_nested (ternaryIntervalAt_valid f hn)).2
+  · exact (ternary_successors_native_nested (ternaryIntervalAt_native_valid f hn)).1
+  · exact (ternary_successors_native_nested (ternaryIntervalAt_native_valid f hn)).2
 
-/-- **Source:** Jech, Chapter 4, real endpoint sequence of ternary intervals, p.37.
+/-- **Source:** Jech, Chapter 4, width of a ternary interval, pp. 37, 44.
+**Definition:** The ordinal rational width is the right endpoint minus the left endpoint.
+**Rationale:** The width controls distances between points with a common ternary prefix.
+**Formalization:** Both operands are coordinates of a single endpoint pair. -/
+noncomputable def ternaryOrdinalWidth (p : V) : V :=
+  rationalOrdinalAdd (pairSecond p) (rationalOrdinalNeg (pairFirst p))
+
+private theorem ternaryOrdinalWidth_pair_of_add {a b w : V} (ha : a ∈ˢ (rationalOrdinalSet : V))
+    (hw : w ∈ˢ rationalOrdinalSet) (he : rationalOrdinalAdd a w = b) :
+    ternaryOrdinalWidth (kpair a b) = w := by
+  rw [ternaryOrdinalWidth, pairFirst_kpair, pairSecond_kpair, ← he,
+    rationalOrdinalAdd_comm ha hw, rationalOrdinalAdd_assoc hw ha (rationalOrdinalNeg_mem ha),
+    rationalOrdinalAdd_neg ha, rationalOrdinalAdd_zero hw]
+
+private theorem ternaryNext_width (f n : V) {p : V}
+    (hp : IsIntervalCode RationalOrdinalLT rationalOrdinalSet p) : ternaryOrdinalWidth (ternaryNext f n p) =
+      rationalOrdinalMul (rationalOrdinalInv ternaryOrdinalThree) (ternaryOrdinalWidth p) := by
+  classical
+  obtain ⟨a, ha, b, hb, rfl⟩ := mem_prod.mp hp.1
+  have hab : RationalOrdinalLT a b := by
+    simpa only [pairFirst_kpair, pairSecond_kpair] using hp.2
+  let t := ternaryOrdinalThird a b
+  let l := rationalOrdinalAdd a t
+  let r := rationalOrdinalAdd l t
+  have hs : t ∈ˢ rationalOrdinalSet ∧ RationalOrdinalLT rationalOrdinalZero t ∧
+      rationalOrdinalAdd r t = b := ternaryOrdinalThird_spec ha hb hab
+  have hr : r ∈ˢ rationalOrdinalSet := rationalOrdinalAdd_mem (rationalOrdinalAdd_mem ha hs.1) hs.1
+  obtain ⟨hleft, hright⟩ := ternaryOrdinalSuccessors ha hb
+  have hwidth : ternaryOrdinalWidth (kpair a b) = rationalOrdinalAdd b (rationalOrdinalNeg a) := by
+    simp only [ternaryOrdinalWidth, pairFirst_kpair, pairSecond_kpair]
+  rw [hwidth]
+  change ternaryOrdinalWidth (ternaryNext f n (kpair a b)) = t
+  unfold ternaryNext
+  split
+  · rw [hleft]
+    exact ternaryOrdinalWidth_pair_of_add ha hs.1 rfl
+  · rw [hright]
+    exact ternaryOrdinalWidth_pair_of_add hr hs.1 hs.2.2
+
+/-- **Source:** Jech, Chapter 4, lengths of the ternary prefix intervals, pp. 37, 44.
+**Statement:** The interval width at an internal stage is exactly the ordinal ternary scale.
+**Proof:** The initial width is one and either successor has one third of its predecessor's width.
+**Formalization:** The induction is on internal naturals and the widths are actual rational codes. -/
+theorem ternaryIntervalAt_width (f : V) {n : V} (hn : n ∈ˢ (omega : V)) :
+    ternaryOrdinalWidth (ternaryIntervalAt f n) = ternaryOrdinalScale n := by
+  apply natural_induction (fun n => ternaryOrdinalWidth (ternaryIntervalAt f n) = ternaryOrdinalScale n) ?_ ?_ hn
+  · rw [ternaryIntervalAt_zero_native, ternaryOrdinalScale_zero]
+    exact ternaryOrdinalWidth_pair_of_add rationalOrdinalZero_mem rationalOrdinalOne_mem
+      (rationalOrdinalZero_add rationalOrdinalOne_mem)
+  · intro n hn ih
+    rw [ternaryIntervalAt_succ f hn, ternaryNext_width f n (ternaryIntervalAt_native_valid f hn),
+      ternaryOrdinalScale_succ hn, ih]
+
+private theorem ternaryEndpoint_mem (q : V) : ternaryEndpoint q ∈ˢ realOrdinalSet :=
+  rationalOrdinalReal_mem (rationalOrdinalCodeOrZero_mem q)
+
+/-- **Source:** Jech, Chapter 4, real endpoint sequence of ternary intervals, p. 37.
 **Definition:** The internal omega graph of the two embedded rational endpoints.
-**Rationale:** It supplies the exact data required by real nested completeness.
-**Formalization:** Replacement forms a graph of pairs of real cuts. -/
+**Rationale:** It supplies the endpoint pairs for the nested-interval theorem.
+**Formalization:** Separation bounds the graph by omega times the square of the cut carrier. -/
 noncomputable def ternaryEndpoints (f : V) : V :=
-  graph omega (fun n => kpair (rationalReal (pairFirst (ternaryIntervalAt f n)))
-    (rationalReal (pairSecond (ternaryIntervalAt f n))))
+  boundedGraph omega (prod realOrdinalSet realOrdinalSet) (fun n =>
+    kpair (ternaryEndpoint (pairFirst (ternaryIntervalAt f n)))
+      (ternaryEndpoint (pairSecond (ternaryIntervalAt f n))))
 
-/-- **Source:** Jech, Chapter 4, real endpoint sequence of ternary intervals, p.37.
+private theorem ternaryEndpoints_native (f : V) :
+    IsFunctionFrom (ternaryEndpoints f) omega (prod realOrdinalSet realOrdinalSet) :=
+  boundedGraph_isFunctionFrom (fun _ _ => kpair_mem_prod.mpr ⟨ternaryEndpoint_mem _, ternaryEndpoint_mem _⟩)
+
+/-- **Source:** Jech, Chapter 4, real endpoint sequence of ternary intervals, p. 37.
+**Statement:** The endpoint graph's values are the pairs of principal cuts of the stage endpoints.
+**Proof:** Evaluate the bounded graph at its natural-ordinal index.
+**Formalization:** The domain and codomain bounds ensure the assigned pair occurs in the graph. -/
+theorem ternaryEndpoints_value (f : V) {n : V} (hn : n ∈ˢ (omega : V)) : value (ternaryEndpoints f) n =
+    kpair (ternaryEndpoint (pairFirst (ternaryIntervalAt f n)))
+      (ternaryEndpoint (pairSecond (ternaryIntervalAt f n))) :=
+  value_boundedGraph hn (kpair_mem_prod.mpr ⟨ternaryEndpoint_mem _, ternaryEndpoint_mem _⟩)
+
+/-- **Source:** Jech, Chapter 4, real endpoint sequence of ternary intervals, p. 37.
+**Statement:** The graph equals the earlier endpoint graph into the real square.
+**Proof:** Bounded graphs and Replacement graphs coincide when all values meet the bound,
+and the endpoint comparisons identify their assignments.
+**Formalization:** The entire graphs are equal as internal sets. -/
+theorem ternaryEndpoints_eq (f : V) : ternaryEndpoints f =
+    graph omega (fun n => kpair (rationalReal (pairFirst (ternaryIntervalAt f n)))
+      (rationalReal (pairSecond (ternaryIntervalAt f n)))) := by
+  rw [ternaryEndpoints, boundedGraph_eq_graph (fun _ _ =>
+    kpair_mem_prod.mpr ⟨ternaryEndpoint_mem _, ternaryEndpoint_mem _⟩)]
+  simp only [ternaryEndpoint_eq_rationalReal]
+
+/-- **Source:** Jech, Chapter 4, real endpoint sequence of ternary intervals, p. 37.
 **Statement:** The endpoint graph is a function from omega to the real square.
-**Proof:** Each rational endpoint belongs to the rational carrier and embeds
-in the real carrier. **Formalization:** Verifies the actual graph's domain and range. -/
+**Proof:** Identify the ordinal cut carrier with the established real carrier.
+**Formalization:** This comparison retains the established graph type. -/
 theorem ternaryEndpoints_typed (f : V) :
     IsFunctionFrom (ternaryEndpoints f) omega (prod realSet realSet) := by
-  apply graph_isFunctionFrom
-  intro n hn
-  have hp := interval_pair_coordinates (ternaryIntervalAt_valid f hn).1
-  exact kpair_mem_prod.mpr ⟨rationalReal_mem hp.1, rationalReal_mem hp.2⟩
+  simpa only [realOrdinalSet_eq_realSet] using ternaryEndpoints_native f
 
-/-- **Source:** Jech, Chapter 4, ternary limits in equation (4.1), p.37.
+/-- **Source:** Jech, Chapter 4, ternary limits in equation (4.1), p. 37.
 **Definition:** The coded real is the union of the set of all left-endpoint cuts.
 **Rationale:** It is the canonically specified supremum of those endpoints.
 **Formalization:** Uses an internal Replacement image followed by Union. -/
 noncomputable def ternaryReal (f : V) : V :=
   sUnion (image (fun n => pairFirst (value (ternaryEndpoints f) n)) omega)
 
-/-- **Source:** Jech, Chapter 4, existence of the ternary-coded real, p.37.
-**Statement:** The canonical cut is real and lies in every stage interval.
+/-- **Source:** Jech, Chapter 4, existence of the ternary-coded real, p. 37.
+**Statement:** The canonical cut is an ordinal real cut and lies in every stage interval.
 **Proof:** Apply the cut-union nested-interval theorem to the verified endpoint graph.
-**Formalization:** No separate point selection over the family of binary functions occurs. -/
-theorem ternaryReal_spec (f : V) :
-    ternaryReal f ∈ˢ (realSet : V) ∧ ∀ n, n ∈ˢ (omega : V) →
+**Formalization:** The least upper bound is an internal union over the bounded endpoint graph. -/
+theorem ternaryReal_native_spec (f : V) :
+    ternaryReal f ∈ˢ (realOrdinalSet : V) ∧ ∀ n, n ∈ˢ (omega : V) →
       ternaryReal f ∈ˢ ternaryClosedInterval (ternaryIntervalAt f n) := by
-  have hv : ∀ n, n ∈ˢ (omega : V) → value (ternaryEndpoints f) n =
-      kpair (rationalReal (pairFirst (ternaryIntervalAt f n)))
-        (rationalReal (pairSecond (ternaryIntervalAt f n))) := by
-    intro n hn
-    exact value_graph_on omega _ hn
   have hord : ∀ n, n ∈ˢ (omega : V) →
-      OrderLE RealLT (pairFirst (value (ternaryEndpoints f) n))
+      OrderLE CutLT (pairFirst (value (ternaryEndpoints f) n))
         (pairSecond (value (ternaryEndpoints f) n)) := by
     intro n hn
-    rw [hv n hn, pairFirst_kpair, pairSecond_kpair]
-    have hp := ternaryIntervalAt_valid f hn
+    rw [ternaryEndpoints_value f hn, pairFirst_kpair, pairSecond_kpair]
+    have hp := ternaryIntervalAt_native_valid f hn
     have hc := interval_pair_coordinates hp.1
-    exact Or.inl ((rationalReal_lt_iff hc.1 hc.2).mpr hp.2)
+    rw [ternaryEndpoint_eq_cut hc.1, ternaryEndpoint_eq_cut hc.2]
+    exact Or.inl ((principalCut_order_iff rationalOrdinalLT_linearOrder hc.1 hc.2).mp hp.2)
   have hstep : ∀ n, n ∈ˢ (omega : V) →
-      closedOrderInterval RealLT realSet
+      closedOrderInterval CutLT realOrdinalSet
         (pairFirst (value (ternaryEndpoints f) (vsucc n)))
         (pairSecond (value (ternaryEndpoints f) (vsucc n))) ⊆ˢ
-      closedOrderInterval RealLT realSet
+      closedOrderInterval CutLT realOrdinalSet
         (pairFirst (value (ternaryEndpoints f) n))
         (pairSecond (value (ternaryEndpoints f) n)) := by
     intro n hn
-    rw [hv n hn, hv (vsucc n) (vsucc_mem_omega hn), pairFirst_kpair, pairSecond_kpair,
-      pairFirst_kpair, pairSecond_kpair]
+    rw [ternaryEndpoints_value f (vsucc_mem_omega hn), ternaryEndpoints_value f hn,
+      pairFirst_kpair, pairSecond_kpair, pairFirst_kpair, pairSecond_kpair]
     exact ternaryIntervalAt_nested f hn
-  have hs := real_nested_interval_supremum (ternaryEndpoints_typed f) hord hstep
+  have hs := dedekindCuts_nested_interval_supremum rationalOrdinalLT_linearOrder
+    (ternaryEndpoints_native f) hord hstep
   refine ⟨hs.1.1.1, ?_⟩
   intro n hn
   have h := hs.2 n hn
-  rw [hv n hn, pairFirst_kpair, pairSecond_kpair] at h
+  rw [ternaryEndpoints_value f hn, pairFirst_kpair, pairSecond_kpair] at h
   exact h
+
+/-- **Source:** Jech, Chapter 4, existence of the ternary-coded real, p. 37.
+**Statement:** The canonical cut belongs to the established real carrier and to every stage interval.
+**Proof:** Transfer the ordinal-cut result across equality of the real carriers.
+**Formalization:** The interval membership is unchanged by the comparison. -/
+theorem ternaryReal_spec (f : V) :
+    ternaryReal f ∈ˢ (realSet : V) ∧ ∀ n, n ∈ˢ (omega : V) →
+      ternaryReal f ∈ˢ ternaryClosedInterval (ternaryIntervalAt f n) := by
+  simpa only [realOrdinalSet_eq_realSet] using ternaryReal_native_spec f
 
 /-!
 ## Recovering the digits
@@ -428,8 +664,8 @@ theorem ternary_equal_next {f g n : V}
       have hy := (ternaryReal_spec g).2 (vsucc n) (vsucc_mem_omega hn)
       rw [ternaryIntervalAt_succ f hn, ternaryNext, ite_eq_left hfz] at hx
       rw [ternaryIntervalAt_succ g hn, ternaryNext, ite_eq_right hgn, ← hi, ← he] at hy
-      exact real_complete.irrefl (ternaryReal_spec f).1
-        (ternary_successors_separated (ternaryIntervalAt_valid f hn) hx hy)
+      exact realOrdinalSet_complete.irrefl (ternaryReal_native_spec f).1
+        (ternary_successors_native_separated (ternaryIntervalAt_native_valid f hn) hx hy)
     · intro hgz
       apply Classical.byContradiction
       intro hfn
@@ -437,8 +673,8 @@ theorem ternary_equal_next {f g n : V}
       have hy := (ternaryReal_spec f).2 (vsucc n) (vsucc_mem_omega hn)
       rw [ternaryIntervalAt_succ g hn, ternaryNext, ite_eq_left hgz] at hx
       rw [ternaryIntervalAt_succ f hn, ternaryNext, ite_eq_right hfn, hi, he] at hy
-      exact real_complete.irrefl (ternaryReal_spec g).1
-        (ternary_successors_separated (ternaryIntervalAt_valid g hn) hx hy)
+      exact realOrdinalSet_complete.irrefl (ternaryReal_native_spec g).1
+        (ternary_successors_native_separated (ternaryIntervalAt_native_valid g hn) hx hy)
   have hval : value f n = value g n := by
     by_cases hfz : value f n = empty
     · exact hfz.trans (hzero.mp hfz).symm

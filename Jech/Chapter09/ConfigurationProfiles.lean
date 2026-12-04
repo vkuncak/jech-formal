@@ -155,7 +155,7 @@ theorem configurationProfile_mem_carrier {k I f n b a : V} (hk : IsOrdinal k)
 **Rationale:** Ordinal leastness and the union of the pair choose the two roles canonically.
 **Formalization:** The coloring is an actual graph on the internal two-subset family. -/
 noncomputable def pairProfileColoring (k n f : V) : V :=
-  graph (subsetsOfSize k (vnat 2)) (fun X =>
+  graph (subsetsOfSize k (vsucc (vsucc empty))) (fun X =>
     configurationProfile f n (vsucc (ordinalLeast k (fun b => b ∈ˢ X))) (sUnion X))
 
 /-- **Source:** Jech, Chapter 9, the pair-profile equation used in the finite-arity strengthening after Lemma 9.26.
@@ -179,7 +179,7 @@ theorem pairProfileColoring_value {k n f b a : V} (hk : IsOrdinal k)
 **Formalization:** The shared profile carrier is internal but may have cardinality at least the source cardinal. -/
 theorem pairProfileColoring_isColoring {k I f n : V} (hk : IsOrdinal k)
     (hf : IsColoring f k (vsucc n) I) (hn : n ∈ˢ (omega : V)) :
-    IsColoring (pairProfileColoring k n f) k (vnat 2) (configurationProfileCarrier k I) := by
+    IsColoring (pairProfileColoring k n f) k (vsucc (vsucc empty)) (configurationProfileCarrier k I) := by
   have hordered : ∀ b, b ∈ˢ k → ∀ a, a ∈ˢ k → b ∈ˢ a →
       configurationProfile f n (vsucc (ordinalLeast k (fun x => x ∈ˢ upair b a))) (sUnion (upair b a))
         ∈ˢ configurationProfileCarrier k I := by

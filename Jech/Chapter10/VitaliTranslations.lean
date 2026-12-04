@@ -1,5 +1,6 @@
+import Jech.Chapter10.OrdinalVitaliTranslations
 import Jech.Chapter10.VitaliRepresentatives
-import Jech.Chapter04.DyadicRadii
+import Jech.Chapter04.DyadicOrdinalRadiiBridge
 import Jech.Chapter03.Dedekind
 
 /-!
@@ -71,13 +72,10 @@ variable {V : Type u} [SetTheory V]
 **Formalization:** Establishes rational closure for the actual cut arithmetic. -/
 theorem rationalRealImage_sub {x y : V} (hx : x ∈ˢ (rationalRealImage : V))
     (hy : y ∈ˢ rationalRealImage) : realSub x y ∈ˢ rationalRealImage := by
-  obtain ⟨p, hp, rfl⟩ := mem_image.mp hx
-  obtain ⟨q, hq, rfl⟩ := mem_image.mp hy
-  obtain ⟨a, rfl⟩ := mem_rationalSet.mp hp
-  obtain ⟨b, rfl⟩ := mem_rationalSet.mp hq
-  change realAdd (realOfRat a : V) (realNeg (realOfRat b)) ∈ˢ rationalRealImage
-  rw [realNeg_realOfRat, realAdd_realOfRat]
-  exact mem_image.mpr ⟨rationalCode (a + -b), rationalCode_mem _, rfl⟩
+  have hQ := ordinalRationalReals_eq (V := V)
+  have h : realOrdinalSub x y ∈ˢ ordinalRationalReals :=
+    ordinalRationalReals_sub (hQ.symm ▸ hx) (hQ.symm ▸ hy)
+  simpa only [realOrdinalSub_eq, hQ] using h
 
 /-- **Source:** Jech, Chapter 10, the rational shifts in the hint to Exercise 10.1, p.137.
 **Definition:** Allowed shifts are the embedded rational reals between minus one and one.
@@ -85,6 +83,14 @@ theorem rationalRealImage_sub {x y : V} (hx : x ∈ˢ (rationalRealImage : V))
 **Formalization:** An actual separated subset of the existing rational-real image. -/
 noncomputable def rationalShiftParameters : V :=
   sep rationalRealImage (fun q => realNeg realOne ⊆ˢ q ∧ q ⊆ˢ realOne)
+
+/-- **Source:** Jech, Chapter 10, bounded rational shifts in Exercise 10.1, p. 137.
+**Statement:** The ordinal and existing bounded rational shift carriers agree.
+**Proof:** The rational images and interval endpoints agree exactly.
+**Formalization:** The result is equality of their internal Separation sets. -/
+theorem ordinalRationalShiftParameters_eq : (ordinalRationalShiftParameters : V) = rationalShiftParameters := by
+  simp only [ordinalRationalShiftParameters, rationalShiftParameters, ordinalRationalReals_eq,
+    realOrdinalNeg_eq, realOrdinalOne_eq]
 
 /-- **Source:** Jech, Chapter 10, shift-domain specification in Exercise 10.1, p.137.
 **Statement:** Shift membership is rational membership together with its two endpoint bounds.
@@ -98,28 +104,31 @@ theorem mem_rationalShiftParameters {q : V} : q ∈ˢ (rationalShiftParameters :
 **Proof:** It is a subset of the proved countable rational-real image.
 **Formalization:** Gives an actual internal counting-injection witness. -/
 theorem rationalShiftParameters_countable : AtMostCountable (rationalShiftParameters : V) :=
-  atMostCountable_subset (Or.inr rationalRealImage_countable) sep_subset
+  (ordinalRationalShiftParameters_eq (V := V)) ▸ ordinalRationalShiftParameters_countable
+
+/-- **Source:** Jech, Chapter 10, an explicit infinite supply of shifts for Exercise 10.1, p.137.
+**Statement:** Every ordinal dyadic radius is an allowed rational shift.
+**Proof:** Its reduced rational weight gives its principal cut, which is positive and bounded by one.
+**Formalization:** The bound and membership use the actual radius at an internal natural index. -/
+theorem dyadicOrdinalRadius_mem_shiftParameters {n : V} (hn : n ∈ˢ (omega : V)) :
+    dyadicOrdinalRadius n ∈ˢ (rationalShiftParameters : V) := by
+  simpa only [ordinalRationalShiftParameters_eq] using ordinalDyadicRadius_mem_shiftParameters hn
 
 /-- **Source:** Jech, Chapter 10, an explicit infinite supply of shifts for Exercise 10.1, p.137.
 **Statement:** Every natural-indexed dyadic radius is an allowed rational shift.
-**Proof:** It is a positive embedded rational, bounded above by the first dyadic radius and hence by one.
-**Formalization:** Uses the actual earlier dyadic graph, without choosing a new sequence. -/
+**Proof:** Identify it with the ordinal dyadic radius at the same index.
+**Formalization:** Membership concerns the same cut in both presentations. -/
 theorem dyadicRadius_mem_shiftParameters {n : V} (hn : n ∈ˢ (omega : V)) :
-    dyadicRadius n ∈ˢ (rationalShiftParameters : V) := by
-  have hneg : realNeg (realOne : V) ⊆ˢ realZero := by
-    have h := realNeg_mono (realZero_lt_one (V := V)).1
-    rwa [realNeg_zero] at h
-  have hfirst : dyadicRadius (empty : V) ⊆ˢ realOne := by
-    rw [show (empty : V) = vnat 0 from rfl, dyadicRadius_vnat]
-    have hr : dyadicRational 0 < 1 := by
-      change (1 : Rat) / 2 < 1
-      apply (Rat.div_lt_iff (by decide : (0 : Rat) < 2)).mpr
-      rw [Rat.one_mul]
-      decide
-    exact ((realOfRat_lt_iff (V := V) (dyadicRational 0) 1).mpr hr).1
-  refine mem_rationalShiftParameters.mpr ⟨?_, Subset.trans hneg (dyadicRadius_pos n).1, ?_⟩
-  · exact mem_image.mpr ⟨rationalCode (dyadicRational (naturalValue n)), rationalCode_mem _, rfl⟩
-  · exact Subset.trans (dyadicRadius_antitone empty_mem_omega hn (empty_subset n)) hfirst
+    dyadicRadius n ∈ˢ (rationalShiftParameters : V) :=
+  (dyadicOrdinalRadius_eq hn) ▸ dyadicOrdinalRadius_mem_shiftParameters hn
+
+/-- **Source:** Jech, Chapter 10, infinitude of the bounded rational shifts in Exercise 10.1, p.137.
+**Statement:** The ordinal dyadic radius graph injects omega into the allowed shift parameter set.
+**Proof:** Every value is an allowed shift and strict decrease distinguishes different internal indices.
+**Formalization:** The graph is separated from omega times the shift parameter set. -/
+theorem dyadicOrdinalShift_injection :
+    IsInjectionFrom (boundedGraph (omega : V) rationalShiftParameters dyadicOrdinalRadius) omega rationalShiftParameters := by
+  simpa only [ordinalRationalShiftParameters_eq] using (ordinalDyadicShift_injection (V := V))
 
 /-- **Source:** Jech, Chapter 10, infinitude of the bounded rational shifts in Exercise 10.1, p.137.
 **Statement:** The dyadic radius graph injects omega into the allowed shift parameter set.
@@ -140,30 +149,11 @@ theorem dyadicShift_injection : IsInjectionFrom (graph (omega : V) dyadicRadius)
 theorem rational_translates_disjoint {M r s : V} (hM : IsRationallySeparated M)
     (hMR : M ⊆ˢ realSet) (hr : r ∈ˢ rationalRealImage) (hs : s ∈ˢ rationalRealImage)
     (hne : r ≠ s) : DisjointSets (realTranslate r M) (realTranslate s M) := by
-  intro x hxr hxs
-  obtain ⟨a, ha, hxa⟩ := mem_image.mp hxr
-  obtain ⟨b, hb, hxb⟩ := mem_image.mp hxs
-  have haR := hMR a ha
-  have hbR := hMR b hb
-  have hrR := rationalRealImage_dense.1 r hr
-  have hsR := rationalRealImage_dense.1 s hs
-  have he : realAdd a r = realAdd b s := hxa.symm.trans hxb
-  have hd : realSub a b = realSub s r := by
-    calc
-      realSub a b = realSub (realAdd a r) (realAdd b r) := (realSub_add_both hbR haR hrR).symm
-      _ = realSub (realAdd b s) (realAdd b r) := congrArg (fun z => realSub z (realAdd b r)) he
-      _ = realSub s r := by
-        rw [realAdd_comm b s, realAdd_comm b r]
-        exact realSub_add_both hrR hsR hbR
-  have hab := hM a ha b hb (hd.symm ▸ rationalRealImage_sub hs hr)
-  subst b
-  apply hne
-  apply realAdd_right_cancel hrR hsR haR
-  rwa [realAdd_comm r a, realAdd_comm s a]
-
-private theorem add_mono_left {a b c : V} (hab : a ⊆ˢ b) : realAdd c a ⊆ˢ realAdd c b := by
-  rw [realAdd_comm c a, realAdd_comm c b]
-  exact realAdd_mono_right hab
+  have hR := realOrdinalSet_eq_realSet (V := V)
+  have hQ := ordinalRationalReals_eq (V := V)
+  simpa only [ordinalRealTranslate_eq_realTranslate] using
+    ordinalRationalTranslates_disjoint (isOrdinalRationallySeparated_iff.mpr hM) (hR.symm ▸ hMR)
+      (hQ.symm ▸ hr) (hQ.symm ▸ hs) hne
 
 /-- **Source:** Jech, Chapter 10, bounded rational coverage in Exercise 10.1, p.137.
 **Statement:** The difference of two unit-interval points lies between minus one and one.
@@ -171,18 +161,8 @@ private theorem add_mono_left {a b c : V} (hab : a ⊆ˢ b) : realAdd c a ⊆ˢ 
 **Formalization:** All inequalities are inclusions between the actual real cuts. -/
 theorem unit_difference_bounds {x y : V} (hx : x ∈ˢ (unitInterval : V))
     (hy : y ∈ˢ unitInterval) : realNeg realOne ⊆ˢ realSub x y ∧ realSub x y ⊆ˢ realOne := by
-  have h := mem_unitInterval.mp hx
-  have h' := mem_unitInterval.mp hy
-  have hny : realNeg y ⊆ˢ realZero := by
-    have hle := realNeg_mono h'.2.1
-    rwa [realNeg_zero] at hle
-  constructor
-  · have hlo : realAdd realZero (realNeg realOne) ⊆ˢ realAdd x (realNeg realOne) :=
-      realAdd_mono_right h.2.1
-    rw [realZero_add (realNeg_mem_realSet real_zero_one_mem.2)] at hlo
-    exact Subset.trans hlo (add_mono_left (realNeg_mono h'.2.2))
-  · have hhi : realAdd realOne (realNeg y) ⊆ˢ realAdd realOne realZero := add_mono_left hny
-    rw [realAdd_zero real_zero_one_mem.2] at hhi
-    exact Subset.trans (realAdd_mono_right h.2.2) hhi
+  have hI := ordinalUnitInterval_eq (V := V)
+  simpa only [realOrdinalSub_eq, realOrdinalNeg_eq, realOrdinalOne_eq] using
+    ordinalUnitDifference_bounds (hI.symm ▸ hx) (hI.symm ▸ hy)
 
 end Jech.Chapter10

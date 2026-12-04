@@ -1,5 +1,8 @@
 import Jech.Chapter04.ContinuedFractions
+import Jech.Chapter04.ContinuedFractionOrdinalAction
 import Jech.Chapter04.OrderedFieldUniqueness
+import Jech.Chapter04.RealOrdinalCutStep
+import Jech.Chapter04.RealOrdinalMultiplicationBridge
 
 /-!
 # Recovering the continued-fraction digits
@@ -40,12 +43,12 @@ would make the original real rational. Subtracting a rational from
 an irrational also preserves irrationality, since adding that
 rational back would contradict the original irrationality.
 
-The integer bracket of $1/x$ has positive lower endpoint because
-$1/x>1$. Neither bracket endpoint equals $1/x$. Subtracting the
-lower endpoint gives a remainder strictly between zero and one.
-Adding it back and applying the reciprocal identity recovers $x$.
-The least-natural definition specifies this step canonically; no
-countable choice principle is used in its iteration.
+An ordinal rational excluded from the cut gives an internal natural
+upper bound for $1/x$. Finite induction then finds neighboring
+natural cuts around $1/x$. Neither endpoint equals the irrational
+reciprocal. Subtracting the lower endpoint gives a remainder strictly
+between zero and one. Adding it back and applying the reciprocal
+identity recovers $x$.
 
 </details>
 -/
@@ -97,161 +100,272 @@ private theorem realInv_inv_cut {x : V} (hx : x ∈ˢ (realSet : V)) :
     realInv (realInv x) = x :=
   congrArg OrderedFieldPoint.val (Lean.Grind.Field.inv_inv (⟨x, hx⟩ : RealFieldPoint V))
 
+/-- **Source:** Jech, Chapter 4, irrational numbers for the continued-fraction correspondence, p.42.
+**Statement:** An irrational point is a real unequal to the principal cut of every ordinal rational.
+**Proof:** The established and ordinal rational carriers have the same principal cuts.
+**Formalization:** The quantifier ranges over the actual reduced rational carrier. -/
+theorem mem_irrationalSet_iff_ordinal {x : V} : x ∈ˢ (irrationalSet : V) ↔
+    x ∈ˢ (realSet : V) ∧ ∀ p, p ∈ˢ (rationalOrdinalSet : V) → x ≠ rationalOrdinalReal p := by
+  have hQ := rationalOrdinalSet_eq_rationalSet (V := V)
+  constructor
+  · intro hx
+    have h := mem_diff.mp hx
+    refine ⟨h.1, fun p hp he => h.2 (mem_image.mpr ⟨p, hQ ▸ hp, ?_⟩)⟩
+    exact he.trans (ordinalRationalPrincipalCut_eq hp)
+  · rintro ⟨hx, h⟩
+    refine mem_diff.mpr ⟨hx, ?_⟩
+    intro he
+    obtain ⟨p, hp, hpX⟩ := mem_image.mp he
+    have hp' : p ∈ˢ (rationalOrdinalSet : V) := hQ.symm ▸ hp
+    exact h p hp' (hpX.trans (ordinalRationalPrincipalCut_eq hp').symm)
+
+/-- **Source:** Jech, Chapter 4, reciprocal step of continued fractions, p.42.
+**Statement:** The ordinal cut reciprocal of an irrational is irrational.
+**Proof:** Inverting a principal ordinal rational cut gives another principal ordinal rational cut.
+**Formalization:** The rational witness for a hypothetical equality is an internal fraction. -/
+theorem irrational_ordinal_inverse {x : V} (hx : x ∈ˢ (irrationalSet : V)) :
+    realOrdinalInv x ∈ˢ (irrationalSet : V) := by
+  have h := mem_irrationalSet_iff_ordinal.mp hx
+  have hQ := rationalOrdinalSet_eq_rationalSet (V := V)
+  rw [realOrdinalInv_eq]
+  refine mem_irrationalSet_iff_ordinal.mpr ⟨realInv_mem_realSet h.1, ?_⟩
+  intro q hq he
+  have hq' : q ∈ˢ (rationalSet : V) := hQ ▸ hq
+  have he' := congrArg (realInv (V := V)) he
+  rw [realInv_inv_cut h.1, show rationalOrdinalReal q = rationalReal q from ordinalRationalPrincipalCut_eq hq,
+    (rationalReal_mul_inv hq' hq').2, ← rationalOrdinalInv_eq hq'] at he'
+  exact h.2 _ (rationalOrdinalInv_mem hq)
+    (he'.trans (ordinalRationalPrincipalCut_eq (rationalOrdinalInv_mem hq)).symm)
+
 /-- **Source:** Jech, Chapter 4, reciprocal step of continued fractions, p.42.
 **Statement:** The reciprocal of an irrational real is irrational.
-**Proof:** A rational reciprocal would, upon inversion, make the original value rational.
-**Formalization:** Uses the proved total reciprocal on real cuts and its exact rational preservation. -/
+**Proof:** The established real reciprocal agrees with the ordinal rational cut operation.
+**Formalization:** Both operations act on the same actual real sets. -/
 theorem irrational_inverse {x : V} (hx : x ∈ˢ (irrationalSet : V)) :
     realInv x ∈ˢ (irrationalSet : V) := by
-  have h := mem_irrationalSet_iff.mp hx
-  refine mem_irrationalSet_iff.mpr ⟨realInv_mem_realSet h.1, ?_⟩
-  intro q he
-  have he' := congrArg (realInv (V := V)) he
-  rw [realInv_inv_cut h.1, realInv_realOfRat] at he'
-  exact h.2 q⁻¹ he'
+  rw [← realOrdinalInv_eq]
+  exact irrational_ordinal_inverse hx
 
 /-- **Source:** Jech, Chapter 4, irrational remainders in continued fractions, p.42.
-**Statement:** Subtracting a rational real from an irrational real preserves irrationality.
-**Proof:** A rational difference would make the original point rational after adding the subtrahend back.
-**Formalization:** All operations are the existing internal cut operations. -/
+**Statement:** Subtracting the principal cut of an ordinal rational preserves irrationality.
+**Proof:** If the difference were rational, adding back the subtracted rational would make the original real rational.
+**Formalization:** Closure of ordinal rational addition supplies the resulting internal fraction. -/
+theorem irrational_sub_ordinal {x q : V} (hx : x ∈ˢ (irrationalSet : V))
+    (hq : q ∈ˢ (rationalOrdinalSet : V)) : realSub x (rationalOrdinalReal q) ∈ˢ (irrationalSet : V) := by
+  have h := mem_irrationalSet_iff_ordinal.mp hx
+  have hQ := rationalOrdinalSet_eq_rationalSet (V := V)
+  have hq' : q ∈ˢ (rationalSet : V) := hQ ▸ hq
+  rw [show rationalOrdinalReal q = rationalReal q from ordinalRationalPrincipalCut_eq hq]
+  refine mem_irrationalSet_iff_ordinal.mpr
+    ⟨realSub_mem_realSet h.1 (rationalReal_mem hq'), ?_⟩
+  intro p hp he
+  have hp' : p ∈ˢ (rationalSet : V) := hQ ▸ hp
+  have he' := congrArg (fun z => realAdd z (rationalReal q)) he
+  rw [realSub_add_cancel h.1 (rationalReal_mem hq'),
+    show rationalOrdinalReal p = rationalReal p from ordinalRationalPrincipalCut_eq hp,
+    (rationalReal_add_neg hp' hq').1, ← rationalOrdinalAdd_eq hp' hq'] at he'
+  exact h.2 _ (rationalOrdinalAdd_mem hp hq)
+    (he'.trans (ordinalRationalPrincipalCut_eq (rationalOrdinalAdd_mem hp hq)).symm)
+
+/-- **Source:** Jech, Chapter 4, numerical rational subtraction in the continued-fraction inverse, p.42.
+**Statement:** Subtracting a numerical rational from an irrational preserves irrationality.
+**Proof:** Its rational code gives the same principal cut in the ordinal rational carrier.
+**Formalization:** Reduces this compatibility statement to the internal rational witness theorem. -/
 theorem irrational_sub_rat {x : V} (hx : x ∈ˢ (irrationalSet : V)) (q : Rat) :
     realSub x (realOfRat q) ∈ˢ (irrationalSet : V) := by
-  have h := mem_irrationalSet_iff.mp hx
-  refine mem_irrationalSet_iff.mpr ⟨realSub_mem_realSet h.1 (realOfRat_mem q), ?_⟩
-  intro r he
-  have he' := congrArg (fun z => realAdd z (realOfRat q)) he
-  rw [realSub_add_cancel h.1 (realOfRat_mem q), realAdd_realOfRat] at he'
-  exact h.2 (r + q) he'
+  have hq : rationalCode q ∈ˢ (rationalOrdinalSet : V) :=
+    (rationalOrdinalSet_eq_rationalSet (V := V)).symm ▸ rationalCode_mem q
+  have h := irrational_sub_ordinal hx hq
+  rwa [show rationalOrdinalReal (rationalCode q : V) = realOfRat q from ordinalRationalPrincipalCut_eq hq] at h
+
+private theorem cf_realOrdinalNat_one : realOrdinalNat (vsucc (empty : V)) = realOne := by
+  rw [realOrdinalNat_succ empty_mem_omega, realOrdinalNat_zero, realZero_add real_zero_one_mem.2]
+
+private theorem cf_realOrdinalNat_above {x : V} (hx : x ∈ˢ (realSet : V)) :
+    ∃ n, n ∈ˢ (omega : V) ∧ RealLT x (realOrdinalNat n) := by
+  have hx' : x ∈ˢ (realOrdinalSet : V) := (realOrdinalSet_eq_realSet (V := V)).symm ▸ hx
+  have hX : IsDedekindCut RationalOrdinalLT (rationalOrdinalSet : V) x :=
+    mem_dedekindCuts.mp hx'
+  obtain ⟨b, hb, hbX⟩ := hX.excluded
+  obtain ⟨n, hn, hbn⟩ := rationalOrdinal_archimedean hb
+  refine ⟨n, hn, ?_, ?_⟩
+  · intro q hq
+    have hqb := hX.lt_excluded rationalOrdinalLT_linearOrder hq hb hbX
+    exact mem_principalCut.mpr ⟨hX.subset _ hq, rationalOrdinalLT_linearOrder.trans
+      (hX.subset _ hq) hb (rationalOrdinalNat_mem hn) hqb hbn⟩
+  · intro he
+    exact hbX (he.symm ▸ mem_principalCut.mpr ⟨hb, hbn⟩)
+
+private theorem cf_realOrdinalNat_rational (n : V) (hn : n ∈ˢ (omega : V)) :
+    (realOrdinalNat n : V) ∈ˢ rationalRealImage := by
+  have hp := rationalOrdinalNat_mem hn
+  exact mem_image.mpr ⟨rationalOrdinalNat n, (rationalOrdinalSet_eq_rationalSet (V := V)) ▸ hp,
+    ordinalRationalPrincipalCut_eq hp⟩
 
 /-- **Source:** Jech, Chapter 4, integer part in the continued-fraction inverse, p.42.
-**Statement:** The reciprocal of a unit-interval irrational lies
-strictly between consecutive positive natural real numerals.
-**Proof:** Apply the complete-field integer bracket; positivity makes
-its lower integer positive, and irrationality excludes equality.
-**Formalization:** The returned natural b represents positive digit b+1. -/
+**Statement:** The reciprocal of a unit-interval irrational lies strictly between two successive positive natural cuts.
+**Proof:** Find an internal natural upper bound and induct down to the first such bound. Irrationality excludes equality with any natural cut, and the reciprocal is greater than one.
+**Formalization:** Both bracket endpoints are ordinal rational principal cuts at internal successors. -/
+theorem continuedFraction_digit_exists_ordinal {x : V}
+    (hx : x ∈ˢ (irrationalUnitInterval : V)) :
+    ∃ b, b ∈ˢ (omega : V) ∧ RealLT (realOrdinalNat (vsucc b)) (realOrdinalInv x) ∧
+      RealLT (realOrdinalInv x) (realOrdinalNat (vsucc (vsucc b))) := by
+  have h := mem_irrationalUnitInterval_iff.mp hx
+  have hxR := (mem_diff.mp h.1).1
+  let y := realOrdinalInv x
+  have hyI : y ∈ˢ irrationalSet := irrational_ordinal_inverse h.1
+  have hy := (mem_diff.mp hyI).1
+  have hy₁ : RealLT realOne y := by
+    rw [show y = realInv x from realOrdinalInv_eq x]
+    let X : RealFieldPoint V := ⟨x, hxR⟩
+    have hX0 : (0 : RealFieldPoint V) < X := h.2.1
+    have hX1 : X < (1 : RealFieldPoint V) := by
+      change RealLT x (1 : RealFieldPoint V).val
+      rw [OrderedFieldPoint.val_one]
+      exact h.2.2
+    have he : (1 : RealFieldPoint V) < X⁻¹ := by
+      have hh := Lean.Grind.Field.IsOrdered.lt_mul_inv_iff_mul_lt (1 : RealFieldPoint V) 1 hX0
+      simpa only [Lean.Grind.Semiring.one_mul] using
+        hh.mpr (by simpa only [Lean.Grind.Semiring.one_mul] using hX1)
+    change RealLT (1 : RealFieldPoint V).val (realInv x) at he
+    rwa [OrderedFieldPoint.val_one] at he
+  obtain ⟨n, hn, hny⟩ := cf_realOrdinalNat_above hy
+  refine natural_induction (fun n => RealLT y (realOrdinalNat n) →
+    ∃ b, b ∈ˢ (omega : V) ∧ RealLT (realOrdinalNat (vsucc b)) y ∧
+      RealLT y (realOrdinalNat (vsucc (vsucc b)))) ?_ ?_ hn hny
+  · intro hy0
+    rw [realOrdinalNat_zero] at hy0
+    exact (((real_orderedField (V := V)).zero_lt_one.trans (hy₁.trans hy0)).2 rfl).elim
+  · intro i hi ih hyi
+    rcases (real_orderedField (V := V)).trichotomy hy (realOrdinalNat_mem hi) with hlt | he | hgt
+    · exact ih hlt
+    · exact ((mem_diff.mp hyI).2 (he.symm ▸ cf_realOrdinalNat_rational i hi)).elim
+    · have hi0 : i ≠ empty := by
+        intro he
+        rw [he, cf_realOrdinalNat_one] at hyi
+        exact (hy₁.trans hyi).2 rfl
+      obtain ⟨b, hb, rfl⟩ := natural_is_successor hi hi0
+      exact ⟨b, hb, hgt, hyi⟩
+
+private theorem cf_ordinalReal_succ_numerical {b : V} (hb : b ∈ˢ (omega : V)) :
+    realOrdinalNat (vsucc b) = realOfRat ((naturalValue b + 1 : Nat) : Rat) := by
+  obtain ⟨k, rfl⟩ := mem_omega_iff.mp hb
+  change realOrdinalNat (vnat (k + 1) : V) = realOfRat ((naturalValue (vnat k : V) + 1 : Nat) : Rat)
+  rw [realOrdinalNat_eq (vnat_mem_omega (k + 1)), realNat_vnat, naturalValue_vnat]
+
+private theorem cf_ordinalReal_succ_succ_numerical {b : V} (hb : b ∈ˢ (omega : V)) :
+    realOrdinalNat (vsucc (vsucc b)) = realOfRat ((naturalValue b + 2 : Nat) : Rat) := by
+  obtain ⟨k, rfl⟩ := mem_omega_iff.mp hb
+  change realOrdinalNat (vnat (k + 2) : V) = realOfRat ((naturalValue (vnat k : V) + 2 : Nat) : Rat)
+  rw [realOrdinalNat_eq (vnat_mem_omega (k + 2)), realNat_vnat, naturalValue_vnat]
+
+/-- **Source:** Jech, Chapter 4, numerical integer part in the continued-fraction inverse, p.42.
+**Statement:** The reciprocal lies strictly between the numerical real embeddings of b+1 and b+2.
+**Proof:** Compare the actual ordinal bracket to the numerical real embeddings.
+**Formalization:** The typed index appears in this representation statement. -/
 theorem continuedFraction_digit_exists {x : V}
     (hx : x ∈ˢ (irrationalUnitInterval : V)) :
     ∃ b : Nat, RealLT (realOfRat ((b + 1 : Nat) : Rat)) (realInv x) ∧
       RealLT (realInv x) (realOfRat ((b + 2 : Nat) : Rat)) := by
-  have h := mem_irrationalUnitInterval_iff.mp hx
-  have hxR := (mem_irrationalSet_iff.mp h.1).1
-  let X : RealFieldPoint V := ⟨x, hxR⟩
-  have hX0 : (0 : RealFieldPoint V) < X := h.2.1
-  have hX1 : X < (1 : RealFieldPoint V) := by
-    change RealLT x (1 : RealFieldPoint V).val
-    rw [OrderedFieldPoint.val_one]
-    exact h.2.2
-  have hinv : (1 : RealFieldPoint V) < X⁻¹ := by
-    have hh := Lean.Grind.Field.IsOrdered.lt_mul_inv_iff_mul_lt
-      (1 : RealFieldPoint V) 1 hX0
-    simpa only [Lean.Grind.Semiring.one_mul] using
-      hh.mpr (by simpa only [Lean.Grind.Semiring.one_mul] using hX1)
-  obtain ⟨k, hk0, hk1⟩ :=
-    OrderedFieldPoint.integer_bracket real_orderedField real_complete X⁻¹
-  have hkpos : (0 : RealFieldPoint V) < (k : RealFieldPoint V) := by grind
-  have hkInt : (0 : Int) < k :=
-    Lean.Grind.OrderedRing.lt_of_intCast_lt_intCast (R := RealFieldPoint V) 0 k
-      (by simpa only [Lean.Grind.Ring.intCast_zero] using hkpos)
-  have hkne : (k : RealFieldPoint V) ≠ X⁻¹ := by
-    intro he
-    have he' := congrArg OrderedFieldPoint.val he
-    rw [realFieldPoint_int] at he'
-    exact (mem_irrationalSet_iff.mp (irrational_inverse h.1)).2 (k : Rat) he'.symm
-  have hklt : (k : RealFieldPoint V) < X⁻¹ := by grind
-  let b := k.toNat - 1
-  have hbn : ((b + 1 : Nat) : Int) = k := by dsimp [b]; omega
-  have hb1 : ((b + 1 : Nat) : RealFieldPoint V) = (k : RealFieldPoint V) := by
-    rw [← hbn, Lean.Grind.Ring.intCast_natCast]
-  have hb2 : ((b + 2 : Nat) : RealFieldPoint V) = (k : RealFieldPoint V) + 1 := by
-    change (((b + 1) + 1 : Nat) : RealFieldPoint V) = _
-    rw [Lean.Grind.Semiring.natCast_add, Lean.Grind.Semiring.natCast_one, hb1]
-  refine ⟨b, ?_, ?_⟩
-  · rw [← hb1] at hklt
-    change RealLT ((b + 1 : Nat) : RealFieldPoint V).val (realInv x) at hklt
-    rwa [realFieldPoint_nat] at hklt
-  · rw [← hb2] at hk1
-    change RealLT (realInv x) ((b + 2 : Nat) : RealFieldPoint V).val at hk1
-    rwa [realFieldPoint_nat] at hk1
+  obtain ⟨b, hb, hlo, hhi⟩ := continuedFraction_digit_exists_ordinal hx
+  rw [cf_ordinalReal_succ_numerical hb, realOrdinalInv_eq] at hlo
+  rw [cf_ordinalReal_succ_succ_numerical hb, realOrdinalInv_eq] at hhi
+  exact ⟨naturalValue b, hlo, hhi⟩
 
 /-- **Source:** Jech, Chapter 4, canonical inverse continued-fraction digit, p.42.
-**Definition:** Select the least natural b for which the reciprocal
-lies strictly between the embedded naturals b+1 and b+2.
+**Definition:** Select the least internal natural b whose consecutive successor cuts bracket the reciprocal.
 **Rationale:** The stored Baire digit is one less than the positive continued-fraction digit.
-**Formalization:** Ordinal least selection specifies the choice on actual internal omega. -/
+**Formalization:** Selection and comparisons take place on internal ordinal and real sets. -/
 noncomputable def continuedFractionDigit (x : V) : V :=
-  ordinalLeast omega (fun b =>
-    RealLT (realOfRat ((naturalValue b + 1 : Nat) : Rat)) (realInv x) ∧
-      RealLT (realInv x) (realOfRat ((naturalValue b + 2 : Nat) : Rat)))
+  ordinalLeast omega (fun b => RealLT (realOrdinalNat (vsucc b)) (realOrdinalInv x) ∧
+    RealLT (realOrdinalInv x) (realOrdinalNat (vsucc (vsucc b))))
 
 /-- **Source:** Jech, Chapter 4, successful inverse digit selection, p.42.
-**Statement:** For a unit-interval irrational, the selected digit is
-natural and satisfies both strict reciprocal bounds.
-**Proof:** Encode the proved natural witness and apply ordinal leastness.
-**Formalization:** No arbitrary selection from a countable family is involved. -/
+**Statement:** For a unit-interval irrational, the chosen digit is natural and its two successor cuts strictly surround the reciprocal.
+**Proof:** Apply ordinal leastness to the inhabited internal bracket predicate.
+**Formalization:** The value and the bounds are internal sets. -/
+theorem continuedFractionDigit_spec_ordinal {x : V}
+    (hx : x ∈ˢ (irrationalUnitInterval : V)) :
+    continuedFractionDigit x ∈ˢ (omega : V) ∧
+      RealLT (realOrdinalNat (vsucc (continuedFractionDigit x))) (realOrdinalInv x) ∧
+      RealLT (realOrdinalInv x) (realOrdinalNat (vsucc (vsucc (continuedFractionDigit x)))) := by
+  have h := ordinalLeast_spec ordinal_omega _ (continuedFraction_digit_exists_ordinal hx)
+  exact ⟨h.1, h.2.1⟩
+
+/-- **Source:** Jech, Chapter 4, numerical comparison for the inverse digit, p.42.
+**Statement:** The selected digit satisfies the numerical reciprocal bounds at its successor numerals.
+**Proof:** Transfer the ordinal bracket to the numerical principal cuts.
+**Formalization:** The comparison preserves the selected internal digit. -/
 theorem continuedFractionDigit_spec {x : V}
     (hx : x ∈ˢ (irrationalUnitInterval : V)) :
     continuedFractionDigit x ∈ˢ (omega : V) ∧
       RealLT (realOfRat ((naturalValue (continuedFractionDigit x) + 1 : Nat) : Rat)) (realInv x) ∧
       RealLT (realInv x) (realOfRat ((naturalValue (continuedFractionDigit x) + 2 : Nat) : Rat)) := by
-  obtain ⟨b, hb0, hb1⟩ := continuedFraction_digit_exists hx
-  have hw : ∃ b, b ∈ˢ (omega : V) ∧
-      RealLT (realOfRat ((naturalValue b + 1 : Nat) : Rat)) (realInv x) ∧
-        RealLT (realInv x) (realOfRat ((naturalValue b + 2 : Nat) : Rat)) := by
-    refine ⟨vnat b, vnat_mem_omega b, ?_⟩
-    rw [naturalValue_vnat]
-    exact ⟨hb0, hb1⟩
-  have hh := ordinalLeast_spec ordinal_omega _ hw
-  exact ⟨hh.1, hh.2.1⟩
+  obtain ⟨h, hlo, hhi⟩ := continuedFractionDigit_spec_ordinal hx
+  rw [cf_ordinalReal_succ_numerical h, realOrdinalInv_eq] at hlo
+  rw [cf_ordinalReal_succ_succ_numerical h, realOrdinalInv_eq] at hhi
+  exact ⟨h, hlo, hhi⟩
 
 /-- **Source:** Jech, Chapter 4, Gauss remainder in continued fractions, p.42.
-**Definition:** Subtract the selected positive integer digit from the reciprocal.
+**Definition:** Subtract the real cut of the selected positive ordinal digit from the ordinal cut reciprocal.
 **Rationale:** The result is the tail to which the same inverse step applies.
-**Formalization:** This is an actual real operation on the selected internal natural code. -/
+**Formalization:** Addition, negation, and inversion use the ordinal rational cut operations. -/
 noncomputable def continuedFractionRemainder (x : V) : V :=
-  realSub (realInv x)
-    (realOfRat ((naturalValue (continuedFractionDigit x) + 1 : Nat) : Rat))
+  realOrdinalAdd (realOrdinalInv x) (realOrdinalNeg (realOrdinalNat (vsucc (continuedFractionDigit x))))
+
+private theorem continuedFractionRemainder_eq_sub (x : V) :
+    continuedFractionRemainder x = realSub (realInv x) (realOrdinalNat (vsucc (continuedFractionDigit x))) := by
+  rw [continuedFractionRemainder, realOrdinalAdd_eq, realOrdinalInv_eq, realOrdinalNeg_eq]
+  rfl
 
 /-- **Source:** Jech, Chapter 4, persistence of the continued-fraction inverse, p.42.
 **Statement:** The remainder of a unit-interval irrational is again a unit-interval irrational.
-**Proof:** Rational subtraction preserves irrationality, and the selected reciprocal bracket gives bounds zero and one.
-**Formalization:** This invariant makes the entire omega iteration valid. -/
+**Proof:** Subtract the lower natural cut in the reciprocal bracket. Its difference is positive and below one, and subtracting a rational cut preserves irrationality.
+**Formalization:** The invariant applies at every stage of the internal omega iteration. -/
 theorem continuedFractionRemainder_mem {x : V}
     (hx : x ∈ˢ (irrationalUnitInterval : V)) :
     continuedFractionRemainder x ∈ˢ (irrationalUnitInterval : V) := by
   have h := mem_irrationalUnitInterval_iff.mp hx
-  have hxR := (mem_irrationalSet_iff.mp h.1).1
-  have hd := continuedFractionDigit_spec hx
-  let b := naturalValue (continuedFractionDigit x)
-  have hirr := irrational_sub_rat (irrational_inverse h.1) (((b + 1 : Nat) : Rat))
+  have hxR := (mem_diff.mp h.1).1
+  obtain ⟨hd, hlo, hhi⟩ := continuedFractionDigit_spec_ordinal hx
+  have hd' := vsucc_mem_omega hd
+  let u := realOrdinalNat (vsucc (continuedFractionDigit x))
+  have hu : u ∈ˢ (realSet : V) := realOrdinalNat_mem hd'
+  have hinv := realInv_mem_realSet hxR
+  have hirr := irrational_sub_ordinal (irrational_inverse h.1) (rationalOrdinalNat_mem hd')
+  rw [continuedFractionRemainder_eq_sub]
   refine mem_irrationalUnitInterval_iff.mpr ⟨hirr, ?_, ?_⟩
-  · exact (realSub_pos_iff (realInv_mem_realSet hxR) (realOfRat_mem _)).mpr hd.2.1
-  · let X : RealFieldPoint V := ⟨realInv x, realInv_mem_realSet hxR⟩
-    have hb : X < ((b + 2 : Nat) : RealFieldPoint V) := by
-      change RealLT (realInv x) ((b + 2 : Nat) : RealFieldPoint V).val
-      rw [realFieldPoint_nat]
-      exact hd.2.2
-    have he : X - ((b + 1 : Nat) : RealFieldPoint V) < (1 : RealFieldPoint V) := by
-      change X < (((b + 1) + 1 : Nat) : RealFieldPoint V) at hb
-      rw [Lean.Grind.Semiring.natCast_add, Lean.Grind.Semiring.natCast_one] at hb
-      grind
-    change RealLT (realSub (realInv x) ((b + 1 : Nat) : RealFieldPoint V).val)
-      (1 : RealFieldPoint V).val at he
-    rw [realFieldPoint_nat, OrderedFieldPoint.val_one] at he
-    exact he
+  · rw [realOrdinalInv_eq] at hlo
+    exact (realSub_pos_iff hinv hu).mpr hlo
+  · apply (realSub_lt_iff_add hinv hu real_zero_one_mem.2).mpr
+    rw [realOrdinalInv_eq, realOrdinalNat_succ hd', realAdd_comm] at hhi
+    exact hhi
 
 /-- **Source:** Jech, Chapter 4, reconstruction from the first digit and remainder, p.42.
-**Statement:** Taking the reciprocal of the positive digit plus its
-remainder recovers the original irrational.
-**Proof:** The sum cancels the defining subtraction, and reciprocal involution recovers the original point.
-**Formalization:** This is the exact one-step nested-fraction identity on the actual real carrier. -/
+**Statement:** Inverting the positive ordinal digit plus its remainder recovers the original irrational.
+**Proof:** The sum cancels the defining subtraction, then reciprocal involution recovers the real.
+**Formalization:** Both operations in the reconstruction are ordinal rational cut operations. -/
+theorem continuedFractionRemainder_reconstruct_ordinal {x : V}
+    (hx : x ∈ˢ (irrationalUnitInterval : V)) :
+    realOrdinalInv (realOrdinalAdd (realOrdinalNat (vsucc (continuedFractionDigit x)))
+      (continuedFractionRemainder x)) = x := by
+  have hxR := (mem_diff.mp (mem_irrationalUnitInterval_iff.mp hx).1).1
+  have h := (continuedFractionDigit_spec_ordinal hx).1
+  rw [realOrdinalInv_eq, realOrdinalAdd_eq, continuedFractionRemainder_eq_sub, realAdd_comm,
+    realSub_add_cancel (realInv_mem_realSet hxR) (realOrdinalNat_mem (vsucc_mem_omega h)),
+    realInv_inv_cut hxR]
+
+/-- **Source:** Jech, Chapter 4, numerical reconstruction from the first digit and remainder, p.42.
+**Statement:** The reciprocal of the numerical positive digit plus its remainder recovers the original irrational.
+**Proof:** Compare the numeral and the arithmetic operations to their ordinal cut forms.
+**Formalization:** The remainder is the same actual cut in both formulas. -/
 theorem continuedFractionRemainder_reconstruct {x : V}
     (hx : x ∈ˢ (irrationalUnitInterval : V)) :
     realInv (realAdd
       (realOfRat ((naturalValue (continuedFractionDigit x) + 1 : Nat) : Rat))
       (continuedFractionRemainder x)) = x := by
-  have hxR := (mem_irrationalSet_iff.mp (mem_irrationalUnitInterval_iff.mp hx).1).1
-  rw [continuedFractionRemainder, realAdd_comm,
-    realSub_add_cancel (realInv_mem_realSet hxR) (realOfRat_mem _), realInv_inv_cut hxR]
+  have h := continuedFractionRemainder_reconstruct_ordinal hx
+  rwa [realOrdinalInv_eq, realOrdinalAdd_eq, cf_ordinalReal_succ_numerical (continuedFractionDigit_spec_ordinal hx).1] at h
 
 /-!
 ## Iterating the inverse and verifying reconstruction
@@ -503,7 +617,7 @@ theorem continuedFractionExpansion_mem {x : V}
   apply mem_baireSpace.mpr
   apply graph_isFunctionFrom
   intro n hn
-  exact (continuedFractionDigit_spec (continuedFractionRemainders_mem hx hn)).1
+  exact (continuedFractionDigit_spec_ordinal (continuedFractionRemainders_mem hx hn)).1
 
 /-- **Source:** Jech, Chapter 4, recovered continued-fraction coordinates, p.42.
 **Statement:** Evaluating the expansion at a natural index gives the
@@ -526,60 +640,53 @@ specific canonical constructions already defined. -/
 theorem continuedFractionExpansion_reconstruct {x : V}
     (hx : x ∈ˢ (irrationalUnitInterval : V)) :
     continuedFractionReal (continuedFractionExpansion x) = x := by
-  have hxR := (mem_irrationalSet_iff.mp (mem_irrationalUnitInterval_iff.mp hx).1).1
-  let B := continuedFractionDigits (continuedFractionExpansion x)
-  let T : Nat → RealFieldPoint V := fun n =>
-    ⟨value (continuedFractionRemainders x) (vnat n),
-      (mem_irrationalSet_iff.mp (mem_irrationalUnitInterval_iff.mp
-        (continuedFractionRemainders_mem hx (vnat_mem_omega n))).1).1⟩
-  have hT : ∀ n, (0 : RealFieldPoint V) < T n ∧ T n < 1 := by
-    intro n
-    have h := mem_irrationalUnitInterval_iff.mp
-      (continuedFractionRemainders_mem hx (vnat_mem_omega n))
-    refine ⟨h.2.1, ?_⟩
-    change RealLT (value (continuedFractionRemainders x) (vnat n)) (1 : RealFieldPoint V).val
-    rw [OrderedFieldPoint.val_one]
-    exact h.2.2
-  have hB : ∀ n, B n = naturalValue (continuedFractionDigit (T n).val) := by
-    intro n
-    exact congrArg naturalValue (continuedFractionExpansion_value x (vnat_mem_omega n))
-  have hTzero : (T 0).val = x := omegaIteration_zero _ _
-  have hTsucc : ∀ n, (T (n + 1)).val = continuedFractionRemainder (T n).val := by
-    intro n
-    exact omegaIteration_succ _ _ (vnat_mem_omega n)
-  have hstep : ∀ n, T n = 1 / ((B n : RealFieldPoint V) + 1 + T (n + 1)) := by
-    intro n
-    rw [Lean.Grind.Field.div_eq_mul_inv, Lean.Grind.Semiring.one_mul]
-    have hcast : (B n : RealFieldPoint V) + 1 = ((B n + 1 : Nat) : RealFieldPoint V) := by
-      rw [Lean.Grind.Semiring.natCast_add, Lean.Grind.Semiring.natCast_one]
-    rw [hcast]
-    apply OrderedFieldPoint.ext
-    change (T n).val = realInv (realAdd ((B n + 1 : Nat) : RealFieldPoint V).val (T (n + 1)).val)
-    rw [realFieldPoint_nat, hTsucc, hB]
-    exact (continuedFractionRemainder_reconstruct
-      (continuedFractionRemainders_mem hx (vnat_mem_omega n))).symm
-  have heval : ∀ n, continuedFractionFieldAction (continuedFractionMatrix B n) (T n) =
-      (⟨x, hxR⟩ : RealFieldPoint V) := by
-    intro n
-    induction n with
-    | zero =>
-      change ((1 : RealFieldPoint V) * T 0 + 0) / (0 * T 0 + 1) = _
-      simp only [Lean.Grind.Semiring.one_mul, Lean.Grind.Semiring.add_zero,
-        Lean.Grind.Semiring.zero_mul, Lean.Grind.AddCommMonoid.zero_add,
-        Lean.Grind.Field.div_eq_mul_inv, Lean.Grind.Field.inv_one,
-        Lean.Grind.Semiring.mul_one]
-      exact OrderedFieldPoint.ext real_orderedField hTzero
-    | succ n ih =>
-      change continuedFractionFieldAction (continuedFractionStep (continuedFractionMatrix B n) (B n))
-        (T (n + 1)) = _
-      rw [continuedFractionFieldAction_step (continuedFractionMatrix_den_pos B n)
-        (B n) (Std.le_of_lt (hT (n + 1)).1), ← hstep n]
+  let F := continuedFractionExpansion x
+  let B := continuedFractionOrdinalDigit F
+  let T := value (continuedFractionRemainders x)
+  have hxR := (mem_diff.mp (mem_irrationalUnitInterval_iff.mp hx).1).1
+  have hQ := realOrdinalSet_eq_realSet (V := V)
+  have hB (n : V) (_ : n ∈ˢ (omega : V)) : B n ∈ˢ (omega : V) :=
+    continuedFractionOrdinalDigit_mem F n
+  have hT (n : V) (hn : n ∈ˢ (omega : V)) :
+      T n ∈ˢ (realOrdinalSet : V) ∧ CutLT realOrdinalZero (T n) ∧ CutLT (T n) realOrdinalOne := by
+    have h := mem_irrationalUnitInterval_iff.mp (continuedFractionRemainders_mem hx hn)
+    rw [realOrdinalZero_eq, realOrdinalOne_eq]
+    exact ⟨hQ.symm ▸ (mem_diff.mp h.1).1, h.2⟩
+  have hstep (n : V) (hn : n ∈ˢ (omega : V)) :
+      realOrdinalInv (realOrdinalAdd (realOrdinalNat (vsucc (B n))) (T (vsucc n))) = T n := by
+    classical
+    have hR := continuedFractionRemainders_mem hx hn
+    have hd := (continuedFractionDigit_spec_ordinal hR).1
+    have hBn : B n = continuedFractionDigit (T n) := by
+      unfold B continuedFractionOrdinalDigit F T
+      rw [continuedFractionExpansion_value x hn, ite_eq_left hd]
+    have hTn : T (vsucc n) = continuedFractionRemainder (T n) :=
+      omegaIteration_succ _ _ hn
+    rw [hBn, hTn]
+    exact continuedFractionRemainder_reconstruct_ordinal hR
+  have heval (n : V) (hn : n ∈ˢ (omega : V)) :
+      continuedFractionOrdinalAction (continuedFractionOrdinalMatrix B n) (T n) = x := by
+    refine natural_induction (fun n => continuedFractionOrdinalAction
+      (continuedFractionOrdinalMatrix B n) (T n) = x) ?_ ?_ hn
+    · rw [continuedFractionOrdinalMatrix_zero, continuedFractionOrdinalAction_identity
+        (hT empty empty_mem_omega).1]
+      exact omegaIteration_zero _ _
+    · intro k hk ih
+      obtain ⟨p, q, r, s, hp, hq, hr, hs, hs0, hmatrix⟩ :=
+        continuedFractionOrdinalMatrix_valid hB hk
+      have htail := hT _ (vsucc_mem_omega hk)
+      rw [continuedFractionOrdinalMatrix_succ B hk, hmatrix,
+        continuedFractionOrdinalAction_step hp hq hr hs hs0 (hB k hk) htail.1 htail.2.1.1,
+        hstep k hk, ← hmatrix]
       exact ih
   apply Eq.symm
-  apply continuedFractionReal_unique hxR
-  intro n
-  have hbound := continuedFractionFieldAction_between B n (hT n).1 (hT n).2
-  rw [heval n] at hbound
+  apply continuedFractionReal_unique_ordinal hxR
+  intro n hn
+  have ht := hT n hn
+  have hbound := continuedFractionOrdinalAction_between hB hn ht.1 ht.2.1 ht.2.2
+  dsimp only at hbound
+  rw [heval n hn] at hbound
+  rw [continuedFractionOrdinalInterval, continuedFractionEndpoints, value_graph_on _ _ hn]
   exact mem_closedOrderInterval.mpr ⟨hxR, Or.inl hbound.1, Or.inl hbound.2⟩
 
 /-- **Source:** Jech, Chapter 4, surjectivity of the continued-fraction correspondence, p.42.

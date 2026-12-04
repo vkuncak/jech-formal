@@ -359,7 +359,7 @@
       }
     ]
   },
-  "public_declaration_count": 199,
+  "public_declaration_count": 200,
   "private_declaration_count": 13,
   "public_declarations": [
     "Jech.Chapter06.transitiveClosure",
@@ -543,6 +543,7 @@
     "Jech.Chapter06.setRank_power_le",
     "Jech.Chapter06.setRank_prod_le",
     "Jech.Chapter06.setRank_functionSet_le",
+    "Jech.Chapter06.setRank_lt_add_omega_of_le_natural",
     "Jech.Chapter06.setRank_lt_add_omega_of_le_finite",
     "Jech.Chapter06.rank_basic_operations_lt_add_omega",
     "Jech.Chapter06.cumulativeHierarchy_omega_kpair_closed",
@@ -579,8 +580,8 @@
   ],
   "missing_attached_metadata": [],
   "source_coverage_exact": true,
-  "source_bytes": 207914,
-  "covered_bytes": 207914,
+  "source_bytes": 208370,
+  "covered_bytes": 208370,
   "source_accounting": "Contiguous, nonoverlapping spans reconstruct every source character exactly; complete original files and exact declaration spans are embedded for copy/download",
   "math_validation": "Complete TeX spans are protected before Markdown/HTML parsing; every source delimiter is accounted for and each exact expression must survive once; browser diagnostics additionally verify KaTeX errors and expected counts",
   "math_coverage": {
@@ -7249,6 +7250,24 @@
       },
       {
         "path": "Jech/Chapter06/RankOperations.lean",
+        "context": "decl-Jech.Chapter06.setRank_lt_add_omega_of_le_natural-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter06/RankOperations.lean",
         "context": "decl-Jech.Chapter06.setRank_lt_add_omega_of_le_finite-notes",
         "scope": "declaration metadata",
         "inline": 0,
@@ -8001,7 +8020,7 @@
   "compiled_audit_comparison": {
     "status": "passed",
     "audit_status": "passed",
-    "audit_declaration_count": 199,
+    "audit_declaration_count": 200,
     "missing_from_reader": [],
     "reader_only": []
   },
@@ -14151,11 +14170,11 @@
       "title": "Ranks of set operations",
       "kind": "main",
       "anchor": "module-jech-chapter06-rankoperations-87e29779d7",
-      "source_sha256": "747993b652f55b4c8a3427435f1a091b7f5e2e0db2c9859b0dfd13ab7ba9a369",
-      "source_bytes": 11860,
-      "covered_bytes": 11860,
-      "source_characters": 11721,
-      "covered_characters": 11721,
+      "source_sha256": "c680fde515fa4fc3cf6987640df1933c9daa268c7d13af295482c7fdc636360b",
+      "source_bytes": 12345,
+      "covered_bytes": 12345,
+      "source_characters": 12203,
+      "covered_characters": 12203,
       "coverage_exact": true,
       "narrative_blocks": 1,
       "narrative_word_count": 301,
@@ -14303,48 +14322,59 @@
           "exact_code_sha256": "4e7baa214f2ddf0c43cbca6129e9fd06d10eb1847b093954568fe68adb2413de"
         },
         {
+          "name": "Jech.Chapter06.setRank_lt_add_omega_of_le_natural",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter06.setRank_lt_add_omega_of_le_natural",
+          "private": false,
+          "start": 8941,
+          "end": 9369,
+          "line": 194,
+          "metadata_comments": 1,
+          "exact_code_sha256": "e087a6d089de91ef0a98cca33d1999930bb1c0b3ade1fa7edafa86338491148e"
+        },
+        {
           "name": "Jech.Chapter06.setRank_lt_add_omega_of_le_finite",
           "kind": "theorem",
           "anchor": "decl-Jech.Chapter06.setRank_lt_add_omega_of_le_finite",
           "private": false,
-          "start": 8952,
-          "end": 9434,
-          "line": 194,
+          "start": 9679,
+          "end": 9906,
+          "line": 207,
           "metadata_comments": 1,
-          "exact_code_sha256": "276bcd3cf4ef00c3d8f8fab84484ace71a5b3b5ce4552ae6a4291f266b38330d"
+          "exact_code_sha256": "38a8b78c6b53b0b3cdd1a04899f7fc6c8f897be0a8a848d9520d703892240874"
         },
         {
           "name": "Jech.Chapter06.add_two",
           "kind": "theorem",
           "anchor": "decl-jech-chapter06-rankoperations-jech-chapter06-add-two-e7fe748c2c",
           "private": true,
-          "start": 9434,
-          "end": 9665,
-          "line": 203,
+          "start": 9906,
+          "end": 10102,
+          "line": 211,
           "metadata_comments": 0,
-          "exact_code_sha256": "04efca270e915211adc994df448fcb5c7180912bbedb202441fed3cd5e74a44a"
+          "exact_code_sha256": "3f85276aebed366ad4951e37e12ddd8ed62a327b3fd7bf5d5ba65a94e8a7baa3"
         },
         {
           "name": "Jech.Chapter06.add_three",
           "kind": "theorem",
           "anchor": "decl-jech-chapter06-rankoperations-jech-chapter06-add-three-5b2c8eef3c",
           "private": true,
-          "start": 9665,
-          "end": 9957,
-          "line": 209,
+          "start": 10102,
+          "end": 10359,
+          "line": 216,
           "metadata_comments": 0,
-          "exact_code_sha256": "e920a6985db7804aa5b77e4b4caded51eb88c44180b6f3194c282d4d0e934506"
+          "exact_code_sha256": "ecc5833e8cb0ffc3b6eadf389d0b715cae68f97bbc5a9f90f94891dcce84bee7"
         },
         {
           "name": "Jech.Chapter06.rank_basic_operations_lt_add_omega",
           "kind": "theorem",
           "anchor": "decl-Jech.Chapter06.rank_basic_operations_lt_add_omega",
           "private": false,
-          "start": 10425,
-          "end": 11702,
-          "line": 222,
+          "start": 10827,
+          "end": 12184,
+          "line": 228,
           "metadata_comments": 1,
-          "exact_code_sha256": "2b92239c8de4f4c432a1098bbce11683df3e72496082a64fb3573ddb0ea7929d"
+          "exact_code_sha256": "021c8b98c71e9681ce76577223b52d200f24cce9d0091538f5eb22253b0da165"
         }
       ],
       "spans": [
@@ -14537,55 +14567,73 @@
         {
           "kind": "metadata",
           "start": 8560,
-          "end": 8951,
-          "bytes": 391
+          "end": 8940,
+          "bytes": 380
         },
         {
           "kind": "context",
-          "start": 8951,
-          "end": 8952,
+          "start": 8940,
+          "end": 8941,
           "bytes": 1
         },
         {
           "kind": "declaration",
-          "start": 8952,
-          "end": 9434,
-          "bytes": 492
-        },
-        {
-          "kind": "declaration",
-          "start": 9434,
-          "end": 9665,
-          "bytes": 231
-        },
-        {
-          "kind": "declaration",
-          "start": 9665,
-          "end": 9957,
-          "bytes": 292
+          "start": 8941,
+          "end": 9369,
+          "bytes": 441
         },
         {
           "kind": "metadata",
-          "start": 9957,
-          "end": 10424,
+          "start": 9369,
+          "end": 9678,
+          "bytes": 309
+        },
+        {
+          "kind": "context",
+          "start": 9678,
+          "end": 9679,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 9679,
+          "end": 9906,
+          "bytes": 233
+        },
+        {
+          "kind": "declaration",
+          "start": 9906,
+          "end": 10102,
+          "bytes": 196
+        },
+        {
+          "kind": "declaration",
+          "start": 10102,
+          "end": 10359,
+          "bytes": 257
+        },
+        {
+          "kind": "metadata",
+          "start": 10359,
+          "end": 10826,
           "bytes": 467
         },
         {
           "kind": "context",
-          "start": 10424,
-          "end": 10425,
+          "start": 10826,
+          "end": 10827,
           "bytes": 1
         },
         {
           "kind": "declaration",
-          "start": 10425,
-          "end": 11702,
-          "bytes": 1327
+          "start": 10827,
+          "end": 12184,
+          "bytes": 1401
         },
         {
           "kind": "context",
-          "start": 11702,
-          "end": 11721,
+          "start": 12184,
+          "end": 12203,
           "bytes": 19
         }
       ]
@@ -14595,11 +14643,11 @@
       "title": "The constructed number systems in the hierarchy",
       "kind": "main",
       "anchor": "module-jech-chapter06-hierarchynumbers-8a6a7edafc",
-      "source_sha256": "38989e0da41a6af4224b213f2ad360da723da5305787d21e9bbdd15f472574e6",
-      "source_bytes": 8304,
-      "covered_bytes": 8304,
-      "source_characters": 8219,
-      "covered_characters": 8219,
+      "source_sha256": "b95dd80d351e9a2013edd1ddc9ebabd4bd717d5ef11d16597ec2e86aa260215a",
+      "source_bytes": 8275,
+      "covered_bytes": 8275,
+      "source_characters": 8193,
+      "covered_characters": 8193,
       "coverage_exact": true,
       "narrative_blocks": 1,
       "narrative_word_count": 260,
@@ -14719,10 +14767,10 @@
           "anchor": "decl-Jech.Chapter06.standard_number_sets_in_hierarchy",
           "private": false,
           "start": 7228,
-          "end": 8200,
+          "end": 8174,
           "line": 147,
           "metadata_comments": 1,
-          "exact_code_sha256": "2648ea82827fc55696f6a1df3baa76264ec4bb3b805ed4698fc6202e2a4c19a4"
+          "exact_code_sha256": "1761effa1e7d34615b9e8f8a425d6a2b4e8bdd53a26209e87a812fec71354f15"
         }
       ],
       "spans": [
@@ -14873,13 +14921,13 @@
         {
           "kind": "declaration",
           "start": 7228,
-          "end": 8200,
-          "bytes": 995
+          "end": 8174,
+          "bytes": 966
         },
         {
           "kind": "context",
-          "start": 8200,
-          "end": 8219,
+          "start": 8174,
+          "end": 8193,
           "bytes": 19
         }
       ]
@@ -15400,8 +15448,8 @@
       ]
     }
   ],
-  "html_bytes": 4108286,
-  "html_sha256": "3da08a3d601631ced36d5bfe13dea5d86ba192e33036a13c191f5d74c77aaebf",
+  "html_bytes": 4111513,
+  "html_sha256": "8a41115c20c84e202c4f3467986af0353d0d763dcb7ff6459302a9e008b55871",
   "chapter_progress_status": "completed",
   "progress_ledger_sha256": "52825334d05b96080aebf3fc615bb73f41c3b9f5749ca1172c5f82bb875272e1"
 }

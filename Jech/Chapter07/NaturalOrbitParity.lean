@@ -5,6 +5,9 @@ import Jech.Chapter07.NaturalDynamics
 
 ## Giving coalescing orbits a common reference point
 
+These are the numerical parity lemmas. The fixed-point theorem uses the
+internal version of the representative and meeting construction.
+
 The remaining case in Exercise 7.10 is a point whose forward orbit
 increases forever. Two such orbits may merge, so their parity labels must
 be coordinated. Say that two starting points are related when some

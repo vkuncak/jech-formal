@@ -1,4 +1,5 @@
 import Jech.Chapter09.ColoringPartitions
+import Jech.Chapter09.CountableNodeRecursion
 import Jech.Chapter03.OrdinalSelections
 
 /-!
@@ -173,29 +174,10 @@ private theorem ramsey_successor_step (hAC : AxiomOfChoice V) {n k : V}
     exact hchoice (S i) (hstates i hi)
   have hdecrease : ∀ i, i ∈ˢ (omega : V) → S (vsucc i) ⊆ˢ S i :=
     fun i hi x hx => reservoirTail_subset (S i) x ((hstep i hi).1 x hx)
-  have hdescNat : ∀ j i : Nat, i ≤ j → S (vnat j) ⊆ˢ S (vnat i) := by
-    intro j
-    induction j with
-    | zero =>
-      intro i hi
-      have he : i = 0 := Nat.eq_zero_of_le_zero hi
-      rw [he]
-      exact Subset.refl _
-    | succ j ihj =>
-      intro i hij
-      rcases Nat.eq_or_lt_of_le hij with he | hlt
-      · rw [he]
-        exact Subset.refl _
-      · have hle : i ≤ j := Nat.lt_succ_iff.mp hlt
-        intro x hx
-        exact ihj i hle x (hdecrease (vnat j) (vnat_mem_omega j) x hx)
   have hdesc : ∀ i, i ∈ˢ (omega : V) → ∀ j, j ∈ˢ (omega : V) →
-      i ⊆ˢ j → S j ⊆ˢ S i := by
-    intro i hi j hj hij
-    obtain ⟨a, rfl⟩ := mem_omega_iff.mp hi
-    obtain ⟨b, rfl⟩ := mem_omega_iff.mp hj
-    have hab : a ≤ b := vnat_cardinalLE_iff.mp (cardinalLE_of_subset hij)
-    exact hdescNat b a hab
+      i ⊆ˢ j → S j ⊆ˢ S i :=
+    fun _ hi _ hj hij => omegaSequence_rel_of_succ (R := fun a b => b ⊆ˢ a)
+      Subset.refl (fun hab hbc => Subset.trans hbc hab) hdecrease hi hj hij
   let point : V → V := fun i => reservoirMinimum (S i)
   have hpoint : ∀ i, i ∈ˢ (omega : V) → point i ∈ˢ S i :=
     fun i hi => (reservoirMinimum_spec (hSω i hi) (hSinf i hi)).1

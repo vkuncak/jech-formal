@@ -20,11 +20,10 @@ with the canonical ConLeche operations on the original carrier.
 As elsewhere in this project, Separation and Replacement are semantic
 schemata accepting Lean predicates and assignments. The theorem is about
 this explicitly stated semantic fragment; it is not a first-order
-conservativity theorem. External natural numbers and finite lists organize
-finite constructions. Each numeral, finite carrier, and function graph
-used as a mathematical set is nevertheless constructed internally. In
-particular, no image indexed by the external type `Nat` is assumed to be a
-set.
+conservativity theorem. The numeral and list sections provide bridges to
+external descriptions of finite sets. The restricted Exercise 2.4 proof
+uses the actual ordinals and counting graphs developed in the next two
+sections.
 -/
 
 namespace Jech.Foundations
@@ -666,9 +665,9 @@ external lists used to organize the argument do not replace the book's
 graph-based notion of finiteness.
 
 Two lists without repetitions that enumerate the same set have the same
-length. This finite counting fact gives a uniquely determined numeral size
-for every finite subset. Later Replacement will be applied to that
-assignment on the **set of finite subsets of a given set**.
+length. This gives a size assignment in the external list presentation.
+The restricted proof of Exercise 2.4 collects actual ordinal sizes by
+Replacement on the set of finite subsets.
 -/
 
 /-- **Source:** Jech, Chapter 1, finite set construction; Exercise 2.4 bridge.

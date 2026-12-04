@@ -119,16 +119,21 @@ theorem subsetsOfSize_zero (A : V) : subsetsOfSize A empty = sing empty := by
 **Statement:** Every singleton has one element.
 **Proof:** Use the unique bijection between its point and the unique point of the ordinal one.
 **Formalization:** The counting witness is an internal graph. -/
-theorem hasSize_singleton (a : V) : HasSize (sing a) (vnat 1) := by
-  change EquinumerousSets (vnat 1) (sing a)
-  rw [vnat_one]
+theorem hasSize_singleton (a : V) : HasSize (sing a) (vsucc empty) := by
+  change EquinumerousSets (vsucc empty) (sing a)
+  have he : (vsucc empty : V) = sing empty := by
+    apply ext
+    intro x
+    rw [mem_vsucc, mem_sing]
+    exact ⟨fun h => h.resolve_left (not_mem_empty x), Or.inr⟩
+  rw [he]
   exact singletons_equinumerous empty a
 
 /-- **Source:** Jech, Chapter 9, arity one in (9.1), p.107.
 **Statement:** One-element sets are exactly singletons.
 **Proof:** A counting assignment has only the input zero, so every output is its value there.
 **Formalization:** The point is extracted from an already supplied counting bijection. -/
-theorem hasSize_one_iff {X : V} : HasSize X (vnat 1) ↔ ∃ a, X = sing a := by
+theorem hasSize_one_iff {X : V} : HasSize X (vsucc empty) ↔ ∃ a, X = sing a := by
   constructor
   · intro h
     obtain ⟨F, hm, _, hs⟩ := hasSize_iff_equinumerous.mp h
@@ -137,8 +142,7 @@ theorem hasSize_one_iff {X : V} : HasSize X (vnat 1) ↔ ∃ a, X = sing a := by
     constructor
     · intro hx
       obtain ⟨i, hi, he⟩ := hs x hx
-      rw [vnat_one] at hi
-      have hie : i = empty := mem_sing.mp hi
+      have hie := (mem_vsucc.mp hi).resolve_left (not_mem_empty i)
       exact he.symm.trans (congrArg F hie)
     · intro he
       exact he.symm ▸ hm empty (self_mem_vsucc empty)
@@ -149,7 +153,7 @@ theorem hasSize_one_iff {X : V} : HasSize X (vnat 1) ↔ ∃ a, X = sing a := by
 **Statement:** The one-subset family is the image of the carrier under singleton formation.
 **Proof:** A singleton lies in the carrier power set exactly when its point belongs to the carrier.
 **Formalization:** This identifies the domains by an equality of internal sets. -/
-theorem subsetsOfSize_one (A : V) : subsetsOfSize A (vnat 1) = image sing A := by
+theorem subsetsOfSize_one (A : V) : subsetsOfSize A (vsucc empty) = image sing A := by
   apply ext
   intro X
   constructor
@@ -167,9 +171,9 @@ theorem subsetsOfSize_one (A : V) : subsetsOfSize A (vnat 1) = image sing A := b
 **Statement:** An unordered pair of distinct points has two elements.
 **Proof:** Adjoin the second point to the singleton consisting of the first.
 **Formalization:** Distinctness is necessary; repeated points give a singleton instead. -/
-theorem hasSize_upair {a b : V} (hab : a ≠ b) : HasSize (upair a b) (vnat 2) := by
+theorem hasSize_upair {a b : V} (hab : a ≠ b) : HasSize (upair a b) (vsucc (vsucc empty)) := by
   have hnew : ¬ b ∈ˢ sing a := fun hb => hab (mem_sing.mp hb).symm
-  have h := hasSize_adjoin (hasSize_singleton a) (vnat_mem_omega 1) hnew
+  have h := hasSize_adjoin (hasSize_singleton a) (vsucc_mem_omega empty_mem_omega) hnew
   have he : binUnion (sing a) (sing b) = upair a b := by
     apply ext
     intro x
@@ -181,12 +185,12 @@ theorem hasSize_upair {a b : V} (hab : a ≠ b) : HasSize (upair a b) (vnat 2) :
 **Proof:** Evaluate a counting bijection at zero and one, using injectivity to distinguish the values and surjectivity to exhaust the set.
 **Formalization:** This bridges actual pair-subset colorings and formulas in two variables. -/
 theorem hasSize_two_iff {X : V} :
-    HasSize X (vnat 2) ↔ ∃ a b, a ≠ b ∧ X = upair a b := by
+    HasSize X (vsucc (vsucc empty)) ↔ ∃ a b, a ≠ b ∧ X = upair a b := by
   constructor
   · intro h
     obtain ⟨F, hm, hi, hs⟩ := hasSize_iff_equinumerous.mp h
-    have hzero : (empty : V) ∈ˢ vnat 2 := mem_two_iff.mpr (Or.inl rfl)
-    have hone : (vsucc empty : V) ∈ˢ vnat 2 := mem_two_iff.mpr (Or.inr rfl)
+    have hzero : (empty : V) ∈ˢ (vsucc (vsucc empty)) := mem_two_iff.mpr (Or.inl rfl)
+    have hone : (vsucc empty : V) ∈ˢ (vsucc (vsucc empty)) := mem_two_iff.mpr (Or.inr rfl)
     refine ⟨F empty, F (vsucc empty), ?_, ext fun x => ?_⟩
     · intro he
       exact natural_ne_vsucc empty_mem_omega (hi empty (vsucc empty) hzero hone he)
@@ -209,7 +213,7 @@ theorem hasSize_two_iff {X : V} :
 **Proof:** Expand the size-two characterization and subset membership.
 **Formalization:** The resulting formula retains the distinctness condition required by pair colorings. -/
 theorem mem_subsetsOfSize_two {A X : V} :
-    X ∈ˢ subsetsOfSize A (vnat 2) ↔
+    X ∈ˢ subsetsOfSize A (vsucc (vsucc empty)) ↔
       ∃ a, a ∈ˢ A ∧ ∃ b, b ∈ˢ A ∧ a ≠ b ∧ X = upair a b := by
   constructor
   · intro hX
@@ -252,11 +256,8 @@ theorem hasSize_diff_singleton {X n a : V} (hn : n ∈ˢ (omega : V))
       · exact mem_binUnion.mpr (Or.inl (mem_diff.mpr ⟨hx, fun h => hxa (mem_sing.mp h)⟩))
   have hs : HasSize X (vsucc m) := he ▸ hasSize_adjoin hXm hm hnot
   have heq := hasSize_unique (vsucc_mem_omega hm) (vsucc_mem_omega hn) hs hX
-  obtain ⟨j, hj⟩ := mem_omega_iff.mp hm
-  obtain ⟨i, hi⟩ := mem_omega_iff.mp hn
-  rw [hj, hi] at heq
-  have hji : j + 1 = i + 1 := finiteOrdinal_eq_iff.mp heq
-  have hmn : m = n := hj.trans ((congrArg (vnat (V := V)) (Nat.succ.inj hji)).trans hi.symm)
+  have hmn := congrArg sUnion heq
+  rw [(ordinal_natural hm).union_succ, (ordinal_natural hn).union_succ] at hmn
   exact hmn ▸ hXm
 
 /-- **Source:** Jech, Chapter 9, invariance of configurations under relabeling, p.107.

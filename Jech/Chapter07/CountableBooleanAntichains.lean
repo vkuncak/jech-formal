@@ -44,8 +44,9 @@ countable selection from the atom set.
 <details class="proof" markdown="1">
 <summary>Proof that the differences form a countable antichain</summary>
 
-Induction shows that $b_j\le b_i$ whenever $i\le j$. If
-$b_i-b_{i+1}=0$, the definition of Boolean comparison gives
+Induction on the later index in $\omega$ shows that $b_j\le b_i$
+whenever $i\subseteq j$. If $b_i-b_{i+1}=0$, the
+definition of Boolean comparison gives
 $b_i\le b_{i+1}$, contradicting strict decrease. For $i<j$,
 the inequalities
 
@@ -89,25 +90,33 @@ theorem decreasingBooleanSequence_countable_antichain {f : V}
     have hle : BooleanLE zero meet neg (value f n) (value f (vsucc n)) := he
     exact (hstep n hn).2
       (hB.le_antisymm (hv _ (vsucc_mem_omega hn)) (hv n hn) (hstep n hn).1 hle)
-  have hmono : ∀ i j : Nat, i ≤ j →
-      BooleanLE zero meet neg (value f (vnat j)) (value f (vnat i)) := by
-    intro i j hij
-    induction hij with
-    | refl => exact hB.le_refl (hv _ (vnat_mem_omega i))
-    | @step j _ ih =>
-      exact hB.le_trans (hv _ (vnat_mem_omega (j + 1)))
-        (hv _ (vnat_mem_omega j)) (hv _ (vnat_mem_omega i))
-        (hstep _ (vnat_mem_omega j)).1 ih
-  have hdislt : ∀ i j : Nat, i < j → meet (D (vnat i)) (D (vnat j)) = zero := by
-    intro i j hij
-    have hi := vnat_mem_omega (V := V) i
-    have hj := vnat_mem_omega (V := V) j
-    have hnext := vnat_mem_omega (V := V) (i + 1)
-    have hjbelow : BooleanLE zero meet neg (D (vnat j)) (value f (vnat (i + 1))) :=
+  have hmono : ∀ j, j ∈ˢ (omega : V) → ∀ i, i ∈ˢ (omega : V) → i ⊆ˢ j →
+      BooleanLE zero meet neg (value f j) (value f i) := by
+    intro j hj
+    apply natural_induction (fun j => ∀ i, i ∈ˢ (omega : V) → i ⊆ˢ j →
+      BooleanLE zero meet neg (value f j) (value f i)) ?_ ?_ hj
+    · intro i hi his
+      rcases ((ordinal_natural hi).subset_iff ordinal_empty).mp his with rfl | h
+      · exact hB.le_refl (hv _ empty_mem_omega)
+      · exact (not_mem_empty i h).elim
+    · intro j hj ih i hi his
+      rcases ((ordinal_natural hi).subset_iff (ordinal_natural hj).succ).mp his with rfl | hij
+      · exact hB.le_refl (hv _ (vsucc_mem_omega hj))
+      · have hij' : i ⊆ˢ j := by
+          rcases mem_vsucc.mp hij with h | rfl
+          · exact (ordinal_natural hj).subset_of_mem h
+          · exact Subset.refl _
+        exact hB.le_trans (hv _ (vsucc_mem_omega hj)) (hv _ hj) (hv _ hi)
+          (hstep j hj).1 (ih i hi hij')
+  have hdislt : ∀ i, i ∈ˢ (omega : V) → ∀ j, j ∈ˢ (omega : V) → i ∈ˢ j →
+      meet (D i) (D j) = zero := by
+    intro i hi j hj hij
+    have hnext := vsucc_mem_omega hi
+    have hjbelow : BooleanLE zero meet neg (D j) (value f (vsucc i)) :=
       hB.le_trans (hd _ hj) (hv _ hj) (hv _ hnext)
         (hB.difference_le (hv _ hj) (hv _ (vsucc_mem_omega hj)))
-        (hmono (i + 1) j (Nat.succ_le_of_lt hij))
-    have hibound : BooleanLE zero meet neg (D (vnat i)) (neg (value f (vnat (i + 1)))) :=
+        (hmono j hj (vsucc i) hnext ((ordinal_natural hj).succ_subset_iff.mpr hij))
+    have hibound : BooleanLE zero meet neg (D i) (neg (value f (vsucc i))) :=
       hB.meet_le_right (hv _ hi) (hB.neg_closed (hv _ hnext))
     apply (hB.disjoint_iff_le_neg (hd _ hi) (hd _ hj)).mpr
     exact hB.le_trans (hd _ hi) (hB.neg_closed (hv _ hnext)) (hB.neg_closed (hd _ hj))
@@ -115,13 +124,11 @@ theorem decreasingBooleanSequence_countable_antichain {f : V}
   have hdis : ∀ n, n ∈ˢ (omega : V) → ∀ m, m ∈ˢ (omega : V) →
       n ≠ m → meet (D n) (D m) = zero := by
     intro n hn m hm hne
-    obtain ⟨i, rfl⟩ := mem_omega_iff.mp hn
-    obtain ⟨j, rfl⟩ := mem_omega_iff.mp hm
-    rcases Nat.lt_trichotomy i j with hij | he | hji
-    · exact hdislt i j hij
-    · exact (hne (congrArg vnat he)).elim
+    rcases (ordinal_natural hn).trichotomy (ordinal_natural hm) with hnm | he | hmn
+    · exact hdislt n hn m hm hnm
+    · exact (hne he).elim
     · rw [hB.meet_comm (hd _ hn) (hd _ hm)]
-      exact hdislt j i hji
+      exact hdislt m hm n hn hmn
   have hi : ∀ n m, n ∈ˢ (omega : V) → m ∈ˢ (omega : V) → D n = D m → n = m := by
     intro n m hn hm he
     apply Classical.byContradiction

@@ -1,4 +1,5 @@
 import Jech.Chapter03.Countability
+import Jech.Chapter03.FiniteOrdinalSequenceCodes
 
 /-!
 # Finite sequences of arbitrary ordinals
@@ -30,9 +31,9 @@ $$C(s)<\kappa\quad\Longleftrightarrow\quad
 
 Order sequences by membership comparison of their codes. The displayed
 equivalence immediately makes the sequences in each $\kappa$ a segment
-of this one class order. The proofs below keep each sequence as its
-internal function graph; the finite list of entries is only a proved
-faithful auxiliary description for the recursion.
+of this one class order. Each sequence remains an internal function graph.
+Reversing its finite domain supplies entries from last to first, and an
+internal recursion graph records all intermediate states.
 
 <details class="proof" markdown="1">
 <summary>Solution, part 1: detecting the cardinal bound</summary>
@@ -55,15 +56,6 @@ open ConLeche ConLeche.SetTheory Jech.Chapter01 Jech.Chapter02
 
 universe u
 variable {V : Type u} [SetTheory V]
-
-/-- **Source:** Jech, Chapter 3, Exercise 3.6, p.34, sequence class.
-**Definition:** A finite ordinal sequence is a finite internal function
-whose range consists of ordinals.
-**Rationale:** No set of all ordinal-valued sequences is formed.
-**Formalization:** A predicate describes the class; finite domain and
-ordinal range are explicit. -/
-def IsFiniteOrdinalSequence (f : V) : Prop :=
-  IsFiniteSequence f ∧ ∀ x, x ∈ˢ ran f → IsOrdinal x
 
 /-- **Source:** Jech, Chapter 3, Exercise 3.6, p.34, finite-graph bridge.
 **Statement:** An entry occurs in a finite sequence's auxiliary list exactly
@@ -102,143 +94,6 @@ theorem finiteSequence_mem_iff_list {f X : V} (hf : IsFiniteSequence f) :
     refine mem_finiteSequences.mpr ⟨n, hn, hfn.2.1, hfn.2.2, ?_⟩
     intro x hx
     exact h x ((mem_finiteSequenceList_iff ⟨n, hn, hfn⟩).mpr hx)
-
-/-- **Source:** Jech, Chapter 3, Exercise 3.6, p.34.
-**Statement:** A finite sequence in an ordinal is a finite ordinal sequence.
-**Proof:** Its finite domain is already part of carrier membership, and
-all its range members belong to the ordinal and hence are ordinals.
-**Formalization:** Connects bounded set carriers to the global class predicate. -/
-theorem finiteOrdinalSequence_of_mem {A f : V} (hA : IsOrdinal A)
-    (hf : f ∈ˢ finiteSequences A) : IsFiniteOrdinalSequence f := by
-  obtain ⟨n, hn, hfn⟩ := mem_finiteSequences.mp hf
-  exact ⟨⟨n, hn, ordinal_natural hn, hfn.1, hfn.2.1⟩,
-    fun x hx => hA.mem (hfn.2.2 x hx)⟩
-
-private theorem ordinalListCode_ordinal {l : List V}
-    (hl : ∀ x, x ∈ l → IsOrdinal x) : IsOrdinal (naturalListCode l) := by
-  induction l with
-  | nil => exact ordinal_empty
-  | cons x l ih =>
-    exact (canonicalGamma_ordinal (isOrdinalPair_kpair
-      (hl x (List.mem_cons.mpr (Or.inl rfl)))
-      (ih (fun y hy => hl y (List.mem_cons.mpr (Or.inr hy)))))).succ
-
-private theorem ordinalListCode_injective {l k : List V}
-    (hl : ∀ x, x ∈ l → IsOrdinal x) (hk : ∀ x, x ∈ k → IsOrdinal x)
-    (he : naturalListCode l = naturalListCode k) : l = k := by
-  induction l generalizing k with
-  | nil =>
-    cases k with
-    | nil => rfl
-    | cons y k => exact (vsucc_ne_empty _ he.symm).elim
-  | cons x l ih =>
-    cases k with
-    | nil => exact (vsucc_ne_empty _ he).elim
-    | cons y k =>
-      have hx := hl x (List.mem_cons.mpr (Or.inl rfl))
-      have hy := hk y (List.mem_cons.mpr (Or.inl rfl))
-      have hl' : ∀ z, z ∈ l → IsOrdinal z :=
-        fun z hz => hl z (List.mem_cons.mpr (Or.inr hz))
-      have hk' : ∀ z, z ∈ k → IsOrdinal z :=
-        fun z hz => hk z (List.mem_cons.mpr (Or.inr hz))
-      have hp := isOrdinalPair_kpair hx (ordinalListCode_ordinal hl')
-      have hq := isOrdinalPair_kpair hy (ordinalListCode_ordinal hk')
-      have hu := congrArg sUnion he
-      change sUnion (vsucc (canonicalGamma (kpair x (naturalListCode l)))) =
-        sUnion (vsucc (canonicalGamma (kpair y (naturalListCode k)))) at hu
-      rw [(canonicalGamma_ordinal hp).union_succ,
-        (canonicalGamma_ordinal hq).union_succ] at hu
-      obtain ⟨hxy, hcodes⟩ := kpair_inj (canonicalGamma_injective hp hq hu)
-      have htails := ih hl' hk' hcodes
-      rw [hxy, htails]
-
-private theorem gamma_mem_cardinal_iff {k p : V} (hk : IsCardinal k)
-    (hω : (omega : V) ⊆ˢ k) (hp : IsOrdinalPair p) :
-    canonicalGamma p ∈ˢ k ↔ p ∈ˢ prod k k := by
-  constructor
-  · intro h
-    have h' : canonicalGamma p ∈ˢ canonicalSquareType k := by
-      rw [canonicalSquareType_infinite_cardinal hk hω]
-      exact h
-    obtain ⟨q, hq, he⟩ := canonicalGamma_surjective_on_square hk.ordinal h'
-    exact canonicalGamma_injective (ordinalPair_of_mem_square hk.ordinal hq) hp he ▸ hq
-  · intro hp
-    have h := canonicalGamma_mem_squareType hk.ordinal hp
-    rwa [canonicalSquareType_infinite_cardinal hk hω] at h
-
-private theorem ordinalListCode_mem_cardinal_iff {k : V} (hk : IsCardinal k)
-    (hω : (omega : V) ⊆ˢ k) {l : List V} (hl : ∀ x, x ∈ l → IsOrdinal x) :
-    naturalListCode l ∈ˢ k ↔ ∀ x, x ∈ l → x ∈ˢ k := by
-  have hlim := infinite_cardinal_isLimit hk
-    ((ordinal_infinite_iff_omega_subset hk.ordinal).mpr hω)
-  induction l with
-  | nil =>
-    constructor
-    · intro _ x hx
-      exact False.elim (List.not_mem_nil hx)
-    · intro _
-      exact hω _ empty_mem_omega
-  | cons x l ih =>
-    have hxO := hl x (List.mem_cons.mpr (Or.inl rfl))
-    have hl' : ∀ y, y ∈ l → IsOrdinal y :=
-      fun y hy => hl y (List.mem_cons.mpr (Or.inr hy))
-    have hp := isOrdinalPair_kpair hxO (ordinalListCode_ordinal hl')
-    constructor
-    · intro hc y hy
-      have hg : canonicalGamma (kpair x (naturalListCode l)) ∈ˢ k :=
-        hk.ordinal.transitive _ _ hc (self_mem_vsucc _)
-      have hpair := kpair_mem_prod.mp ((gamma_mem_cardinal_iff hk hω hp).mp hg)
-      rcases List.mem_cons.mp hy with rfl | hy
-      · exact hpair.1
-      · exact (ih hl').mp hpair.2 y hy
-    · intro h
-      apply hlim.succ_mem
-      apply (gamma_mem_cardinal_iff hk hω hp).mpr
-      exact kpair_mem_prod.mpr ⟨h x (List.mem_cons.mpr (Or.inl rfl)),
-        (ih hl').mpr (fun y hy => h y (List.mem_cons.mpr (Or.inr hy)))⟩
-
-/-- **Source:** Jech, Chapter 3, Exercise 3.6, p.34.
-**Definition:** A finite ordinal sequence is coded by the recursive
-canonical-pairing code of its finite value list.
-**Rationale:** The code gives one comparison valid across all ordinal
-alphabets. **Formalization:** Uses the already faithful finite graph/list
-bridge; the actual sequence remains the internal graph. -/
-noncomputable def finiteOrdinalSequenceCode (f : V) : V :=
-  naturalListCode (finiteSequenceList f)
-
-/-- **Source:** Jech, Chapter 3, Exercise 3.6, p.34.
-**Statement:** The code of every finite ordinal sequence is an ordinal.
-**Proof:** Its list entries are range ordinals, and recursive canonical
-pairing followed by successor preserves ordinalhood.
-**Formalization:** No ambient external ordinal type is used. -/
-theorem finiteOrdinalSequenceCode_ordinal {f : V} (hf : IsFiniteOrdinalSequence f) :
-    IsOrdinal (finiteOrdinalSequenceCode f) :=
-  ordinalListCode_ordinal (fun x hx => hf.2 x ((mem_finiteSequenceList_iff hf.1).mp hx))
-
-/-- **Source:** Jech, Chapter 3, Exercise 3.6, p.34.
-**Statement:** Equal codes of finite ordinal sequences imply equal graphs.
-**Proof:** Recursive pair injectivity recovers the finite value lists, whose
-faithfulness recovers the original internal functions.
-**Formalization:** The equality includes domains as well as values. -/
-theorem finiteOrdinalSequenceCode_injective {f g : V} (hf : IsFiniteOrdinalSequence f)
-    (hg : IsFiniteOrdinalSequence g) (he : finiteOrdinalSequenceCode f = finiteOrdinalSequenceCode g) :
-    f = g :=
-  finiteSequenceList_injective hf.1 hg.1 (ordinalListCode_injective
-    (fun x hx => hf.2 x ((mem_finiteSequenceList_iff hf.1).mp hx))
-    (fun x hx => hg.2 x ((mem_finiteSequenceList_iff hg.1).mp hx)) he)
-
-/-- **Source:** Jech, Chapter 3, Exercise 3.6, p.34.
-**Statement:** A finite ordinal sequence has code below an infinite cardinal
-exactly when every entry belongs to that cardinal.
-**Proof:** The recursive code detects the cardinal bound on each list
-entry, and list membership records the graph's range exactly.
-**Formalization:** The right side is membership in the actual finite-sequence set. -/
-theorem finiteOrdinalSequenceCode_mem_iff {k f : V} (hk : IsCardinal k)
-    (hω : (omega : V) ⊆ˢ k) (hf : IsFiniteOrdinalSequence f) :
-    finiteOrdinalSequenceCode f ∈ˢ k ↔ f ∈ˢ finiteSequences k := by
-  rw [finiteSequence_mem_iff_list hf.1]
-  exact ordinalListCode_mem_cardinal_iff hk hω
-    (fun x hx => hf.2 x ((mem_finiteSequenceList_iff hf.1).mp hx))
 
 /-!
 ## The global order and its bounded restrictions

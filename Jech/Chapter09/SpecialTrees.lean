@@ -274,6 +274,6 @@ structure IsKurepaTreeOn (r : V → V → Prop) (T : V) : Prop
   /-- Every level has at most countably many nodes. -/
   levels : ∀ a, AtMostCountable (treeLevel r T a)
   /-- At least aleph two actual branches are uncountable. -/
-  many_branches : CardinalLE (aleph (vnat 2)) (uncountableTreeBranches r T)
+  many_branches : CardinalLE (aleph (vsucc (vsucc empty))) (uncountableTreeBranches r T)
 
 end Jech.Chapter09

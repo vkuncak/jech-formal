@@ -1,5 +1,5 @@
 import Jech.Chapter03.FiniteCardinals
-import Jech.Chapter03.CanonicalPairing
+import Jech.Chapter03.FiniteOrdinalSequenceCodes
 import Jech.Chapter03.Projections
 
 /-!
@@ -396,31 +396,6 @@ collects their members. The construction works for every internal set
 $X$, independently of its size.
 -/
 
-/-- **Source:** Jech, Chapter 3, Exercises 3.4 and 3.6, p. 34.
-**Definition:** The set of finite sequences in a carrier is the union of
-the function spaces from its natural-number lengths.
-**Rationale:** Each member is an actual function with its exact finite domain.
-**Formalization:** Replacement over omega followed by Union constructs this
-set; it is not an external collection of Lean lists. -/
-noncomputable def finiteSequences (X : V) : V :=
-  sUnion (image (fun n => functionSet n X) omega)
-
-/-- **Source:** Jech, Chapter 3, Exercises 3.4 and 3.6, p. 34.
-**Statement:** A member of the finite-sequence carrier is exactly a
-function from some natural ordinal into the stated carrier.
-**Proof:** Unpack the union, image, and function-space membership rules.
-**Formalization:** Supplies both construction and elimination for the exact graph carrier. -/
-theorem mem_finiteSequences {X f : V} :
-    f ∈ˢ finiteSequences X ↔ ∃ n, n ∈ˢ (omega : V) ∧ IsFunctionFrom f n X := by
-  constructor
-  · intro hf
-    obtain ⟨Y, hY, hfY⟩ := mem_sUnion.mp hf
-    obtain ⟨n, hn, rfl⟩ := mem_image.mp hY
-    exact ⟨n, hn, mem_functionSet.mp hfY⟩
-  · rintro ⟨n, hn, hf⟩
-    exact mem_sUnion.mpr ⟨functionSet n X, mem_image.mpr ⟨n, hn, rfl⟩,
-      mem_functionSet.mpr hf⟩
-
 /-- **Source:** Jech, Chapter 3, Exercises 3.4 and 3.8, p. 34.
 **Statement:** Enlarging the allowed value set enlarges the finite-sequence
 carrier. **Proof:** Keep each graph and its finite domain, enlarging only
@@ -561,12 +536,12 @@ codes apart from zero; injectivity of $\Gamma$ recovers both the first
 entry and the code of the tail. Induction therefore recovers every
 entry and the exact length from the code. Every code is natural.
 
-The formal proof temporarily reads each internal graph as a finite list
-of its values, in its domain order. This reading preserves the domain
-length, and equality of the lists is proved to imply equality of the
-original graphs. The recursive list code consequently gives an internal
-injection of finite sequence graphs into $\omega$. The one-entry
-sequences inject $\omega$ back, so Cantor–Bernstein proves countability.
+An internal finite history reads each function graph from its last
+position to its first. Each step pairs the next entry with the code
+already obtained, so the last state is the code of the entire graph.
+This yields an internal injection of finite sequences into $\omega$.
+The one-entry sequences inject $\omega$ back, so Cantor–Bernstein proves
+countability.
 
 For part 2, first transport the finite-sequence construction along one
 fixed bijection between the given countable set and $\omega$. This
@@ -593,8 +568,8 @@ private theorem naturalLengthIndex_vnat (n : Nat) :
 
 /-- **Source:** Jech, Chapter 3, Exercise 3.4(i), p. 34, finite-graph bridge.
 **Definition:** Read the values of an internal finite sequence in domain
-order into a finite list. **Rationale:** This finite description supports
-recursive coding while the mathematical sequence remains its original graph.
+order into a finite list. **Rationale:** This description compares
+finite graph operations with the corresponding list operations.
 **Formalization:** The external length is uniquely determined by its natural
 domain; a default outside natural domains has no mathematical role. -/
 noncomputable def finiteSequenceList (f : V) : List V :=
@@ -659,8 +634,8 @@ theorem finiteSequenceList_injective {f g : V} (hf : IsFiniteSequence f)
 successor of the canonical pair code of its head and tail code.
 **Rationale:** Zero distinguishes termination; pair injectivity distinguishes
 the next value and remaining description.
-**Formalization:** This auxiliary recursion is finite; its internal graph
-on the finite-sequence carrier is constructed below. -/
+**Formalization:** The list recursion agrees with the internal finite-history
+code on every finite ordinal sequence. -/
 noncomputable def naturalListCode : List V → V
   | [] => empty
   | x :: l => vsucc (canonicalGamma (kpair x (naturalListCode l)))
@@ -724,41 +699,37 @@ evaluation at zero recovers the element.
 **Formalization:** Uses actual length-one function graphs, including when
 the original carrier is empty. -/
 theorem cardinalLE_finiteSequences (X : V) : CardinalLE X (finiteSequences X) := by
-  let F := fun x : V => graph (vnat 1) (fun _ => x)
+  let F := fun x : V => graph (vsucc (empty : V)) (fun _ => x)
   refine ⟨graph X F, graph_isInjectionFrom ?_ ?_⟩
   · intro x hx
-    exact mem_finiteSequences.mpr ⟨vnat 1, vnat_mem_omega 1,
+    exact mem_finiteSequences.mpr ⟨vsucc (empty : V), vsucc_mem_omega empty_mem_omega,
       graph_isFunctionFrom (fun _ _ => hx)⟩
   · intro x y _ _ he
     have hv := congrArg (fun f : V => value f empty) he
-    have hzero : (empty : V) ∈ˢ vnat 1 := self_mem_vsucc empty
-    change value (graph (vnat 1) (fun _ => x)) empty =
-      value (graph (vnat 1) (fun _ => y)) empty at hv
+    have hzero : (empty : V) ∈ˢ vsucc (empty : V) := self_mem_vsucc empty
+    change value (graph (vsucc (empty : V)) (fun _ => x)) empty =
+      value (graph (vsucc (empty : V)) (fun _ => y)) empty at hv
     rwa [value_graph_on _ _ hzero, value_graph_on _ _ hzero] at hv
 
 /-- **Source:** Jech, Chapter 3, Exercise 3.4(i), p. 34.
 **Statement:** The set of all finite sequences of natural numbers is countable.
-**Proof:** Faithful finite lists and recursive pair coding inject the actual
-sequence graphs into omega; one-entry sequences inject omega back.
-**Formalization:** Cantor–Bernstein supplies an internal bijection, and no
-countable union of separately chosen enumerations is used. -/
+**Proof:** The canonical finite ordinal sequence code injects these graphs
+into omega, and one-entry sequences inject omega back.
+**Formalization:** The injection evaluates an internal finite history.
+Cantor–Bernstein supplies the internal bijection. -/
 theorem finiteSequences_omega_countable : CountableSet (finiteSequences (omega : V)) := by
   apply cantor_bernstein
     (show CardinalLE (finiteSequences (omega : V)) omega from ?_)
     (cardinalLE_finiteSequences omega)
-  refine ⟨graph (finiteSequences omega) (fun f => naturalListCode (finiteSequenceList f)),
+  refine ⟨graph (finiteSequences omega) finiteOrdinalSequenceCode,
     graph_isInjectionFrom ?_ ?_⟩
   · intro f hf
-    exact naturalListCode_mem_omega (fun x hx => finiteSequenceList_mem hf hx)
+    exact (finiteOrdinalSequenceCode_mem_iff omega_isCardinal (Subset.refl _)
+      (finiteOrdinalSequence_of_mem ordinal_omega hf)).mpr hf
   · intro f g hf hg he
-    have hl := naturalListCode_injective
-      (fun x hx => finiteSequenceList_mem hf hx)
-      (fun x hx => finiteSequenceList_mem hg hx) he
-    obtain ⟨n, hn, hfn⟩ := mem_finiteSequences.mp hf
-    obtain ⟨m, hm, hgm⟩ := mem_finiteSequences.mp hg
-    exact finiteSequenceList_injective
-      ⟨n, hn, ordinal_natural hn, hfn.1, hfn.2.1⟩
-      ⟨m, hm, ordinal_natural hm, hgm.1, hgm.2.1⟩ hl
+    exact finiteOrdinalSequenceCode_injective
+      (finiteOrdinalSequence_of_mem ordinal_omega hf)
+      (finiteOrdinalSequence_of_mem ordinal_omega hg) he
 
 /-- **Source:** Jech, Chapter 3, Exercise 3.4, p. 34.
 **Statement:** Finite sequences in any countable set form a countable set.

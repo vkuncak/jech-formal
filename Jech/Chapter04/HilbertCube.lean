@@ -1,5 +1,6 @@
 import Jech.Chapter04.UnitInterval
-import Jech.Chapter04.OrderedFieldUniqueness
+import Jech.Chapter04.DyadicOrdinalRadiiBridge
+import Jech.Chapter04.RealOrdinalMultiplicationBridge
 
 /-!
 # The Hilbert cube
@@ -38,43 +39,86 @@ open ConLeche ConLeche.SetTheory Jech.Chapter01 Jech.Chapter02 Jech.Chapter03
 universe u
 variable {V : Type u} [SetTheory V]
 
-private theorem realPoint_le_iff (a b : RealFieldPoint V) : a ≤ b ↔ a.val ⊆ˢ b.val :=
-  (OrderedFieldPoint.le_iff_val real_orderedField a b).trans cut_le_iff
+private theorem ordinal_add_left_reflects_lt {a b c : V} (ha : a ∈ˢ realOrdinalSet)
+    (hb : b ∈ˢ realOrdinalSet) (hc : c ∈ˢ realOrdinalSet)
+    (h : CutLT (realOrdinalAdd c a) (realOrdinalAdd c b)) : CutLT a b := by
+  have hsub := h.1
+  rw [realOrdinalAdd_comm c a, realOrdinalAdd_comm c b] at hsub
+  exact ⟨(realOrdinalAdd_subset_iff ha hb hc).mp hsub,
+    fun he => h.2 (congrArg (realOrdinalAdd c) he)⟩
+
+private theorem ordinal_mul_lt_of_positive {a b c : V} (ha : a ∈ˢ realOrdinalSet)
+    (hb : b ∈ˢ realOrdinalSet) (hc : c ∈ˢ realOrdinalSet)
+    (hc0 : CutLT realOrdinalZero c) (hab : CutLT a b) :
+    CutLT (realOrdinalMul c a) (realOrdinalMul c b) := by
+  have hn := realOrdinalNeg_mem ha
+  have hdiff := realOrdinalAdd_lt_add_left ha hb hn hab
+  rw [realOrdinalNeg_add_cancel ha] at hdiff
+  have hm := realOrdinalMul_pos hc (realOrdinalAdd_mem hn hb) hc0 hdiff
+  rw [realOrdinalMul_add hc hn hb] at hm
+  have he : realOrdinalAdd (realOrdinalMul c (realOrdinalNeg a)) (realOrdinalMul c a) = realOrdinalZero := by
+    rw [← realOrdinalMul_add hc hn ha, realOrdinalNeg_add_cancel ha, realOrdinalMul_zero hc]
+  rw [← he] at hm
+  exact ordinal_add_left_reflects_lt (realOrdinalMul_mem_realOrdinalSet hc ha)
+    (realOrdinalMul_mem_realOrdinalSet hc hb) (realOrdinalMul_mem_realOrdinalSet hc hn) hm
+
+/-- **Source:** Jech, Chapter 4, weighted coordinate estimates for the Hilbert cube, pp.44–45.
+**Statement:** Multiplication by a positive ordinal real preserves and reflects strict order.
+**Proof:** A positive multiple of the positive difference is positive.
+Additive cancellation identifies the products, and trichotomy gives reflection.
+**Formalization:** The arithmetic is on the ordinal rational cuts. -/
+theorem realOrdinalMul_lt_mul_left_iff {a b c : V} (ha : a ∈ˢ realOrdinalSet)
+    (hb : b ∈ˢ realOrdinalSet) (hc : c ∈ˢ realOrdinalSet) (ha0 : CutLT realOrdinalZero a) :
+    CutLT (realOrdinalMul a b) (realOrdinalMul a c) ↔ CutLT b c := by
+  constructor
+  · intro h
+    rcases realOrdinalSet_complete.toIsLinearOrderOn.trichotomy hb hc with hbc | he | hcb
+    · exact hbc
+    · exact (h.2 (congrArg (realOrdinalMul a) he)).elim
+    · exact (h.2 (Subset.antisymm h.1 (ordinal_mul_lt_of_positive hc hb ha ha0 hcb).1)).elim
+  · exact ordinal_mul_lt_of_positive hb hc ha ha0
 
 /-- **Source:** Jech, Chapter 4, coordinate estimates for the Hilbert cube, pp.44–45.
 **Statement:** The product of two nonnegative reals is nonnegative.
-**Proof:** Apply the ordered-ring law through the exact real-field point view.
-**Formalization:** The projected multiplication is the constructed internal cut multiplication. -/
-theorem realMul_nonnegative {a b : V} (ha : a ∈ˢ realSet) (hb : b ∈ˢ realSet)
+**Proof:** Use the nonnegative ordinal product, which contains the zero cut,
+and transport the comparison through equality of the operations.
+**Formalization:** Both signs are cut inclusions. -/
+theorem realMul_nonnegative {a b : V} (_ha : a ∈ˢ realSet) (_hb : b ∈ˢ realSet)
     (ha0 : realZero ⊆ˢ a) (hb0 : realZero ⊆ˢ b) : realZero ⊆ˢ realMul a b := by
-  exact (realPoint_le_iff _ _).mp
-    (Lean.Grind.OrderedRing.mul_nonneg
-      (a := (⟨a, ha⟩ : RealFieldPoint V)) (b := (⟨b, hb⟩ : RealFieldPoint V))
-      ((realPoint_le_iff _ _).mpr ha0) ((realPoint_le_iff _ _).mpr hb0))
+  rw [← realOrdinalZero_eq] at ha0 hb0 ⊢
+  rw [← realOrdinalMul_eq, realOrdinalMul_of_nonneg ha0 hb0]
+  exact realOrdinalPosMul_nonneg a b
 
 /-- **Source:** Jech, Chapter 4, weighted coordinate estimates, pp.44–45.
 **Statement:** Multiplication by a nonnegative real preserves non-strict comparison.
-**Proof:** Use the ordered-ring law on the faithful view of the existing real carrier.
-**Formalization:** Both sides are the actual internal products. -/
+**Proof:** If the factor is zero the products coincide. If the factor is positive,
+apply preservation of strict order or retain the original equality.
+**Formalization:** The comparisons use inclusions of actual real cuts. -/
 theorem realMul_mono_left_of_nonneg {a b c : V} (ha : a ∈ˢ realSet)
     (hb : b ∈ˢ realSet) (hc : c ∈ˢ realSet) (ha0 : realZero ⊆ˢ a) (hbc : b ⊆ˢ c) :
     realMul a b ⊆ˢ realMul a c := by
-  exact (realPoint_le_iff _ _).mp
-    (Lean.Grind.OrderedRing.mul_le_mul_of_nonneg_left
-      (a := (⟨b, hb⟩ : RealFieldPoint V)) (b := (⟨c, hc⟩ : RealFieldPoint V))
-      (c := (⟨a, ha⟩ : RealFieldPoint V))
-      ((realPoint_le_iff _ _).mpr hbc) ((realPoint_le_iff _ _).mpr ha0))
+  rw [← realOrdinalSet_eq_realSet] at ha hb hc
+  rw [← realOrdinalZero_eq] at ha0
+  rw [← realOrdinalMul_eq, ← realOrdinalMul_eq]
+  by_cases he : (realOrdinalZero : V) = a
+  · subst a
+    rw [realOrdinalZero_mul hb, realOrdinalZero_mul hc]
+    exact Subset.refl _
+  · by_cases hbc' : b = c
+    · exact hbc' ▸ Subset.refl _
+    · exact ((realOrdinalMul_lt_mul_left_iff ha hb hc ⟨ha0, he⟩).mpr ⟨hbc, hbc'⟩).1
 
 /-- **Source:** Jech, Chapter 4, coordinate recovery from weighted distances, pp.44–45.
 **Statement:** A common positive real factor can be removed from a strict comparison.
-**Proof:** Apply the ordered-field cancellation law through the exact carrier view.
-**Formalization:** Positivity of the factor is an explicit hypothesis. -/
+**Proof:** Transfer the order comparison to the ordinal rational cut product and cancel.
+**Formalization:** Positivity of the factor is an explicit cut comparison. -/
 theorem realMul_lt_mul_left_iff {a b c : V} (ha : a ∈ˢ realSet)
     (hb : b ∈ˢ realSet) (hc : c ∈ˢ realSet) (ha0 : RealLT realZero a) :
-    RealLT (realMul a b) (realMul a c) ↔ RealLT b c :=
-  Lean.Grind.Field.IsOrdered.mul_lt_mul_iff_of_pos_left
-    (a := (⟨b, hb⟩ : RealFieldPoint V)) (b := (⟨c, hc⟩ : RealFieldPoint V))
-    (c := (⟨a, ha⟩ : RealFieldPoint V)) ha0
+    RealLT (realMul a b) (realMul a c) ↔ RealLT b c := by
+  rw [← realOrdinalSet_eq_realSet] at ha hb hc
+  rw [← realOrdinalZero_eq] at ha0
+  rw [← realOrdinalMul_eq, ← realOrdinalMul_eq]
+  exact realOrdinalMul_lt_mul_left_iff ha hb hc ha0
 
 /-- **Source:** Jech, Chapter 4, supremum construction used in the Hilbert cube, pp.39,44.
 **Statement:** The union of a nonempty bounded internal family of real cuts is a real cut.
@@ -103,17 +147,13 @@ theorem real_sUnion_le {A b : V} (hb : ∀ a, a ∈ˢ A → a ⊆ˢ b) : sUnion 
 
 /-- **Source:** Jech, Chapter 4, Hilbert-cube weights, pp.44–45.
 **Statement:** Every natural dyadic weight is strictly below one.
-**Proof:** It is at most the initial weight one half.
-**Formalization:** Uses the previously verified internal natural and rational scale. -/
+**Proof:** The dyadic denominator exceeds one, so its ordinal rational
+weight is below one. The principal-cut comparison transfers the estimate.
+**Formalization:** The index, the weight and the comparison use internal sets. -/
 theorem dyadicRadius_lt_one {n : V} (hn : n ∈ˢ omega) : RealLT (dyadicRadius n) realOne := by
-  have hhalf : RealLT (dyadicRadius (vnat 0 : V)) realOne := by
-    rw [dyadicRadius_vnat]
-    apply (realOfRat_lt_iff _ _).mpr
-    unfold dyadicRational
-    rw [Nat.zero_add, Rat.pow_one]
-    exact (Rat.div_lt_iff (by decide : (0 : Rat) < 2)).mpr (by rw [Rat.one_mul]; decide)
-  exact RealLT.of_subset_of_lt
-    (dyadicRadius_antitone (vnat_mem_omega 0) hn (empty_subset _)) hhalf
+  rw [← dyadicOrdinalRadius_eq hn, ← realOrdinalOne_eq]
+  exact (principalCut_order_iff rationalOrdinalLT_linearOrder (dyadicOrdinalWeight_mem hn)
+    (rationalOrdinalNat_mem (vsucc_mem_omega empty_mem_omega))).mp (dyadicOrdinalWeight_lt_one hn)
 
 /-- **Source:** Jech, Chapter 4, the Hilbert cube among Polish examples, p.44.
 **Definition:** The Hilbert cube is the carrier of internal omega-sequences in the unit interval.
@@ -719,44 +759,33 @@ theorem hilbertPad_mem {s : V} (hs : s ∈ˢ finiteSequences rationalIntervalPoi
   · rw [ite_eq_right hns]
     exact unitInterval_zero_one.1
 
-private theorem finite_rational_approximation {f e : V} (hf : f ∈ˢ hilbertCube)
-    (he : e ∈ˢ realSet) (hep : RealLT realZero e) (k : Nat) :
-    ∃ s, IsFunctionFrom s (vnat k) rationalIntervalPoints ∧
-      ∀ n, n ∈ˢ vnat k → RealLT (realDistance (value f n) (value s n)) e := by
-  classical
-  induction k with
-  | zero =>
-    refine ⟨graph empty (fun _ => realZero), graph_isFunctionFrom ?_, ?_⟩
+private theorem finite_rational_approximation {f e k : V} (hf : f ∈ˢ hilbertCube)
+    (he : e ∈ˢ realSet) (hep : RealLT realZero e) (hk : k ∈ˢ (omega : V)) :
+    ∃ s, IsFunctionFrom s k rationalIntervalPoints ∧
+      ∀ n, n ∈ˢ k → RealLT (realDistance (value f n) (value s n)) e := by
+  refine natural_induction (fun k => ∃ s, IsFunctionFrom s k rationalIntervalPoints ∧
+    ∀ n, n ∈ˢ k → RealLT (realDistance (value f n) (value s n)) e) ?_ ?_ hk
+  · refine ⟨graph empty (fun _ => realZero), graph_isFunctionFrom ?_, ?_⟩
     · intro n hn
       exact (not_mem_empty n hn).elim
     · intro n hn
       exact (not_mem_empty n hn).elim
-  | succ k ih =>
+  · intro n hn ih
     obtain ⟨s, hs, happ⟩ := ih
-    obtain ⟨q, hq, hfq⟩ := unitInterval_rational_approximation
-      (hilbertCube_coordinate hf (vnat_mem_omega k)) he hep
-    let F := fun n : V => if n = vnat k then q else value s n
-    have hmap : ∀ n, n ∈ˢ vnat (k + 1) → F n ∈ˢ rationalIntervalPoints := by
-      intro n hn
-      rcases mem_vsucc.mp hn with hn | heq
-      · have hne : n ≠ vnat k := fun heq =>
-          (ordinal_natural (vnat_mem_omega k)).not_mem_self (heq ▸ hn)
-        rw [show F n = value s n from ite_eq_right hne]
-        exact function_value_mem hs hn
-      · subst n
-        rw [show F (vnat k) = q from ite_eq_left rfl]
-        exact hq
-    refine ⟨graph (vnat (k + 1)) F, graph_isFunctionFrom hmap, ?_⟩
-    intro n hn
-    rw [value_graph_on _ _ hn]
-    rcases mem_vsucc.mp hn with hn | heq
-    · have hne : n ≠ vnat k := fun heq =>
-        (ordinal_natural (vnat_mem_omega k)).not_mem_self (heq ▸ hn)
-      rw [show F n = value s n from ite_eq_right hne]
-      exact happ n hn
-    · subst n
-      rw [show F (vnat k) = q from ite_eq_left rfl]
-      exact hfq
+    obtain ⟨q, hq, hfq⟩ := unitInterval_rational_approximation (hilbertCube_coordinate hf hn) he hep
+    have hseq : IsSequence s n := ⟨ordinal_natural hn, hs.1, hs.2.1⟩
+    have ht := hseq.append q
+    refine ⟨sequenceAppend s n q, ⟨ht.2.1, ht.2.2, ?_⟩, ?_⟩
+    · intro a ha
+      obtain ⟨i, hi⟩ := mem_ran.mp ha
+      rcases kpair_mem_sequenceAppend.mp hi with hi | ⟨_, rfl⟩
+      · exact hs.2.2 a (mem_ran.mpr ⟨i, hi⟩)
+      · exact hq
+    · intro i hi
+      rcases mem_vsucc.mp hi with hi | rfl
+      · rw [value_sequenceAppend_of_mem hseq q hi]
+        exact happ i hi
+      · rwa [value_sequenceAppend_last hseq q]
 
 /-- **Source:** Jech, Chapter 4, the countable dense set in the Hilbert cube, p.44.
 **Definition:** The dense candidate is the family of all zero-padded finite rational interval sequences.
@@ -781,17 +810,17 @@ theorem hilbertRationalDense_countable : AtMostCountable (hilbertRationalDense :
 theorem hilbertRationalDense_approximation {f e : V} (hf : f ∈ˢ hilbertCube)
     (he : e ∈ˢ realSet) (hep : RealLT realZero e) :
     ∃ g, g ∈ˢ hilbertRationalDense ∧ RealLT (hilbertDistance f g) e := by
-  obtain ⟨N, hN, hNe⟩ := dyadicRadius_small he hep
-  obtain ⟨k, rfl⟩ := mem_omega_iff.mp hN
+  obtain ⟨N, hN, hNe⟩ := dyadicOrdinalRadius_small he hep
+  rw [dyadicOrdinalRadius_eq hN] at hNe
   obtain ⟨s, hs, happ⟩ := finite_rational_approximation hf
-    (dyadicRadius_mem (vnat k)) (dyadicRadius_pos (vnat k)) k
+    (dyadicRadius_mem N) (dyadicRadius_pos N) hN
   have hsfin : s ∈ˢ finiteSequences rationalIntervalPoints :=
-    mem_finiteSequences.mpr ⟨vnat k, vnat_mem_omega k, hs⟩
+    mem_finiteSequences.mpr ⟨N, hN, hs⟩
   refine ⟨hilbertPad s, mem_image.mpr ⟨s, hsfin, rfl⟩, ?_⟩
   apply RealLT.of_subset_of_lt _ hNe
-  apply hilbertDistance_le_of_prefix hf (hilbertPad_mem hsfin) (vnat_mem_omega k) (Subset.refl _)
+  apply hilbertDistance_le_of_prefix hf (hilbertPad_mem hsfin) hN (Subset.refl _)
   intro n hn
-  rw [value_hilbertPad_on (omega_transitive _ _ (vnat_mem_omega k) hn) (hs.2.1.symm ▸ hn)]
+  rw [value_hilbertPad_on (omega_transitive _ _ hN hn) (hs.2.1.symm ▸ hn)]
   exact (happ n hn).1
 
 /-- **Source:** Jech, Chapter 4, density of the finite rational cube descriptions, p.44.

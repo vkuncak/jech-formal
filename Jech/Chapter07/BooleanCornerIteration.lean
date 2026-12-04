@@ -1,5 +1,5 @@
 import Jech.Chapter07.BooleanCornerEmbeddings
-import Jech.Chapter04.Integers
+import Jech.Chapter02.NormalFunctions
 
 /-!
 # The countable orbit used by Cantor–Bernstein
@@ -22,19 +22,17 @@ preserves existing suprema, this gives
 
 $$d=u+h(d).$$
 
-No arbitrary sequence of witnesses is chosen. Finite
-iteration is a specified recursive assignment, the exact
-natural-ordinal bridge gives its actual omega-domain graph,
-and the supremum is uniquely determined.
+The initial value and corner map determine the sequence by
+recursion on the internal set $\omega$. Its range determines
+the supremum uniquely.
 
 <details class="proof" markdown="1">
 <summary>Proof of the countable fixed-point equation</summary>
 
-Induction puts every iterate in the algebra. Replacement
-forms the graph on omega and its range, so that range is
-at most countable. The bridge identifies each internal
-index with its unique numeral and proves the zero and
-successor equations for the graph.
+The recursion theorem gives a function graph on $\omega$
+with the prescribed zero and successor values. Induction
+on $\omega$ puts every term in the algebra. Its range is
+at most countable because it is an image of $\omega$.
 
 The range equals the union of the singleton initial value
 and the image of the range under $h$. In the forward
@@ -51,7 +49,7 @@ different orbit terms coincide.
 
 namespace Jech.Chapter07
 
-open ConLeche ConLeche.SetTheory Jech.Chapter01 Jech.Chapter02 Jech.Chapter03 Jech.Chapter04
+open ConLeche ConLeche.SetTheory Jech.Chapter01 Jech.Chapter02 Jech.Chapter03
 
 universe u
 variable {V : Type u} [SetTheory V]
@@ -61,7 +59,7 @@ variable {hB : IsBooleanAlgebraOn B zero one join meet neg}
 /-- **Source:** Jech, Chapter 7, countable iteration in Exercise 7.28, p.88.
 **Definition:** Start at the specified element and repeatedly evaluate the supplied internal graph.
 **Rationale:** Provides the uniquely specified finite iterates used by the countable orbit.
-**Formalization:** External natural recursion is proof machinery; the following declarations bridge it to an actual omega-sequence. -/
+**Formalization:** This numeral recursion provides a compatibility comparison with the internal orbit. -/
 noncomputable def booleanCornerIterate (f u : V) : Nat → V
   | 0 => u
   | n + 1 => value f (booleanCornerIterate f u n)
@@ -69,16 +67,16 @@ noncomputable def booleanCornerIterate (f u : V) : Nat → V
 /-- **Source:** Jech, Chapter 7, the actual sequence in Exercise 7.28, p.88.
 **Definition:** The graph on internal omega of the exact finite-iteration assignment.
 **Rationale:** Makes the iteration a set-theoretic sequence with its precise domain.
-**Formalization:** Uses the verified unique numeral decoder and Replacement graph construction. -/
+**Formalization:** The omega recursion theorem produces the sequence graph. -/
 noncomputable def booleanCornerSequence (f u : V) : V :=
-  graph omega (fun n => booleanCornerIterate f u (naturalValue n))
+  omegaIteration (value f) u
 
 /-- **Source:** Jech, Chapter 7, the family summed in Exercise 7.28, p.88.
 **Definition:** The internal image of omega under finite iteration.
 **Rationale:** Gives the actual countable family to which sigma-completeness applies.
 **Formalization:** The next range theorem identifies it exactly with the constructed sequence's range. -/
 noncomputable def booleanCornerOrbit (f u : V) : V :=
-  image (fun n => booleanCornerIterate f u (naturalValue n)) omega
+  image (value (booleanCornerSequence f u)) omega
 
 /-- **Source:** Jech, Chapter 7, iteration carrier bound in Exercise 7.28, p.88.
 **Statement:** Every finite iterate of a corner self-embedding stays in the algebra.
@@ -90,38 +88,48 @@ theorem booleanCornerIterate_mem {f u : V} (hf : IsBooleanCornerEmbedding hB hB 
   | zero => exact hu
   | succ n ih => exact function_value_mem hf.function ih
 
-/-- **Source:** Jech, Chapter 7, internal iteration graph in Exercise 7.28, p.88.
-**Statement:** The constructed sequence is an actual function from omega into the algebra.
-**Proof:** Every decoded finite iterate has the proved carrier bound.
-**Formalization:** Proves the full graph-function assertion, including exact domain. -/
-theorem booleanCornerSequence_function {f u : V} (hf : IsBooleanCornerEmbedding hB hB f)
-    (hu : u ∈ˢ B) : IsFunctionFrom (booleanCornerSequence f u) omega B :=
-  graph_isFunctionFrom (fun n _ => booleanCornerIterate_mem hf hu (naturalValue n))
-
-/-- **Source:** Jech, Chapter 7, numeral bridge in Exercise 7.28, p.88.
-**Statement:** Evaluating the internal sequence at a numeral gives exactly the corresponding finite iterate.
-**Proof:** Evaluate the graph and decode the numeral.
-**Formalization:** This is an exact equality between set-valued sequence evaluation and the recursive proof assignment. -/
-theorem booleanCornerSequence_value (f u : V) (n : Nat) :
-    value (booleanCornerSequence f u) (vnat n) = booleanCornerIterate f u n := by
-  change value (graph omega (fun m => booleanCornerIterate f u (naturalValue m))) (vnat n) = _
-  rw [value_graph_on _ _ (vnat_mem_omega n), naturalValue_vnat]
-
 /-- **Source:** Jech, Chapter 7, recursion equations in Exercise 7.28, p.88.
 **Statement:** The actual sequence starts at the prescribed element and its next value is the graph image of its current value.
-**Proof:** Represent each internal natural by its numeral and evaluate the recursive equations.
+**Proof:** Evaluate the internal omega iteration at zero and at a successor.
 **Formalization:** Both equations are stated on the internal omega-domain graph. -/
 theorem booleanCornerSequence_equations (f u : V) :
     value (booleanCornerSequence f u) empty = u ∧
       ∀ n, n ∈ˢ (omega : V) →
-        value (booleanCornerSequence f u) (vsucc n) = value f (value (booleanCornerSequence f u) n) := by
-  constructor
-  · exact booleanCornerSequence_value f u 0
-  · intro n hn
-    obtain ⟨k, rfl⟩ := mem_omega_iff.mp hn
-    change value (booleanCornerSequence f u) (vnat (k + 1)) = _
-    rw [booleanCornerSequence_value, booleanCornerSequence_value]
-    rfl
+        value (booleanCornerSequence f u) (vsucc n) = value f (value (booleanCornerSequence f u) n) :=
+  ⟨omegaIteration_zero (value f) u, fun _ hn => omegaIteration_succ (value f) u hn⟩
+
+/-- **Source:** Jech, Chapter 7, internal iteration graph in Exercise 7.28, p.88.
+**Statement:** The constructed sequence is an actual function from omega into the algebra.
+**Proof:** Internal induction and the recursion equations put the value at every index in the carrier.
+**Formalization:** Proves the full graph-function assertion, including exact domain. -/
+theorem booleanCornerSequence_function {f u : V} (hf : IsBooleanCornerEmbedding hB hB f)
+    (hu : u ∈ˢ B) : IsFunctionFrom (booleanCornerSequence f u) omega B := by
+  have hs := omegaIteration_sequence (value f) u
+  have he := booleanCornerSequence_equations f u
+  refine ⟨hs.2.1, hs.2.2, ?_⟩
+  intro x hx
+  obtain ⟨n, hp⟩ := mem_ran.mp hx
+  have hn : n ∈ˢ (omega : V) := hs.2.2 ▸ mem_dom.mpr ⟨x, hp⟩
+  rw [← value_eq_of_pair hs.2.1 hp]
+  apply natural_induction (fun n => value (booleanCornerSequence f u) n ∈ˢ B) ?_ ?_ hn
+  · exact he.1.symm ▸ hu
+  · intro n hn ih
+    rw [he.2 n hn]
+    exact function_value_mem hf.function ih
+
+/-- **Source:** Jech, Chapter 7, numeral bridge in Exercise 7.28, p.88.
+**Statement:** Evaluating the internal sequence at a numeral gives exactly the corresponding finite iterate.
+**Proof:** Induct on the numeral and use the recursion equations of the internal sequence.
+**Formalization:** This is an exact equality between set-valued sequence evaluation and numeral recursion. -/
+theorem booleanCornerSequence_value (f u : V) (n : Nat) :
+    value (booleanCornerSequence f u) (vnat n) = booleanCornerIterate f u n := by
+  have he := booleanCornerSequence_equations f u
+  induction n with
+  | zero => exact he.1
+  | succ n ih =>
+    change value (booleanCornerSequence f u) (vsucc (vnat n)) =
+      value f (booleanCornerIterate f u n)
+    rw [he.2 _ (vnat_mem_omega n), ih]
 
 /-- **Source:** Jech, Chapter 7, the range of the actual orbit sequence, Exercise 7.28, p.88.
 **Statement:** The sequence's graph range is exactly the internal orbit family.
@@ -129,16 +137,16 @@ theorem booleanCornerSequence_equations (f u : V) :
 **Formalization:** Provides equality of actual internal sets. -/
 theorem booleanCornerSequence_range (f u : V) :
     ran (booleanCornerSequence f u) = booleanCornerOrbit f u := by
+  have hs := omegaIteration_sequence (value f) u
   apply ext
   intro y
   constructor
   · intro hy
-    obtain ⟨n, hn⟩ := mem_ran.mp hy
-    obtain ⟨hnω, he⟩ := kpair_mem_graph.mp hn
-    exact mem_image.mpr ⟨n, hnω, he⟩
+    obtain ⟨n, hp⟩ := mem_ran.mp hy
+    exact mem_image.mpr ⟨n, hs.2.2 ▸ mem_dom.mpr ⟨y, hp⟩, (value_eq_of_pair hs.2.1 hp).symm⟩
   · intro hy
-    obtain ⟨n, hn, he⟩ := mem_image.mp hy
-    exact mem_ran.mpr ⟨n, kpair_mem_graph.mpr ⟨hn, he⟩⟩
+    obtain ⟨n, hn, rfl⟩ := mem_image.mp hy
+    exact value_mem_ran hs.2.1 (hs.2.2.symm ▸ hn)
 
 /-- **Source:** Jech, Chapter 7, applicability of sigma-completeness in Exercise 7.28, p.88.
 **Statement:** The actual orbit family is at most countable.
@@ -149,31 +157,30 @@ theorem booleanCornerOrbit_countable (f u : V) : AtMostCountable (booleanCornerO
 
 /-- **Source:** Jech, Chapter 7, shifting the orbit in Exercise 7.28, p.88.
 **Statement:** The orbit is exactly its initial singleton union the image of the orbit under the corner graph.
-**Proof:** Distinguish zero and successor numeral indices, and shift an existing index in the reverse direction.
+**Proof:** Distinguish zero and successor in internal omega, and take the successor of an existing index in the reverse direction.
 **Formalization:** The identity is between the actual countable families and holds even when orbit values repeat. -/
 theorem booleanCornerOrbit_shift (f u : V) :
     booleanCornerOrbit f u = binUnion (sing u) (image (value f) (booleanCornerOrbit f u)) := by
+  classical
+  have he := booleanCornerSequence_equations f u
   apply ext
   intro x
   constructor
   · intro hx
     obtain ⟨n, hn, rfl⟩ := mem_image.mp hx
-    obtain ⟨k, rfl⟩ := mem_omega_iff.mp hn
-    rw [naturalValue_vnat]
-    cases k with
-    | zero => exact mem_binUnion.mpr (Or.inl (mem_sing.mpr rfl))
-    | succ k =>
-      exact mem_binUnion.mpr (Or.inr (mem_image.mpr ⟨booleanCornerIterate f u k,
-        mem_image.mpr ⟨vnat k, vnat_mem_omega k, by rw [naturalValue_vnat]⟩, rfl⟩))
+    by_cases hz : n = empty
+    · rw [hz, he.1]
+      exact mem_binUnion.mpr (Or.inl (mem_sing.mpr rfl))
+    · obtain ⟨m, hm, rfl⟩ := natural_is_successor hn hz
+      rw [he.2 m hm]
+      exact mem_binUnion.mpr (Or.inr
+        (mem_image.mpr ⟨_, mem_image.mpr ⟨m, hm, rfl⟩, rfl⟩))
   · intro hx
     rcases mem_binUnion.mp hx with hx | hx
-    · rw [mem_sing.mp hx]
-      exact mem_image.mpr ⟨vnat 0, vnat_mem_omega 0, by rw [naturalValue_vnat]; rfl⟩
+    · exact mem_image.mpr ⟨empty, empty_mem_omega, (mem_sing.mp hx).trans he.1.symm⟩
     · obtain ⟨y, hy, rfl⟩ := mem_image.mp hx
       obtain ⟨n, hn, rfl⟩ := mem_image.mp hy
-      obtain ⟨k, rfl⟩ := mem_omega_iff.mp hn
-      rw [naturalValue_vnat]
-      exact mem_image.mpr ⟨vnat (k + 1), vnat_mem_omega (k + 1), by rw [naturalValue_vnat]; rfl⟩
+      exact mem_image.mpr ⟨vsucc n, vsucc_mem_omega hn, (he.2 n hn).symm⟩
 
 /-- **Source:** Jech, Chapter 7, countable orbit sum in Exercise 7.28, p.88.
 **Definition:** The uniquely specified supremum of the actual orbit family, when that supremum exists.
@@ -190,10 +197,8 @@ theorem booleanCornerSeries_spec (hc : IsCountablyCompleteBooleanAlgebra hB) {f 
     (hf : IsBooleanCornerEmbedding hB hB f) (hu : u ∈ˢ B) :
     IsBooleanSupremum hB (booleanCornerOrbit f u) (booleanCornerSeries hB f u) ∧
       IsBooleanSupremum hB (ran (booleanCornerSequence f u)) (booleanCornerSeries hB f u) := by
-  have hF : booleanCornerOrbit f u ⊆ˢ B := by
-    intro x hx
-    obtain ⟨n, _, rfl⟩ := mem_image.mp hx
-    exact booleanCornerIterate_mem hf hu (naturalValue n)
+  have hF : booleanCornerOrbit f u ⊆ˢ B :=
+    booleanCornerSequence_range f u ▸ (booleanCornerSequence_function hf hu).2.2
   have hs := booleanSum_spec (hc _ hF (booleanCornerOrbit_countable f u)).1
   exact ⟨hs, (booleanCornerSequence_range f u).symm ▸ hs⟩
 

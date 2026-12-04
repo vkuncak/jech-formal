@@ -89,6 +89,36 @@ inventory and generated reader evidence for textbook-facing changes.
 [Audit requirements](../JECH_SET_THEORY_FORMALIZATION_INSTRUCTIONS_REFINED.md#12-axiom-and-dependency-auditing)
 · [Verification](../README.md#build-and-verify)
 
+## Changes after the Chapter 5 checkpoint
+
+| Chapter | Internal construction and comparison |
+| --- | --- |
+| 2 | Finite tuples and products fold over ordinal domains and agree with the earlier tuple and product notation. Cantor normal forms use finite exponent, coefficient, and partial-sum graphs. Exercise 2.4 proves the restricted Infinity equivalences by ordinal induction and finite counting bijections. Its compatibility theorems still describe individual finite numerals and duplicate-free lists. |
+| 3 | Finite ordinal sequence codes use internal folds and agree with the earlier list codes. The finite cardinal comparisons and orbit injections use actual members of omega. Cofinality is obtained by bounded Separation and Union. |
+| 4 | Signed integers, reduced rationals, and Dedekind reals have native arithmetic laws. Ordered field codes record the operation and order graphs, with exact equality to the earlier codes. The complete ordered-field uniqueness proof extends the native rational embedding from the dense principal cuts. Exercise 4.3 uses ordinal coefficient graphs, actual polynomial evaluation, and the native real field. Cantor cover estimates use finite ordinal induction. Baire-square interleaving uses internal division by two and a bounded bijection graph. Continued-fraction endpoints, convergents, digit search, mesh bounds, inverse reconstruction, and Farey separation use ordinal lengths and cut arithmetic. The ordinal real metric is complete, and extended nonnegative cut arithmetic gives native suprema and series. The interval-cover length proofs and the closed-interval Lebesgue calibration use those operations. |
+| 5 | Vector spaces and linear functionals use bounded operation graphs. A finite span witness is a pair of coefficient and vector graphs with a common finite ordinal domain. Hahn–Banach takes an internal ordered field code with a complete order, and its real instance uses the ordinal cut field. |
+| 6 | The finite rank overhead in the closure arguments is an ordinal parameter. |
+| 7 | Boolean operation graphs give internal quotients, completions, and Stone representations. The density ideal uses ordinal cardinalities, rational proportions, and ordinal thresholds. Exercise 7.10 constructs ordinal orbit graphs and uses the internal parity function. Boolean corner orbits, decreasing-sequence antichains, and the back-and-forth stages use internal omega. |
+| 8 | Stationary trace and cofinality partition arguments use the bounded cofinality witness. |
+| 9 | Countable node recursion, finite-arity Ramsey induction, and specialization use internal indices. The rational tree sequences and Aronszajn specialization use the ordinal rational carrier and comparison, with exact bridges to the earlier order. |
+| 10 | Finite measure sums use set-coded indexing, powerset induction, and ordinal dyadic values. The arbitrary indexed sum uses the ordinal scalar supremum and agrees with the native series on omega. The Vitali representative set and disjoint translate family use ordinal rational shifts and bounded graphs. The finite mass bound and dyadic threshold proof give countability of positive disjoint probability families. |
+| 11 | The projective levels use internal natural indices, and branch limits and separation use internal graphs. |
+
+The overall compiled audit checks the selected construction and theorem roots through their
+types and bodies. A separate representation check for restricted Exercise 2.4 excludes the full
+ConLeche interface as well as Lean numeric and list representations. The Chapter 1 syntax and
+schema machinery remain within the metatheoretic boundary.
+
+The chapter manifests retain the comparison declarations. For any additional migration, review
+the actual textbook entry point as well as the new constructors. A statement with internal input
+and output sets can inherit a host numeric dependency through its carrier, operations, or proof.
+The transitive audit records the checked routes. The continued-fraction action proofs use a faithful
+typed view for ordered-field automation. The published real-facing continued-fraction theorems
+use the exact comparisons with the earlier carrier and metric. The Lebesgue and probability interfaces
+likewise use exact cut and graph comparisons where the earlier measure notation is part of their
+statements. A wider Chapter 9 dependency check also reaches finite numeral lemmas in proofs of
+binary-power comparisons and bounds on small subsets.
+
 ## First-order portability
 
 Chapter 1's formulas and syntax indices describe the axiom schemas at the metatheoretic level.

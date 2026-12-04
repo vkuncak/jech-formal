@@ -53,7 +53,7 @@ variable {V : Type u} [SetTheory V]
 **Rationale:** Characteristic functions count subsets exactly.
 **Formalization:** The total operation is specified on infinite cardinals in the source; its set argument and AC premise are explicit here. -/
 noncomputable def continuum (hAC : AxiomOfChoice V) (k : V) : V :=
-  cardinalPow hAC (vnat 2) k
+  cardinalPow hAC (vsucc (vsucc empty)) k
 
 /-- **Source:** Jech, Chapter 5, the continuum function, p.55.
 **Statement:** Every continuum value is a cardinal.
@@ -144,7 +144,7 @@ contradict one another.
 **Formalization:** The diagonal theorem and the infinite-square bijection discharge the entire strict comparison. -/
 theorem continuum_cofinality_gt (hAC : AxiomOfChoice V) {k : V} (hk : IsCardinal k)
     (hω : (omega : V) ⊆ˢ k) : k ∈ˢ cofinality (continuum hAC k) :=
-  cofinality_cardinalPow_gt hAC hk hω (CardinalLE.refl (vnat 2))
+  cofinality_cardinalPow_gt hAC hk hω (CardinalLE.refl (vsucc (vsucc empty)))
 
 /-- **Source:** Jech, Chapter 5, Generalized Continuum Hypothesis, p.55.
 **Definition:** GCH says that each infinite cardinal has the least continuum value allowed by Cantor's theorem.
@@ -252,7 +252,7 @@ theorem continuum_eq_gimel_of_regular (hAC : AxiomOfChoice V) {k : V}
   unfold gimel
   rw [hk.2.2]
   exact (cardinalPow_eq_binary hAC hk.1 hk.2.1
-    (Subset.trans (ordinal_omega.subset_of_mem (vnat_mem_omega 2)) hk.2.1) (Subset.refl k)).symm
+    (Subset.trans (ordinal_omega.subset_of_mem (vsucc_mem_omega (vsucc_mem_omega empty_mem_omega))) hk.2.1) (Subset.refl k)).symm
 
 /-- **Source:** Jech, Chapter 5, Corollary 5.18(i), p.56.
 **Statement:** Continuum equals gimel at every infinite successor cardinal.
@@ -312,7 +312,7 @@ theorem gch_power_of_base_le (hAC : AxiomOfChoice V)
     (hωk : (omega : V) ⊆ˢ k) (hωl : (omega : V) ⊆ˢ l) (hkl : k ⊆ˢ l) :
     cardinalPow hAC k l = cardinalSuccessor l := by
   rw [cardinalPow_eq_binary hAC hl hωl
-    (Subset.trans (ordinal_omega.subset_of_mem (vnat_mem_omega 2)) hωk) hkl]
+    (Subset.trans (ordinal_omega.subset_of_mem (vsucc_mem_omega (vsucc_mem_omega empty_mem_omega))) hωk) hkl]
   exact hGCH l hl hωl
 
 /-- **Source:** Jech, Chapter 5, Theorem 5.15(ii), p.55.

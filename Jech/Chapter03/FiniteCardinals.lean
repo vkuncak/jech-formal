@@ -6,9 +6,13 @@ import Jech.Chapter02.CantorNormalFormBridge
 # Finite cardinals and the first infinite cardinal
 
 A finite counting bijection labels every member of a set with exactly one
-natural ordinal. The same set cannot receive two different finite counts:
-an injection from an $n$-element list into an $m$-element list forces
-$n\le m$, so bijections force equality of the two lengths.
+index in a natural ordinal. An injection between two natural ordinals
+forces inclusion of the source in the target. To see this, remove the
+last source index and free its image. If an earlier index mapped to the
+last target point, send that earlier index to the freed point. This gives
+an injection between the predecessors, to which induction applies.
+Injections in both directions therefore force the counting ordinals to
+be equal.
 
 Consequently every natural ordinal is already the least ordinal of its
 cardinality. In the terminology of this chapter, every natural ordinal is
@@ -19,11 +23,9 @@ one of its members would make $\omega$ finite, contrary to Chapter 1.
 Thus $\omega$ is the first infinite cardinal. More generally, an ordinal
 is infinite exactly when it contains every natural ordinal.
 
-The finite lists used below are finite descriptions of internal sets.
-Exercise 2.4 established their equivalence to actual set-coded counting
-bijections, and the connecting theorem identifies that predicate with the
-original Chapter 1 definition. This chapter reuses that checked bridge;
-it does not redefine finiteness as an external data structure.
+Exercise 2.4 also permits comparison with duplicate-free finite
+enumerations. The list and numeral formulations below record those
+comparisons for callers that present finite sets in this way.
 -/
 
 namespace Jech.Chapter03
@@ -84,24 +86,71 @@ theorem injection_enumeration_length_le {A B f : V} {l k : List V}
   rwa [List.length_map] at hlen
 
 /-- **Source:** Jech, Chapter 3, finite cardinal ordering, p. 27.
+**Statement:** One natural ordinal injects into another exactly when it is included in it.
+**Proof:** For successor domains, free the value at the last source position.
+If an earlier position uses the last target value, move its image to the
+freed value. Induction compares the two predecessor ordinals.
+**Formalization:** The shortened injection is an actual graph, and the induction is on omega. -/
+theorem natural_cardinalLE_iff_subset {m n : V} (hm : m ∈ˢ (omega : V))
+    (hn : n ∈ˢ (omega : V)) : CardinalLE m n ↔ m ⊆ˢ n := by
+  refine ⟨?_, cardinalLE_of_subset⟩
+  classical
+  intro hinj
+  refine natural_induction (fun n => ∀ m, m ∈ˢ (omega : V) → CardinalLE m n → m ⊆ˢ n)
+    ?_ ?_ hn m hm hinj
+  · rintro k _ ⟨f, hf⟩ x hx
+    exact (not_mem_empty _ (function_value_mem hf.1 hx)).elim
+  · rintro k hk ih m hm ⟨f, hf⟩
+    by_cases hz : m = empty
+    · exact hz.symm ▸ empty_subset _
+    obtain ⟨j, hj, rfl⟩ := natural_is_successor hm hz
+    let a := value f j
+    let G := fun x : V => if value f x = k then a else value f x
+    have hl : a ∈ˢ vsucc k := function_value_mem hf.1 (self_mem_vsucc j)
+    have hearlier {x : V} (hx : x ∈ˢ j) : x ∈ˢ vsucc j := mem_vsucc.mpr (Or.inl hx)
+    have hne {x : V} (hx : x ∈ˢ j) : value f x ≠ a := by
+      intro he
+      have h := hf.value_injective (hearlier hx) (self_mem_vsucc j) he
+      exact (ordinal_natural hj).not_mem_self (h ▸ hx)
+    have hG {x : V} (hx : x ∈ˢ j) : G x ∈ˢ k := by
+      have hv := function_value_mem hf.1 (hearlier hx)
+      by_cases he : value f x = k
+      · simp only [G, ite_eq_left he]
+        rcases mem_vsucc.mp hl with ha | ha
+        · exact ha
+        · exact (hne hx (he.trans ha.symm)).elim
+      · simp only [G, ite_eq_right he]
+        exact (mem_vsucc.mp hv).resolve_right he
+    have hsmall : CardinalLE j k := by
+      refine ⟨graph j G, graph_isInjectionFrom (fun _ hx => hG hx) ?_⟩
+      intro x y hx hy he
+      apply hf.value_injective (hearlier hx) (hearlier hy)
+      by_cases hX : value f x = k
+      · by_cases hY : value f y = k
+        · exact hX.trans hY.symm
+        · simp only [G, ite_eq_left hX, ite_eq_right hY] at he
+          exact (hne hy he.symm).elim
+      · by_cases hY : value f y = k
+        · simp only [G, ite_eq_right hX, ite_eq_left hY] at he
+          exact (hne hx he).elim
+        · simpa only [G, ite_eq_right hX, ite_eq_right hY] using he
+    rcases ((ordinal_natural hj).subset_iff (ordinal_natural hk)).mp (ih j hj hsmall) with he | h
+    · exact he.symm ▸ Subset.refl _
+    · exact Subset.trans ((ordinal_natural hk).succ_subset_iff.mpr h)
+        (fun x hx => mem_vsucc.mpr (Or.inl hx))
+
+/-- **Source:** Jech, Chapter 3, finite cardinal ordering, p. 27.
 **Statement:** An internal injection between two natural numerals exists
 exactly when their external finite indices are ordered.
-**Proof:** Finite enumeration bounds prove necessity; ordinal inclusion
-supplies the converse injection.
-**Formalization:** Cardinal comparison continues to use set-coded injections. -/
+**Proof:** The internal injection comparison gives ordinal inclusion,
+and the numeral comparison identifies inclusion with the external order.
+**Formalization:** This is a compatibility theorem for numeral indices. -/
 theorem vnat_cardinalLE_iff {n k : Nat} :
     CardinalLE (vnat n : V) (vnat k) ↔ n ≤ k := by
-  constructor
-  · rintro ⟨f, hf⟩
-    obtain ⟨l, hl, hlen, henum⟩ := vnat_enumeration (V := V) n
-    obtain ⟨t, _, hten, htenum⟩ := vnat_enumeration (V := V) k
-    have h := injection_enumeration_length_le hf hl henum htenum
-    rwa [hlen, hten] at h
-  · intro hnk
-    apply cardinalLE_of_subset
-    intro x hx
-    obtain ⟨i, hi, rfl⟩ := mem_finiteOrdinal_iff.mp hx
-    exact finiteOrdinal_mem_iff.mpr (Nat.lt_of_lt_of_le hi hnk)
+  rw [natural_cardinalLE_iff_subset (vnat_mem_omega n) (vnat_mem_omega k),
+    (ordinal_natural (vnat_mem_omega n)).subset_iff (ordinal_natural (vnat_mem_omega k)),
+    finiteOrdinal_eq_iff, finiteOrdinal_mem_iff]
+  exact ⟨fun h => h.elim (fun he => he ▸ Nat.le_refl _) Nat.le_of_lt, Nat.eq_or_lt_of_le⟩
 
 /-- **Source:** Jech, Chapter 3, finite cardinal agreement, p. 27.
 **Statement:** Two natural numerals are equinumerous exactly when their
@@ -121,14 +170,15 @@ theorem vnat_equinumerous_iff {n k : Nat} :
 
 /-- **Source:** Jech, Chapter 3, finite cardinal agreement, p. 27.
 **Statement:** Natural ordinals are equinumerous exactly when they are equal.
-**Proof:** Represent each by its unique finite external index and use the
-finite cardinal comparison just proved.
-**Formalization:** States the book's conclusion using internal natural ordinals. -/
+**Proof:** A bijection and its inverse give mutually including natural ordinals.
+**Formalization:** Both comparisons use actual internal injection graphs. -/
 theorem naturals_equinumerous_iff_eq {n k : V} (hn : n ∈ˢ (omega : V))
     (hk : k ∈ˢ (omega : V)) : EquinumerousSets n k ↔ n = k := by
-  obtain ⟨i, rfl⟩ := mem_omega_iff.mp hn
-  obtain ⟨j, rfl⟩ := mem_omega_iff.mp hk
-  rw [vnat_equinumerous_iff, finiteOrdinal_eq_iff]
+  refine ⟨fun h => Subset.antisymm ?_ ?_, ?_⟩
+  · exact (natural_cardinalLE_iff_subset hn hk).mp h.cardinalLE
+  · exact (natural_cardinalLE_iff_subset hk hn).mp h.symm.cardinalLE
+  · rintro rfl
+    exact EquinumerousSets.refl _
 
 /-- **Source:** Jech, Chapter 3, finite cardinals, p. 29.
 **Statement:** Every natural ordinal is a cardinal.

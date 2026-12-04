@@ -1,4 +1,4 @@
-import Jech.Chapter09.CountableNodeRecursion
+import Jech.Chapter09.RationalLimitBranches
 import Jech.Chapter09.RationalSupremumLabels
 
 /-!
@@ -71,14 +71,14 @@ theorem rational_limit_exact_supremum (hAC : AxiomOfChoice V) {T a x r : V}
       vsucc (dom s) ∈ˢ a → sequenceAppend s (dom s) v ∈ˢ T)
     (hx : x ∈ˢ T) (hxr : HasRationalSequenceGap x r) :
     ∃ y, IsRationalTreeSequence y a ∧ x ⊆ˢ y ∧
-      IsRationalSequenceUpper y r ∧ rationalSequenceSup y = rationalReal r ∧
+      IsRationalSequenceUpper y r ∧ rationalSequenceSup y = rationalOrdinalReal r ∧
       ∀ b, b ∈ˢ a → restrict y b ∈ˢ T := by
   classical
   obtain ⟨e, he⟩ := projectsOnto_of_cardinalLE hcount.cardinalLE ⟨dom x, (hT.nodes x hx).1⟩
-  obtain ⟨j, hj⟩ := (rational_countable (V := V)).symm
+  obtain ⟨j, hj⟩ := (treeRational_countable (V := V)).symm
   let S := sep T (fun s => HasRationalSequenceGap s r)
   let E := fun n s t : V => s ⊆ˢ t ∧ value e n ∈ˢ dom t ∧
-    (RationalLT (value j n) r → ∃ i, i ∈ˢ dom t ∧ RationalLT (value j n) (value t i))
+    (TreeRationalLT (value j n) r → ∃ i, i ∈ˢ dom t ∧ TreeRationalLT (value j n) (value t i))
   have hserial : ∀ n, n ∈ˢ omega → ∀ s, s ∈ˢ S → ∃ t, t ∈ˢ S ∧ E n s t := by
     intro n hn s hs
     have hs' := mem_sep.mp hs
@@ -88,13 +88,13 @@ theorem rational_limit_exact_supremum (hAC : AxiomOfChoice V) {T a x r : V}
     have hzs := (mem_rationalTreeSequences.mp (hT.nodes z hz).2).1
     have hv : ∃ v, HasRationalSequenceGap z v ∧
         HasRationalSequenceGap (sequenceAppend z (dom z) v) r ∧
-        (RationalLT (value j n) r → RationalLT (value j n) v) := by
-      by_cases hpr : RationalLT (value j n) r
+        (TreeRationalLT (value j n) r → TreeRationalLT (value j n) v) := by
+      by_cases hpr : TreeRationalLT (value j n) r
       · obtain ⟨v, hgv, hgr, hpv⟩ := rational_append_above_below hzs hzr
           (function_value_mem hj.1 hn) hpr
         exact ⟨v, hgv, hgr, fun _ => hpv⟩
       · obtain ⟨v, hgv, hgr, _⟩ := rational_append_above_below hzs hzr
-          rational_orderedField.zero_mem hzr.upper.2.1
+          rationalOrdinalZero_mem hzr.upper.2.1
         exact ⟨v, hgv, hgr, fun h => (hpr h).elim⟩
     obtain ⟨v, hgv, hgr, hpv⟩ := hv
     have ht := hzs.append hgv
@@ -140,21 +140,24 @@ theorem rational_limit_exact_supremum (hAC : AxiomOfChoice V) {T a x r : V}
   have hupper : IsRationalSequenceUpper (sUnion C) r :=
     rationalSequenceUpper_union (fun s hs => (hC s hs).function.1) hc
       ⟨value f empty, hN empty empty_mem_omega⟩ (fun s hs => (hCnode s hs).2.upper)
-  have hsup : rationalSequenceSup (sUnion C) = rationalReal r := by
+  have hsup : rationalSequenceSup (sUnion C) = rationalOrdinalReal r := by
     apply Subset.antisymm (rationalSequenceSup_le_upper hy hupper)
     intro p hp
-    have hpr := mem_rationalReal.mp hp
+    have hpr := mem_principalCut.mp hp
     obtain ⟨n, hn⟩ := mem_ran.mp (hj.2.2.symm ▸ hpr.1)
     have hnω : n ∈ˢ omega := hj.1.2.1 ▸ mem_dom.mpr ⟨p, hn⟩
     have hpass := (hnext n hnω).2.2
     rw [value_eq_of_pair hj.1.1 hn] at hpass
-    obtain ⟨i, hi, hpi⟩ := hpass hpr.2
+    obtain ⟨i, hi, hpi⟩ := hpass ((treeRationalLT_iff hpr.1 hxr.1).mpr hpr.2)
     have htC := hN (vsucc n) (vsucc_mem_omega hnω)
     have htunion : value f (vsucc n) ⊆ˢ sUnion C :=
       fun z hz => mem_sUnion.mpr ⟨value f (vsucc n), htC, hz⟩
     have heval := ((function_subset_iff (hC _ htC).function.1 hy.function.1).mp htunion).2 i hi
     rw [heval] at hpi
-    exact rationalSequenceSup_value_le (dom_mono htunion i hi) p (mem_rationalReal.mpr ⟨hpr.1, hpi⟩)
+    have hiU := dom_mono htunion i hi
+    have hvi := function_value_mem hy.function (hy.function.2.1 ▸ hiU)
+    exact rationalSequenceSup_value_le hiU p (mem_principalCut.mpr
+      ⟨hpr.1, (treeRationalLT_iff hpr.1 hvi).mp hpi⟩)
   refine ⟨sUnion C, hy, ?_, hupper, hsup, ?_⟩
   · intro p hp
     exact mem_sUnion.mpr ⟨value f empty, hN empty empty_mem_omega, hzero.symm ▸ hp⟩
@@ -180,7 +183,7 @@ theorem rational_limit_rational_supremum (hAC : AxiomOfChoice V) {T a x q : V}
       HasRationalSequenceGap y q ∧ (∀ b, b ∈ˢ a → restrict y b ∈ˢ T) ∧
       HasRationalSupremum y := by
   obtain ⟨hqm, r₀, hr₀, hr₀q⟩ := hq
-  obtain ⟨r, hr, hr₀r, hrq⟩ := rational_between hr₀.1 hqm hr₀q
+  obtain ⟨r, hr, hr₀r, hrq⟩ := treeRational_between hr₀.1 hqm hr₀q
   have hxr : HasRationalSequenceGap x r := ⟨hr, r₀, hr₀, hr₀r⟩
   obtain ⟨y, hy, hxy, hyr, hsup, hp⟩ :=
     rational_limit_exact_supremum hAC hT ha hcount happend hx hxr

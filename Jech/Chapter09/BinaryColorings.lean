@@ -138,14 +138,14 @@ theorem pairDifference_upair (a f g : V) :
 **Rationale:** At one coordinate only two values are available, which obstructs a monochromatic triangle.
 **Formalization:** The coloring is an actual graph on the actual two-subset family of the internal function space. -/
 noncomputable def firstDifferenceColoring (a : V) : V :=
-  graph (subsetsOfSize (functionSet a (vnat 2)) (vnat 2)) (pairDifference a)
+  graph (subsetsOfSize (functionSet a (vsucc (vsucc empty))) (vsucc (vsucc empty))) (pairDifference a)
 
 /-- **Source:** Jech, Chapter 9, typing of the coloring in Lemma 9.3, p.110.
 **Statement:** The first-difference graph colors pairs of binary a-functions by members of a.
 **Proof:** Represent a two-element subset by two distinct functions and apply the least-difference specification.
 **Formalization:** The empty ordinal boundary is included: its one-point function carrier has no pairs. -/
 theorem firstDifferenceColoring_isColoring {a : V} (ha : IsOrdinal a) :
-    IsColoring (firstDifferenceColoring a) (functionSet a (vnat 2)) (vnat 2) a := by
+    IsColoring (firstDifferenceColoring a) (functionSet a (vsucc (vsucc empty))) (vsucc (vsucc empty)) a := by
   apply graph_isFunctionFrom
   intro X hX
   obtain ⟨f, hf, g, hg, hfg, rfl⟩ := mem_subsetsOfSize_two.mp hX
@@ -157,14 +157,14 @@ theorem firstDifferenceColoring_isColoring {a : V} (ha : IsOrdinal a) :
 **Proof:** Evaluate the graph and apply the unordered-pair identity.
 **Formalization:** Membership in the binary function carrier is explicit for both inputs. -/
 theorem value_firstDifferenceColoring {a f g : V}
-    (hf : f ∈ˢ functionSet a (vnat 2)) (hg : g ∈ˢ functionSet a (vnat 2)) (hfg : f ≠ g) :
+    (hf : f ∈ˢ functionSet a (vsucc (vsucc empty))) (hg : g ∈ˢ functionSet a (vsucc (vsucc empty))) (hfg : f ≠ g) :
     value (firstDifferenceColoring a) (upair f g) = firstDifference a f g := by
   unfold firstDifferenceColoring
   rw [value_graph_on _ _ (mem_subsetsOfSize_two.mpr ⟨f, hf, g, hg, hfg, rfl⟩)]
   exact pairDifference_upair a f g
 
-private theorem three_binary_values {x y z : V} (hx : x ∈ˢ (vnat 2 : V))
-    (hy : y ∈ˢ (vnat 2 : V)) (hz : z ∈ˢ (vnat 2 : V)) :
+private theorem three_binary_values {x y z : V} (hx : x ∈ˢ (vsucc (vsucc empty) : V))
+    (hy : y ∈ˢ (vsucc (vsucc empty) : V)) (hz : z ∈ˢ (vsucc (vsucc empty) : V)) :
     x = y ∨ x = z ∨ y = z := by
   rcases mem_two_iff.mp hx with rfl | rfl <;>
     rcases mem_two_iff.mp hy with rfl | rfl <;>
@@ -175,8 +175,8 @@ private theorem three_binary_values {x y z : V} (hx : x ∈ˢ (vnat 2 : V))
 **Proof:** At a shared pair color their three values would be pairwise unequal, contradicting that only zero and one are available.
 **Formalization:** This is the actual internal graph coloring, not an external replacement relation. -/
 theorem firstDifferenceColoring_no_triangle {a f g h : V} (ha : IsOrdinal a)
-    (hf : f ∈ˢ functionSet a (vnat 2)) (hg : g ∈ˢ functionSet a (vnat 2))
-    (hh : h ∈ˢ functionSet a (vnat 2)) (hfg : f ≠ g) (hfh : f ≠ h) (hgh : g ≠ h) :
+    (hf : f ∈ˢ functionSet a (vsucc (vsucc empty))) (hg : g ∈ˢ functionSet a (vsucc (vsucc empty)))
+    (hh : h ∈ˢ functionSet a (vsucc (vsucc empty))) (hfg : f ≠ g) (hfh : f ≠ h) (hgh : g ≠ h) :
     ¬ (value (firstDifferenceColoring a) (upair f g) =
         value (firstDifferenceColoring a) (upair f h) ∧
       value (firstDifferenceColoring a) (upair f g) =
@@ -207,14 +207,14 @@ private theorem infinite_has_point {A : V} (hA : InfiniteSet A) : ∃ x, x ∈ˢ
 **Proof:** Choose three distinct members by removing one and then two points, and contradict the triangle obstruction.
 **Formalization:** Only finitely many individual witnesses are used; no Choice principle is needed. -/
 theorem firstDifferenceColoring_no_infinite {a H : V} (ha : IsOrdinal a)
-    (hH : H ⊆ˢ functionSet a (vnat 2)) (hinf : InfiniteSet H) :
-    ¬ IsHomogeneousOn (firstDifferenceColoring a) H (vnat 2) := by
+    (hH : H ⊆ˢ functionSet a (vsucc (vsucc empty))) (hinf : InfiniteSet H) :
+    ¬ IsHomogeneousOn (firstDifferenceColoring a) H (vsucc (vsucc empty)) := by
   intro hhom
   obtain ⟨f, hf⟩ := infinite_has_point hinf
   obtain ⟨g, hg⟩ := infinite_has_point (infinite_diff_finite hinf (finiteSet_singleton f))
   have hgH := (mem_diff.mp hg).1
   have hfg : f ≠ g := fun he => (mem_diff.mp hg).2 (mem_sing.mpr he.symm)
-  have hpair : FiniteSet (upair f g) := ⟨vnat 2, vnat_mem_omega 2, hasSize_upair hfg⟩
+  have hpair : FiniteSet (upair f g) := ⟨(vsucc (vsucc empty)), (vsucc_mem_omega (vsucc_mem_omega empty_mem_omega)), hasSize_upair hfg⟩
   obtain ⟨h, hh⟩ := infinite_has_point (infinite_diff_finite hinf hpair)
   have hhH := (mem_diff.mp hh).1
   have hfh : f ≠ h := fun he => (mem_diff.mp hh).2 (mem_upair.mpr (Or.inl he.symm))
@@ -230,7 +230,7 @@ theorem firstDifferenceColoring_no_infinite {a H : V} (ha : IsOrdinal a)
 **Proof:** The first-difference coloring has no infinite homogeneous subset.
 **Formalization:** This stronger carrier theorem assumes only that a is an ordinal. -/
 theorem not_partitionRelation_binary_functions {a : V} (ha : IsOrdinal a) :
-    ¬ PartitionRelation (functionSet a (vnat 2)) omega (vnat 2) a := by
+    ¬ PartitionRelation (functionSet a (vsucc (vsucc empty))) omega (vsucc (vsucc empty)) a := by
   intro h
   obtain ⟨H, hH, hCountable, hhom⟩ := h (firstDifferenceColoring a) (firstDifferenceColoring_isColoring ha)
   exact firstDifferenceColoring_no_infinite ha hH
@@ -241,9 +241,9 @@ theorem not_partitionRelation_binary_functions {a : V} (ha : IsOrdinal a) :
 **Proof:** Transfer the supposed relation from the cardinal representative to the actual binary function set, contradicting its explicit coloring.
 **Formalization:** AC is explicit only through the canonical cardinality representative; the countercoloring itself is choice-free. -/
 theorem negative_binary_partition (hAC : AxiomOfChoice V) {k : V} (hk : IsOrdinal k) :
-    ¬ PartitionRelation (continuum hAC k) omega (vnat 2) k := by
+    ¬ PartitionRelation (continuum hAC k) omega (vsucc (vsucc empty)) k := by
   intro h
-  have he : EquinumerousSets (functionSet k (vnat 2)) (continuum hAC k) :=
+  have he : EquinumerousSets (functionSet k (vsucc (vsucc empty))) (continuum hAC k) :=
     cardinality_equinumerous hAC _
   exact not_partitionRelation_binary_functions hk
     ((partitionRelation_congr_source he).mpr h)
@@ -285,7 +285,7 @@ def BinaryLexLT (a f g : V) : Prop :=
 **Proof:** The earlier of two comparison coordinates decides transitivity, and the first-difference theorem supplies trichotomy.
 **Formalization:** All order laws are carrier-restricted and the carrier remains the internal functionSet. -/
 theorem binaryLex_linearOrder {a : V} (ha : IsOrdinal a) :
-    IsLinearOrderOn (BinaryLexLT a) (functionSet a (vnat 2)) where
+    IsLinearOrderOn (BinaryLexLT a) (functionSet a (vsucc (vsucc empty))) where
   irrefl _ := by
     rintro ⟨i, _, _, hzero, hone⟩
     exact natural_ne_vsucc empty_mem_omega (hzero.symm.trans hone)

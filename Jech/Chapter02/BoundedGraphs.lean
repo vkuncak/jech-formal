@@ -73,4 +73,18 @@ theorem value_boundedGraph {A B a : V} {F : V → V} (ha : a ∈ˢ A) (hb : F a 
     exact (kpair_mem_boundedGraph.mp hb).2.2.trans (kpair_mem_boundedGraph.mp hc).2.2.symm
   · exact kpair_mem_boundedGraph.mpr ⟨ha, hb, rfl⟩
 
+/-- **Source:** Jech, Chapter 1, functions, Separation and Replacement, pp. 8, 13.
+**Statement:** For an assignment whose outputs stay in the codomain, the bounded
+graph equals the graph formed by Replacement.
+**Proof:** Both graphs have the same domain and agree at every member.
+**Formalization:** This compares the two constructions by equality of internal sets. -/
+theorem boundedGraph_eq_graph {A B : V} {F : V → V}
+    (hF : ∀ a, a ∈ˢ A → F a ∈ˢ B) : boundedGraph A B F = graph A F := by
+  have hf := boundedGraph_isFunctionFrom hF
+  apply function_ext hf.1 (graph_isFunction A F) (hf.2.1.trans (dom_graph A F).symm)
+  intro a ha
+  rw [hf.2.1] at ha
+  exact (value_boundedGraph ha (hF a ha)).trans
+    (value_eq_of_pair (graph_isFunction A F) (kpair_mem_graph.mpr ⟨ha, rfl⟩)).symm
+
 end Jech.Chapter02

@@ -86,7 +86,7 @@ theorem largeTreeCones_chain {r : V → V → Prop} {T k e H : V}
     (hk : IsCardinal k) (hω : (omega : V) ⊆ˢ k)
     (hT : IsTreeOn r T) (he : IsInjectionFrom e T k)
     (hh : ∀ t, t ∈ˢ T → nodeHeight r T t ∈ˢ k) (hH : H ⊆ˢ T)
-    (hhom : IsHomogeneousOn (orderAgreementColoring (TreeLexLT r T k e) T e) H (vnat 2)) :
+    (hhom : IsHomogeneousOn (orderAgreementColoring (TreeLexLT r T k e) T e) H (vsucc (vsucc empty))) :
     IsChainOn r T (largeTreeCones r T H k) := by
   have hlin := treeLex_linearOrder hT hk.ordinal he hh
   have hsep : ∀ x, x ∈ˢ largeTreeCones r T H k →
@@ -159,7 +159,7 @@ theorem lemma_9_26_i (hAC : AxiomOfChoice V) {k : V} (hk : IsWeaklyCompactCardin
   have heinj : IsInjectionFrom e T k := ⟨he.1, he.2.1⟩
   have hh : ∀ t, t ∈ˢ T → nodeHeight r T t ∈ˢ k :=
     fun t ht => hheight ▸ nodeHeight_mem_treeHeight ht
-  have hpart : PartitionRelation T k (vnat 2) (vnat 2) :=
+  have hpart : PartitionRelation T k (vsucc (vsucc empty)) (vsucc (vsucc empty)) :=
     hk.2.2.mono_source (show EquinumerousSets T k from ⟨e, he⟩).symm.cardinalLE
   obtain ⟨H, hH, hsize, hhom⟩ := hpart
     (orderAgreementColoring (TreeLexLT r T k e) T e)
@@ -190,7 +190,7 @@ theorem weaklyCompact_iff_inaccessible_treeProperty (hAC : AxiomOfChoice V) {k :
 **Formalization:** Cardinality of the color carrier is an explicit internal comparison, including finite and empty carriers. -/
 theorem IsWeaklyCompactCardinal.pair_partition (hAC : AxiomOfChoice V) {k I : V}
     (hk : IsWeaklyCompactCardinal k) (hI : CardinalLT I k) :
-    PartitionRelation k k (vnat 2) I :=
+    PartitionRelation k k (vsucc (vsucc empty)) I :=
   treeProperty_pair_partition hAC (hk.inaccessible hAC) (lemma_9_26_i hAC hk) hI
 
 end Jech.Chapter09

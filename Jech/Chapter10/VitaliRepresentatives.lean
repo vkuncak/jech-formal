@@ -1,3 +1,4 @@
+import Jech.Chapter10.OrdinalVitaliRepresentatives
 import Jech.Chapter10.RealTranslations
 import Jech.Chapter04.UnitInterval
 import Jech.Chapter05.Zorn
@@ -69,17 +70,39 @@ open Jech.Chapter04 Jech.Chapter05
 universe u
 variable {V : Type u} [SetTheory V]
 
+/-- **Source:** Jech, Chapter 10, rational differences in Exercise 10.1, p. 137.
+**Statement:** The ordinal rational real image equals the existing rational real image.
+**Proof:** The rational carriers agree, and each ordinal principal cut equals the corresponding existing principal cut.
+**Formalization:** This identifies the actual internal images. -/
+theorem ordinalRationalReals_eq : (ordinalRationalReals : V) = rationalRealImage := by
+  have hQ := rationalOrdinalSet_eq_rationalSet (V := V)
+  apply ext
+  intro x
+  constructor
+  · intro hx
+    obtain ⟨q, hq, rfl⟩ := mem_image.mp hx
+    have hq' : q ∈ˢ rationalSet := hQ ▸ hq
+    exact mem_image.mpr ⟨q, hq', rationalOrdinalReal_eq_rationalReal hq'⟩
+  · intro hx
+    obtain ⟨q, hq, rfl⟩ := mem_image.mp hx
+    exact mem_image.mpr ⟨q, hQ.symm ▸ hq, (rationalOrdinalReal_eq_rationalReal hq).symm⟩
+
+/-- **Source:** Jech, Chapter 10, the unit interval in Exercise 10.1, p. 137.
+**Statement:** The ordinal unit interval is the existing real unit interval.
+**Proof:** The real carrier and its endpoints agree exactly.
+**Formalization:** Both intervals are Separation sets with the same inclusions. -/
+theorem ordinalUnitInterval_eq : (ordinalUnitInterval : V) = unitInterval := by
+  simp only [ordinalUnitInterval, unitInterval, realOrdinalSet_eq_realSet,
+    realOrdinalZero_eq, realOrdinalOne_eq]
+
 /-- **Source:** Jech, Chapter 10, rational differences in Exercise 10.1, p.137.
 **Statement:** Negating an embedded rational real gives another embedded rational real.
 **Proof:** Decode its rational code and use preservation of rational negation.
 **Formalization:** Closure concerns the existing internal rational-real image. -/
 theorem rationalRealImage_neg {x : V} (hx : x ∈ˢ (rationalRealImage : V)) :
     realNeg x ∈ˢ rationalRealImage := by
-  obtain ⟨q, hq, rfl⟩ := mem_image.mp hx
-  obtain ⟨r, rfl⟩ := mem_rationalSet.mp hq
-  change realNeg (realOfRat r : V) ∈ˢ rationalRealImage
-  rw [realNeg_realOfRat]
-  exact mem_image.mpr ⟨rationalCode (-r), rationalCode_mem (-r), rfl⟩
+  have hx' : x ∈ˢ ordinalRationalReals := (ordinalRationalReals_eq (V := V)).symm ▸ hx
+  simpa only [realOrdinalNeg_eq, ordinalRationalReals_eq] using ordinalRationalReals_neg hx'
 
 /-- **Source:** Jech, Chapter 10, rational-difference relation in Exercise 10.1, p.137.
 **Statement:** Rationality of a difference is symmetric in its two real inputs.
@@ -88,8 +111,11 @@ theorem rationalRealImage_neg {x : V} (hx : x ∈ˢ (rationalRealImage : V)) :
 theorem rational_difference_symm {x y : V} (hx : x ∈ˢ (realSet : V))
     (hy : y ∈ˢ realSet) (h : realSub x y ∈ˢ rationalRealImage) :
     realSub y x ∈ˢ rationalRealImage := by
-  have hn := rationalRealImage_neg h
-  rwa [realNeg_sub hx hy] at hn
+  have hx' : x ∈ˢ realOrdinalSet := (realOrdinalSet_eq_realSet (V := V)).symm ▸ hx
+  have hy' : y ∈ˢ realOrdinalSet := (realOrdinalSet_eq_realSet (V := V)).symm ▸ hy
+  have h' : realOrdinalSub x y ∈ˢ ordinalRationalReals := by
+    simpa only [realOrdinalSub_eq, ordinalRationalReals_eq] using h
+  simpa only [realOrdinalSub_eq, ordinalRationalReals_eq] using ordinalRationalDifference_symm hx' hy' h'
 
 /-- **Source:** Jech, Chapter 10, separation property in Exercise 10.1, p.137.
 **Definition:** A rationally separated set identifies any two of its points whose difference is rational.
@@ -106,6 +132,24 @@ def IsVitaliRepresentative (M : V) : Prop :=
   M ⊆ˢ unitInterval ∧ IsRationallySeparated M ∧
     ∀ N, N ⊆ˢ unitInterval → IsRationallySeparated N → M ⊆ˢ N → N = M
 
+/-- **Source:** Jech, Chapter 10, rational separation in Exercise 10.1, p. 137.
+**Statement:** Ordinal rational separation agrees with the existing separation predicate.
+**Proof:** The differences and rational real carriers agree exactly.
+**Formalization:** Each predicate tests the same pairs of the given internal set. -/
+theorem isOrdinalRationallySeparated_iff {M : V} :
+    IsOrdinalRationallySeparated M ↔ IsRationallySeparated M := by
+  simp only [IsOrdinalRationallySeparated, IsRationallySeparated, realOrdinalSub_eq,
+    ordinalRationalReals_eq]
+
+/-- **Source:** Jech, Chapter 10, representative sets in Exercise 10.1, p. 137.
+**Statement:** The ordinal and existing Vitali representative predicates agree.
+**Proof:** Their unit intervals and separation predicates agree, including on every candidate extension.
+**Formalization:** The equivalence leaves the representative set itself unchanged. -/
+theorem isOrdinalVitaliRepresentative_iff {M : V} :
+    IsOrdinalVitaliRepresentative M ↔ IsVitaliRepresentative M := by
+  simp only [IsOrdinalVitaliRepresentative, IsVitaliRepresentative, ordinalUnitInterval_eq,
+    isOrdinalRationallySeparated_iff]
+
 /-- **Source:** Jech, Chapter 10, existence of the maximal set used in Exercise 10.1, p.137.
 **Statement:** Under AC an actual Vitali representative subset of the unit interval exists.
 **Proof:** Apply the proved Zorn theorem to the bounded family of separated subsets; unions of chains preserve separation.
@@ -113,44 +157,8 @@ def IsVitaliRepresentative (M : V) : Prop :=
 **Axiom note:** The explicit AC hypothesis is consumed by Zorn's lemma. -/
 theorem exists_vitaliRepresentative (hAC : AxiomOfChoice V) :
     ∃ M : V, IsVitaliRepresentative M := by
-  classical
-  let P := sep (power (unitInterval : V)) IsRationallySeparated
-  let r := fun A B : V => A ⊆ˢ B ∧ A ≠ B
-  have hr : IsStrictOrderOn r P := by
-    refine ⟨fun _ h => h.2 rfl, ?_⟩
-    intro A B C _ _ _ hAB hBC
-    refine ⟨Subset.trans hAB.1 hBC.1, ?_⟩
-    intro he
-    exact hAB.2 (Subset.antisymm hAB.1 (he.symm ▸ hBC.1))
-  have hne : ∃ A, A ∈ˢ P := by
-    refine ⟨empty, mem_sep.mpr ⟨mem_power.mpr (empty_subset _), ?_⟩⟩
-    intro x hx
-    exact (not_mem_empty x hx).elim
-  have hchains : HasChainUpperBounds r P := by
-    intro C hC
-    have hU : sUnion C ⊆ˢ unitInterval := by
-      intro x hx
-      obtain ⟨A, hA, hxA⟩ := mem_sUnion.mp hx
-      exact mem_power.mp (mem_sep.mp (hC.1 A hA)).1 x hxA
-    have hsep : IsRationallySeparated (sUnion C) := by
-      intro x hx y hy hxy
-      obtain ⟨A, hA, hxA⟩ := mem_sUnion.mp hx
-      obtain ⟨B, hB, hyB⟩ := mem_sUnion.mp hy
-      rcases hC.2.2.trichotomy hA hB with hAB | hAB | hBA
-      · exact (mem_sep.mp (hC.1 B hB)).2 x (hAB.1 x hxA) y hyB hxy
-      · exact (mem_sep.mp (hC.1 B hB)).2 x (hAB ▸ hxA) y hyB hxy
-      · exact (mem_sep.mp (hC.1 A hA)).2 x hxA y (hBA.1 y hyB) hxy
-    refine ⟨sUnion C, mem_sep.mpr ⟨mem_power.mpr hU, hsep⟩, ?_⟩
-    intro A hA
-    by_cases he : A = sUnion C
-    · exact Or.inl he
-    · exact Or.inr ⟨subset_union_of_mem hA, he⟩
-  obtain ⟨M, hMP, hmax⟩ := zorn hAC hr hne hchains
-  refine ⟨M, mem_power.mp (mem_sep.mp hMP).1, (mem_sep.mp hMP).2, ?_⟩
-  intro N hN hs hMN
-  apply Classical.byContradiction
-  intro hne
-  exact hmax N (mem_sep.mpr ⟨mem_power.mpr hN, hs⟩) ⟨hMN, fun he => hne he.symm⟩
+  obtain ⟨M, hM⟩ := exists_ordinalVitaliRepresentative hAC
+  exact ⟨M, isOrdinalVitaliRepresentative_iff.mp hM⟩
 
 /-- **Source:** Jech, Chapter 10, rational coverage in the hint to Exercise 10.1, p.137.
 **Statement:** Every unit-interval point has rational difference from a member of any Vitali representative set.
@@ -160,37 +168,8 @@ theorem exists_vitaliRepresentative (hAC : AxiomOfChoice V) :
 theorem IsVitaliRepresentative.rational_cover {M : V} (hM : IsVitaliRepresentative M)
     {x : V} (hx : x ∈ˢ unitInterval) :
     ∃ y, y ∈ˢ M ∧ realSub x y ∈ˢ rationalRealImage := by
-  classical
-  apply Classical.byContradiction
-  intro hn
-  have hxR := unitInterval_subset x hx
-  have hnotx : ¬ x ∈ˢ M := by
-    intro hxM
-    apply hn
-    refine ⟨x, hxM, ?_⟩
-    change realAdd x (realNeg x) ∈ˢ rationalRealImage
-    rw [realAdd_neg_cancel hxR]
-    exact mem_image.mpr ⟨rationalCode 0, rationalCode_mem 0, rfl⟩
-  let N := binUnion M (sing x)
-  have hN : N ⊆ˢ unitInterval := by
-    intro y hy
-    rcases mem_binUnion.mp hy with hy | hy
-    · exact hM.1 y hy
-    · exact (mem_sing.mp hy).symm ▸ hx
-  have hs : IsRationallySeparated N := by
-    intro a ha b hb hab
-    rcases mem_binUnion.mp ha with ha | ha
-    · rcases mem_binUnion.mp hb with hb | hb
-      · exact hM.2.1 a ha b hb hab
-      · have he := mem_sing.mp hb
-        subst b
-        exact (hn ⟨a, ha, rational_difference_symm (unitInterval_subset a (hM.1 a ha)) hxR hab⟩).elim
-    · have he := mem_sing.mp ha
-      subst a
-      rcases mem_binUnion.mp hb with hb | hb
-      · exact (hn ⟨b, hb, hab⟩).elim
-      · exact (mem_sing.mp hb).symm
-  have he := hM.2.2 N hN hs (fun a ha => mem_binUnion.mpr (Or.inl ha))
-  exact hnotx (he ▸ mem_binUnion.mpr (Or.inr (mem_sing.mpr rfl)))
+  have hx' : x ∈ˢ ordinalUnitInterval := (ordinalUnitInterval_eq (V := V)).symm ▸ hx
+  simpa only [realOrdinalSub_eq, ordinalRationalReals_eq] using
+    (isOrdinalVitaliRepresentative_iff.mpr hM).rational_cover hx'
 
 end Jech.Chapter10

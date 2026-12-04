@@ -173,30 +173,35 @@ private theorem projection_preimage_singleton {n : V} (hn : n ∈ˢ (omega : V))
     rw [naturalProbabilityProjection, value_graph_on _ _ hf, hv]
     exact mem_sing.mpr rfl
 
-/-- **Source:** Jech, Chapter 4, singleton masses inducing equation
-(4.10), p.44. **Statement:** The singleton natural n has probability
-exactly 1/2^(n+1).
-**Proof:** Its inverse image is the one-entry cylinder; its unary
-code has length n+1 and the constructed cylinder theorem applies.
-**Formalization:** Evaluates the actual probability graph on the
-actual singleton and retains the source's plus-one exponent. -/
-theorem natural_singleton_probability (hCC : CountableChoice V) {n : V}
+/-- **Source:** Jech, Chapter 4, singleton masses inducing equation (4.10), p.44.
+**Statement:** The mass of an internal natural singleton is the dyadic cut at its successor.
+**Proof:** A singleton pulls back to the corresponding one-entry cylinder, whose unary cutoff is the successor of its entry.
+**Formalization:** The coordinate, cutoff, and singleton are internal sets. -/
+theorem natural_singleton_probability_ordinal (hCC : CountableChoice V) {n : V}
     (hn : n ∈ˢ (omega : V)) :
-    value (naturalProbabilityMeasure : V) (sing n) =
-      realOfRat (1 / (2 ^ (naturalValue n + 1))) := by
+    value (naturalProbabilityMeasure : V) (sing n) = dyadicCylinderCut (vsucc n) := by
   have hS : sing n ∈ˢ pushforwardMeasurableSets
       (naturalProbabilityProjection : V) baireMeasurableSets omega := by
     rw [naturalProbability_measurableSets hCC]
     exact mem_power.mpr (fun x hx => (mem_sing.mp hx).symm ▸ hn)
-  rw [naturalProbabilityMeasure, pushforwardMeasure_value hS,
-    projection_preimage_singleton hn, baire_cylinder_measure_unary hCC (coordinatePrefix_mem hn)]
-  have hlength : unaryLength (coordinatePrefix n) = naturalValue n + 1 := by
-    unfold unaryLength
-    rw [(coordinatePrefix_function hn).2.1]
-    change unaryOffset (unaryDigits (coordinatePrefix n)) (naturalValue (vnat 1 : V)) = _
-    rw [naturalValue_vnat]
-    change 0 + naturalValue (value (coordinatePrefix n) empty) + 1 = naturalValue n + 1
-    rw [coordinatePrefix, value_graph_on _ _ (self_mem_vsucc empty), Nat.zero_add]
-  rw [hlength]
+  rw [naturalProbabilityMeasure, pushforwardMeasure_value hS, projection_preimage_singleton hn,
+    baire_cylinder_measure_unary_ordinal hCC (coordinatePrefix_mem hn)]
+  have h0 : (empty : V) ∈ˢ vsucc empty := self_mem_vsucc empty
+  rw [unaryOrdinalLength_eq (vsucc_mem_omega empty_mem_omega) (coordinatePrefix_function hn).2.1,
+    ordinalUnaryOffset_succ (fun i _ => unaryOrdinalDigit_mem (coordinatePrefix n) i) empty_mem_omega,
+    ordinalUnaryOffset_zero,
+    unaryOrdinalDigit_eq (function_value_mem (coordinatePrefix_function hn) h0),
+    coordinatePrefix, value_graph_on _ _ h0, ordinalAdd_zero_left (ordinal_natural hn)]
+
+/-- **Source:** Jech, Chapter 4, numerical singleton masses inducing equation (4.10), p.44.
+**Statement:** The singleton natural n has probability exactly one divided by two to the power n+1.
+**Proof:** Compare the dyadic cut at the successor length to its numerical radius.
+**Formalization:** Evaluates the same actual probability graph on the actual singleton. -/
+theorem natural_singleton_probability (hCC : CountableChoice V) {n : V}
+    (hn : n ∈ˢ (omega : V)) :
+    value (naturalProbabilityMeasure : V) (sing n) =
+      realOfRat (1 / (2 ^ (naturalValue n + 1))) := by
+  rw [natural_singleton_probability_ordinal hCC hn, dyadicCylinderCut_succ, dyadicOrdinalRadius_eq hn]
+  rfl
 
 end Jech.Chapter04

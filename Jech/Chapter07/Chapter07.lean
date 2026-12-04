@@ -128,6 +128,19 @@ import Jech.Chapter07.CardinalityStableBooleanParts
 import Jech.Chapter07.BooleanAtomicDecomposition
 import Jech.Chapter07.BooleanCountablePowers
 import Jech.Chapter07.HistoricalNotes
+import Jech.Chapter07.BooleanGraphs
+import Jech.Chapter07.BooleanGraphBridge
+import Jech.Chapter07.BooleanGraphBounded
+import Jech.Chapter07.BooleanGraphHomomorphisms
+import Jech.Chapter07.BooleanGraphCompletion
+import Jech.Chapter07.BooleanGraphQuotient
+import Jech.Chapter07.BooleanGraphRelative
+import Jech.Chapter07.BooleanGraphStone
+import Jech.Chapter07.NaturalOrdinalDynamics
+import Jech.Chapter07.OrdinalDensityCounts
+import Jech.Chapter07.OrdinalDensityZero
+import Jech.Chapter07.NaturalOrdinalOrbitParity
+import Jech.Chapter07.OrdinalDensityBridge
 
 /-!
 # Chapter 7: Complete mathematical inventory, with explicit bibliographic boundaries

@@ -1,5 +1,8 @@
 import Jech.Chapter04.SeriesReindexing
-import Jech.Chapter04.DyadicRadii
+import Jech.Chapter04.DyadicOrdinalRadiiBridge
+import Jech.Chapter04.OrdinalNonnegativeSeriesBridge
+import Jech.Chapter04.OrdinalSeriesApproximation
+import Jech.Chapter04.RealOrdinalMultiplicationBridge
 
 /-!
 # Summable approximation errors
@@ -55,6 +58,17 @@ the Lebesgue and product-measure construction, pp. 42, 44.
 noncomputable def ennErrorSequence (e : V) : V :=
   graph omega (fun n => realMul e (dyadicRadius n))
 
+/-- **Source:** Jech, Chapter 4, summable cover-approximation errors, pp. 42, 44.
+**Statement:** The ordinal and earlier dyadic error graphs agree for every real budget.
+**Proof:** At a natural input the two radii and products coincide.
+**Formalization:** Equality is pointwise on omega and then equality of the actual graphs. -/
+theorem ennOrdinalErrorSequence_eq (e : V) : ennOrdinalErrorSequence e = ennErrorSequence e := by
+  unfold ennOrdinalErrorSequence ennErrorSequence
+  apply function_ext (graph_isFunction _ _) (graph_isFunction _ _) (by rw [dom_graph, dom_graph])
+  intro n hn
+  rw [dom_graph] at hn
+  rw [value_graph_on _ _ hn, value_graph_on _ _ hn, realOrdinalMul_eq, dyadicOrdinalRadius_eq hn]
+
 /-- **Source:** Jech, Chapter 4, positivity of chosen approximation
 errors, pp. 42, 44. **Statement:** Every error in the scaled dyadic
 sequence is a positive finite real and hence an extended nonnegative value.
@@ -64,10 +78,13 @@ theorem ennErrorSequence_term {e n : V} (he : e ∈ˢ (realSet : V))
     (hep : RealLT realZero e) (hn : n ∈ˢ (omega : V)) :
     value (ennErrorSequence e) n ∈ˢ (realSet : V) ∧
       RealLT realZero (value (ennErrorSequence e) n) := by
-  have hv : value (ennErrorSequence e) n = realMul e (dyadicRadius n) := value_graph_on _ _ hn
-  rw [hv]
-  exact ⟨realMul_mem_realSet he (dyadicRadius_mem n),
-    realMul_pos he (dyadicRadius_mem n) hep (dyadicRadius_pos n)⟩
+  rw [← realOrdinalSet_eq_realSet] at he
+  have hp : CutLT (realOrdinalZero : V) e := by
+    rw [realOrdinalZero_eq]
+    exact hep
+  have h := ennOrdinalErrorSequence_term he hp hn
+  rw [ennOrdinalErrorSequence_eq, realOrdinalSet_eq_realSet, realOrdinalZero_eq] at h
+  exact h
 
 /-- **Source:** Jech, Chapter 4, internal error sequences, pp. 42, 44.
 **Statement:** A positive finite budget gives an internal sequence
@@ -76,10 +93,11 @@ of extended nonnegative errors.
 **Formalization:** Proves the exact domain and codomain needed for series laws. -/
 theorem ennErrorSequence_function {e : V} (he : e ∈ˢ (realSet : V))
     (hep : RealLT realZero e) : IsFunctionFrom (ennErrorSequence e) omega ennrealSet := by
-  apply graph_isFunctionFrom
-  intro n _
-  exact mem_ennrealSet.mpr (Or.inl ⟨realMul_mem_realSet he (dyadicRadius_mem n),
-    (realMul_pos he (dyadicRadius_mem n) hep (dyadicRadius_pos n)).1⟩)
+  rw [← realOrdinalSet_eq_realSet] at he
+  rw [← ennOrdinalErrorSequence_eq, ← ennOrdinalSet_eq]
+  apply ennOrdinalErrorSequence_function he
+  rw [realOrdinalZero_eq]
+  exact hep
 
 /-- **Source:** Jech, Chapter 4, finite geometric error budget,
 pp. 42, 44. **Statement:** A partial error sum plus the remaining
@@ -90,25 +108,9 @@ theorem ennErrorSequence_partial {e n : V} (he : e ∈ˢ (realSet : V))
     (_hep : RealLT realZero e) (hn : n ∈ˢ (omega : V)) :
     realAdd (ennPartialSum (ennErrorSequence e) n)
       (realMul e (realAdd (dyadicRadius n) (dyadicRadius n))) = e := by
-  apply natural_induction (fun n =>
-    realAdd (ennPartialSum (ennErrorSequence e) n)
-      (realMul e (realAdd (dyadicRadius n) (dyadicRadius n))) = e) _ _ hn
-  · have hunit : realAdd (dyadicRadius (empty : V)) (dyadicRadius empty) = realOne := by
-      change realAdd (dyadicRadius (vnat 0 : V)) (dyadicRadius (vnat 0 : V)) = realOfRat 1
-      rw [dyadicRadius_vnat, realAdd_realOfRat]
-      apply congrArg realOfRat
-      unfold dyadicRational
-      rw [Nat.zero_add, Rat.pow_one]
-      grind
-    rw [ennPartialSum_zero, hunit, realMul_one he, realZero_add he]
-  · intro n hn ih
-    rw [ennPartialSum_succ _ hn, dyadicRadius_double hn]
-    have hv : value (ennErrorSequence e) n = realMul e (dyadicRadius n) := value_graph_on _ _ hn
-    rw [hv]
-    change realAdd (realAdd (ennPartialSum (ennErrorSequence e) n) (realMul e (dyadicRadius n)))
-      (realMul e (dyadicRadius n)) = e
-    rw [realAdd_assoc, ← realMul_add he (dyadicRadius_mem n) (dyadicRadius_mem n)]
-    exact ih
+  rw [← realOrdinalSet_eq_realSet] at he
+  simpa only [ennOrdinalErrorSequence_eq, ennOrdinalPartialSum_eq, realOrdinalAdd_eq, realOrdinalMul_eq,
+    dyadicOrdinalRadius_eq hn] using ennOrdinalErrorSequence_partial he hn
 
 /-- **Source:** Jech, Chapter 4, summable errors for countable cover
 selection, pp. 42, 44. **Statement:** The total of the positive dyadic
@@ -119,24 +121,11 @@ take the supremum of the resulting partial-sum bounds.
 arguments; no unproved numerical series formula is used. -/
 theorem ennErrorSequence_sum_le {e : V} (he : e ∈ˢ (realSet : V))
     (hep : RealLT realZero e) : ennSum (ennErrorSequence e) ⊆ˢ e := by
-  have hee : e ∈ˢ (ennrealSet : V) := mem_ennrealSet.mpr (Or.inl ⟨he, hep.1⟩)
-  have hf := ennErrorSequence_function he hep
-  apply (ennSum_subset_iff hee).mpr
-  intro n hn
-  have hterm := ennErrorSequence_term he hep hn
-  have htermE : value (ennErrorSequence e) n ∈ˢ (ennrealSet : V) :=
-    mem_ennrealSet.mpr (Or.inl ⟨hterm.1, hterm.2.1⟩)
-  have htail : realMul e (realAdd (dyadicRadius n) (dyadicRadius n)) ∈ˢ (ennrealSet : V) := by
-    rw [realMul_add he (dyadicRadius_mem n) (dyadicRadius_mem n)]
-    have hv : value (ennErrorSequence e) n = realMul e (dyadicRadius n) := value_graph_on _ _ hn
-    rw [← hv]
-    exact ennAdd_mem htermE htermE
-  have h := subset_ennAdd_left (ennPartialSum_mem hf hn) htail
-  change ennPartialSum (ennErrorSequence e) n ⊆ˢ
-    realAdd (ennPartialSum (ennErrorSequence e) n)
-      (realMul e (realAdd (dyadicRadius n) (dyadicRadius n))) at h
-  rw [ennErrorSequence_partial he hep hn] at h
-  exact h
+  rw [← realOrdinalSet_eq_realSet] at he
+  rw [← ennOrdinalErrorSequence_eq, ← ennOrdinalSum_eq]
+  apply ennOrdinalErrorSequence_sum_le he
+  rw [realOrdinalZero_eq]
+  exact hep
 
 /-- **Source:** Jech, Chapter 4, removing an arbitrary outer-measure
 approximation error, pp. 42, 44. **Statement:** An extended nonnegative
@@ -150,25 +139,9 @@ infinite-bound case in later applications is immediate by carrier inclusion. -/
 theorem enn_subset_of_forall_pos_add {a b : V} (ha : a ∈ˢ (ennrealSet : V))
     (hb : b ∈ˢ (realSet : V))
     (hbound : ∀ e, e ∈ˢ (realSet : V) → RealLT realZero e → a ⊆ˢ ennAdd b e) : a ⊆ˢ b := by
-  classical
-  have haR : a ∈ˢ (realSet : V) := enn_finite_of_subset_real ha
-    (realAdd_mem_realSet hb (real_zero_one_mem (V := V)).2)
-    (hbound realOne (real_zero_one_mem (V := V)).2 realZero_lt_one)
-  apply Classical.byContradiction
-  intro hnot
-  have hba : b ⊆ˢ a := (real_subset_total hb haR).resolve_right hnot
-  have hne : b ≠ a := by
-    intro he
-    exact hnot (he ▸ Subset.refl b)
-  have hlt : RealLT b a := ⟨hba, hne⟩
-  have hd := realSub_mem_realSet haR hb
-  have hdp := (realSub_pos_iff haR hb).mpr hlt
-  obtain ⟨e, he, hep, hee⟩ := real_positive_small_sum hd hdp
-  have heE : e ∈ˢ (ennrealSet : V) := mem_ennrealSet.mpr (Or.inl ⟨he, hep.1⟩)
-  have hed : RealLT e (realSub a b) := RealLT.of_subset_of_lt
-    (subset_ennAdd_left heE heE) hee
-  have hsmall := realAdd_lt_add_left he hd hb hed
-  rw [realAdd_comm b (realSub a b), realSub_add_cancel haR hb] at hsmall
-  exact (hsmall.2 (Subset.antisymm hsmall.1 (hbound e he hep))).elim
+  rw [← ennOrdinalSet_eq] at ha
+  rw [← realOrdinalSet_eq_realSet] at hb
+  apply ennOrdinal_subset_of_forall_pos_add ha hb
+  simpa only [realOrdinalSet_eq_realSet, realOrdinalZero_eq, ennOrdinalAdd_eq, RealLT] using hbound
 
 end Jech.Chapter04

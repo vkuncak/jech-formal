@@ -69,7 +69,7 @@ noncomputable def setInitialTraces (F a : V) : V := image (fun X => inter X a) F
 **Rationale:** Packages the exact proposed characterization without assuming a Kurepa tree exists.
 **Formalization:** The family, every trace carrier, and the cardinal lower-bound witness are actual internal sets or graphs. -/
 def IsKurepaTraceFamily (F : V) : Prop :=
-  F ⊆ˢ power (hartogs omega) ∧ CardinalLE (aleph (vnat 2)) F ∧
+  F ⊆ˢ power (hartogs omega) ∧ CardinalLE (aleph (vsucc (vsucc empty))) F ∧
     ∀ a, a ∈ˢ hartogs omega → AtMostCountable (setInitialTraces F a)
 
 /-- **Source:** Jech, Chapter 9, the functions f-X in the proof of Lemma 9.25, p.119.
@@ -202,7 +202,7 @@ theorem kurepaTree_of_traceFamily {F : V} (hF : IsKurepaTraceFamily F) :
   have hFne : ∃ X, X ∈ˢ F := by
     obtain ⟨e, he⟩ := hF.2.1
     exact ⟨value e empty, function_value_mem he.1
-      (omega_subset_aleph (ordinal_natural (vnat_mem_omega 2)) empty empty_mem_omega)⟩
+      (omega_subset_aleph (ordinal_natural (vsucc_mem_omega (vsucc_mem_omega empty_mem_omega))) empty empty_mem_omega)⟩
   have hGne : ∃ f, f ∈ˢ G := by
     obtain ⟨X, hX⟩ := hFne
     exact ⟨subsetTraceFunction k X, mem_image.mpr ⟨X, hX, rfl⟩⟩

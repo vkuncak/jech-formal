@@ -167,7 +167,7 @@ numbered-item count remains twenty.
 | (11.9) | 143 / 145 | Suslin operation as the union over Baire branches of the relative intersection of all prefix-indexed values, including the empty prefix. | Checked and frozen in `SuslinOperation.lean` |
 | (11.10) | 143 / 145 | Normalize a scheme by finite prefix intersections without changing its Suslin value. | Checked and frozen in `SuslinOperation.lean`: exact finite prefix family, branch equality, and closed/Borel preservation |
 | (11.11) | 144 / 146 | For a continuous Baire map, the intersections of its prefix-cylinder images and of their closures are both the singleton image of the branch. | Checked and frozen in `ContinuousImageSchemes.lean`, with the exact two singleton intersection identities |
-| (11.12) | 144 / 146 | Actual projective hierarchy: analytic level one, complements, projections of the preceding complementary level, and Delta intersections. | Checked and frozen in `ProjectiveHierarchy.lean`, with internal natural levels and a proved finite-code bridge; projective batch frozen |
+| (11.12) | 144 / 146 | Actual projective hierarchy: analytic level one, complements, projections of the preceding complementary level, and Delta intersections. | Checked in `ProjectiveHierarchy.lean` using two internal omega sequences for the successive products with Baire space and their level families. |
 | (11.13) | 145 / 147 | Explicit universal projective set through a Baire-square homeomorphism and a preceding universal set. | Checked and frozen in `ProjectiveUniversalMaps.lean` and `UniversalProjective.lean`; projective batch frozen |
 | (11.14) | 145 / 147 | Closed/proper projective predecessor projection normal form used to prove universality. | Both exact predecessor cases used in the checked and frozen `UniversalProjective.lean` proof; projective batch frozen |
 | (11.15)(i) | 147 / 149 | Euclidean intervals are measurable with their rectangle volume, including endpoint conventions. | Pending |
@@ -187,7 +187,7 @@ Display (11.15) has seven tracked subparts but is one numbered display.
 
 | Printed / PDF | Obligation | Status |
 |---|---|---|
-| 139 / 141 | A Polish space has a compatible complete metric on its original carrier and a countable basis; retain separability, T1 and Hausdorff properties. | Checked: `PolishPreliminaries.lean` |
+| 139 / 141 | A Polish space has a compatible complete metric on its original carrier, a countable basis, and the T1 and Hausdorff properties. | Checked with bounded ordinal-real distance graphs and ordinal rational ball radii in `OrdinalPolishPreliminaries.lean`. `PolishPreliminaries.lean` keeps the existing metric API through exact comparisons. |
 | 139 / 141 | Closed subspaces of Polish spaces are Polish, including the empty subspace and the full homeomorphism-based definition. | Checked: `PolishPreliminaries.lean` |
 | 139 / 141 | Finite products of Polish spaces are Polish, with actual product topology and metric transport. | Binary construction checked: `PolishProducts.lean`; explicit finite iteration remains pending |
 | 140 / 142 | Every open set of a metric/Polish space is F-sigma and every closed set is G-delta. | Checked: `BorelOperations.lean` |

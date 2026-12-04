@@ -34,11 +34,10 @@ these rational cuts. The rational identity
 $2^{a+b}=2^a2^b$, together with the reciprocal rule, identifies the
 new product with the reciprocal power at the next unary offset.
 
-Every internal natural is represented by its unique numeral. The
-proved zero and successor laws therefore specify the partial product
-on the internal natural domain, while the auxiliary Lean recursion
-only supplies its finite computation. Replacement forms the actual
-sequence of these internal real values.
+At each successor of the internal natural domain, the partial-product
+rule reads its previous state from the graph of preceding states.
+The same index selects the next factor. Replacement puts all the
+partial products into one sequence of internal real values.
 
 </details>
 -/
@@ -50,39 +49,40 @@ open ConLeche ConLeche.SetTheory Jech.Chapter01 Jech.Chapter02 Jech.Chapter03
 universe u
 variable {V : Type u} [SetTheory V]
 
-private noncomputable def partialProductAux (f : V) : Nat → V
-  | 0 => realOne
-  | n + 1 => realMul (partialProductAux f n) (value f (vnat n))
+private noncomputable def realProductRule (f h : V) : V := by
+  classical
+  exact if dom h = empty then realOne else
+    realMul (value h (sUnion (dom h))) (value f (sUnion (dom h)))
 
-/-- **Source:** Jech, Chapter 4, finite product in equation (4.10),
-p.44. **Definition:** The partial product of length n multiplies
-the graph's values at all internal natural indices below n.
-**Rationale:** The source formula is a finite product of real values.
-**Formalization:** The faithful numeral bridge connects the auxiliary
-finite recursion to every internal natural length. -/
-noncomputable def realPartialProduct (f n : V) : V := partialProductAux f (naturalValue n)
+/-- **Source:** Jech, Chapter 4, finite product in equation (4.10), p.44.
+**Definition:** The partial product at an internal finite ordinal multiplies the graph's factors at its preceding positions, with the unit as fallback outside omega.
+**Rationale:** The empty product is one and each successor includes one additional factor.
+**Formalization:** Ordinal recursion uses the actual graph of preceding states. -/
+noncomputable def realPartialProduct (f n : V) : V := by
+  classical
+  exact if n ∈ˢ (omega : V) then ordinalRecursion (realProductRule f) n else realOne
 
-/-- **Source:** Jech, Chapter 4, empty product boundary of (4.10),
-p.44. **Statement:** The zero-length partial product equals one.
-**Proof:** Evaluate the initial recursion clause through the numeral
-decoder. **Formalization:** Zero is the internal empty ordinal. -/
+/-- **Source:** Jech, Chapter 4, empty product boundary of equation (4.10), p.44.
+**Statement:** The zero-length partial product equals one.
+**Proof:** The initial recursion graph has empty domain.
+**Formalization:** The recursion starts at the internal empty ordinal. -/
 theorem realPartialProduct_zero (f : V) : realPartialProduct f empty = realOne := by
-  change partialProductAux f (naturalValue (vnat 0 : V)) = realOne
-  rw [naturalValue_vnat]
-  rfl
+  classical
+  rw [realPartialProduct, ite_eq_left empty_mem_omega, ordinalRecursion_equation _ ordinal_empty,
+    realProductRule, dom_graph, ite_eq_left rfl]
 
-/-- **Source:** Jech, Chapter 4, factors in the finite product (4.10),
-p.44. **Statement:** Extending the product length multiplies by the
-value at the previous length. **Proof:** Decode the internal natural
-and apply the successor recursion clause.
-**Formalization:** This is the exact internal zero-successor specification. -/
+/-- **Source:** Jech, Chapter 4, factors in the finite product of equation (4.10), p.44.
+**Statement:** Extending the product length multiplies by the value at the previous length.
+**Proof:** The successor recursion reads the preceding state at the predecessor of its domain.
+**Formalization:** Both the stage and the factor position are internal natural ordinals. -/
 theorem realPartialProduct_succ (f : V) {n : V} (hn : n ∈ˢ (omega : V)) :
     realPartialProduct f (vsucc n) = realMul (realPartialProduct f n) (value f n) := by
-  obtain ⟨k, rfl⟩ := mem_omega_iff.mp hn
-  change partialProductAux f (naturalValue (vnat (k + 1) : V)) =
-    realMul (partialProductAux f (naturalValue (vnat k : V))) (value f (vnat k))
-  rw [naturalValue_vnat, naturalValue_vnat]
-  rfl
+  classical
+  have hO := ordinal_natural hn
+  rw [realPartialProduct, ite_eq_left (vsucc_mem_omega hn)]
+  rw [realPartialProduct, ite_eq_left hn]
+  rw [ordinalRecursion_equation (realProductRule f) hO.succ, realProductRule, dom_graph,
+    ite_eq_right (vsucc_ne_empty n), hO.union_succ, value_graph_on _ _ (self_mem_vsucc n)]
 
 /-- **Source:** Jech, Chapter 4, internal real-valued finite products,
 p.44. **Statement:** Natural-length partial products of a real
@@ -108,71 +108,82 @@ theorem realPartialProducts_function {f : V} (hf : IsFunctionFrom f omega realSe
     IsFunctionFrom (graph omega (realPartialProduct f)) omega realSet :=
   graph_isFunctionFrom (fun _ hn => realPartialProduct_mem hf hn)
 
-/-- **Source:** Jech, Chapter 4, the individual factors in (4.10),
-p.44. **Definition:** The factor graph sends k to the dyadic real
-whose exponent is the decoded value s(k) plus one.
-**Rationale:** This is precisely the one-coordinate probability.
-**Formalization:** Only indices below the finite prefix domain enter
-the final product; the remaining totalized values are irrelevant. -/
+/-- **Source:** Jech, Chapter 4, individual factors in equation (4.10), p.44.
+**Definition:** The factor at a coordinate is the dyadic cut at the successor of its natural digit.
+**Rationale:** This is the one-coordinate probability.
+**Formalization:** The digit and its successor are internal natural ordinals. -/
 noncomputable def baireProbabilityFactors (s : V) : V :=
-  graph omega (fun k => dyadicRadius (value s k))
+  graph omega (fun k => dyadicCylinderCut (vsucc (unaryOrdinalDigit s k)))
 
-/-- **Source:** Jech, Chapter 4, real-valued probability factors,
-p.44. **Statement:** The factor graph is an internal real sequence.
-**Proof:** Every dyadic radius is a real cut.
-**Formalization:** Proves the exact omega domain and real range. -/
+/-- **Source:** Jech, Chapter 4, real-valued probability factors in equation (4.10), p.44.
+**Statement:** The factor graph is an internal real sequence.
+**Proof:** The dyadic cylinder cut at each successor digit belongs to the real carrier.
+**Formalization:** The graph has exact domain omega. -/
 theorem baireProbabilityFactors_function (s : V) :
     IsFunctionFrom (baireProbabilityFactors s) omega realSet :=
-  graph_isFunctionFrom (fun _ _ => dyadicRadius_mem _)
+  graph_isFunctionFrom (fun k _ => dyadicCylinderCut_mem (vsucc_mem_omega (unaryOrdinalDigit_mem s k)))
 
-/-- **Source:** Jech, Chapter 4, digit-plus-one in equation (4.10),
-p.44. **Statement:** The factor at an internal natural k is exactly
-the real cut of one divided by two to s(k)+1.
-**Proof:** Evaluate the graph and unfold the dyadic rational definition.
-**Formalization:** The plus one is part of the checked exponent. -/
+/-- **Source:** Jech, Chapter 4, digit-plus-one in equation (4.10), p.44.
+**Statement:** A factor at a natural position is the dyadic cut at the successor of its digit.
+**Proof:** Evaluate the actual factor graph on omega.
+**Formalization:** The graph is evaluated at its internal index. -/
+theorem baireProbabilityFactors_value_ordinal (s : V) {k : V} (hk : k ∈ˢ (omega : V)) :
+    value (baireProbabilityFactors s) k = dyadicCylinderCut (vsucc (unaryOrdinalDigit s k)) :=
+  value_graph_on _ _ hk
+
+/-- **Source:** Jech, Chapter 4, digit-plus-one in equation (4.10), p.44.
+**Statement:** The factor at an internal natural k is the principal cut of one divided by two to s(k)+1.
+**Proof:** Compare the successor dyadic cut to the numerical radius, preserving the totalized digit value.
+**Formalization:** The numerical expression is a comparison with the actual factor graph. -/
 theorem baireProbabilityFactors_value (s : V) {k : V} (hk : k ∈ˢ (omega : V)) :
     value (baireProbabilityFactors s) k =
       realOfRat (1 / (2 ^ (naturalValue (value s k) + 1))) := by
-  rw [baireProbabilityFactors, value_graph_on _ _ hk]
-  rfl
+  classical
+  rw [baireProbabilityFactors_value_ordinal s hk, dyadicCylinderCut_succ,
+    dyadicOrdinalRadius_eq (unaryOrdinalDigit_mem s k)]
+  change realOfRat (1 / (2 ^ (naturalValue (unaryOrdinalDigit s k) + 1))) = _
+  have h : naturalValue (unaryOrdinalDigit s k) = naturalValue (value s k) := by
+    by_cases hmem : value s k ∈ˢ (omega : V)
+    · rw [unaryOrdinalDigit_eq hmem]
+    · rw [unaryOrdinalDigit, ite_eq_right hmem]
+      change naturalValue (vnat 0 : V) = naturalValue (value s k)
+      rw [naturalValue_vnat, naturalValue,
+        dite_eq_right (fun ⟨j, hj⟩ => hmem (hj.symm ▸ vnat_mem_omega j))]
+  rw [h]
 
-private theorem rational_pow_add (a : Rat) (m n : Nat) : a ^ (m + n) = a ^ m * a ^ n := by
-  induction n with
-  | zero => simp only [Nat.add_zero, Rat.pow_zero, Rat.mul_one]
-  | succ n ih => simp only [Nat.add_succ, Rat.pow_succ, ih, Rat.mul_assoc]
+private theorem partialProduct_unaryOffset (s : V) {n : V} (hn : n ∈ˢ (omega : V)) :
+    realPartialProduct (baireProbabilityFactors s) n =
+      dyadicCylinderCut (ordinalUnaryOffset (unaryOrdinalDigit s) n) := by
+  have hd (i : V) (_ : i ∈ˢ (omega : V)) := unaryOrdinalDigit_mem s i
+  refine natural_induction (fun n => realPartialProduct (baireProbabilityFactors s) n =
+    dyadicCylinderCut (ordinalUnaryOffset (unaryOrdinalDigit s) n)) ?_ ?_ hn
+  · rw [realPartialProduct_zero, ordinalUnaryOffset_zero, dyadicCylinderCut_zero]
+  · intro i hi ih
+    rw [realPartialProduct_succ _ hi, ih, baireProbabilityFactors_value_ordinal s hi,
+      dyadicCylinderCut_mul (ordinalUnaryOffset_mem hd hi) (vsucc_mem_omega (hd i hi)),
+      ordinalUnaryOffset_succ hd hi, ordinalAdd_succ _ (ordinal_natural (hd i hi))]
 
-private theorem partialProduct_unaryOffset (s : V) (n : Nat) :
-    partialProductAux (baireProbabilityFactors s) n =
-      realOfRat (1 / (2 ^ unaryOffset (unaryDigits s) n)) := by
-  induction n with
-  | zero =>
-    change (realOfRat 1 : V) = realOfRat (1 / ((2 : Rat) ^ 0))
-    congr 1
-    rw [Rat.pow_zero]
-    grind
-  | succ n ih =>
-    rw [partialProductAux, ih, baireProbabilityFactors_value s (vnat_mem_omega n),
-      realMul_realOfRat, (unaryOffset_equations (unaryDigits s) n).2]
-    apply congrArg (realOfRat (V := V))
-    change 1 / 2 ^ unaryOffset (unaryDigits s) n *
-      (1 / 2 ^ (unaryDigits s n + 1)) =
-        1 / 2 ^ (unaryOffset (unaryDigits s) n + unaryDigits s n + 1)
-    rw [Nat.add_assoc, rational_pow_add (2 : Rat)
-      (unaryOffset (unaryDigits s) n) (unaryDigits s n + 1)]
-    simp only [Rat.div_def, Rat.one_mul, Rat.inv_mul_rev]
-    exact Rat.mul_comm _ _
+/-- **Source:** Jech, Chapter 4, finite-product form of equation (4.10), p.44.
+**Statement:** The product of the factors on the internal finite domain gives the dyadic cut at its unary length.
+**Proof:** At each finite ordinal stage, the next factor adds the next digit plus one to the dyadic exponent.
+**Formalization:** Both the real product and the unary offset follow their internal successor equations. -/
+theorem baireProbabilityFactors_product_ordinal (s : V) :
+    realPartialProduct (baireProbabilityFactors s) (dom s) = dyadicCylinderCut (unaryOrdinalLength s) := by
+  classical
+  by_cases hn : dom s ∈ˢ (omega : V)
+  · rw [unaryOrdinalLength_eq hn rfl]
+    exact partialProduct_unaryOffset s hn
+  · rw [realPartialProduct, ite_eq_right hn, unaryOrdinalLength, ite_eq_right hn, dyadicCylinderCut_zero]
 
-/-- **Source:** Jech, Chapter 4, finite-product and code-length bridge
-for (4.10), p.44. **Statement:** The internal product of a finite
-prefix's factors equals two to minus its unary code length.
-**Proof:** Inductively add each digit-plus-one contribution to the
-exponent using exact rational multiplication.
-**Formalization:** Connects the actual factor graph and internal
-product length to the previously proved finite encoding. -/
+/-- **Source:** Jech, Chapter 4, numerical finite-product bridge for equation (4.10), p.44.
+**Statement:** The real product of the factors equals two to minus the numerical unary length.
+**Proof:** Compare the internal cutoff and dyadic cut to their numerical forms.
+**Formalization:** Both forms refer to the same internal product of the same graph. -/
 theorem baireProbabilityFactors_product (s : V) :
     realPartialProduct (baireProbabilityFactors s) (dom s) =
-      realOfRat (1 / (2 ^ unaryLength s)) :=
-  partialProduct_unaryOffset s (naturalValue (dom s))
+      realOfRat (1 / (2 ^ unaryLength s)) := by
+  rw [baireProbabilityFactors_product_ordinal, dyadicCylinderCut_numeral (unaryOrdinalLength_mem s),
+    unaryOrdinalLength_numeral, naturalValue_vnat]
 
 /-- **Source:** Jech, Chapter 4, equation (4.10), p.44.
 **Statement:** The constructed Baire probability measure of the
@@ -188,7 +199,7 @@ theorem equation_4_10 (hCC : CountableChoice V) {s : V}
     (hs : s ∈ˢ finiteSequences (omega : V)) :
     value (baireMeasure : V) (baireCylinder s) =
       realPartialProduct (baireProbabilityFactors s) (dom s) := by
-  rw [baireProbabilityFactors_product]
-  exact baire_cylinder_measure_unary hCC hs
+  rw [baireProbabilityFactors_product_ordinal]
+  exact baire_cylinder_measure_unary_ordinal hCC hs
 
 end Jech.Chapter04

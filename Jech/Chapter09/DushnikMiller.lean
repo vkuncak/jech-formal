@@ -80,11 +80,11 @@ variable {V : Type u} [SetTheory V]
 **Proof:** If no color-one omega-suborder exists, the large-neighborhood alternative is impossible. The remaining large carrier supplies the cofinal regular scale and uniform color-zero blocks, whose verified gluing has full size and exact ordinal type.
 **Formalization:** Includes the complete singular construction with actual internal graphs and explicit Choice, rather than assuming the regular-cardinal case extends to singulars. -/
 theorem dushnik_miller_singular (hAC : AxiomOfChoice V) {k : V}
-    (hk : IsSingularCardinal k) : AsymmetricPartitionRelation k k omega (vnat 2) := by
+    (hk : IsSingularCardinal k) : AsymmetricPartitionRelation k k omega (vsucc (vsucc empty)) := by
   classical
   intro f hf
   by_cases hω : ∃ H, H ⊆ˢ k ∧ OrderIsomorphic Mem Mem H omega ∧
-      IsMonochromaticOn f H (vnat 2) (vsucc empty)
+      IsMonochromaticOn f H (vsucc (vsucc empty)) (vsucc empty)
   · exact Or.inr hω
   · rcases forward_neighbourhood_dichotomy k f with hlarge | ⟨S, hS, hsize, hsmall⟩
     · exact (hω (large_forward_point_omega hk.1.ordinal hlarge)).elim
@@ -99,7 +99,7 @@ theorem dushnik_miller_singular (hAC : AxiomOfChoice V) {k : V}
 **Formalization:** The infinitude and Axiom of Choice hypotheses are explicit. Both alternatives return actual internal subsets and actual order-isomorphism graphs. -/
 theorem theorem_9_7 (hAC : AxiomOfChoice V) {k : V}
     (hk : IsCardinal k) (hω : (omega : V) ⊆ˢ k) :
-    AsymmetricPartitionRelation k k omega (vnat 2) := by
+    AsymmetricPartitionRelation k k omega (vsucc (vsucc empty)) := by
   rcases infinite_cardinal_regular_or_singular hk hω with hr | hs
   · exact dushnik_miller_regular hAC hr
   · exact dushnik_miller_singular hAC hs

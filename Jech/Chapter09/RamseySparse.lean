@@ -1,3 +1,5 @@
+import Jech.Chapter02.OmegaParity
+import Jech.Chapter09.CountableNodeRecursion
 import Jech.Chapter09.UltrafilterColorings
 import Jech.Chapter04.CompactCovers
 
@@ -41,10 +43,10 @@ $$g(x)<c_{i+2}\le c_j\le y.$$
 
 Every selection made in defining cutpoints and labels is a least natural
 number. The only large-set selections are applications of the given
-Ramsey-ultrafilter property and finite-union primeness. No countable
-Choice principle is used. Natural-number indices below merely name the
-canonical finite ordinals; the cut sequence, label function, and retained
-sets have actual internal graph or Separation representations.
+Ramsey-ultrafilter property and finite-union primeness. The cut sequence
+and the alternating colors are defined by internal omega recursion.
+The interval labels and the retained sets are obtained by leastness and
+Separation.
 
 </details>
 -/
@@ -78,116 +80,119 @@ private theorem gapStep_spec {G : V → V} (hG : ∀ x, x ∈ˢ (omega : V) → 
       fun x hx => hFb (G x) (mem_binUnion.mpr (Or.inr (mem_image.mpr ⟨x, hx, rfl⟩)))⟩
   exact (ordinalLeast_spec ordinal_omega _ hex).imp_right And.left
 
-private noncomputable def gapCut (G : V → V) : Nat → V
-  | 0 => empty
-  | n + 1 => gapStep G (gapCut G n)
-
-private theorem gapCut_mem {G : V → V}
-    (hG : ∀ x, x ∈ˢ (omega : V) → G x ∈ˢ omega) (n : Nat) :
-    gapCut G n ∈ˢ (omega : V) := by
-  induction n with
-  | zero => exact empty_mem_omega
-  | succ n ih => exact (gapStep_spec hG ih).1
-
-private theorem gapCut_step {G : V → V}
-    (hG : ∀ x, x ∈ˢ (omega : V) → G x ∈ˢ omega) (n : Nat) :
-    gapCut G n ∈ˢ gapCut G (n + 1) ∧
-      ∀ x, x ∈ˢ gapCut G n → G x ∈ˢ gapCut G (n + 1) :=
-  (gapStep_spec hG (gapCut_mem hG n)).2
-
-private theorem gapCut_mono {G : V → V}
-    (hG : ∀ x, x ∈ˢ (omega : V) → G x ∈ˢ omega) {n m : Nat} (hnm : n ≤ m) :
-    gapCut G n ⊆ˢ gapCut G m := by
-  induction m generalizing n with
-  | zero =>
-    have he : n = 0 := by omega
-    subst n
-    exact Subset.refl _
-  | succ m ih =>
-    by_cases he : n = m + 1
-    · exact he ▸ Subset.refl _
-    · have hnm' : n ≤ m := by omega
-      exact Subset.trans (ih hnm')
-        ((ordinal_natural (gapCut_mem hG (m + 1))).subset_of_mem (gapCut_step hG m).1)
-
-private theorem gapCut_extensive {G : V → V}
-    (hG : ∀ x, x ∈ˢ (omega : V) → G x ∈ˢ omega) (n : Nat) :
-    (vnat n : V) ⊆ˢ gapCut G n := by
-  induction n with
-  | zero => exact empty_subset _
-  | succ n ih =>
-    apply (ordinal_natural (gapCut_mem hG (n + 1))).succ_subset_iff.mpr
-    rcases ((ordinal_natural (vnat_mem_omega n)).subset_iff
-      (ordinal_natural (gapCut_mem hG n))).mp ih with he | hm
-    · exact he.symm ▸ (gapCut_step hG n).1
-    · exact (ordinal_natural (gapCut_mem hG (n + 1))).transitive _ _ (gapCut_step hG n).1 hm
+private noncomputable def gapStepGraph (G : V → V) : V :=
+  boundedGraph omega omega (gapStep G)
 
 /-- **Source:** Jech, Chapter 9, finite-interval thinning used in the proof of (9.2), pp.108–109.
-**Definition:** The natural gap sequence is the internal graph of recursively chosen least cutpoints bounding the earlier finite values of G.
-**Rationale:** Finite intervals between these cutpoints allow an exact selective thinning with controlled gaps.
-**Formalization:** Natural index decoding only names the unique finite ordinal; Replacement produces the actual omega-domain graph. -/
+**Definition:** The natural gap sequence is the internal iteration of the least-cutpoint function from zero.
+**Rationale:** Finite intervals between these cutpoints allow selective thinning with controlled gaps.
+**Formalization:** The rule graph is bounded by the product of omega with itself, and the sequence is defined by internal omega recursion. -/
 noncomputable def naturalGapSequence (G : V → V) : V :=
-  graph omega (fun n => gapCut G (naturalValue n))
+  omegaIteration (value (gapStepGraph G)) empty
+
+private noncomputable def gapCut (G : V → V) (n : V) : V := value (naturalGapSequence G) n
+
+private theorem gapCut_zero (G : V → V) : gapCut G empty = empty :=
+  omegaIteration_zero _ _
+
+private theorem gapCut_mem {G : V → V}
+    (hG : ∀ x, x ∈ˢ (omega : V) → G x ∈ˢ omega) {n : V} (hn : n ∈ˢ (omega : V)) :
+    gapCut G n ∈ˢ (omega : V) := by
+  have hstep : IsFunctionFrom (gapStepGraph G) omega omega :=
+    boundedGraph_isFunctionFrom (fun _ hx => (gapStep_spec hG hx).1)
+  exact omegaIteration_mem_carrier (value (gapStepGraph G)) empty_mem_omega
+    (fun _ hx => function_value_mem hstep hx) hn
+
+private theorem gapCut_step {G : V → V}
+    (hG : ∀ x, x ∈ˢ (omega : V) → G x ∈ˢ omega) {n : V} (hn : n ∈ˢ (omega : V)) :
+    gapCut G n ∈ˢ gapCut G (vsucc n) ∧
+      ∀ x, x ∈ˢ gapCut G n → G x ∈ˢ gapCut G (vsucc n) := by
+  have h := gapStep_spec hG (gapCut_mem hG hn)
+  have hnext : gapCut G (vsucc n) = gapStep G (gapCut G n) :=
+    (omegaIteration_succ _ _ hn).trans (value_boundedGraph (gapCut_mem hG hn) h.1)
+  rw [hnext]
+  exact h.2
+
+private theorem gapCut_mono {G : V → V}
+    (hG : ∀ x, x ∈ˢ (omega : V) → G x ∈ˢ omega) {n m : V}
+    (hn : n ∈ˢ (omega : V)) (hm : m ∈ˢ (omega : V)) (hnm : n ⊆ˢ m) :
+    gapCut G n ⊆ˢ gapCut G m :=
+  omegaSequence_rel_of_succ Subset.refl Subset.trans
+    (fun _ h => (ordinal_natural (gapCut_mem hG (vsucc_mem_omega h))).subset_of_mem
+      (gapCut_step hG h).1) hn hm hnm
+
+private theorem gapCut_extensive {G : V → V}
+    (hG : ∀ x, x ∈ˢ (omega : V) → G x ∈ˢ omega) {n : V} (hn : n ∈ˢ (omega : V)) :
+    n ⊆ˢ gapCut G n := by
+  refine natural_induction (fun n => n ⊆ˢ gapCut G n) (empty_subset _) ?_ hn
+  intro m hm ih
+  have hM := ordinal_natural (gapCut_mem hG (vsucc_mem_omega hm))
+  apply hM.succ_subset_iff.mpr
+  rcases ((ordinal_natural hm).subset_iff (ordinal_natural (gapCut_mem hG hm))).mp ih with he | h
+  · have hstep := (gapCut_step hG hm).1
+    rwa [← he] at hstep
+  · exact hM.transitive _ _ (gapCut_step hG hm).1 h
 
 /-- **Source:** Jech, Chapter 9, finite-interval construction preceding (9.2), pp.108–109.
 **Statement:** The gap sequence is an internal omega-to-omega function whenever G sends naturals to naturals.
-**Proof:** Natural induction verifies each least-cutpoint specification, then graph typing supplies the exact domain.
-**Formalization:** No external sequence is substituted for the internal set function. -/
+**Proof:** Every recursive value is a natural, and omega iteration supplies the exact domain.
+**Formalization:** The sequence is a set function obtained from the internal least-cutpoint graph. -/
 theorem naturalGapSequence_function {G : V → V}
     (hG : ∀ x, x ∈ˢ (omega : V) → G x ∈ˢ omega) :
-    IsFunctionFrom (naturalGapSequence G) omega omega :=
-  graph_isFunctionFrom (fun n _ => gapCut_mem hG (naturalValue n))
+    IsFunctionFrom (naturalGapSequence G) omega omega := by
+  have hseq := omegaIteration_sequence (value (gapStepGraph G)) (empty : V)
+  refine ⟨hseq.2.1, hseq.2.2, ?_⟩
+  intro x hx
+  obtain ⟨n, hn⟩ := mem_ran.mp hx
+  rw [← value_eq_of_pair hseq.2.1 hn]
+  exact gapCut_mem hG (hseq.2.2 ▸ mem_dom.mpr ⟨x, hn⟩)
 
 /-- **Source:** Jech, Chapter 9, cutpoint inequalities in the proof of (9.2), pp.108–109.
 **Statement:** Consecutive cutpoints strictly increase, and the next one bounds every G-value below the earlier cutpoint.
-**Proof:** Evaluate the two graph positions and use the least-next-cutpoint specification.
-**Formalization:** The displayed numeral indices are actual members of omega and the inequalities are internal membership. -/
+**Proof:** The successor equation evaluates the least-next-cutpoint graph.
+**Formalization:** The indices and inequalities are given by the internal natural ordinals. -/
+theorem naturalGapSequence_step_internal {G : V → V}
+    (hG : ∀ x, x ∈ˢ (omega : V) → G x ∈ˢ omega) {n : V} (hn : n ∈ˢ (omega : V)) :
+    value (naturalGapSequence G) n ∈ˢ value (naturalGapSequence G) (vsucc n) ∧
+      ∀ x, x ∈ˢ value (naturalGapSequence G) n →
+        G x ∈ˢ value (naturalGapSequence G) (vsucc n) :=
+  gapCut_step hG hn
+
+/-- **Source:** Jech, Chapter 9, cutpoint inequalities in the proof of (9.2), pp.108–109.
+**Statement:** The cutpoint inequalities also hold at indices supplied by numerals.
+**Proof:** Apply the internal successor law to the given numeral.
+**Formalization:** This numeral formulation is a compatibility corollary. -/
 theorem naturalGapSequence_step {G : V → V}
     (hG : ∀ x, x ∈ˢ (omega : V) → G x ∈ˢ omega) (n : Nat) :
     value (naturalGapSequence G) (vnat n) ∈ˢ value (naturalGapSequence G) (vnat (n + 1)) ∧
       ∀ x, x ∈ˢ value (naturalGapSequence G) (vnat n) →
-        G x ∈ˢ value (naturalGapSequence G) (vnat (n + 1)) := by
-  unfold naturalGapSequence
-  rw [value_graph_on _ _ (vnat_mem_omega n), value_graph_on _ _ (vnat_mem_omega (n + 1)),
-    naturalValue_vnat, naturalValue_vnat]
-  exact gapCut_step hG n
+        G x ∈ˢ value (naturalGapSequence G) (vnat (n + 1)) :=
+  naturalGapSequence_step_internal hG (vnat_mem_omega n)
 
 private noncomputable def gapLabel (G : V → V) (x : V) : V :=
-  ordinalLeast omega (fun n => x ∈ˢ gapCut G (naturalValue n + 1))
+  ordinalLeast omega (fun n => x ∈ˢ gapCut G (vsucc n))
 
 private theorem gapLabel_spec {G : V → V}
     (hG : ∀ x, x ∈ˢ (omega : V) → G x ∈ˢ omega) {x : V} (hx : x ∈ˢ (omega : V)) :
-    gapLabel G x ∈ˢ (omega : V) ∧ x ∈ˢ gapCut G (naturalValue (gapLabel G x) + 1) := by
-  have hex : ∃ n, n ∈ˢ (omega : V) ∧ x ∈ˢ gapCut G (naturalValue n + 1) := by
-    refine ⟨vnat (naturalValue x), vnat_mem_omega _, ?_⟩
-    rw [naturalValue_vnat]
-    apply gapCut_extensive hG (naturalValue x + 1) x
-    rw [← vnat_naturalValue hx]
-    rw [naturalValue_vnat]
-    exact vnat_mem_vnat_of_lt (Nat.lt_succ_self _)
+    gapLabel G x ∈ˢ (omega : V) ∧ x ∈ˢ gapCut G (vsucc (gapLabel G x)) := by
+  have hex : ∃ n, n ∈ˢ (omega : V) ∧ x ∈ˢ gapCut G (vsucc n) :=
+    ⟨x, hx, gapCut_extensive hG (vsucc_mem_omega hx) x (self_mem_vsucc x)⟩
   exact (ordinalLeast_spec ordinal_omega _ hex).imp_right And.left
 
 private theorem gapLabel_lower {G : V → V}
     (hG : ∀ x, x ∈ˢ (omega : V) → G x ∈ˢ omega) {x : V} (hx : x ∈ˢ (omega : V)) :
-    gapCut G (naturalValue (gapLabel G x)) ⊆ˢ x := by
+    gapCut G (gapLabel G x) ⊆ˢ x := by
+  classical
   have hL := gapLabel_spec hG hx
-  have hnot : ¬ x ∈ˢ gapCut G (naturalValue (gapLabel G x)) := by
+  have hnot : ¬ x ∈ˢ gapCut G (gapLabel G x) := by
     intro hbad
-    cases hn : naturalValue (gapLabel G x) with
-    | zero =>
-      rw [hn] at hbad
+    by_cases hzero : gapLabel G x = empty
+    · rw [hzero, gapCut_zero] at hbad
       exact not_mem_empty x hbad
-    | succ n =>
-      have hbound : gapLabel G x ⊆ˢ (vnat n : V) := by
-        apply ordinalLeast_subset ordinal_omega _ (vnat_mem_omega n)
-        simpa only [naturalValue_vnat, hn] using hbad
-      have hdecode := vnat_naturalValue hL.1
-      rw [hn] at hdecode
-      have hm : (vnat n : V) ∈ˢ gapLabel G x :=
-        hdecode ▸ vnat_mem_vnat_of_lt (Nat.lt_succ_self n)
-      exact (ordinal_natural (vnat_mem_omega n)).not_mem_self (hbound _ hm)
-  rcases (ordinal_natural hx).trichotomy
-    (ordinal_natural (gapCut_mem hG (naturalValue (gapLabel G x)))) with hm | he | hm
+    · obtain ⟨n, hn, he⟩ := natural_is_successor hL.1 hzero
+      have hbound : gapLabel G x ⊆ˢ n := ordinalLeast_subset ordinal_omega _ hn (he ▸ hbad)
+      exact (ordinal_natural hn).not_mem_self (hbound n (he.symm ▸ self_mem_vsucc n))
+  rcases (ordinal_natural hx).trichotomy (ordinal_natural (gapCut_mem hG hL.1)) with hm | he | hm
   · exact (hnot hm).elim
   · exact he ▸ Subset.refl x
   · exact (ordinal_natural hx).subset_of_mem hm
@@ -197,8 +202,7 @@ private theorem gapLabel_mono {G : V → V}
     (hy : y ∈ˢ (omega : V)) (hxy : x ∈ˢ y) : gapLabel G x ⊆ˢ gapLabel G y := by
   have hyL := gapLabel_spec hG hy
   apply ordinalLeast_subset ordinal_omega _ hyL.1
-  exact (ordinal_natural (gapCut_mem hG (naturalValue (gapLabel G y) + 1))).transitive
-    y x hyL.2 hxy
+  exact (ordinal_natural (gapCut_mem hG (vsucc_mem_omega hyL.1))).transitive y x hyL.2 hxy
 
 /-- **Source:** Jech, Chapter 9, the thinning mechanism in the proof of (9.2), pp.108–109.
 **Statement:** A Ramsey ultrafilter has a large subset whose every later point exceeds any prescribed natural bound assigned to an earlier point.
@@ -210,29 +214,38 @@ theorem ramsey_sparse_set {D : V} (hD : IsRamseyUltrafilterOn D omega)
     ∃ H, H ∈ˢ D ∧ ∀ x, x ∈ˢ H → ∀ y, y ∈ˢ H → x ∈ˢ y → G x ∈ˢ y := by
   classical
   let L := gapLabel G
-  let f := graph omega L
-  have hf : IsFunctionFrom f omega omega := graph_isFunctionFrom (fun x hx => (gapLabel_spec hG hx).1)
-  have hv (x : V) (hx : x ∈ˢ (omega : V)) : value f x = L x := value_graph_on _ _ hx
+  let f := boundedGraph omega omega L
+  have hLmem (x : V) (hx : x ∈ˢ (omega : V)) : L x ∈ˢ (omega : V) :=
+    (gapLabel_spec hG hx).1
+  have hf : IsFunctionFrom f omega omega := boundedGraph_isFunctionFrom hLmem
+  have hv (x : V) (hx : x ∈ˢ (omega : V)) : value f x = L x :=
+    value_boundedGraph hx (hLmem x hx)
   obtain ⟨Z, hZ, hc⟩ := hD.selective_functions f hf
   have hinj : ∀ x y, x ∈ˢ Z → y ∈ˢ Z → L x = L y → x = y := by
     rcases hc with ⟨a, hc⟩ | hi
-    · have hsmall : Z ⊆ˢ gapCut G (naturalValue a + 1) := by
+    · obtain ⟨z, hz⟩ := nonempty_iff_ne_empty.mpr (hD.member_ne_empty hZ)
+      have ha : a ∈ˢ (omega : V) := hc z hz ▸ function_value_mem hf (hD.mem_subset hZ z hz)
+      have hsmall : Z ⊆ˢ gapCut G (vsucc a) := by
         intro x hx
         have he := hc x hx
         rw [hv x (hD.mem_subset hZ x hx)] at he
         have hb := (gapLabel_spec hG (hD.mem_subset hZ x hx)).2
-        change x ∈ˢ gapCut G (naturalValue (L x) + 1) at hb
+        change x ∈ˢ gapCut G (vsucc (L x)) at hb
         exact he ▸ hb
       exact ((hD.toIsUltrafilterOn.nonprincipal_iff_infinite_members.mp hD.nonprincipal) Z hZ
-        (finiteSet_subset (natural_finiteSet (gapCut_mem hG (naturalValue a + 1))) hsmall)).elim
+        (finiteSet_subset (natural_finiteSet (gapCut_mem hG (vsucc_mem_omega ha))) hsmall)).elim
     · intro x y hx hy he
       apply hi x y hx hy
       rw [hv x (hD.mem_subset hZ x hx), hv y (hD.mem_subset hZ y hy), he]
-  let p := graph Z (fun x => (vnat (naturalValue (L x) % 2) : V))
-  have hp : IsFunctionFrom p Z (vnat 2) := graph_isFunctionFrom
-    (fun _ _ => vnat_mem_vnat_of_lt (Nat.mod_lt _ (by decide)))
+  let colors := vsucc (vsucc (empty : V))
+  let p := boundedGraph Z colors (fun x => value omegaParity (L x))
+  have hPmem (x : V) (hx : x ∈ˢ Z) : value omegaParity (L x) ∈ˢ colors :=
+    function_value_mem omegaParity_isFunctionFrom (hLmem x (hD.mem_subset hZ x hx))
+  have hp : IsFunctionFrom p Z colors := boundedGraph_isFunctionFrom hPmem
+  have hpv (x : V) (hx : x ∈ˢ Z) : value p x = value omegaParity (L x) :=
+    value_boundedGraph hx (hPmem x hx)
   obtain ⟨c, _hc, hHD⟩ := ultrafilter_finite_fibre hD.toIsUltrafilterOn hZ hp
-    (natural_finiteSet (vnat_mem_omega 2))
+    (natural_finiteSet (vsucc_mem_omega (vsucc_mem_omega empty_mem_omega)))
   let H := sep Z (fun x => value p x = c)
   refine ⟨H, hHD, ?_⟩
   intro x hx y hy hxy
@@ -247,16 +260,11 @@ theorem ramsey_sparse_set {D : V} (hD : IsRamseyUltrafilterOn D omega)
     exact (ordinal_natural hyω).not_mem_self ((hinj x y hxZ hyZ he) ▸ hxy)
   have hLlt : L x ∈ˢ L y := (ordinal_natural hLx.1).mem_of_subset_of_ne
     (ordinal_natural hLy.1) (gapLabel_mono hG hyω hxy) hLne
-  have hidx : naturalValue (L x) < naturalValue (L y) := by
-    apply (finiteOrdinal_mem_iff (V := V)).mp
-    rwa [vnat_naturalValue hLx.1, vnat_naturalValue hLy.1]
-  have hpar : naturalValue (L x) % 2 = naturalValue (L y) % 2 := by
-    have he := (mem_sep.mp hx).2.trans (mem_sep.mp hy).2.symm
-    change value (graph Z _) x = value (graph Z _) y at he
-    rw [value_graph_on _ _ hxZ, value_graph_on _ _ hyZ] at he
-    exact finiteOrdinal_eq_iff.mp he
-  have hgap : naturalValue (L x) + 2 ≤ naturalValue (L y) := by omega
-  have hGx := (gapCut_step hG (naturalValue (L x) + 1)).2 x hLx.2
-  exact gapLabel_lower hG hyω (G x) (gapCut_mono hG hgap (G x) hGx)
+  have hpar : value omegaParity (L x) = value omegaParity (L y) :=
+    (hpv x hxZ).symm.trans ((mem_sep.mp hx).2.trans ((mem_sep.mp hy).2.symm.trans (hpv y hyZ)))
+  have hgap := omegaParity_same_separated hLx.1 hLy.1 hLlt hpar
+  have hi := vsucc_mem_omega hLx.1
+  have hGx := (gapCut_step hG hi).2 x hLx.2
+  exact gapLabel_lower hG hyω (G x) (gapCut_mono hG (vsucc_mem_omega hi) hLy.1 hgap (G x) hGx)
 
 end Jech.Chapter09

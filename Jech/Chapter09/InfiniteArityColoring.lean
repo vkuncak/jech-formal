@@ -1,3 +1,4 @@
+import Jech.Chapter02.OmegaParity
 import Jech.Chapter09.InfiniteConfigurations
 
 /-!
@@ -59,19 +60,21 @@ open ConLeche ConLeche.SetTheory Jech.Chapter01 Jech.Chapter02
 universe u
 variable {V : Type u} [SetTheory V]
 
+local notation "two" => (vsucc (vsucc empty))
+
 /-- **Source:** Jech, Chapter 9, Exercise 9.4, parity coloring.
 **Definition:** A sequence receives the binary color given by the parity of its finite disagreement count with its selected representative.
 **Rationale:** Adding one new disagreement changes the color.
-**Formalization:** The output is an actual finite ordinal; the count has a proved internal finite-size witness. -/
+**Formalization:** The disagreement count and the parity graph both use internal natural ordinals. -/
 noncomputable def omegaParityColor (R f : V) : V :=
-  vnat (omegaDifferenceCount f (value R f) % 2)
+  value omegaParity (omegaDifferenceOrdinal f (value R f))
 
 /-- **Source:** Jech, Chapter 9, Exercise 9.4, binary range.
 **Statement:** Every parity color belongs to the actual two-element ordinal.
-**Proof:** A natural remainder modulo two is strictly less than two.
-**Formalization:** The natural-code comparison gives internal carrier membership. -/
-theorem omegaParityColor_mem (R f : V) : omegaParityColor R f ∈ˢ (vnat 2 : V) :=
-  vnat_mem_vnat_of_lt (Nat.mod_lt _ (by decide))
+**Proof:** The natural disagreement count is in the domain of the two-valued parity graph.
+**Formalization:** Function typing gives membership in the internal ordinal two. -/
+theorem omegaParityColor_mem (R f : V) : omegaParityColor R f ∈ˢ two :=
+  function_value_mem omegaParity_isFunctionFrom (omegaDifferenceOrdinal_mem f (value R f))
 
 /-- **Source:** Jech, Chapter 9, Exercise 9.4, the actual coloring graph.
 **Definition:** The parity assignment is graphed over the full increasing-omega-configuration carrier.
@@ -85,7 +88,7 @@ noncomputable def omegaParityColoring (A R : V) : V :=
 **Proof:** Every assigned parity value has the proved binary range membership.
 **Formalization:** Graph functionality and exact domain are part of the conclusion. -/
 theorem omegaParityColoring_function (A R : V) :
-    IsFunctionFrom (omegaParityColoring A R) (increasingSequences A omega) (vnat 2) :=
+    IsFunctionFrom (omegaParityColoring A R) (increasingSequences A omega) two :=
   graph_isFunctionFrom (fun f _ => omegaParityColor_mem R f)
 
 /-- **Source:** Jech, Chapter 9, Exercise 9.4, two different colors inside each omega-type subset.
@@ -101,32 +104,29 @@ theorem omegaParityColoring_two_colors {A R H e : V}
   let s := spacedSequence e
   have hsH := spacedSequence_mem he
   have hsA := increasingSequences_mono hHA s hsH
-  have hsr := hR.2.1 s hsA
-  obtain ⟨j, hj⟩ := hsr
-  let t := spacedSequenceChange e j
-  have htH := spacedSequenceChange_mem he j
+  obtain ⟨j, hj, hAgree⟩ := hR.2.1 s hsA
+  let t := spacedSequenceChangeAt e j
+  have htH := spacedSequenceChangeAt_mem he j
   have htA := increasingSequences_mono hHA t htH
-  have hts : EventuallyEqualOmega t s := spacedSequenceChange_eventuallyEqual e j
-  have hsr' : EventuallyEqualOmega s (value R s) := ⟨j, hj⟩
-  have htr : EventuallyEqualOmega t (value R s) := hts.trans hsr'
+  have hts : EventuallyEqualOmega t s := spacedSequenceChangeAt_eventuallyEqual e hj
+  have hsr : EventuallyEqualOmega s (value R s) := ⟨j, hj, hAgree⟩
+  have htr : EventuallyEqualOmega t (value R s) := hts.trans hsr
   have hreps : value R t = value R s := hR.2.2 t htA s hsA hts
-  have hagree := hj j (Nat.le_refl j)
-  have hchange : value t (vnat j) ≠ value (value R s) (vnat j) := by
+  have hagree := hAgree j hj (Subset.refl j)
+  have hchange : value t j ≠ value (value R s) j := by
     rw [← hagree]
-    exact spacedSequenceChange_ne he j
-  have hcount := omegaDifferenceCount_single_change hsr' htr hagree hchange
-    (fun n hn => spacedSequenceChange_other e j n hn)
+    exact spacedSequenceChangeAt_ne he hj
+  have hcount := omegaDifferenceOrdinal_single_change hsr htr hj hagree hchange
+    (fun _ hn hn' => spacedSequenceChangeAt_other e j hn hn')
   refine ⟨s, hsH, t, htH, ?_⟩
   intro heq
   change value (graph (increasingSequences A omega) _) s =
     value (graph (increasingSequences A omega) _) t at heq
   rw [value_graph_on _ _ hsA, value_graph_on _ _ htA] at heq
-  change (vnat (omegaDifferenceCount s (value R s) % 2) : V) =
-    vnat (omegaDifferenceCount t (value R t) % 2) at heq
+  change value omegaParity (omegaDifferenceOrdinal s (value R s)) =
+    value omegaParity (omegaDifferenceOrdinal t (value R t)) at heq
   rw [hreps, hcount] at heq
-  have hn := congrArg naturalValue heq
-  simp only [naturalValue_vnat] at hn
-  omega
+  exact omegaParity_succ_ne (omegaDifferenceOrdinal_mem s (value R s)) heq.symm
 
 /-- **Source:** Jech, Chapter 9, Exercise 9.4, the negative coloring witness.
 **Statement:** Under explicit Choice, any carrier has a binary increasing-sequence coloring with no homogeneous subset of order type omega.
@@ -134,7 +134,7 @@ theorem omegaParityColoring_two_colors {A R H e : V}
 **Formalization:** The existential witness is the internal parity graph, and the exclusion is uniform over all actual subsets.
 **Axiom note:** Choice is used only by the proved class-representative selection theorem. -/
 theorem infinite_arity_coloring (hAC : AxiomOfChoice V) (A : V) :
-    ∃ f, IsFunctionFrom f (increasingSequences A omega) (vnat 2) ∧
+    ∃ f, IsFunctionFrom f (increasingSequences A omega) two ∧
       ∀ H, H ⊆ˢ A → OrderIsomorphic Mem Mem H omega →
         ¬ IsSequenceHomogeneousOn f H omega := by
   obtain ⟨R, hR⟩ := omegaChange_representatives hAC (increasingSequences A omega)
@@ -149,7 +149,7 @@ theorem infinite_arity_coloring (hAC : AxiomOfChoice V) (A : V) :
 **Proof:** Apply the constructed negative coloring to the asserted arrow property.
 **Formalization:** The result also covers carriers without an ordered omega-copy, where the required target subset cannot exist. -/
 theorem sequencePartitionRelation_omega_false (hAC : AxiomOfChoice V) (A : V) :
-    ¬ SequencePartitionRelation A omega omega (vnat 2) := by
+    ¬ SequencePartitionRelation A omega omega two := by
   obtain ⟨f, hf, hnot⟩ := infinite_arity_coloring hAC A
   intro harrow
   obtain ⟨H, hHA, htype, hhom⟩ := harrow f hf
@@ -160,7 +160,7 @@ theorem sequencePartitionRelation_omega_false (hAC : AxiomOfChoice V) (A : V) :
 **Proof:** Specialize the stronger carrier theorem to the given cardinal.
 **Formalization:** The source's infinite-cardinal context is explicit, although the proved obstruction is stronger. -/
 theorem exercise_9_4 (hAC : AxiomOfChoice V) (k : V) :
-    IsCardinal k → omega ⊆ˢ k → ¬ SequencePartitionRelation k omega omega (vnat 2) :=
+    IsCardinal k → omega ⊆ˢ k → ¬ SequencePartitionRelation k omega omega two :=
   fun _ _ => sequencePartitionRelation_omega_false hAC k
 
 end Jech.Chapter09

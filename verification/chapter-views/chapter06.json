@@ -4,9 +4,9 @@
   "chapter": 6,
   "scope": "Manifest-selected view of the passed overall audit; not an independent compilation",
   "parent_audit": "verification/overall-audit-report.json",
-  "parent_audit_sha256": "e28c00161f765fa2a972e8527716e67c65869ac70f253592dbce35ba3f4f3415",
-  "parent_declaration_count": 8564,
-  "declaration_count": 199,
+  "parent_audit_sha256": "9555f1c5ad3c3f03c543fae8a79a8e6977aa8cb7f820eae0dcf92bb32f56e0b4",
+  "parent_declaration_count": 9881,
+  "declaration_count": 200,
   "declarations": [
     {
       "raw_body_paths": {
@@ -1902,14 +1902,16 @@
       "raw_body_paths": {
         "ConLeche.SetTheory.univChain_tg": [
           "Jech.Chapter06.cardinality_cumulativeHierarchy_inaccessible",
-          "Jech.Chapter03.cofinality",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.Inductive",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.univChain_tg"
         ],
         "ConLeche.SetTheory.univChain_mem": [
           "Jech.Chapter06.cardinality_cumulativeHierarchy_inaccessible",
-          "Jech.Chapter03.cofinality",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.Inductive",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.univChain_mem"
@@ -1922,7 +1924,8 @@
         "ConLeche.SetTheory.schoice": null,
         "ConLeche.SetTheory.regularity": [
           "Jech.Chapter06.cardinality_cumulativeHierarchy_inaccessible",
-          "Jech.Chapter03.cofinality",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.Inductive",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.regularity"
@@ -1939,17 +1942,20 @@
         ],
         "Classical.propDecidable": [
           "Jech.Chapter06.cardinality_cumulativeHierarchy_inaccessible",
-          "Jech.Chapter03.cofinality",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.sep",
           "Classical.propDecidable"
         ],
         "Classical.choose": [
           "Jech.Chapter06.cardinality_cumulativeHierarchy_inaccessible",
-          "Jech.Chapter03.cofinality",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.sep",
           "Classical.choose"
         ],
         "Classical.choice": [
           "Jech.Chapter06.cardinality_cumulativeHierarchy_inaccessible",
-          "Jech.Chapter03.cofinality",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.sep",
           "Classical.propDecidable",
           "Classical.choice"
         ]
@@ -1973,16 +1979,22 @@
         "Classical.propDecidable": [
           "Jech.Chapter06.cardinality_cumulativeHierarchy_inaccessible",
           "Jech.Chapter03.cofinality",
+          "_private.Jech.Chapter03.Cofinality.0.Jech.Chapter03.cofinalityCandidates",
+          "ConLeche.SetTheory.sep",
           "Classical.propDecidable"
         ],
         "Classical.choose": [
           "Jech.Chapter06.cardinality_cumulativeHierarchy_inaccessible",
           "Jech.Chapter03.cofinality",
+          "_private.Jech.Chapter03.Cofinality.0.Jech.Chapter03.cofinalityCandidates",
+          "ConLeche.SetTheory.sep",
           "Classical.choose"
         ],
         "Classical.choice": [
           "Jech.Chapter06.cardinality_cumulativeHierarchy_inaccessible",
           "Jech.Chapter03.cofinality",
+          "_private.Jech.Chapter03.Cofinality.0.Jech.Chapter03.cofinalityCandidates",
+          "ConLeche.SetTheory.sep",
           "Classical.propDecidable",
           "Classical.choice"
         ]
@@ -6294,14 +6306,14 @@
       "raw_body_paths": {
         "ConLeche.SetTheory.univChain_tg": [
           "Jech.Chapter06.cumulativeHierarchy_inaccessible_equinumerous",
-          "Jech.Chapter03.cofinality",
+          "Jech.Chapter06.cumulativeHierarchy_cardinality_below_inaccessible",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.univChain_tg"
         ],
         "ConLeche.SetTheory.univChain_mem": [
           "Jech.Chapter06.cumulativeHierarchy_inaccessible_equinumerous",
-          "Jech.Chapter03.cofinality",
+          "Jech.Chapter06.cumulativeHierarchy_cardinality_below_inaccessible",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.univChain_mem"
@@ -6314,7 +6326,7 @@
         "ConLeche.SetTheory.schoice": null,
         "ConLeche.SetTheory.regularity": [
           "Jech.Chapter06.cumulativeHierarchy_inaccessible_equinumerous",
-          "Jech.Chapter03.cofinality",
+          "Jech.Chapter06.cumulativeHierarchy_cardinality_below_inaccessible",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.regularity"
@@ -6329,17 +6341,20 @@
         ],
         "Classical.propDecidable": [
           "Jech.Chapter06.cumulativeHierarchy_inaccessible_equinumerous",
-          "Jech.Chapter03.cofinality",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.sep",
           "Classical.propDecidable"
         ],
         "Classical.choose": [
           "Jech.Chapter06.cumulativeHierarchy_inaccessible_equinumerous",
-          "Jech.Chapter03.cofinality",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.sep",
           "Classical.choose"
         ],
         "Classical.choice": [
           "Jech.Chapter06.cumulativeHierarchy_inaccessible_equinumerous",
-          "Jech.Chapter03.cofinality",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.sep",
           "Classical.propDecidable",
           "Classical.choice"
         ]
@@ -6360,17 +6375,20 @@
         ],
         "Classical.propDecidable": [
           "Jech.Chapter06.cumulativeHierarchy_inaccessible_equinumerous",
-          "Jech.Chapter03.cofinality",
+          "Jech.Chapter03.cantor_bernstein",
+          "Jech.Chapter03.bernsteinSandwichMap",
           "Classical.propDecidable"
         ],
         "Classical.choose": [
           "Jech.Chapter06.cumulativeHierarchy_inaccessible_equinumerous",
-          "Jech.Chapter03.cofinality",
+          "Jech.Chapter05.cardinality",
+          "Jech.Chapter03.cardinalOf",
           "Classical.choose"
         ],
         "Classical.choice": [
           "Jech.Chapter06.cumulativeHierarchy_inaccessible_equinumerous",
-          "Jech.Chapter03.cofinality",
+          "Jech.Chapter03.cantor_bernstein",
+          "Jech.Chapter03.bernsteinSandwichMap",
           "Classical.propDecidable",
           "Classical.choice"
         ]
@@ -14994,7 +15012,7 @@
         ],
         "ConLeche.SetTheory.mem_image": [
           "Jech.Chapter06.rank_basic_operations_lt_add_omega",
-          "Jech.Chapter06.setRank_lt_add_omega_of_le_finite",
+          "Jech.Chapter06.setRank_lt_add_omega_of_le_natural",
           "Jech.Chapter02.ordinal_natural",
           "ConLeche.SetTheory.mem_sep",
           "ConLeche.SetTheory.mem_image"
@@ -15031,7 +15049,7 @@
         "ConLeche.SetTheory.schoice": null,
         "ConLeche.SetTheory.regularity": [
           "Jech.Chapter06.rank_basic_operations_lt_add_omega",
-          "Jech.Chapter06.setRank_lt_add_omega_of_le_finite",
+          "Jech.Chapter06.setRank_lt_add_omega_of_le_natural",
           "Jech.Chapter06.setRank_ordinal",
           "Jech.Chapter06.setRank_isLeast",
           "_private.Jech.Chapter06.Rank.0.Jech.Chapter06.rank_witness_exists",
@@ -15044,7 +15062,7 @@
         ],
         "ConLeche.SetTheory.mem_image": [
           "Jech.Chapter06.rank_basic_operations_lt_add_omega",
-          "Jech.Chapter06.setRank_lt_add_omega_of_le_finite",
+          "Jech.Chapter06.setRank_lt_add_omega_of_le_natural",
           "Jech.Chapter02.ordinal_natural",
           "ConLeche.SetTheory.mem_sep",
           "ConLeche.SetTheory.mem_image"
@@ -17772,59 +17790,65 @@
       "raw_body_paths": {
         "ConLeche.SetTheory.univChain_tg": [
           "Jech.Chapter06.setRank_lt_add_omega_of_le_finite",
-          "ConLeche.SetTheory.omega",
-          "ConLeche.SetTheory.Inductive",
+          "ConLeche.SetTheory.vnat",
+          "ConLeche.SetTheory.vnat._f",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.univChain_tg"
         ],
         "ConLeche.SetTheory.univChain_mem": [
           "Jech.Chapter06.setRank_lt_add_omega_of_le_finite",
-          "ConLeche.SetTheory.omega",
-          "ConLeche.SetTheory.Inductive",
+          "ConLeche.SetTheory.vnat",
+          "ConLeche.SetTheory.vnat._f",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.univChain_mem"
         ],
         "ConLeche.SetTheory.univChain": [
           "Jech.Chapter06.setRank_lt_add_omega_of_le_finite",
+          "ConLeche.SetTheory.vnat_mem_omega",
           "ConLeche.SetTheory.omega",
           "ConLeche.SetTheory.univChain"
         ],
         "ConLeche.SetTheory.schoice": null,
         "ConLeche.SetTheory.regularity": [
           "Jech.Chapter06.setRank_lt_add_omega_of_le_finite",
-          "ConLeche.SetTheory.omega",
-          "ConLeche.SetTheory.Inductive",
+          "ConLeche.SetTheory.vnat",
+          "ConLeche.SetTheory.vnat._f",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.regularity"
         ],
         "ConLeche.SetTheory.mem_image": [
           "Jech.Chapter06.setRank_lt_add_omega_of_le_finite",
+          "Jech.Chapter06.setRank_lt_add_omega_of_le_natural",
           "Jech.Chapter02.ordinal_natural",
           "ConLeche.SetTheory.mem_sep",
           "ConLeche.SetTheory.mem_image"
         ],
         "ConLeche.SetTheory.image": [
           "Jech.Chapter06.setRank_lt_add_omega_of_le_finite",
+          "ConLeche.SetTheory.vnat_mem_omega",
           "ConLeche.SetTheory.omega",
           "ConLeche.SetTheory.sep",
           "ConLeche.SetTheory.image"
         ],
         "Classical.propDecidable": [
           "Jech.Chapter06.setRank_lt_add_omega_of_le_finite",
+          "Jech.Chapter06.setRank_lt_add_omega_of_le_natural",
           "Jech.Chapter02.IsOrdinal.subset_iff",
           "Classical.propDecidable"
         ],
         "Classical.choose": [
           "Jech.Chapter06.setRank_lt_add_omega_of_le_finite",
-          "ConLeche.SetTheory.omega",
-          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.vnat",
+          "ConLeche.SetTheory.vnat._f",
+          "ConLeche.SetTheory.empty",
           "Classical.choose"
         ],
         "Classical.choice": [
           "Jech.Chapter06.setRank_lt_add_omega_of_le_finite",
+          "Jech.Chapter06.setRank_lt_add_omega_of_le_natural",
           "Jech.Chapter02.IsOrdinal.subset_iff",
           "Classical.propDecidable",
           "Classical.choice"
@@ -17837,6 +17861,7 @@
         "ConLeche.SetTheory.schoice": null,
         "ConLeche.SetTheory.regularity": [
           "Jech.Chapter06.setRank_lt_add_omega_of_le_finite",
+          "Jech.Chapter06.setRank_lt_add_omega_of_le_natural",
           "Jech.Chapter06.setRank_ordinal",
           "Jech.Chapter06.setRank_isLeast",
           "_private.Jech.Chapter06.Rank.0.Jech.Chapter06.rank_witness_exists",
@@ -17849,35 +17874,158 @@
         ],
         "ConLeche.SetTheory.mem_image": [
           "Jech.Chapter06.setRank_lt_add_omega_of_le_finite",
+          "Jech.Chapter06.setRank_lt_add_omega_of_le_natural",
           "Jech.Chapter02.ordinal_natural",
           "ConLeche.SetTheory.mem_sep",
           "ConLeche.SetTheory.mem_image"
         ],
         "ConLeche.SetTheory.image": [
           "Jech.Chapter06.setRank_lt_add_omega_of_le_finite",
+          "Jech.Chapter06.setRank_lt_add_omega_of_le_natural",
           "Jech.Chapter02.ordinal_natural",
           "ConLeche.SetTheory.mem_sep",
           "ConLeche.SetTheory.image"
         ],
         "Classical.propDecidable": [
           "Jech.Chapter06.setRank_lt_add_omega_of_le_finite",
+          "Jech.Chapter06.setRank_lt_add_omega_of_le_natural",
           "Jech.Chapter02.IsOrdinal.subset_iff",
           "Classical.propDecidable"
         ],
         "Classical.choose": [
           "Jech.Chapter06.setRank_lt_add_omega_of_le_finite",
-          "Jech.Chapter02.ordinal_natural",
-          "ConLeche.SetTheory.mem_sep",
+          "ConLeche.SetTheory.vnat",
+          "ConLeche.SetTheory.vnat._f",
+          "ConLeche.SetTheory.empty",
           "Classical.choose"
         ],
         "Classical.choice": [
           "Jech.Chapter06.setRank_lt_add_omega_of_le_finite",
+          "Jech.Chapter06.setRank_lt_add_omega_of_le_natural",
           "Jech.Chapter02.IsOrdinal.subset_iff",
           "Classical.propDecidable",
           "Classical.choice"
         ]
       },
       "name": "Jech.Chapter06.setRank_lt_add_omega_of_le_finite",
+      "kind": "theorem",
+      "kernel_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "documented": true
+    },
+    {
+      "raw_body_paths": {
+        "ConLeche.SetTheory.univChain_tg": [
+          "Jech.Chapter06.setRank_lt_add_omega_of_le_natural",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.Inductive",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_tg"
+        ],
+        "ConLeche.SetTheory.univChain_mem": [
+          "Jech.Chapter06.setRank_lt_add_omega_of_le_natural",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.Inductive",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.univChain_mem"
+        ],
+        "ConLeche.SetTheory.univChain": [
+          "Jech.Chapter06.setRank_lt_add_omega_of_le_natural",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.univChain"
+        ],
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": [
+          "Jech.Chapter06.setRank_lt_add_omega_of_le_natural",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.Inductive",
+          "ConLeche.SetTheory.empty",
+          "ConLeche.SetTheory.empty_exists",
+          "ConLeche.SetTheory.regularity"
+        ],
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter06.setRank_lt_add_omega_of_le_natural",
+          "Jech.Chapter02.ordinal_natural",
+          "ConLeche.SetTheory.mem_sep",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter06.setRank_lt_add_omega_of_le_natural",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.sep",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter06.setRank_lt_add_omega_of_le_natural",
+          "Jech.Chapter02.IsOrdinal.subset_iff",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter06.setRank_lt_add_omega_of_le_natural",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.sep",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter06.setRank_lt_add_omega_of_le_natural",
+          "Jech.Chapter02.IsOrdinal.subset_iff",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "paths_outside_bootstrap": {
+        "ConLeche.SetTheory.univChain_tg": null,
+        "ConLeche.SetTheory.univChain_mem": null,
+        "ConLeche.SetTheory.univChain": null,
+        "ConLeche.SetTheory.schoice": null,
+        "ConLeche.SetTheory.regularity": [
+          "Jech.Chapter06.setRank_lt_add_omega_of_le_natural",
+          "Jech.Chapter06.setRank_ordinal",
+          "Jech.Chapter06.setRank_isLeast",
+          "_private.Jech.Chapter06.Rank.0.Jech.Chapter06.rank_witness_exists",
+          "Jech.Chapter06.cumulativeHierarchy_exhausts",
+          "Jech.Chapter06.membership_induction",
+          "Jech.Chapter06.membership_class_induction",
+          "Jech.Chapter06.membership_class_minimal",
+          "Jech.Foundations.regularity_jech",
+          "ConLeche.SetTheory.regularity"
+        ],
+        "ConLeche.SetTheory.mem_image": [
+          "Jech.Chapter06.setRank_lt_add_omega_of_le_natural",
+          "Jech.Chapter02.ordinal_natural",
+          "ConLeche.SetTheory.mem_sep",
+          "ConLeche.SetTheory.mem_image"
+        ],
+        "ConLeche.SetTheory.image": [
+          "Jech.Chapter06.setRank_lt_add_omega_of_le_natural",
+          "Jech.Chapter02.ordinal_natural",
+          "ConLeche.SetTheory.mem_sep",
+          "ConLeche.SetTheory.image"
+        ],
+        "Classical.propDecidable": [
+          "Jech.Chapter06.setRank_lt_add_omega_of_le_natural",
+          "Jech.Chapter02.IsOrdinal.subset_iff",
+          "Classical.propDecidable"
+        ],
+        "Classical.choose": [
+          "Jech.Chapter06.setRank_lt_add_omega_of_le_natural",
+          "Jech.Chapter02.ordinal_natural",
+          "ConLeche.SetTheory.mem_sep",
+          "Classical.choose"
+        ],
+        "Classical.choice": [
+          "Jech.Chapter06.setRank_lt_add_omega_of_le_natural",
+          "Jech.Chapter02.IsOrdinal.subset_iff",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "name": "Jech.Chapter06.setRank_lt_add_omega_of_le_natural",
       "kind": "theorem",
       "kernel_axioms": [
         "propext",

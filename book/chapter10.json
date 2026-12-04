@@ -289,6 +289,26 @@
     {
       "path": "Jech/Chapter10/NormalFineMeasures.lean",
       "title": "Exercise 10.7: a normal fine measure on the small-subset space"
+    },
+    {
+      "path": "Jech/Chapter10/OrdinalRealTranslations.lean",
+      "title": "Translations of ordinal real cuts"
+    },
+    {
+      "path": "Jech/Chapter10/OrdinalVitaliRepresentatives.lean",
+      "title": "Vitali representatives of ordinal real cuts"
+    },
+    {
+      "path": "Jech/Chapter10/OrdinalVitaliTranslations.lean",
+      "title": "Ordinal rational and dyadic Vitali translates"
+    },
+    {
+      "path": "Jech/Chapter10/OrdinalDyadicTranslateFamilies.lean",
+      "title": "The local family of ordinal dyadic translates"
+    },
+    {
+      "path": "Jech/Chapter10/OrdinalVitaliFamilies.lean",
+      "title": "Bounded families of ordinal real translates"
     }
   ]
 }

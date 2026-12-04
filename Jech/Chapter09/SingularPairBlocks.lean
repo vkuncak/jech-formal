@@ -126,7 +126,7 @@ structure IsUniformPairBlockFamily (M l S f Z b : V) : Prop where
   sets : IsFunctionFrom Z l (power S)
   bounds : IsFunctionFrom b l l
   size : ∀ i, i ∈ˢ l → EquinumerousSets (value Z i) (cardinalSuccessor (value M i))
-  monochromatic : ∀ i, i ∈ˢ l → IsMonochromaticOn f (value Z i) (vnat 2) empty
+  monochromatic : ∀ i, i ∈ˢ l → IsMonochromaticOn f (value Z i) (vsucc (vsucc empty)) empty
   small : ∀ i, i ∈ˢ l → ∀ x, x ∈ˢ value Z i →
     CardinalLT (pairAvoidanceBlock S f x) (cardinalSuccessor (value M (value b i)))
 
@@ -136,10 +136,10 @@ structure IsUniformPairBlockFamily (M l S f Z b : V) : Prop where
 **Formalization:** The simultaneous selection is bounded by power S; the resulting two graphs witness the full family and its pointwise bound conditions. -/
 theorem singular_uniform_pair_blocks (hAC : AxiomOfChoice V) {k S f M : V}
     (hk : IsSingularCardinal k) (hS : S ⊆ˢ k) (hsize : EquinumerousSets S k)
-    (hf : IsColoring f k (vnat 2) (vnat 2))
+    (hf : IsColoring f k (vsucc (vsucc empty)) (vsucc (vsucc empty)))
     (hsmall : ∀ x, x ∈ˢ S → CardinalLT (forwardOneNeighbours S f x) k)
     (hno : ¬ ∃ H, H ⊆ˢ k ∧ OrderIsomorphic Mem Mem H omega ∧
-      IsMonochromaticOn f H (vnat 2) (vsucc empty))
+      IsMonochromaticOn f H (vsucc (vsucc empty)) (vsucc empty))
     (hM : IsSuccessorCardinalScale M (cofinality k) k) :
     ∃ Z b, IsUniformPairBlockFamily M (cofinality k) S f Z b := by
   let l := cofinality k
@@ -150,7 +150,7 @@ theorem singular_uniform_pair_blocks (hAC : AxiomOfChoice V) {k S f M : V}
   let P := fun Z a => ∀ x, x ∈ˢ Z →
     CardinalLT (pairAvoidanceBlock S f x) (cardinalSuccessor (value M a))
   let R := fun i Z => EquinumerousSets Z (cardinalSuccessor (value M i)) ∧
-    IsMonochromaticOn f Z (vnat 2) empty ∧ ∃ a, a ∈ˢ l ∧ P Z a
+    IsMonochromaticOn f Z (vsucc (vsucc empty)) empty ∧ ∃ a, a ∈ˢ l ∧ P Z a
   have hex : ∀ i, i ∈ˢ l → ∃ Z, Z ∈ˢ power S ∧ R i Z := by
     intro i hi
     have hreg := (hM.successor_regular hAC hl.1.ordinal hl.2.1 hi).1

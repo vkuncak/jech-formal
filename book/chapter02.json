@@ -92,8 +92,40 @@
       "title": "The restricted axioms needed without Infinity"
     },
     {
+      "path": "Jech/Foundations/FiniteFragmentOrdinals.lean",
+      "title": "Ordinal comparison and induction on the conditional omega class"
+    },
+    {
+      "path": "Jech/Foundations/FiniteFragmentCounting.lean",
+      "title": "Counting with actual finite ordinals in Exercise 2.4"
+    },
+    {
       "path": "Jech/Chapter02/InfinityEquivalences.lean",
       "title": "Exercise 2.4: three equivalent forms of Infinity"
+    },
+    {
+      "path": "Jech/Chapter02/CantorNormalFormArithmetic.lean",
+      "title": "Leading terms of Cantor normal form"
+    },
+    {
+      "path": "Jech/Chapter02/CantorNormalFormGraphs.lean",
+      "title": "Cantor normal form as internal finite sequences"
+    },
+    {
+      "path": "Jech/Chapter02/FiniteOrdinalMultiplication.lean",
+      "title": "Multiplication and division of finite ordinals"
+    },
+    {
+      "path": "Jech/Chapter02/FiniteTuples.lean",
+      "title": "Finite tuples and Cartesian products from coordinate graphs"
+    },
+    {
+      "path": "Jech/Chapter02/FiniteTuplesBridge.lean",
+      "title": "Comparison with the earlier tuple interface"
+    },
+    {
+      "path": "Jech/Chapter02/OmegaParity.lean",
+      "title": "Alternating parity on omega"
     },
     {
       "path": "Jech/Chapter02/HistoricalNotes.lean",

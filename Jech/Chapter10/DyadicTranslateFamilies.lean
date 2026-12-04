@@ -59,12 +59,40 @@ variable {V : Type u} [SetTheory V]
 noncomputable def dyadicTranslateFamily (N : V) : V :=
   image (fun n => realTranslate (dyadicRadius n) N) omega
 
+/-- **Source:** Jech, Chapter 10, the local dyadic family after (10.2), p. 125.
+**Statement:** The ordinal dyadic translate family equals the existing dyadic translate family.
+**Proof:** At each finite ordinal index, the dyadic radius and its translated set agree.
+**Formalization:** The exact equality compares the internal image sets. -/
+theorem ordinalDyadicTranslateFamily_eq (N : V) :
+    ordinalDyadicTranslateFamily N = dyadicTranslateFamily N := by
+  apply ext
+  intro A
+  constructor
+  · intro hA
+    obtain ⟨n, hn, rfl⟩ := mem_image.mp hA
+    exact mem_image.mpr ⟨n, hn, by rw [ordinalRealTranslate_eq_realTranslate, dyadicOrdinalRadius_eq hn]⟩
+  · intro hA
+    obtain ⟨n, hn, rfl⟩ := mem_image.mp hA
+    exact mem_image.mpr ⟨n, hn, by rw [ordinalRealTranslate_eq_realTranslate, dyadicOrdinalRadius_eq hn]⟩
+
+/-- **Source:** Jech, Chapter 10, the local dyadic family after (10.2), p. 125.
+**Statement:** The ordinal dyadic translate graph equals the existing graph of dyadic translates.
+**Proof:** Both graphs have domain omega and the same translated set as value at each index.
+**Formalization:** The graphs themselves agree as sets of ordered pairs. -/
+theorem ordinalDyadicTranslateGraph_eq (N : V) :
+    ordinalDyadicTranslateGraph N = graph omega (fun n => realTranslate (dyadicRadius n) N) := by
+  unfold ordinalDyadicTranslateGraph ordinalDyadicTranslateFamily
+  rw [boundedGraph_eq_graph (fun n hn => mem_image.mpr ⟨n, hn, rfl⟩)]
+  apply graph_congr
+  intro n hn
+  rw [ordinalRealTranslate_eq_realTranslate, dyadicOrdinalRadius_eq hn]
+
 /-- **Source:** Jech, Chapter 10, countable additivity in the local Vitali argument, p.125.
 **Statement:** Every dyadic translate family is at most countable.
 **Proof:** It is an image of the countable internal natural carrier.
 **Formalization:** This claim does not assume the image map is injective. -/
 theorem dyadicTranslateFamily_countable (N : V) : AtMostCountable (dyadicTranslateFamily N) :=
-  atMostCountable_image (Or.inr omega_countable) (fun n => realTranslate (dyadicRadius n) N)
+  ordinalDyadicTranslateFamily_eq N ▸ ordinalDyadicTranslateFamily_countable N
 
 /-- **Source:** Jech, Chapter 10, disjoint translates in the obstruction after (10.2), p.125.
 **Statement:** The dyadic translate family of a rationally separated real subset is pairwise disjoint.
@@ -72,13 +100,9 @@ theorem dyadicTranslateFamily_countable (N : V) : AtMostCountable (dyadicTransla
 **Formalization:** Checks literal disjointness of the internal family members. -/
 theorem dyadicTranslateFamily_disjoint {N : V} (hN : IsRationallySeparated N)
     (hNR : N ⊆ˢ realSet) : PairwiseDisjoint (dyadicTranslateFamily N) := by
-  intro A B hA hB hne
-  obtain ⟨i, hi, rfl⟩ := mem_image.mp hA
-  obtain ⟨j, hj, rfl⟩ := mem_image.mp hB
-  exact rational_translates_disjoint hN hNR
-    (mem_rationalShiftParameters.mp (dyadicRadius_mem_shiftParameters hi)).1
-    (mem_rationalShiftParameters.mp (dyadicRadius_mem_shiftParameters hj)).1
-    (fun he => hne (congrArg (fun q => realTranslate q N) he))
+  have hR := realOrdinalSet_eq_realSet (V := V)
+  simpa only [ordinalDyadicTranslateFamily_eq] using
+    ordinalDyadicTranslateFamily_disjoint (isOrdinalRationallySeparated_iff.mpr hN) (hR.symm ▸ hNR)
 
 /-- **Source:** Jech, Chapter 10, keeping translations inside the domain in (10.2), p.125.
 **Statement:** The union of all dyadic translates of a half-unit subset stays in the unit interval.
@@ -86,11 +110,9 @@ theorem dyadicTranslateFamily_disjoint {N : V} (hN : IsRationallySeparated N)
 **Formalization:** Supplies the exact measurable containing set for the later finite-mass bound. -/
 theorem dyadicTranslateFamily_bounded {N : V} (hN : N ⊆ˢ halfUnitInterval) :
     sUnion (dyadicTranslateFamily N) ⊆ˢ (unitInterval : V) := by
-  intro x hx
-  obtain ⟨A, hA, hxA⟩ := mem_sUnion.mp hx
-  obtain ⟨n, hn, rfl⟩ := mem_image.mp hA
-  exact halfUnit_translate_subset hN (dyadicRadius_mem n) (dyadicRadius_pos n).1
-    (dyadicRadius_antitone empty_mem_omega hn (empty_subset n)) x hxA
+  have hH := ordinalHalfUnitInterval_eq (V := V)
+  simpa only [ordinalDyadicTranslateFamily_eq, ordinalUnitInterval_eq] using
+    ordinalDyadicTranslateFamily_bounded (hH.symm ▸ hN)
 
 /-- **Source:** Jech, Chapter 10, infinitude in the local Vitali argument, p.125.
 **Statement:** For a nonempty rationally separated real subset, the dyadic translate graph is injective.
@@ -100,24 +122,9 @@ theorem dyadicTranslate_injection {N : V} (hN : IsRationallySeparated N)
     (hNR : N ⊆ˢ realSet) (hne : ∃ x, x ∈ˢ N) :
     IsInjectionFrom (graph omega (fun n => realTranslate (dyadicRadius n) N))
       omega (dyadicTranslateFamily N) := by
-  obtain ⟨x, hx⟩ := hne
-  apply graph_isInjectionFrom
-  · intro n hn
-    exact mem_image.mpr ⟨n, hn, rfl⟩
-  · intro i j hi hj he
-    have hr : dyadicRadius i = dyadicRadius j := by
-      apply Classical.byContradiction
-      intro hne
-      have hd := rational_translates_disjoint hN hNR
-        (mem_rationalShiftParameters.mp (dyadicRadius_mem_shiftParameters hi)).1
-        (mem_rationalShiftParameters.mp (dyadicRadius_mem_shiftParameters hj)).1 hne
-      have hp : realAdd x (dyadicRadius i) ∈ˢ realTranslate (dyadicRadius i) N :=
-        mem_image.mpr ⟨x, hx, rfl⟩
-      exact hd _ hp (he ▸ hp)
-    rcases (ordinal_natural hi).trichotomy (ordinal_natural hj) with hij | hij | hji
-    · exact ((dyadicRadius_strict hi hj hij).2 hr.symm).elim
-    · exact hij
-    · exact ((dyadicRadius_strict hj hi hji).2 hr).elim
+  have hR := realOrdinalSet_eq_realSet (V := V)
+  simpa only [ordinalDyadicTranslateGraph_eq, ordinalDyadicTranslateFamily_eq] using
+    ordinalDyadicTranslateGraph_injection (isOrdinalRationallySeparated_iff.mpr hN) (hR.symm ▸ hNR) hne
 
 /-- **Source:** Jech, Chapter 10, infinitude in the local Vitali argument, p.125.
 **Statement:** The dyadic translate family of a nonempty rationally separated real subset is infinite.
@@ -125,7 +132,9 @@ theorem dyadicTranslate_injection {N : V} (hN : IsRationallySeparated N)
 **Formalization:** No Choice is used to infer infinity from a merely infinite parameter set. -/
 theorem dyadicTranslateFamily_infinite {N : V} (hN : IsRationallySeparated N)
     (hNR : N ⊆ˢ realSet) (hne : ∃ x, x ∈ˢ N) :
-    InfiniteSet (dyadicTranslateFamily N) :=
-  (dedekindInfinite_of_omega_cardinalLE ⟨_, dyadicTranslate_injection hN hNR hne⟩).infinite
+    InfiniteSet (dyadicTranslateFamily N) := by
+  have hR := realOrdinalSet_eq_realSet (V := V)
+  simpa only [ordinalDyadicTranslateFamily_eq] using
+    ordinalDyadicTranslateFamily_infinite (isOrdinalRationallySeparated_iff.mpr hN) (hR.symm ▸ hNR) hne
 
 end Jech.Chapter10

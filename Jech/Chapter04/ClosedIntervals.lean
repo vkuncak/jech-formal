@@ -123,6 +123,26 @@ theorem interval_pair_coordinates {P p : V} (hp : p ∈ˢ prod P P) :
   obtain ⟨a, ha, b, hb, rfl⟩ := mem_prod.mp hp
   simpa only [pairFirst_kpair, pairSecond_kpair] using And.intro ha hb
 
+/-- **Source:** Jech, Chapter 4, decreasing sequences of closed intervals, pp. 37, 41.
+**Statement:** A family that decreases at each successor decreases along inclusion of natural ordinals.
+**Proof:** Induct on the later index and compare the earlier ordinal with its predecessor.
+**Formalization:** Both indices remain in the internal set `omega`. -/
+theorem omega_family_antitone (I : V → V)
+    (hstep : ∀ n, n ∈ˢ (omega : V) → I (vsucc n) ⊆ˢ I n)
+    {i j : V} (hi : i ∈ˢ (omega : V)) (hj : j ∈ˢ (omega : V)) (hij : i ⊆ˢ j) : I j ⊆ˢ I i := by
+  apply natural_induction (fun j => ∀ i, i ∈ˢ (omega : V) → i ⊆ˢ j → I j ⊆ˢ I i) ?_ ?_ hj i hi hij
+  · intro i _ hi
+    have he : i = empty := eq_empty_iff.mpr (fun z hz => not_mem_empty z (hi z hz))
+    rw [he]
+    exact Subset.refl _
+  · intro j hj ih i hi hij
+    rcases ((ordinal_natural hi).subset_iff (ordinal_natural (vsucc_mem_omega hj))).mp hij with rfl | h
+    · exact Subset.refl _
+    · apply Subset.trans (hstep j hj)
+      rcases mem_vsucc.mp h with h | rfl
+      · exact ih i hi ((ordinal_natural hj).subset_of_mem h)
+      · exact Subset.refl _
+
 /-- **Source:** Jech, Chapter 4, nested intervals in Theorems 4.1 and 4.8,
 pp.37,41. **Statement:** A decreasing omega sequence of nonempty closed
 intervals in a complete linear order has a common point.
@@ -145,29 +165,16 @@ theorem nested_closed_intervals {r : V → V → Prop} {P F : V}
     fun _ hn => interval_pair_coordinates (function_value_mem hF hn)
   have hl : ∀ n, n ∈ˢ (omega : V) → L n ∈ˢ I n :=
     fun n hn => closedOrderInterval_left (hmem n hn).1 (hord n hn)
-  have hmono : ∀ i j : Nat, i ≤ j → I (vnat j) ⊆ˢ I (vnat i) := by
-    intro i j hij
-    induction j with
-    | zero =>
-      obtain rfl := Nat.eq_zero_of_le_zero hij
-      exact Subset.refl _
-    | succ j ih =>
-      rcases Nat.le_or_eq_of_le_succ hij with h | h
-      · intro x hx
-        exact ih h x (hstep (vnat j) (vnat_mem_omega j) x hx)
-      · subst i
-        exact Subset.refl _
   have hcross : ∀ n, n ∈ˢ (omega : V) → ∀ m, m ∈ˢ (omega : V) → OrderLE r (L n) (R m) := by
     intro n hn m hm
-    obtain ⟨i, rfl⟩ := mem_omega_iff.mp hn
-    obtain ⟨j, rfl⟩ := mem_omega_iff.mp hm
-    let k := vnat (max i j) (V := V)
-    have hk : k ∈ˢ (omega : V) := vnat_mem_omega _
-    have hi := mem_closedOrderInterval.mp
-      (hmono i (max i j) (Nat.le_max_left i j) _ (hl k hk))
-    have hj := mem_closedOrderInterval.mp
-      (hmono j (max i j) (Nat.le_max_right i j) _ (hl k hk))
-    exact hP.toIsStrictOrderOn.le_trans (hmem _ hn).1 (hmem k hk).1 (hmem _ hm).2 hi.2.1 hj.2.2
+    have hstep' : ∀ j, j ∈ˢ (omega : V) → I (vsucc j) ⊆ˢ I j := hstep
+    rcases (ordinal_natural hn).trichotomy (ordinal_natural hm) with h | rfl | h
+    · have hmI := (mem_closedOrderInterval.mp (omega_family_antitone I hstep' hn hm
+        ((ordinal_natural hm).subset_of_mem h) _ (hl _ hm))).2.1
+      exact hP.toIsStrictOrderOn.le_trans (hmem n hn).1 (hmem m hm).1 (hmem m hm).2 hmI (hord m hm)
+    · exact hord n hn
+    · exact (mem_closedOrderInterval.mp (omega_family_antitone I hstep' hm hn
+        ((ordinal_natural hn).subset_of_mem h) _ (hl _ hn))).2.2
   let A := image L omega
   have hAP : A ⊆ˢ P := by
     intro x hx
@@ -202,6 +209,51 @@ theorem closedOrderInterval_mono {r : V → V → Prop} {P a b c d : V}
   exact mem_closedOrderInterval.mpr ⟨hxP, hP.le_trans ha hc hxP hac hcx,
     hP.le_trans hxP hd hb hxd hdb⟩
 
+/-- **Source:** Jech, Chapter 4, canonical limits in the nested-interval constructions, pp. 37–41.
+**Statement:** The union of the left endpoints of nested intervals of Dedekind cuts belongs to every interval.
+**Proof:** The common point bounds all left endpoints, so their union is the least upper bound.
+**Formalization:** The base order may be any internal linear order and both endpoints of each interval are cuts. -/
+theorem dedekindCuts_nested_interval_supremum {r : V → V → Prop} {P F : V}
+    (hP : IsLinearOrderOn r P)
+    (hF : IsFunctionFrom F omega (prod (dedekindCuts r P) (dedekindCuts r P)))
+    (hord : ∀ n, n ∈ˢ (omega : V) →
+      OrderLE CutLT (pairFirst (value F n)) (pairSecond (value F n)))
+    (hstep : ∀ n, n ∈ˢ (omega : V) →
+      closedOrderInterval CutLT (dedekindCuts r P) (pairFirst (value F (vsucc n))) (pairSecond (value F (vsucc n))) ⊆ˢ
+      closedOrderInterval CutLT (dedekindCuts r P) (pairFirst (value F n)) (pairSecond (value F n))) :
+    let A := image (fun n => pairFirst (value F n)) omega
+    IsSupremumOf CutLT (dedekindCuts r P) A (sUnion A) ∧
+      ∀ n, n ∈ˢ (omega : V) → sUnion A ∈ˢ
+        closedOrderInterval CutLT (dedekindCuts r P) (pairFirst (value F n)) (pairSecond (value F n)) := by
+  let L := fun n => pairFirst (value F n)
+  let R := fun n => pairSecond (value F n)
+  let A := image L omega
+  have hC := dedekindCuts_complete hP
+  obtain ⟨x, hxR, hx⟩ := nested_closed_intervals hC hF hord hstep
+  have hcoords : ∀ n, n ∈ˢ (omega : V) → L n ∈ˢ (dedekindCuts r P) ∧ R n ∈ˢ (dedekindCuts r P) :=
+    fun _ hn => interval_pair_coordinates (function_value_mem hF hn)
+  have hA : A ⊆ˢ (dedekindCuts r P) := by
+    intro a ha
+    obtain ⟨n, hn, rfl⟩ := mem_image.mp ha
+    exact (hcoords n hn).1
+  have hne : ∃ a, a ∈ˢ A := ⟨L empty, mem_image.mpr ⟨empty, empty_mem_omega, rfl⟩⟩
+  have hbound : ∀ m, m ∈ˢ (omega : V) → IsUpperBoundOf CutLT (dedekindCuts r P) A (R m) := by
+    intro m hm
+    refine ⟨(hcoords m hm).2, ?_⟩
+    intro a ha
+    obtain ⟨n, hn, rfl⟩ := mem_image.mp ha
+    have hnle := (mem_closedOrderInterval.mp (hx n hn)).2.1
+    have hmle := (mem_closedOrderInterval.mp (hx m hm)).2.2
+    exact (hC.toIsStrictOrderOn.le_trans (hcoords n hn).1 hxR
+      (hcoords m hm).2 hnle hmle).elim Or.inr Or.inl
+  have hs : IsSupremumOf CutLT (dedekindCuts r P) A (sUnion A) :=
+    dedekindCuts_union_supremum hA hne (hbound empty empty_mem_omega)
+  refine ⟨hs, ?_⟩
+  intro n hn
+  exact mem_closedOrderInterval.mpr ⟨hs.1.1,
+    (hs.1.2 (L n) (mem_image.mpr ⟨n, hn, rfl⟩)).elim Or.inr Or.inl,
+    (hs.2 (R n) (hbound n hn)).elim Or.inr Or.inl⟩
+
 /-- **Source:** Jech, Chapter 4, canonical limits in the nested-interval constructions,
 pp.37–41. **Statement:** For nested closed real intervals, the union of their
 left-endpoint cuts is their left-endpoint supremum and belongs to every interval.
@@ -219,33 +271,7 @@ theorem real_nested_interval_supremum {F : V}
     let A := image (fun n => pairFirst (value F n)) omega
     IsSupremumOf RealLT realSet A (sUnion A) ∧
       ∀ n, n ∈ˢ (omega : V) → sUnion A ∈ˢ
-        closedOrderInterval RealLT realSet (pairFirst (value F n)) (pairSecond (value F n)) := by
-  let L := fun n => pairFirst (value F n)
-  let R := fun n => pairSecond (value F n)
-  let A := image L omega
-  obtain ⟨x, hxR, hx⟩ := nested_closed_intervals real_complete hF hord hstep
-  have hcoords : ∀ n, n ∈ˢ (omega : V) → L n ∈ˢ realSet ∧ R n ∈ˢ realSet :=
-    fun _ hn => interval_pair_coordinates (function_value_mem hF hn)
-  have hA : A ⊆ˢ realSet := by
-    intro a ha
-    obtain ⟨n, hn, rfl⟩ := mem_image.mp ha
-    exact (hcoords n hn).1
-  have hne : ∃ a, a ∈ˢ A := ⟨L empty, mem_image.mpr ⟨empty, empty_mem_omega, rfl⟩⟩
-  have hbound : ∀ m, m ∈ˢ (omega : V) → IsUpperBoundOf RealLT realSet A (R m) := by
-    intro m hm
-    refine ⟨(hcoords m hm).2, ?_⟩
-    intro a ha
-    obtain ⟨n, hn, rfl⟩ := mem_image.mp ha
-    have hnle := (mem_closedOrderInterval.mp (hx n hn)).2.1
-    have hmle := (mem_closedOrderInterval.mp (hx m hm)).2.2
-    exact (real_complete.toIsStrictOrderOn.le_trans (hcoords n hn).1 hxR
-      (hcoords m hm).2 hnle hmle).elim Or.inr Or.inl
-  have hs : IsSupremumOf RealLT realSet A (sUnion A) :=
-    dedekindCuts_union_supremum hA hne (hbound empty empty_mem_omega)
-  refine ⟨hs, ?_⟩
-  intro n hn
-  exact mem_closedOrderInterval.mpr ⟨hs.1.1,
-    (hs.1.2 (L n) (mem_image.mpr ⟨n, hn, rfl⟩)).elim Or.inr Or.inl,
-    (hs.2 (R n) (hbound n hn)).elim Or.inr Or.inl⟩
+        closedOrderInterval RealLT realSet (pairFirst (value F n)) (pairSecond (value F n)) :=
+  dedekindCuts_nested_interval_supremum rational_linearOrder hF hord hstep
 
 end Jech.Chapter04

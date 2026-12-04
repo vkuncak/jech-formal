@@ -562,22 +562,19 @@ theorem cantor_singleton_outer_null (hCC : CountableChoice V) {f : V}
   apply Subset.antisymm
   · apply enn_subset_of_forall_pos_add hv real_zero_one_mem.1
     intro e he hep
-    obtain ⟨n, hn, hsmall⟩ := dyadicRadius_small he hep
-    obtain ⟨k, rfl⟩ := mem_omega_iff.mp hn
-    have hprefix := cantorPrefix_mem hf (vnat_mem_omega (k + 1))
-    have hsing : sing f ⊆ˢ cantorCylinder (bairePrefix f (vnat (k + 1))) := by
+    obtain ⟨n, hn, hsmall⟩ := dyadicOrdinalRadius_small he hep
+    have hlen := vsucc_mem_omega hn
+    have hprefix := cantorPrefix_mem hf hlen
+    have hsing : sing f ⊆ˢ cantorCylinder (bairePrefix f (vsucc n)) := by
       intro x hx
       rw [mem_sing.mp hx]
       exact cantorPrefix_self_mem hf
     have hbound := hm.monotone _ _ hsub
-      (show cantorCylinder (bairePrefix f (vnat (k + 1))) ⊆ˢ (cantorSpace : V) from sep_subset)
+      (show cantorCylinder (bairePrefix f (vsucc n)) ⊆ˢ (cantorSpace : V) from sep_subset)
       hsing
-    rw [cantorOuter_cylinder hprefix, cantorCylinderWeight,
-      (cantorPrefix_function hf (vnat_mem_omega (k + 1))).2.1, naturalValue_vnat] at hbound
-    have hw : (realOfRat (1 / (2 ^ (k + 1))) : V) = dyadicRadius (vnat k) := by
-      rw [dyadicRadius_vnat]
-      rfl
-    rw [hw] at hbound
+    have hd := (cantorPrefix_function hf hlen).2.1
+    rw [cantorOuter_cylinder hprefix, cantorCylinderWeight_of_domain (hd.symm ▸ hlen), hd,
+      dyadicCylinderCut_succ] at hbound
     rw [ennAdd, realZero_add he]
     exact Subset.trans hbound hsmall.1
   · exact enn_nonnegative hv

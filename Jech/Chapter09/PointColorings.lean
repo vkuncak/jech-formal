@@ -43,14 +43,14 @@ variable {V : Type u} [SetTheory V]
 **Rationale:** The union of a singleton is its unique point, so no inverse-selection operation is needed.
 **Formalization:** The conversion is an actual graph on the internal one-subset family. -/
 noncomputable def singletonColoring (A f : V) : V :=
-  graph (subsetsOfSize A (vnat 1)) (fun X => value f (sUnion X))
+  graph (subsetsOfSize A (vsucc empty)) (fun X => value f (sUnion X))
 
 /-- **Source:** Jech, Chapter 9, point-to-singleton conversion in the arity-one discussion.
 **Statement:** A function on the source gives a legitimate singleton coloring with the same color carrier.
 **Proof:** Every one-element configuration is a singleton; its union is its unique source point.
 **Formalization:** The domain conversion is proved for the actual internal family, including empty sources. -/
 theorem singletonColoring_isColoring {A f I : V} (hf : IsFunctionFrom f A I) :
-    IsColoring (singletonColoring A f) A (vnat 1) I := by
+    IsColoring (singletonColoring A f) A (vsucc empty) I := by
   apply graph_isFunctionFrom
   intro X hX
   rw [subsetsOfSize_one] at hX
@@ -64,7 +64,7 @@ theorem singletonColoring_isColoring {A f I : V} (hf : IsFunctionFrom f A I) :
 **Formalization:** No functionality is needed for this on-domain evaluation identity. -/
 theorem singletonColoring_value {A f x : V} (hx : x ∈ˢ A) :
     value (singletonColoring A f) (sing x) = value f x := by
-  have hs : sing x ∈ˢ subsetsOfSize A (vnat 1) := by
+  have hs : sing x ∈ˢ subsetsOfSize A (vsucc empty) := by
     rw [subsetsOfSize_one]
     exact mem_image.mpr ⟨x, hx, rfl⟩
   exact (value_graph_on _ _ hs).trans (congrArg (value f) (sUnion_sing x))
@@ -74,7 +74,7 @@ theorem singletonColoring_value {A f x : V} (hx : x ∈ˢ A) :
 **Proof:** A homogeneous subset's chosen point gives its common fiber; conversely, take the range of the supplied injection into a fiber and convert the point values back to singleton colors.
 **Formalization:** Nonemptiness is explicit, every fiber and range is internal, and no additional Choice is used. -/
 theorem partitionRelation_one_iff_fibre {A B I : V} (hB : ∃ b, b ∈ˢ B) :
-    PartitionRelation A B (vnat 1) I ↔
+    PartitionRelation A B (vsucc empty) I ↔
       ∀ f, IsFunctionFrom f A I → ∃ i, i ∈ˢ I ∧ CardinalLE B (sep A (fun x => value f x = i)) := by
   constructor
   · intro hpart f hf
@@ -84,7 +84,7 @@ theorem partitionRelation_one_iff_fibre {A B I : V} (hB : ∃ b, b ∈ˢ B) :
     let x := value e b
     have hx : x ∈ˢ H := function_value_mem he.1 hb
     have hxA := hH x hx
-    have hs (y : V) (hy : y ∈ˢ H) : sing y ∈ˢ subsetsOfSize H (vnat 1) := by
+    have hs (y : V) (hy : y ∈ˢ H) : sing y ∈ˢ subsetsOfSize H (vsucc empty) := by
       rw [subsetsOfSize_one]
       exact mem_image.mpr ⟨y, hy, rfl⟩
     refine ⟨value f x, function_value_mem hf hxA,
@@ -103,7 +103,7 @@ theorem partitionRelation_one_iff_fibre {A B I : V} (hB : ∃ b, b ∈ˢ B) :
       exact mem_image.mpr ⟨x, hx, rfl⟩
     obtain ⟨i, _, hsize⟩ := hlarge g hg
     obtain ⟨H, hH, hequi⟩ := subset_equinumerous_of_cardinalLE hsize
-    have hmono : IsMonochromaticOn f H (vnat 1) i := by
+    have hmono : IsMonochromaticOn f H (vsucc empty) i := by
       intro X hX
       obtain ⟨x, rfl⟩ := hasSize_one_iff.mp (mem_subsetsOfSize.mp hX).2
       have hx := mem_sep.mp (hH x ((mem_subsetsOfSize.mp hX).1 x (mem_sing.mpr rfl)))

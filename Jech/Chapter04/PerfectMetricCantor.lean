@@ -519,8 +519,8 @@ theorem perfectBallTree_prefix (d X P D q p₀ : V) {f n : V}
     (hf : f ∈ˢ (cantorSpace : V)) (hn : n ∈ˢ (omega : V)) :
     value (perfectBallTree d X P D q p₀) (bairePrefix f n) =
       perfectBranchParameter d X P D q p₀ f n := by
-  rw [perfectBallTree, value_graph_on _ _ (cantorPrefix_mem hf hn),
-    (cantorPrefix_function hf hn).2.1]
+  have hpre : bairePrefix f n ∈ˢ finiteSequences (vnat 2 : V) := cantorPrefix_mem hf hn
+  rw [perfectBallTree, value_graph_on _ _ hpre, (cantorPrefix_function hf hn).2.1]
   exact perfectBranchParameter_prefix d X P D q p₀ hn
     (fun i hi => bairePrefix_value (cantor_subset_baire f hf) hn hi)
 

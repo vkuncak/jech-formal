@@ -1,7 +1,6 @@
 import Jech.Chapter10.FiniteMeasureFamilies
 import Jech.Chapter10.SigmaSaturatedIdeals
 import Jech.Chapter10.MeasureNullIdeals
-import Jech.Chapter04.DyadicRadii
 import Jech.Chapter05.CountableChoiceConsequences
 
 /-!
@@ -75,27 +74,46 @@ open Jech.Chapter04 Jech.Chapter05 Jech.Chapter07
 universe u
 variable {V : Type u} [SetTheory V]
 
+private theorem ordinal_dyadic_radius_positive {n : V} (hn : n ∈ˢ (omega : V)) :
+    CutLT realOrdinalZero (dyadicOrdinalRadius n) :=
+  (principalCut_order_iff rationalOrdinalLT_linearOrder (rationalOrdinalNat_mem empty_mem_omega)
+    (dyadicOrdinalWeight_mem hn)).mp (dyadicOrdinalWeight_pos hn)
+
+private theorem ordinal_dyadic_radius_below {x : V} (hx : x ∈ˢ (realOrdinalSet : V))
+    (hp : CutLT realOrdinalZero x) : ∃ n, n ∈ˢ (omega : V) ∧ CutLT (dyadicOrdinalRadius n) x := by
+  have hd := principalCutImage_dense (rationalOrdinalDenseOrder (V := V)) rationalOrdinalNoEndpoints
+  obtain ⟨u, hu, hzu, hux⟩ := hd.2 realOrdinalZero realOrdinalZero_mem x hx hp
+  obtain ⟨q, hq, rfl⟩ := mem_image.mp hu
+  have hq0 := (principalCut_order_iff rationalOrdinalLT_linearOrder
+    (rationalOrdinalNat_mem empty_mem_omega) hq).mpr hzu
+  obtain ⟨n, hn, hsmall⟩ := dyadicOrdinalWeight_small hq hq0
+  exact ⟨n, hn, ((principalCut_order_iff rationalOrdinalLT_linearOrder
+    (dyadicOrdinalWeight_mem hn) hq).mp hsmall).trans hux⟩
+
 /-- **Source:** Jech, Chapter 10, disjoint positive-family argument in (10.8), p.128.
 **Statement:** Under Countable Choice, a disjoint family of positive subsets of a probability space is at most countable.
-**Proof:** Cover it by the finite families above each dyadic positive threshold and apply the countable-union theorem.
-**Formalization:** Both the threshold subfamilies and their countable image family are actual internal sets.
+**Proof:** Cover it by the finite families above each positive ordinal dyadic threshold and apply the countable-union theorem.
+**Formalization:** The thresholds are principal ordinal rational cuts. Their subfamilies and their countable image family are actual internal sets.
 **Axiom note:** CountableChoice is explicit; no full AxiomOfChoice premise is used. -/
 theorem probability_disjoint_positive_countable (hCC : CountableChoice V)
     {m S W : V} (hm : IsProbabilityMeasureOn m (power S) S)
     (hW : W ⊆ˢ power S) (hd : PairwiseDisjoint W)
     (hpos : ∀ A, A ∈ˢ W → RealLT realZero (value m A)) : AtMostCountable W := by
-  let E : V → V := fun n => sep W (fun A => dyadicRadius n ⊆ˢ value m A)
+  let E : V → V := fun n => sep W (fun A => dyadicOrdinalRadius n ⊆ˢ value m A)
   have hfinite : ∀ n, n ∈ˢ (omega : V) → FiniteSet (E n) := by
-    intro n _
-    apply probability_disjoint_threshold_finite hm (Subset.trans sep_subset hW)
+    intro n hn
+    apply probability_ordinal_disjoint_threshold_finite hm (Subset.trans sep_subset hW)
       (fun A B hA hB hne => hd A B (mem_sep.mp hA).1 (mem_sep.mp hB).1 hne)
-      (dyadicRadius_mem n) (dyadicRadius_pos n)
+      (rationalOrdinalReal_mem (dyadicOrdinalWeight_mem hn)) (ordinal_dyadic_radius_positive hn)
     intro A hA
     exact (mem_sep.mp hA).2
   have hcover : W ⊆ˢ sUnion (image E (omega : V)) := by
     intro A hA
-    obtain ⟨n, hn, hsmall⟩ := dyadicRadius_small
-      (probability_value_real hm (hW A hA)) (hpos A hA)
+    have hreal := probability_value_real hm (hW A hA)
+    have hpositive := hpos A hA
+    rw [← realOrdinalSet_eq_realSet] at hreal
+    rw [← realOrdinalZero_eq] at hpositive
+    obtain ⟨n, hn, hsmall⟩ := ordinal_dyadic_radius_below hreal hpositive
     exact mem_sUnion.mpr ⟨E n, mem_image.mpr ⟨n, hn, rfl⟩,
       mem_sep.mpr ⟨hA, hsmall.1⟩⟩
   apply atMostCountable_subset (countableChoice_union hCC

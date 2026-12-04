@@ -1,5 +1,6 @@
 import Jech.Chapter04.LebesgueIntervals
 import Jech.Chapter04.IntervalCoverLength
+import Jech.Chapter04.OrdinalLebesgueCalibration
 import Jech.Chapter04.CompactCovers
 
 /-!
@@ -35,18 +36,96 @@ open ConLeche ConLeche.SetTheory Jech.Chapter01 Jech.Chapter02 Jech.Chapter03
 universe u
 variable {V : Type u} [SetTheory V]
 
-private theorem subtract_positive_lt {a e : V} (ha : a ∈ˢ (realSet : V))
-    (he : e ∈ˢ (realSet : V)) (hep : RealLT realZero e) : RealLT (realSub a e) a := by
-  have hp := realAdd_lt_add_left (real_zero_one_mem (V := V)).1 he ha hep
-  rw [realAdd_zero ha] at hp
-  apply (realAdd_lt_iff (realSub_mem_realSet ha he) ha he).mp
-  rw [realSub_add_cancel ha he]
-  exact hp
+/-- **Source:** Jech, Chapter 4, half-open interval covers, p. 42.
+**Statement:** Both presentations give the same half-open interval of real cuts.
+**Proof:** Identify the real carriers; the endpoint comparisons are identical.
+**Formalization:** The equality is of the actual bounded interval sets. -/
+theorem halfOpenOrdinalRealInterval_eq (a b : V) : halfOpenOrdinalRealInterval a b = halfOpenRealInterval a b := by
+  unfold halfOpenOrdinalRealInterval halfOpenRealInterval
+  rw [realOrdinalSet_eq_realSet]
+  rfl
 
-private theorem length_enlarge_left {a b e : V} (ha : a ∈ˢ (realSet : V))
-    (he : e ∈ˢ (realSet : V)) : realSub b (realSub a e) = realAdd (realSub b a) e := by
-  change realAdd b (realNeg (realAdd a (realNeg e))) = realAdd (realAdd b (realNeg a)) e
-  rw [realNeg_add ha (realNeg_mem_realSet he), realNeg_neg he, realAdd_assoc]
+/-- **Source:** Jech, Chapter 4, countable costs of real interval covers, p. 42.
+**Statement:** A valid sequence of interval codes has the same total cost as the series of ordinal cut lengths.
+**Proof:** Both graphs evaluate to the difference of the same endpoints at each natural index. Their series agree by the ordinal sum comparison.
+**Formalization:** The codomain may include infinity in either presentation. -/
+theorem intervalOrdinalCoverCost_eq {F : V} (hF : IsFunctionFrom F omega (lebesgueIntervalCodes : V)) :
+    ennOrdinalSum (intervalOrdinalLengthGraph F) = coverCost lebesgueCoverCosts F := by
+  rw [ennOrdinalSum_eq, intervalOrdinalLengthGraph_eq, coverCost]
+  apply congrArg ennSum
+  unfold intervalLengthGraph
+  apply function_ext (graph_isFunction _ _) (graph_isFunction _ _) (by rw [dom_graph, dom_graph])
+  intro i hi
+  rw [dom_graph] at hi
+  rw [value_graph_on _ _ hi, value_graph_on _ _ hi]
+  have hv : value (lebesgueCoverCosts : V) (value F i) = realSub (pairSecond (value F i)) (pairFirst (value F i)) :=
+    value_graph_on _ _ (function_value_mem hF hi)
+  rw [hv]
+
+private theorem ordinalLebesgueCoverUnion_eq {F : V}
+    (hF : IsFunctionFrom F omega (lebesgueIntervalCodes : V)) :
+    sUnion (image (fun i => halfOpenOrdinalRealInterval (pairFirst (value F i)) (pairSecond (value F i))) omega) =
+      coverUnion lebesgueCoverSets F := by
+  unfold coverUnion
+  apply congrArg sUnion
+  apply ext
+  intro I
+  have hv (i : V) (hi : i ∈ˢ (omega : V)) : value (lebesgueCoverSets : V) (value F i) =
+      halfOpenRealInterval (pairFirst (value F i)) (pairSecond (value F i)) :=
+    value_graph_on _ _ (function_value_mem hF hi)
+  constructor <;> intro h
+  · obtain ⟨i, hi, rfl⟩ := mem_image.mp h
+    exact mem_image.mpr ⟨i, hi, by rw [hv i hi, halfOpenOrdinalRealInterval_eq]⟩
+  · obtain ⟨i, hi, rfl⟩ := mem_image.mp h
+    exact mem_image.mpr ⟨i, hi, by rw [hv i hi, halfOpenOrdinalRealInterval_eq]⟩
+
+private theorem ordinalLebesgueEndpointGraph {F : V}
+    (hF : IsFunctionFrom F omega (lebesgueIntervalCodes : V)) :
+    IsFunctionFrom F omega (prod (realOrdinalSet : V) realOrdinalSet) := by
+  rw [realOrdinalSet_eq_realSet]
+  exact ⟨hF.1, hF.2.1, fun p hp => (mem_sep.mp (hF.2.2 p hp)).1⟩
+
+private theorem ordinalLebesgueEndpointGraph_ordered {F : V}
+    (hF : IsFunctionFrom F omega (lebesgueIntervalCodes : V)) :
+    ∀ i, i ∈ˢ (omega : V) → pairFirst (value F i) ⊆ˢ pairSecond (value F i) :=
+  fun _ hi => (lebesgueIntervalCode_spec (function_value_mem hF hi)).2.2.1
+
+private theorem ordinalLebesgueCovers_eq (A : V) :
+    ordinalLebesgueCovers A = outerCovers lebesgueCoverSets lebesgueIntervalCodes A := by
+  apply ext
+  intro F
+  rw [mem_ordinalLebesgueCovers, mem_outerCovers]
+  constructor
+  · rintro ⟨hF, hord, hcover⟩
+    rw [realOrdinalSet_eq_realSet] at hF
+    have hF' : IsFunctionFrom F omega lebesgueIntervalCodes := by
+      refine ⟨hF.1, hF.2.1, fun p hp => mem_sep.mpr ⟨hF.2.2 p hp, ?_⟩⟩
+      obtain ⟨i, hip⟩ := mem_ran.mp hp
+      have hi : i ∈ˢ (omega : V) := hF.2.1 ▸ mem_dom.mpr ⟨p, hip⟩
+      have h := hord i hi
+      rwa [value_eq_of_pair hF.1 hip] at h
+    exact ⟨hF', ordinalLebesgueCoverUnion_eq hF' ▸ hcover⟩
+  · rintro ⟨hF, hcover⟩
+    exact ⟨ordinalLebesgueEndpointGraph hF, ordinalLebesgueEndpointGraph_ordered hF,
+      (ordinalLebesgueCoverUnion_eq hF).symm ▸ hcover⟩
+
+/-- **Source:** Jech, Chapter 4, Lebesgue outer values, p. 42.
+**Statement:** The native ordinal outer value agrees with the earlier interval-cover infimum on every target set.
+**Proof:** The families of valid covers and their individual costs agree. Compare the extended infima.
+**Formalization:** This equality preserves infinite values and the actual countable cover graphs. -/
+theorem ordinalLebesgueOuterValue_eq (A : V) : ordinalLebesgueOuterValue A =
+    coverOuterValue lebesgueCoverSets lebesgueCoverCosts lebesgueIntervalCodes A := by
+  rw [ordinalLebesgueOuterValue, ennOrdinalInf_eq, ordinalLebesgueCovers_eq, coverOuterValue]
+  apply congrArg ennInf
+  apply ext
+  intro c
+  constructor
+  · intro hc
+    obtain ⟨F, hF, rfl⟩ := mem_image.mp hc
+    exact mem_image.mpr ⟨F, hF, intervalOrdinalCoverCost_eq (mem_outerCovers.mp hF).1⟩
+  · intro hc
+    obtain ⟨F, hF, rfl⟩ := mem_image.mp hc
+    exact mem_image.mpr ⟨F, hF, (intervalOrdinalCoverCost_eq (mem_outerCovers.mp hF).1).symm⟩
 
 private theorem length_enlarge_right (a b e : V) :
     realSub (realAdd b e) a = realAdd (realSub b a) e := by
@@ -87,104 +166,19 @@ The arbitrary-error theorem removes that budget.
 Lebesgue measure, p. 42. **Statement:** Any actual countable half-open
 interval cover of an ordered closed real interval has cost at least
 the length of that closed interval.
-**Proof:** Explicitly enlarge each cover interval to an open interval
-with a summable positive error, use compactness and the finite length
-inequality, add the exact cost series, and remove the arbitrary error.
-**Formalization:** The original cover, enlarged endpoint sequence,
-open cover, finite prefix, and all cost sequences are internal graphs.
+**Proof:** Apply the ordinal cut countable-cover inequality and compare the cost series and half-open intervals by equality.
+**Formalization:** The bridge preserves every supplied interval code and its exact interpretation and cost.
 **Axiom note:** This calibration lemma requires no CountableChoice premise. -/
 theorem lebesgue_closedInterval_le_cover {F a b : V}
     (hF : IsFunctionFrom F omega (lebesgueIntervalCodes : V))
     (ha : a ∈ˢ (realSet : V)) (hb : b ∈ˢ (realSet : V)) (hab : a ⊆ˢ b)
     (hcover : closedOrderInterval RealLT realSet a b ⊆ˢ coverUnion lebesgueCoverSets F) :
     realSub b a ⊆ˢ coverCost lebesgueCoverCosts F := by
-  classical
-  have hlenR := realSub_mem_realSet hb ha
-  have hlen : realSub b a ∈ˢ (ennrealSet : V) := mem_ennrealSet.mpr
-    (Or.inl ⟨hlenR, (realSub_nonneg_iff hb ha).mpr hab⟩)
-  have hcost := coverCost_mem lebesgueCoverCosts_function hF
-  by_cases htop : coverCost lebesgueCoverCosts F = (ennTop : V)
-  · rw [htop]
-    exact enn_subset_top hlen
-  have hcostR := (enn_finite_of_ne_top hcost htop).1
-  apply enn_subset_of_forall_pos_add hlen hcostR
-  intro e he hep
-  let errors : V := ennErrorSequence e
-  have herr : IsFunctionFrom errors omega ennrealSet := ennErrorSequence_function he hep
-  have hterm : ∀ n, n ∈ˢ (omega : V) → value errors n ∈ˢ (realSet : V) ∧ RealLT realZero (value errors n) :=
-    fun _ hn => ennErrorSequence_term he hep hn
-  have hcode : ∀ n, n ∈ˢ (omega : V) →
-      pairFirst (value F n) ∈ˢ (realSet : V) ∧ pairSecond (value F n) ∈ˢ (realSet : V) ∧
-        pairFirst (value F n) ⊆ˢ pairSecond (value F n) := by
-    intro n hn
-    have h := lebesgueIntervalCode_spec (function_value_mem hF hn)
-    exact ⟨h.1, h.2.1, h.2.2.1⟩
-  let G : V := graph omega (fun n =>
-    kpair (realSub (pairFirst (value F n)) (value errors n)) (pairSecond (value F n)))
-  have hvG : ∀ n, n ∈ˢ (omega : V) → value G n =
-      kpair (realSub (pairFirst (value F n)) (value errors n)) (pairSecond (value F n)) :=
-    fun _ hn => value_graph_on _ _ hn
-  have hG : IsFunctionFrom G omega (prod (realSet : V) realSet) := by
-    apply graph_isFunctionFrom
-    intro n hn
-    exact kpair_mem_prod.mpr ⟨realSub_mem_realSet (hcode n hn).1 (hterm n hn).1, (hcode n hn).2.1⟩
-  have hleft : ∀ n, n ∈ˢ (omega : V) →
-      RealLT (realSub (pairFirst (value F n)) (value errors n)) (pairFirst (value F n)) :=
-    fun n hn => subtract_positive_lt (hcode n hn).1 (hterm n hn).1 (hterm n hn).2
-  have hord : ∀ n, n ∈ˢ (omega : V) → pairFirst (value G n) ⊆ˢ pairSecond (value G n) := by
-    intro n hn
-    rw [hvG n hn, pairFirst_kpair, pairSecond_kpair]
-    exact Subset.trans (hleft n hn).1 (hcode n hn).2.2
-  let H : V := graph omega (fun n => orderInterval RealLT realSet (pairFirst (value G n)) (pairSecond (value G n)))
-  have hvH : ∀ n, n ∈ˢ (omega : V) → value H n =
-      orderInterval RealLT realSet (pairFirst (value G n)) (pairSecond (value G n)) :=
-    fun _ hn => value_graph_on _ _ hn
-  have hH : IsFunctionFrom H omega (realTopology : V) := by
-    apply graph_isFunctionFrom
-    intro n hn
-    rw [hvG n hn, pairFirst_kpair, pairSecond_kpair]
-    exact (intervals_basis_orderTopology real_dense real_noEndpoints).1 _
-      (mem_intervalBasis.mpr ⟨_, realSub_mem_realSet (hcode n hn).1 (hterm n hn).1,
-        _, (hcode n hn).2.1, rfl⟩)
-  have hcoverH : closedOrderInterval RealLT realSet a b ⊆ˢ sUnion (ran H) := by
-    intro x hx
-    obtain ⟨n, hn, hxI⟩ := mem_coverUnion.mp (hcover x hx)
-    have hvU : value (lebesgueCoverSets : V) (value F n) =
-        halfOpenRealInterval (pairFirst (value F n)) (pairSecond (value F n)) :=
-      value_graph_on _ _ (function_value_mem hF hn)
-    rw [hvU] at hxI
-    have hx' := mem_halfOpenRealInterval.mp hxI
-    refine mem_sUnion.mpr ⟨value H n, value_mem_ran hH.1 (hH.2.1.symm ▸ hn), ?_⟩
-    rw [hvH n hn, hvG n hn, pairFirst_kpair, pairSecond_kpair]
-    exact mem_orderInterval.mpr ⟨hx'.1, RealLT.of_lt_of_subset (hleft n hn) hx'.2.1, hx'.2.2⟩
-  obtain ⟨N, hN, hcoverN⟩ := compact_countable_cover_prefix (real_closedInterval_compact ha hb) hH hcoverH
-  have hcoverN' : closedOrderInterval RealLT realSet a b ⊆ˢ
-      sUnion (image (fun i => orderInterval RealLT realSet
-        (pairFirst (value G i)) (pairSecond (value G i))) N) := by
-    intro x hx
-    obtain ⟨i, hi, hxI⟩ := mem_setPrefixUnion.mp (hcoverN x hx)
-    have hiω := (ordinal_omega (V := V)).subset_of_mem hN i hi
-    exact mem_sUnion.mpr ⟨_, mem_image.mpr ⟨i, hi, rfl⟩, hvH i hiω ▸ hxI⟩
-  have hfinite := finite_open_interval_cover_length hG hord hN ha hb hab hcoverN'
-  have htotal := Subset.trans hfinite (ennPartialSum_subset_sum hN)
-  let costs : V := graph omega (fun n => value (lebesgueCoverCosts : V) (value F n))
-  have hcosts : IsFunctionFrom costs omega ennrealSet := graph_isFunctionFrom
-    (fun _ hn => function_value_mem lebesgueCoverCosts_function (function_value_mem hF hn))
-  have hvalues : ennSum (intervalLengthGraph G) = ennSum (ennSequenceAdd costs errors) := by
-    apply ennSum_congr (intervalLengthGraph_function hG hord) (ennSequenceAdd_function hcosts herr)
-    intro n hn
-    rw [intervalLengthGraph_value _ hn, hvG n hn, pairFirst_kpair, pairSecond_kpair,
-      length_enlarge_left (hcode n hn).1 (hterm n hn).1]
-    have hvS : value (ennSequenceAdd costs errors) n = ennAdd (value costs n) (value errors n) :=
-      value_graph_on _ _ hn
-    have hvC : value costs n = value (lebesgueCoverCosts : V) (value F n) := value_graph_on _ _ hn
-    have hvCost : value (lebesgueCoverCosts : V) (value F n) =
-        realSub (pairSecond (value F n)) (pairFirst (value F n)) :=
-      value_graph_on _ _ (function_value_mem hF hn)
-    rw [hvS, hvC, hvCost]
-    rfl
-  rw [hvalues, ennSum_add hcosts herr] at htotal
-  exact Subset.trans htotal (ennAdd_mono (Subset.refl _ ) (ennErrorSequence_sum_le he hep))
+  rw [← realOrdinalSet_eq_realSet] at ha hb hcover
+  rw [← ordinalLebesgueCoverUnion_eq hF] at hcover
+  rw [← realOrdinalSub_eq, ← intervalOrdinalCoverCost_eq hF]
+  exact ordinal_closedInterval_le_cover (ordinalLebesgueEndpointGraph hF)
+    (ordinalLebesgueEndpointGraph_ordered hF) ha hb hab hcover
 
 /-!
 ## Closed interval values and null endpoints

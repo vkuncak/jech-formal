@@ -110,42 +110,53 @@ theorem omegaIteration_mem_carrier {A a : V} (H : V → V) (ha : a ∈ˢ A)
     rw [omegaIteration_succ H a hn]
     exact hH _ ih
 
-/-- **Source:** Jech, Chapter 3, distinct orbit values in Exercise 3.14,
-p. 35. **Statement:** The orbit of a point omitted by an injective self-map
-has different values at different finite indices.
-**Proof:** Cancel the injective map in the successor/successor case;
-zero against a successor would put the initial point in its range.
-**Formalization:** External finite induction only organizes a proof about
-the already internal omega sequence. -/
+/-- **Source:** Jech, Chapter 3, distinct orbit values in Exercise 3.14, p. 35.
+**Statement:** The orbit of a point omitted by an injective self-map has distinct values at distinct natural ordinals.
+**Proof:** Induct on the first ordinal index. An equality with zero would put the
+initial point in the range unless both indices are zero. At two successors,
+cancel the injective map and apply the earlier case.
+**Formalization:** The indices and the orbit are internal sets. -/
+theorem omitted_orbit_injective {f A a i j : V} (hf : IsInjectionFrom f A A)
+    (ha : a ∈ˢ A) (hmiss : ¬ a ∈ˢ ran f) (hi : i ∈ˢ (omega : V)) (hj : j ∈ˢ (omega : V))
+    (he : value (omegaIteration (value f) a) i = value (omegaIteration (value f) a) j) : i = j := by
+  let s := omegaIteration (value f) a
+  have hm {n : V} (hn : n ∈ˢ (omega : V)) : value s n ∈ˢ A :=
+    omegaIteration_mem_carrier (value f) ha (fun _ hx => function_value_mem hf.1 hx) hn
+  have hz : value s empty = a := omegaIteration_zero (value f) a
+  have hs {n : V} (hn : n ∈ˢ (omega : V)) : value s (vsucc n) = value f (value s n) :=
+    omegaIteration_succ (value f) a hn
+  have hnext {n : V} (hn : n ∈ˢ (omega : V)) : value s (vsucc n) ≠ a := by
+    intro h
+    apply hmiss
+    rw [hs hn] at h
+    exact h ▸ value_mem_ran hf.1.1 (hf.1.2.1.symm ▸ hm hn)
+  let P (n : V) := ∀ m, m ∈ˢ (omega : V) → value s n = value s m → n = m
+  have hbase : P empty := by
+    intro m hm heq
+    classical
+    by_cases h : m = empty
+    · exact h.symm
+    · obtain ⟨m', hm', rfl⟩ := natural_is_successor hm h
+      exact (hnext hm' (heq.symm.trans hz)).elim
+  have hstep (n : V) (hn : n ∈ˢ (omega : V)) (ih : P n) : P (vsucc n) := by
+    intro m hm' heq
+    classical
+    by_cases h : m = empty
+    · exact (hnext hn (heq.trans (h.symm ▸ hz))).elim
+    · obtain ⟨k, hk, rfl⟩ := natural_is_successor hm' h
+      rw [hs hn, hs hk] at heq
+      exact congrArg vsucc (ih _ hk (hf.value_injective (hm hn) (hm hk) heq))
+  exact (natural_induction P hbase hstep hi) _ hj he
+
+/-- **Source:** Jech, Chapter 3, distinct orbit values in Exercise 3.14, p. 35.
+**Statement:** Distinct numeral names give distinct values in the omitted-point orbit.
+**Proof:** Apply ordinal-index injectivity and read equality of the two numeral codes.
+**Formalization:** The Lean numeral type is used in this compatibility theorem. -/
 theorem omitted_orbit_vnat_injective {f A a : V} (hf : IsInjectionFrom f A A)
     (ha : a ∈ˢ A) (hmiss : ¬ a ∈ˢ ran f) {i j : Nat}
     (he : value (omegaIteration (value f) a) (vnat i) =
-      value (omegaIteration (value f) a) (vnat j)) : i = j := by
-  have hm (n : Nat) : value (omegaIteration (value f) a) (vnat n) ∈ˢ A :=
-    omegaIteration_mem_carrier (value f) ha (fun _ hx => function_value_mem hf.1 hx)
-      (vnat_mem_omega n)
-  induction i generalizing j with
-  | zero =>
-    cases j with
-    | zero => rfl
-    | succ j =>
-      change value (omegaIteration (value f) a) empty =
-        value (omegaIteration (value f) a) (vsucc (vnat j)) at he
-      rw [omegaIteration_zero, omegaIteration_succ (value f) a (vnat_mem_omega j)] at he
-      exact False.elim (hmiss (he.symm ▸ value_mem_ran hf.1.1 (hf.1.2.1.symm ▸ hm j)))
-  | succ i ih =>
-    cases j with
-    | zero =>
-      change value (omegaIteration (value f) a) (vsucc (vnat i)) =
-        value (omegaIteration (value f) a) empty at he
-      rw [omegaIteration_succ (value f) a (vnat_mem_omega i), omegaIteration_zero] at he
-      exact False.elim (hmiss (he ▸ value_mem_ran hf.1.1 (hf.1.2.1.symm ▸ hm i)))
-    | succ j =>
-      change value (omegaIteration (value f) a) (vsucc (vnat i)) =
-        value (omegaIteration (value f) a) (vsucc (vnat j)) at he
-      rw [omegaIteration_succ (value f) a (vnat_mem_omega i),
-        omegaIteration_succ (value f) a (vnat_mem_omega j)] at he
-      exact congrArg Nat.succ (ih (hf.value_injective (hm i) (hm j) he))
+      value (omegaIteration (value f) a) (vnat j)) : i = j :=
+  finiteOrdinal_eq_iff.mp (omitted_orbit_injective hf ha hmiss (vnat_mem_omega i) (vnat_mem_omega j) he)
 
 /-- **Source:** Jech, Chapter 3, forward implication of Exercise 3.14, p. 35.
 **Statement:** Every Dedekind infinite set admits an injection from omega.
@@ -180,11 +191,9 @@ theorem DedekindInfinite.omega_cardinalLE {A : V} (hA : DedekindInfinite A) :
   intro x y z hx hy
   have hxω : x ∈ˢ (omega : V) := hs.2.2 ▸ mem_dom.mpr ⟨z, hx⟩
   have hyω : y ∈ˢ (omega : V) := hs.2.2 ▸ mem_dom.mpr ⟨z, hy⟩
-  obtain ⟨i, rfl⟩ := mem_omega_iff.mp hxω
-  obtain ⟨j, rfl⟩ := mem_omega_iff.mp hyω
-  have he : value s (vnat i) = value s (vnat j) :=
+  have he : value s x = value s y :=
     (value_eq_of_pair hs.2.1 hx).trans (value_eq_of_pair hs.2.1 hy).symm
-  exact congrArg vnat (omitted_orbit_vnat_injective hf ha hnr he)
+  exact omitted_orbit_injective hf ha hnr hxω hyω he
 
 /-- **Source:** Jech, Chapter 3, shifting a countable subset in Exercise 3.14,
 p. 35. **Statement:** A set admitting an injection from omega is Dedekind

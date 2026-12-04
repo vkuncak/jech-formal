@@ -21,6 +21,12 @@ import Jech.Chapter02.WellFounded
 import Jech.Chapter02.StageRanks
 import Jech.Chapter02.InfinityEquivalences
 import Jech.Chapter02.HistoricalNotes
+import Jech.Chapter02.CantorNormalFormArithmetic
+import Jech.Chapter02.CantorNormalFormGraphs
+import Jech.Chapter02.FiniteOrdinalMultiplication
+import Jech.Chapter02.FiniteTuples
+import Jech.Chapter02.FiniteTuplesBridge
+import Jech.Chapter02.OmegaParity
 
 /-! # Chapter 2: ordinal numbers
 

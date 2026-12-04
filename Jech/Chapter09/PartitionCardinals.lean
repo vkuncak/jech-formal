@@ -62,14 +62,14 @@ variable {V : Type u} [SetTheory V]
 **Rationale:** The full homogeneous cardinality is retained by every binary pair coloring.
 **Formalization:** Uncountability is the strict ordinal inequality omega in k, and cardinalhood is the existing internal initial-ordinal predicate. -/
 def IsWeaklyCompactCardinal (k : V) : Prop :=
-  IsCardinal k ∧ (omega : V) ∈ˢ k ∧ PartitionRelation k k (vnat 2) (vnat 2)
+  IsCardinal k ∧ (omega : V) ∈ˢ k ∧ PartitionRelation k k (vsucc (vsucc empty)) (vsucc (vsucc empty))
 
 /-- **Source:** Jech, Chapter 9, Ramsey cardinal definition following (9.14), p.121.
 **Definition:** A Ramsey cardinal is an infinite cardinal satisfying its own simultaneous finite-arity binary arrow relation.
 **Rationale:** One homogeneous point set works at every finite arity, with the color allowed to depend on the arity.
 **Formalization:** Infinitude is explicit; uncountability is proved below rather than built into this source definition. -/
 def IsRamseyCardinal (k : V) : Prop :=
-  IsCardinal k ∧ (omega : V) ⊆ˢ k ∧ SimultaneousPartitionRelation k k (vnat 2)
+  IsCardinal k ∧ (omega : V) ⊆ˢ k ∧ SimultaneousPartitionRelation k k (vsucc (vsucc empty))
 
 /-- **Source:** Jech, Chapter 9, fixed-arity consequence of (9.14), p.121.
 **Statement:** A simultaneous partition relation implies every fixed natural-arity ordinal-target relation, provided a default color is available.
@@ -127,7 +127,7 @@ theorem IsRamseyCardinal.uncountable {k : V} (hk : IsRamseyCardinal k) : (omega 
 theorem IsRamseyCardinal.weaklyCompact {k : V} (hk : IsRamseyCardinal k) :
     IsWeaklyCompactCardinal k := by
   refine ⟨hk.1, hk.uncountable, ?_⟩
-  exact (hk.2.2.fixed_arity (vnat_mem_omega 2)
+  exact (hk.2.2.fixed_arity (vsucc_mem_omega (vsucc_mem_omega empty_mem_omega))
     ⟨empty, mem_two_iff.mpr (Or.inl rfl)⟩).cardinal
 
 end Jech.Chapter09

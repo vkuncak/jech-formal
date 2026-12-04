@@ -1,5 +1,6 @@
 import Jech.Chapter04.CantorProbability
 import Jech.Chapter04.BaireUnaryTopology
+import Jech.Chapter04.DyadicCylinderWeightsBridge
 
 /-!
 # A complete probability measure on Baire space
@@ -236,20 +237,28 @@ theorem baire_probability_measure (hCC : CountableChoice V) :
     IsProbabilityMeasureOn (baireMeasure : V) baireMeasurableSets baireSpace :=
   pushforward_probability (cantor_probability_measure hCC) baireProbabilityDecoder_function
 
-/-- **Source:** Jech, Chapter 4, equation (4.10), unary length form,
-p.44. **Statement:** A Baire cylinder has probability two to minus
-the length of its complete unary encoding.
-**Proof:** Evaluate the pushforward, pass to the outer value of its
-measurable preimage, and use the exact null-exception cylinder law.
-**Formalization:** The next finite-product bridge identifies this
-exponent with every original digit-plus-one contribution. -/
+/-- **Source:** Jech, Chapter 4, unary length form of equation (4.10), p.44.
+**Statement:** A Baire cylinder has the dyadic cut at the internal length of its unary encoding as its probability.
+**Proof:** Evaluate the pushforward and use the exact null-exception cylinder law at the encoded finite domain.
+**Formalization:** The exponent is the finite ordinal cutoff of the encoded graph. -/
+theorem baire_cylinder_measure_unary_ordinal (hCC : CountableChoice V) {s : V}
+    (hs : s ∈ˢ finiteSequences (omega : V)) :
+    value (baireMeasure : V) (baireCylinder s) = dyadicCylinderCut (unaryOrdinalLength s) := by
+  rw [baireMeasure, pushforwardMeasure_value (baire_cylinder_measurable hCC hs)]
+  rw [cantorMeasure, caratheodoryMeasure_value (cantorOuter_isOuterMeasure hCC)
+    (baireCylinder_preimage_measurable hCC hs), baireCylinder_preimage_outer_value hCC hs]
+  have hd := (unaryFinite_function_ordinal s).2.1
+  rw [cantorCylinderWeight_of_domain (hd.symm ▸ unaryOrdinalLength_mem s), hd]
+
+/-- **Source:** Jech, Chapter 4, numerical unary length form of equation (4.10), p.44.
+**Statement:** A Baire cylinder has probability two to minus the numerical length of its complete unary encoding.
+**Proof:** Compare the internal cutoff with its numerical length and the dyadic cut with its numerical formula.
+**Formalization:** Retains the numeral-based probability statement for the same actual cylinder. -/
 theorem baire_cylinder_measure_unary (hCC : CountableChoice V) {s : V}
     (hs : s ∈ˢ finiteSequences (omega : V)) :
     value (baireMeasure : V) (baireCylinder s) =
       realOfRat (1 / (2 ^ unaryLength s)) := by
-  rw [baireMeasure, pushforwardMeasure_value (baire_cylinder_measurable hCC hs)]
-  rw [cantorMeasure, caratheodoryMeasure_value (cantorOuter_isOuterMeasure hCC)
-    (baireCylinder_preimage_measurable hCC hs), baireCylinder_preimage_outer_value hCC hs]
-  rw [cantorCylinderWeight, unaryFinite_domain, naturalValue_vnat]
+  rw [baire_cylinder_measure_unary_ordinal hCC hs, dyadicCylinderCut_numeral (unaryOrdinalLength_mem s),
+    unaryOrdinalLength_numeral, naturalValue_vnat]
 
 end Jech.Chapter04

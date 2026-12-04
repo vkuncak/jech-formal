@@ -92,7 +92,7 @@ theorem coloringTreeValue_equation (f z : V) {a : V} (ha : IsOrdinal a) :
 **Proof:** Ordinal induction supplies the earlier bounds and functions; freshness at the later of two earlier labels proves history injectivity, after which the one-step specifications apply.
 **Formalization:** Prefix witnesses are actual earlier labels and the edge equation evaluates the original internal pair-coloring graph. -/
 theorem coloringTreeValue_spec {k I f z : V} (hk : IsOrdinal k)
-    (hf : IsColoring f k (vnat 2) I) (hz : z ∈ˢ I) :
+    (hf : IsColoring f k (vsucc (vsucc empty)) I) (hz : z ∈ˢ I) :
     ∀ a, a ∈ˢ k →
       IsOrdinal (dom (coloringTreeValue f z a)) ∧
       IsFunctionFrom (coloringTreeValue f z a) (dom (coloringTreeValue f z a)) I ∧
@@ -149,7 +149,7 @@ theorem coloringTreeValue_spec {k I f z : V} (hk : IsOrdinal k)
 **Proof:** Compare the two ordinal labels and use freshness at the later stage.
 **Formalization:** Equality means equality of the actual internal function graphs. -/
 theorem coloringTreeValue_injective {k I f z a b : V} (hk : IsOrdinal k)
-    (hf : IsColoring f k (vnat 2) I) (hz : z ∈ˢ I)
+    (hf : IsColoring f k (vsucc (vsucc empty)) I) (hz : z ∈ˢ I)
     (ha : a ∈ˢ k) (hb : b ∈ˢ k)
     (he : coloringTreeValue f z a = coloringTreeValue f z b) : a = b := by
   rcases (hk.mem ha).trichotomy (hk.mem hb) with hab | hab | hba
@@ -162,7 +162,7 @@ theorem coloringTreeValue_injective {k I f z a b : V} (hk : IsOrdinal k)
 **Proof:** Prefix closure supplies an earlier label for the smaller graph; global injectivity identifies it, and the stage's color invariant then applies.
 **Formalization:** This establishes the label-order assertion rather than treating it as an unstated property of the recursion. -/
 theorem coloringTreeValue_prefix_color {k I f z a b : V} (hk : IsOrdinal k)
-    (hf : IsColoring f k (vnat 2) I) (hz : z ∈ˢ I)
+    (hf : IsColoring f k (vsucc (vsucc empty)) I) (hz : z ∈ˢ I)
     (ha : a ∈ˢ k) (hb : b ∈ˢ k)
     (hp : TreeSequenceLT (coloringTreeValue f z b) (coloringTreeValue f z a)) :
     b ∈ˢ a ∧
@@ -188,7 +188,7 @@ noncomputable def coloringTreeCarrier (k f z : V) : V :=
 **Proof:** The recursion bounds each domain by its stage and supplies an earlier node for every shorter prefix.
 **Formalization:** The generic sequence-tree structure derives the tree axioms and exact domain-height correspondence. -/
 theorem coloringTreeCarrier_sequenceTree {k I f z : V} (hk : IsOrdinal k)
-    (hf : IsColoring f k (vnat 2) I) (hz : z ∈ˢ I) :
+    (hf : IsColoring f k (vsucc (vsucc empty)) I) (hz : z ∈ˢ I) :
     IsOrdinalSequenceTree (coloringTreeCarrier k f z) k I := by
   refine ⟨hk, ?_, ?_⟩
   · intro s hs
@@ -208,7 +208,7 @@ theorem coloringTreeCarrier_sequenceTree {k I f z : V} (hk : IsOrdinal k)
 **Proof:** Its internal stage graph is onto the defining image, and freshness proves it injective.
 **Formalization:** The bijection is constructed without a set-theoretic Choice hypothesis. -/
 theorem coloringTreeCarrier_equinumerous {k I f z : V} (hk : IsOrdinal k)
-    (hf : IsColoring f k (vnat 2) I) (hz : z ∈ˢ I) :
+    (hf : IsColoring f k (vsucc (vsucc empty)) I) (hz : z ∈ˢ I) :
     EquinumerousSets (coloringTreeCarrier k f z) k := by
   apply EquinumerousSets.symm
   refine ⟨graph k (coloringTreeValue f z), graph_isBijectionFrom ?_ ?_ ?_⟩
@@ -223,7 +223,7 @@ theorem coloringTreeCarrier_equinumerous {k I f z : V} (hk : IsOrdinal k)
 **Proof:** Strong-limit closure bounds each level's function space; the full node cardinality and regularity rule out a smaller height.
 **Formalization:** AC enters the cardinal estimates explicitly; the preceding recursive construction itself is Choice-free. -/
 theorem coloringTreeCarrier_height (hAC : AxiomOfChoice V) {k I f z : V}
-    (hk : IsInaccessibleCardinal hAC k) (hf : IsColoring f k (vnat 2) I)
+    (hk : IsInaccessibleCardinal hAC k) (hf : IsColoring f k (vsucc (vsucc empty)) I)
     (hz : z ∈ˢ I) (hI : CardinalLT I k) :
     treeHeight TreeSequenceLT (coloringTreeCarrier k f z) = k ∧
       ∀ a, a ∈ˢ k → CardinalLT (treeLevel TreeSequenceLT (coloringTreeCarrier k f z) a) k := by

@@ -390,6 +390,10 @@
     {
       "path": "Jech/Chapter09/ErdosRado.lean",
       "title": "The Erdős–Rado theorem"
+    },
+    {
+      "path": "Jech/Chapter09/TreeRationalOrder.lean",
+      "title": "Rational comparisons for the Aronszajn construction"
     }
   ]
 }

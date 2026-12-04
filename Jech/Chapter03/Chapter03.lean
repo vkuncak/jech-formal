@@ -14,6 +14,9 @@ import Jech.Chapter03.CofinalityExamples
 import Jech.Chapter03.Projections
 import Jech.Chapter03.Dedekind
 import Jech.Chapter03.HistoricalNotes
+import Jech.Chapter03.FiniteSequences
+import Jech.Chapter03.FiniteOrdinalSequenceCodes
+import Jech.Chapter03.FiniteOrdinalSequenceCodeBridge
 
 /-! # Chapter 3: cardinal numbers
 

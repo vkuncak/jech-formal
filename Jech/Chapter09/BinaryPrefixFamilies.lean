@@ -76,21 +76,21 @@ variable {V : Type u} [SetTheory V]
 **Rationale:** Prefixes of every full binary function lie in one common internal set.
 **Formalization:** Replacement, Union, and the actual functionSet construction provide that carrier. -/
 noncomputable def binaryShortSequences (a : V) : V :=
-  sUnion (image (fun b => functionSet b (vnat 2)) a)
+  sUnion (image (fun b => functionSet b (vsucc (vsucc empty))) a)
 
 /-- **Source:** Jech, Chapter 9, short-sequence membership in Lemma 9.21, p.118.
 **Statement:** A short binary sequence is precisely an internal binary function whose domain belongs to the length bound.
 **Proof:** Unpack the union, image, and function-space membership laws.
 **Formalization:** The domain witness is an actual internal set. -/
 theorem mem_binaryShortSequences {a s : V} :
-    s ∈ˢ binaryShortSequences a ↔ ∃ b, b ∈ˢ a ∧ IsFunctionFrom s b (vnat 2) := by
+    s ∈ˢ binaryShortSequences a ↔ ∃ b, b ∈ˢ a ∧ IsFunctionFrom s b (vsucc (vsucc empty)) := by
   constructor
   · intro hs
     obtain ⟨F, hF, hsF⟩ := mem_sUnion.mp hs
     obtain ⟨b, hb, rfl⟩ := mem_image.mp hF
     exact ⟨b, hb, mem_functionSet.mp hsF⟩
   · rintro ⟨b, hb, hs⟩
-    exact mem_sUnion.mpr ⟨functionSet b (vnat 2), mem_image.mpr ⟨b, hb, rfl⟩,
+    exact mem_sUnion.mpr ⟨functionSet b (vsucc (vsucc empty)), mem_image.mpr ⟨b, hb, rfl⟩,
       mem_functionSet.mpr hs⟩
 
 /-- **Source:** Jech, Chapter 9, the set A_f in Lemma 9.21, p.118.
@@ -104,7 +104,7 @@ noncomputable def prefixSet (a f : V) : V := image (restrict f) a
 **Rationale:** Distinct full functions will give distinct almost disjoint family members.
 **Formalization:** This is an actual family of internal sets. -/
 noncomputable def binaryPrefixFamily (a : V) : V :=
-  image (prefixSet a) (functionSet a (vnat 2))
+  image (prefixSet a) (functionSet a (vsucc (vsucc empty)))
 
 private theorem prefix_domain {a f b : V} (ha : IsOrdinal a) (hfa : a ⊆ˢ dom f) (hb : b ∈ˢ a) :
     dom (restrict f b) = b := dom_restrict_eq_of_subset (Subset.trans (ha.subset_of_mem hb) hfa)
@@ -130,7 +130,7 @@ theorem prefixSet_equinumerous {a f : V} (ha : IsOrdinal a) (hfa : a ⊆ˢ dom f
 **Proof:** Restriction has the exact shorter domain and retains its binary output bound.
 **Formalization:** Each member is an actual function graph of the asserted length. -/
 theorem prefixSet_subset_binaryShortSequences {a f : V} (ha : IsOrdinal a)
-    (hf : IsFunctionFrom f a (vnat 2)) : prefixSet a f ⊆ˢ binaryShortSequences a := by
+    (hf : IsFunctionFrom f a (vsucc (vsucc empty))) : prefixSet a f ⊆ˢ binaryShortSequences a := by
   intro s hs
   obtain ⟨b, hb, rfl⟩ := mem_image.mp hs
   refine mem_binaryShortSequences.mpr ⟨b, hb, restrict_isFunction hf.1 b,
@@ -205,9 +205,9 @@ theorem prefixSet_injective {a f g X Y : V} (ha : IsLimitOrdinal a)
 **Proof:** The prefix-set assignment is injective and is onto its actual image by construction.
 **Formalization:** The bijection is the actual graph of that assignment. -/
 theorem binaryPrefixFamily_equinumerous {a : V} (ha : IsLimitOrdinal a) :
-    EquinumerousSets (binaryPrefixFamily a) (functionSet a (vnat 2)) := by
+    EquinumerousSets (binaryPrefixFamily a) (functionSet a (vsucc (vsucc empty))) := by
   apply EquinumerousSets.symm
-  refine ⟨graph (functionSet a (vnat 2)) (prefixSet a), graph_isBijectionFrom
+  refine ⟨graph (functionSet a (vsucc (vsucc empty))) (prefixSet a), graph_isBijectionFrom
     (fun f hf => mem_image.mpr ⟨f, hf, rfl⟩) ?_ ?_⟩
   · intro f g hf hg he
     exact prefixSet_injective ha (mem_functionSet.mp hf) (mem_functionSet.mp hg) he
@@ -249,7 +249,7 @@ theorem binaryPrefixFamily_almostDisjoint {k : V} (hk : IsCardinal k)
 **Formalization:** All witnesses are internal sets and graphs, and the carrier injection is an explicit hypothesis. -/
 theorem almostDisjoint_from_short_sequences {k : V} (hk : IsCardinal k)
     (hω : (omega : V) ⊆ˢ k) (hshort : CardinalLE (binaryShortSequences k) k) :
-    ∃ F, IsAlmostDisjointFamilyOn k k F ∧ EquinumerousSets F (functionSet k (vnat 2)) := by
+    ∃ F, IsAlmostDisjointFamilyOn k k F ∧ EquinumerousSets F (functionSet k (vsucc (vsucc empty))) := by
   obtain ⟨e, he⟩ := hshort
   have hfamily := binaryPrefixFamily_almostDisjoint hk hω
   refine ⟨image (fun X => image (value e) X) (binaryPrefixFamily k),
@@ -263,7 +263,7 @@ theorem almostDisjoint_from_short_sequences {k : V} (hk : IsCardinal k)
 **Proof:** Finite binary sequences inject into omega; apply the prefix construction and the exact omega-definition bridge.
 **Formalization:** Neither the family construction nor its internal size witness requires AC. -/
 theorem almostDisjoint_binary_omega :
-    ∃ F : V, IsAlmostDisjointFamily F ∧ EquinumerousSets F (functionSet omega (vnat 2)) := by
+    ∃ F : V, IsAlmostDisjointFamily F ∧ EquinumerousSets F (functionSet omega (vsucc (vsucc empty))) := by
   have hshort : CardinalLE (binaryShortSequences (omega : V)) omega :=
     binarySequences_atMostCountable.cardinalLE
   obtain ⟨F, hF, he⟩ := almostDisjoint_from_short_sequences omega_isCardinal (Subset.refl omega) hshort
@@ -319,8 +319,8 @@ infinite-cardinal context of the source.
 theorem cardinalLE_binaryShortSequences {k : V} (hk : IsOrdinal k) :
     CardinalLE k (binaryShortSequences k) := by
   let f := graph k (fun _ => (empty : V))
-  have hf : IsFunctionFrom f k (vnat 2) :=
-    graph_isFunctionFrom (fun _ _ => vnat_mem_vnat_of_lt (by decide : 0 < 2))
+  have hf : IsFunctionFrom f k (vsucc (vsucc empty)) :=
+    graph_isFunctionFrom (fun _ _ => mem_two_iff.mpr (Or.inl rfl))
   exact (prefixSet_equinumerous hk (hf.2.1.symm ▸ Subset.refl k)).symm.cardinalLE.trans
     (cardinalLE_of_subset (prefixSet_subset_binaryShortSequences hk hf))
 
@@ -333,16 +333,16 @@ theorem binaryShortSequences_cardinalLE (hAC : AxiomOfChoice V) {k : V}
     (hk : IsCardinal k) (hω : (omega : V) ⊆ˢ k) (hbound : continuumBelow hAC k = k) :
     CardinalLE (binaryShortSequences k) k := by
   apply union_cardinalLE_infinite hAC hk hω
-    ((cardinality_le_iff hAC).mp (cardinality_image_le hAC k (fun b => functionSet b (vnat 2))))
+    ((cardinality_le_iff hAC).mp (cardinality_image_le hAC k (fun b => functionSet b (vsucc (vsucc empty)))))
   intro X hX
   obtain ⟨b, hb, rfl⟩ := mem_image.mp hX
   have hsmall : cardinality hAC b ∈ˢ k := by
     have h := (cardinality_lt_iff hAC).mpr
       (cardinalLT_of_ordinal_bound hk hb (CardinalLE.refl b))
     rwa [cardinality_of_cardinal hAC hk] at h
-  have hp := cardinalPow_le_below (k := vnat 2) hAC (cardinality_isCardinal hAC b) hsmall
+  have hp := cardinalPow_le_below (k := (vsucc (vsucc empty))) hAC (cardinality_isCardinal hAC b) hsmall
   rw [cardinalPow_cardinality_exponent] at hp
-  change cardinalPow hAC (vnat 2) b ⊆ˢ continuumBelow hAC k at hp
+  change cardinalPow hAC (vsucc (vsucc empty)) b ⊆ˢ continuumBelow hAC k at hp
   rw [hbound] at hp
   apply (cardinality_le_iff hAC).mp
   rw [cardinality_of_cardinal hAC hk]

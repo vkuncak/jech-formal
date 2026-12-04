@@ -62,7 +62,7 @@ private def PrefixConstantAfter (s l g b : V) : Prop :=
     ∀ x, x ∈ˢ g → value (value s i) x = value (value s j) x
 
 private theorem prefixConstant_extend {a l s g b : V} (ha : IsOrdinal a)
-    (hl : IsOrdinal l) (hs : IsFunctionFrom s l (functionSet a (vnat 2)))
+    (hl : IsOrdinal l) (hs : IsFunctionFrom s l (functionSet a (vsucc (vsucc empty))))
     (hmono : ∀ i, i ∈ˢ l → ∀ j, j ∈ˢ l → i ∈ˢ j →
       OrderLE (BinaryLexLT a) (value s i) (value s j))
     (hg : g ∈ˢ a) (hb : b ∈ˢ l) (hpre : PrefixConstantAfter s l g b) :
@@ -110,7 +110,7 @@ private theorem prefixConstant_extend {a l s g b : V} (ha : IsOrdinal a)
 **Axiom note:** This stronger conditional statement requires no additional Choice assumption. -/
 theorem binaryLex_eventually_constant {a l s : V} (ha : IsOrdinal a)
     (hl : IsRegularCardinal l) (hal : a ∈ˢ l)
-    (hs : IsFunctionFrom s l (functionSet a (vnat 2)))
+    (hs : IsFunctionFrom s l (functionSet a (vsucc (vsucc empty))))
     (hmono : ∀ i, i ∈ˢ l → ∀ j, j ∈ˢ l → i ∈ˢ j →
       OrderLE (BinaryLexLT a) (value s i) (value s j)) :
     ∃ b, b ∈ˢ l ∧ ∀ i, i ∈ˢ l → b ⊆ˢ i →
@@ -162,7 +162,7 @@ theorem binaryLex_eventually_constant {a l s : V} (ha : IsOrdinal a)
 **Formalization:** Strictness compares actual sequence values at every pair of ordinal indices. -/
 theorem binaryLex_no_increasing_regular {a l s : V} (ha : IsOrdinal a)
     (hl : IsRegularCardinal l) (hal : a ∈ˢ l)
-    (hs : IsFunctionFrom s l (functionSet a (vnat 2))) :
+    (hs : IsFunctionFrom s l (functionSet a (vsucc (vsucc empty)))) :
     ¬ (∀ i, i ∈ˢ l → ∀ j, j ∈ˢ l → i ∈ˢ j →
       BinaryLexLT a (value s i) (value s j)) := by
   intro hstrict
@@ -188,12 +188,12 @@ noncomputable def binaryComplement (a f : V) : V := by
 **Statement:** Every complemented graph is a binary function on the stated domain.
 **Proof:** Each output is either one or zero.
 **Formalization:** This holds even when the input graph is not a function. -/
-theorem binaryComplement_mem (a f : V) : binaryComplement a f ∈ˢ functionSet a (vnat 2) := by
+theorem binaryComplement_mem (a f : V) : binaryComplement a f ∈ˢ functionSet a (vsucc (vsucc empty)) := by
   classical
   apply mem_functionSet.mpr
   apply graph_isFunctionFrom
   intro x _
-  change (if value f x = empty then vsucc empty else empty) ∈ˢ (vnat 2 : V)
+  change (if value f x = empty then vsucc empty else empty) ∈ˢ (vsucc (vsucc empty) : V)
   split <;> exact mem_two_iff.mpr (by first | exact Or.inr rfl | exact Or.inl rfl)
 
 /-- **Source:** Jech, Chapter 9, the decreasing case of Lemma 9.5, p.110.
@@ -222,12 +222,12 @@ theorem binaryComplement_reverses {a f g : V} (ha : IsOrdinal a)
 **Formalization:** Replacement constructs the transformed sequence as an actual internal graph. -/
 theorem binaryLex_no_decreasing_regular {a l s : V} (ha : IsOrdinal a)
     (hl : IsRegularCardinal l) (hal : a ∈ˢ l)
-    (_hs : IsFunctionFrom s l (functionSet a (vnat 2))) :
+    (_hs : IsFunctionFrom s l (functionSet a (vsucc (vsucc empty)))) :
     ¬ (∀ i, i ∈ˢ l → ∀ j, j ∈ˢ l → i ∈ˢ j →
       BinaryLexLT a (value s j) (value s i)) := by
   intro hstrict
   let t := graph l (fun i => binaryComplement a (value s i))
-  have ht : IsFunctionFrom t l (functionSet a (vnat 2)) :=
+  have ht : IsFunctionFrom t l (functionSet a (vsucc (vsucc empty))) :=
     graph_isFunctionFrom (fun i _ => binaryComplement_mem a (value s i))
   apply binaryLex_no_increasing_regular ha hl hal ht
   intro i hi j hj hij
@@ -242,7 +242,7 @@ theorem binaryLex_no_decreasing_regular {a l s : V} (ha : IsOrdinal a)
 **Axiom note:** Choice is used through the previously proved regularity of infinite successor cardinals. -/
 theorem binaryLex_no_successor_sequence (hAC : AxiomOfChoice V) {k s : V}
     (hk : IsCardinal k) (hω : (omega : V) ⊆ˢ k)
-    (hs : IsFunctionFrom s (cardinalSuccessor k) (functionSet k (vnat 2))) :
+    (hs : IsFunctionFrom s (cardinalSuccessor k) (functionSet k (vsucc (vsucc empty)))) :
     (¬ (∀ i, i ∈ˢ cardinalSuccessor k → ∀ j, j ∈ˢ cardinalSuccessor k → i ∈ˢ j →
       BinaryLexLT k (value s i) (value s j))) ∧
     (¬ (∀ i, i ∈ˢ cardinalSuccessor k → ∀ j, j ∈ˢ cardinalSuccessor k → i ∈ˢ j →

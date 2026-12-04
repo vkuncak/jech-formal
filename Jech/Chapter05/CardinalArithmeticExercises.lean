@@ -66,7 +66,7 @@ private theorem successor_positive_naturals :
 theorem exercise_5_11 (hAC : AxiomOfChoice V) :
     indexedCardinalProduct hAC (diff omega (sing empty))
       (graph (diff omega (sing empty)) (fun n : V => n)) =
-      cardinalPow hAC (vnat 2) omega := by
+      cardinalPow hAC (vsucc (vsucc empty)) omega := by
   let P : V := diff omega (sing empty)
   have hshift := successor_positive_naturals (V := V)
   have heq : indexedProduct (omega : V)
@@ -105,8 +105,8 @@ theorem exercise_5_11 (hAC : AxiomOfChoice V) :
   calc
     indexedCardinalProduct hAC P (graph P (fun n => n)) =
         cardinalPow hAC omega omega := hreindex.trans hproduct
-    _ = cardinalPow hAC (vnat 2) omega := cardinalPow_eq_binary hAC omega_isCardinal
-      (Subset.refl omega) (ordinal_omega.subset_of_mem (vnat_mem_omega 2)) (Subset.refl omega)
+    _ = cardinalPow hAC (vsucc (vsucc empty)) omega := cardinalPow_eq_binary hAC omega_isCardinal
+      (Subset.refl omega) (ordinal_omega.subset_of_mem (vsucc_mem_omega (vsucc_mem_omega empty_mem_omega))) (Subset.refl omega)
 
 /-!
 ## Exercise 5.12: the first omega many alephs

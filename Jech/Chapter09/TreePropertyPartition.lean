@@ -56,7 +56,7 @@ variable {V : Type u} [SetTheory V]
 **Formalization:** All tree nodes, branches, classes, and cardinal witnesses are internal sets; AC appears explicitly in the inaccessible cardinal and regular size estimates. -/
 theorem treeProperty_pair_partition (hAC : AxiomOfChoice V) {k I : V}
     (hk : IsInaccessibleCardinal hAC k) (htree : HasTreeProperty k)
-    (hI : CardinalLT I k) : PartitionRelation k k (vnat 2) I := by
+    (hI : CardinalLT I k) : PartitionRelation k k (vsucc (vsucc empty)) I := by
   intro f hf
   let z := value f (upair empty (vsucc empty))
   have hz : z ∈ˢ I := function_value_mem hf
@@ -80,8 +80,8 @@ theorem lemma_9_26_ii (hAC : AxiomOfChoice V) {k : V}
     (hk : IsInaccessibleCardinal hAC k) (htree : HasTreeProperty k) :
     IsWeaklyCompactCardinal k := by
   refine ⟨hk.1.1, hk.2.1, treeProperty_pair_partition hAC hk htree ?_⟩
-  exact (cardinalLT_iff_mem_of_cardinals (vnat_isCardinal 2) hk.1.1).mpr
-    (hk.1.2.1 _ (vnat_mem_omega 2))
+  exact (cardinalLT_iff_mem_of_cardinals (natural_isCardinal (vsucc_mem_omega (vsucc_mem_omega empty_mem_omega))) hk.1.1).mpr
+    (hk.1.2.1 _ (vsucc_mem_omega (vsucc_mem_omega empty_mem_omega)))
 
 end Jech.Chapter09
 

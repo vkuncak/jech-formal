@@ -55,21 +55,21 @@ and in Exercise 4.19, pp.44–45.
 **Definition:** Cantor space is the internal set of functions from omega into two.
 **Rationale:** Its points are infinite binary sequences.
 **Formalization:** Uses the existing actual function-space carrier. -/
-noncomputable def cantorSpace : V := functionSet omega (vnat 2)
+noncomputable def cantorSpace : V := functionSet omega (vsucc (vsucc empty))
 
 /-- **Source:** Jech, Chapter 4, binary-sequence model of Cantor space,
 pp.44–45. **Statement:** A Cantor point is exactly an internal function
 from omega into two. **Proof:** Apply function-space membership.
 **Formalization:** Includes the exact domain and binary range conditions. -/
 theorem mem_cantorSpace {f : V} :
-    f ∈ˢ (cantorSpace : V) ↔ IsFunctionFrom f omega (vnat 2) := mem_functionSet
+    f ∈ˢ (cantorSpace : V) ↔ IsFunctionFrom f omega (vsucc (vsucc empty)) := mem_functionSet
 
 /-- **Source:** Jech, Chapter 4, binary coordinates as natural coordinates,
 pp.44–45. **Statement:** The internal two-element ordinal is contained in omega.
 **Proof:** Omega is transitive and contains each natural numeral.
 **Formalization:** This connects binary function ranges to the Baire carrier. -/
-theorem two_subset_omega : (vnat 2 : V) ⊆ˢ omega :=
-  ordinal_omega.subset_of_mem (vnat_mem_omega 2)
+theorem two_subset_omega : (vsucc (vsucc empty) : V) ⊆ˢ omega :=
+  ordinal_omega.subset_of_mem (vsucc_mem_omega (vsucc_mem_omega empty_mem_omega))
 
 /-- **Source:** Jech, Chapter 4, Cantor space as a Baire subspace, pp.44–45.
 **Statement:** Every binary sequence is a Baire point.
@@ -85,7 +85,7 @@ pp.40,44–45. **Statement:** Every finite binary sequence is a finite natural s
 **Proof:** Enlarge its value carrier from two to omega.
 **Formalization:** Reuses the established finite-sequence carrier and its monotonicity. -/
 theorem binarySequences_subset_natural :
-    finiteSequences (vnat 2 : V) ⊆ˢ finiteSequences omega := finiteSequences_mono two_subset_omega
+    finiteSequences (vsucc (vsucc empty) : V) ⊆ˢ finiteSequences omega := finiteSequences_mono two_subset_omega
 
 /-- **Source:** Jech, Chapter 4, finite binary prefixes, pp.40,44–45.
 **Statement:** A Cantor point restricted to a natural length is a function
@@ -93,7 +93,7 @@ from that exact length into two.
 **Proof:** Restriction preserves functionality and binary range; natural transitivity gives the domain.
 **Formalization:** The prefix remains the same actual restriction used for Baire space. -/
 theorem cantorPrefix_function {f n : V} (hf : f ∈ˢ (cantorSpace : V))
-    (hn : n ∈ˢ (omega : V)) : IsFunctionFrom (bairePrefix f n) n (vnat 2) := by
+    (hn : n ∈ˢ (omega : V)) : IsFunctionFrom (bairePrefix f n) n (vsucc (vsucc empty)) := by
   have h := mem_cantorSpace.mp hf
   refine ⟨restrict_isFunction h.1 n, ?_, ?_⟩
   · apply dom_restrict_eq_of_subset
@@ -106,14 +106,14 @@ theorem cantorPrefix_function {f n : V} (hf : f ∈ˢ (cantorSpace : V))
 **Proof:** Package the exact restricted function specification.
 **Formalization:** The length witness belongs to the internal omega. -/
 theorem cantorPrefix_mem {f n : V} (hf : f ∈ˢ (cantorSpace : V))
-    (hn : n ∈ˢ (omega : V)) : bairePrefix f n ∈ˢ finiteSequences (vnat 2 : V) :=
+    (hn : n ∈ˢ (omega : V)) : bairePrefix f n ∈ˢ finiteSequences (vsucc (vsucc empty) : V) :=
   mem_finiteSequences.mpr ⟨n, hn, cantorPrefix_function hf hn⟩
 
 /-- **Source:** Jech, Chapter 4, empty binary prefix, pp.40,44–45.
 **Statement:** The empty graph is a finite binary sequence.
 **Proof:** It is the unique function on the natural zero domain.
 **Formalization:** The codomain is the actual internal two-element ordinal. -/
-theorem empty_mem_finiteSequences_two : (empty : V) ∈ˢ finiteSequences (vnat 2) := by
+theorem empty_mem_finiteSequences_two : (empty : V) ∈ˢ finiteSequences (vsucc (vsucc empty)) := by
   refine mem_finiteSequences.mpr ⟨empty, empty_mem_omega, ?_⟩
   apply mem_functionSet.mp
   rw [functionSet_empty_domain]
@@ -161,7 +161,7 @@ theorem cantorPrefix_self_mem {f n : V} (hf : f ∈ˢ (cantorSpace : V)) :
 **Definition:** The binary-cylinder basis is indexed by all finite binary sequences.
 **Rationale:** These prefixes give the finite observations of a binary point.
 **Formalization:** Replacement forms an internal family of actual neighborhoods. -/
-noncomputable def cantorBasis : V := image cantorCylinder (finiteSequences (vnat 2))
+noncomputable def cantorBasis : V := image cantorCylinder (finiteSequences (vsucc (vsucc empty)))
 
 /-- **Source:** Jech, Chapter 4, Cantor-space basis, pp.44–45.
 **Statement:** Binary cylinders satisfy the basis axioms on Cantor space.
@@ -217,7 +217,7 @@ theorem cantor_isBasis : IsBasisOn (cantorBasis : V) cantorTopology cantorSpace 
 **Statement:** Every finite-binary-prefix cylinder is open in Cantor space.
 **Proof:** It belongs to the verified basis.
 **Formalization:** The finite binary carrier is the only prefix premise. -/
-theorem cantorCylinder_open {s : V} (hs : s ∈ˢ finiteSequences (vnat 2 : V)) :
+theorem cantorCylinder_open {s : V} (hs : s ∈ˢ finiteSequences (vsucc (vsucc empty) : V)) :
     cantorCylinder s ∈ˢ (cantorTopology : V) :=
   cantor_isBasis.1 _ (mem_image.mpr ⟨s, hs, rfl⟩)
 

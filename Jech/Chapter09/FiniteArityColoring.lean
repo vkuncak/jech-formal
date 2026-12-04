@@ -88,7 +88,7 @@ noncomputable def sizeMembershipColoring (A : V) : V :=
 **Proof:** Its characteristic value is zero or one according to the tested membership.
 **Formalization:** The finite-family graph has the exact required domain. -/
 theorem sizeMembershipColoring_function (A : V) :
-    IsFunctionFrom (sizeMembershipColoring A) (finiteSubsets A) (vnat 2) := by
+    IsFunctionFrom (sizeMembershipColoring A) (finiteSubsets A) (vsucc (vsucc empty)) := by
   apply graph_isFunctionFrom
   intro X _
   classical
@@ -174,7 +174,7 @@ theorem sizeMembershipColoring_no_simultaneous {H : V}
 **Proof:** Apply the explicit size-membership coloring; any target-order-type subset is infinite and fails in some arity by the preceding theorem.
 **Formalization:** The proof constructs the counterexample graph and does not use AC. -/
 theorem no_simultaneous_ramsey_omega :
-    ¬ SimultaneousPartitionRelation (omega : V) omega (vnat 2) := by
+    ¬ SimultaneousPartitionRelation (omega : V) omega (vsucc (vsucc empty)) := by
   intro h
   obtain ⟨H, hHω, hiso, hhom⟩ := h (sizeMembershipColoring omega) (sizeMembershipColoring_function omega)
   obtain ⟨f, hf⟩ := hiso

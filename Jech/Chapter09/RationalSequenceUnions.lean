@@ -174,7 +174,7 @@ theorem IsRationalTreeSequence.length_mem_omegaOne {s a : V}
 **Proof:** An uncountable branch has length omega one; its union then has that exact domain, contradicting the Hartogs bound for an increasing rational sequence.
 **Formalization:** The branch is an actual maximal chain, and its union is the internally verified function graph. -/
 theorem rationalSequenceTree_branches_countable {T : V}
-    (hT : IsOrdinalSequenceTree T (hartogs omega) rationalSet)
+    (hT : IsOrdinalSequenceTree T (hartogs omega) rationalOrdinalSet)
     (hheight : treeHeight TreeSequenceLT T = hartogs omega)
     (hseq : ∀ s, s ∈ˢ T → IsRationalTreeSequence s (dom s)) :
     ∀ B, IsBranchOn TreeSequenceLT T B → AtMostCountable B := by

@@ -48,7 +48,7 @@ open scoped Classical
 **Rationale:** Homogeneity detects either a single fibre or an injective restriction.
 **Formalization:** The symmetric predicate is evaluated on each actual unordered two-element subset. -/
 noncomputable def sameFibreColoring (A f : V) : V :=
-  graph (subsetsOfSize A (vnat 2)) (fun X =>
+  graph (subsetsOfSize A (vsucc (vsucc empty))) (fun X =>
     if ∀ x, x ∈ˢ X → ∀ y, y ∈ˢ X → value f x = value f y
       then empty else vsucc empty)
 
@@ -57,10 +57,10 @@ noncomputable def sameFibreColoring (A f : V) : V :=
 **Proof:** Each output is zero or one.
 **Formalization:** The graph is typed independently of any functionality assumption on its value parameter. -/
 theorem sameFibreColoring_isColoring (A f : V) :
-    IsColoring (sameFibreColoring A f) A (vnat 2) (vnat 2) := by
+    IsColoring (sameFibreColoring A f) A (vsucc (vsucc empty)) (vsucc (vsucc empty)) := by
   apply graph_isFunctionFrom
   intro X _
-  change (if _ then empty else vsucc empty) ∈ˢ (vnat 2 : V)
+  change (if _ then empty else vsucc empty) ∈ˢ (vsucc (vsucc empty) : V)
   split <;> exact mem_two_iff.mpr (by first | exact Or.inl rfl | exact Or.inr rfl)
 
 /-- **Source:** Jech, Chapter 9, meaning of the same-part test, pp.109,113.
@@ -88,7 +88,7 @@ theorem sameFibreColoring_value {A f x y : V} (hx : x ∈ˢ A) (hy : y ∈ˢ A) 
 **Proof:** A pair with distinct images fixes color one for every pair; in its absence all values agree. Both converse cases are immediate from the pair evaluation law.
 **Formalization:** The empty and singleton cases remain valid without an implicit nonempty carrier hypothesis. -/
 theorem sameFibreColoring_homogeneous_iff {A f H : V} (hH : H ⊆ˢ A) :
-    IsHomogeneousOn (sameFibreColoring A f) H (vnat 2) ↔
+    IsHomogeneousOn (sameFibreColoring A f) H (vsucc (vsucc empty)) ↔
       (∀ x, x ∈ˢ H → ∀ y, y ∈ˢ H → value f x = value f y) ∨
       (∀ x y, x ∈ˢ H → y ∈ˢ H → value f x = value f y → x = y) := by
   constructor

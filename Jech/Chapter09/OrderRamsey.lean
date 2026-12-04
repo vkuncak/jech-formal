@@ -80,21 +80,21 @@ the second exercise records the direction of the sequence explicitly.
 -/
 
 private noncomputable def comparisonColoring (r : V → V → Prop) (e : V) : V :=
-  graph (subsetsOfSize omega (vnat 2)) (fun X =>
+  graph (subsetsOfSize omega (vsucc (vsucc empty))) (fun X =>
     if ∃ x, x ∈ˢ X ∧ ∃ y, y ∈ˢ X ∧ x ∈ˢ y ∧ r (value e x) (value e y) then empty
     else if ∃ x, x ∈ˢ X ∧ ∃ y, y ∈ˢ X ∧ x ∈ˢ y ∧ r (value e y) (value e x)
-      then vsucc empty else vnat 2)
+      then vsucc empty else (vsucc (vsucc empty)))
 
 private theorem comparisonColoring_function (r : V → V → Prop) (e : V) :
-    IsColoring (comparisonColoring r e) omega (vnat 2) (vnat 3) := by
+    IsColoring (comparisonColoring r e) omega (vsucc (vsucc empty)) (vsucc (vsucc (vsucc empty))) := by
   apply graph_isFunctionFrom
   intro X _
-  change (if _ then empty else if _ then vsucc empty else vnat 2) ∈ˢ (vnat 3 : V)
+  change (if _ then empty else if _ then vsucc empty else (vsucc (vsucc empty))) ∈ˢ (vsucc (vsucc (vsucc empty)) : V)
   split
-  · exact vnat_mem_vnat_of_lt (by decide : 0 < 3)
+  · exact mem_vsucc.mpr (Or.inl (mem_vsucc.mpr (Or.inl (self_mem_vsucc empty))))
   · split
-    · exact vnat_mem_vnat_of_lt (by decide : 1 < 3)
-    · exact vnat_mem_vnat_of_lt (by decide : 2 < 3)
+    · exact mem_vsucc.mpr (Or.inl (self_mem_vsucc (vsucc empty)))
+    · exact self_mem_vsucc (vsucc (vsucc empty))
 
 private theorem pair_orientation {x y : V} (hx : x ∈ˢ (omega : V))
     (hy : y ∈ˢ (omega : V)) (hxy : x ∈ˢ y) (R : V → V → Prop) :
@@ -112,22 +112,18 @@ private theorem comparisonColoring_value (r : V → V → Prop) (e : V) {x y : V
     (hx : x ∈ˢ (omega : V)) (hy : y ∈ˢ (omega : V)) (hxy : x ∈ˢ y) :
     value (comparisonColoring r e) (upair x y) =
       (if r (value e x) (value e y) then empty
-        else if r (value e y) (value e x) then vsucc empty else vnat 2) := by
+        else if r (value e y) (value e x) then vsucc empty else (vsucc (vsucc empty))) := by
   have hne : x ≠ y := fun he => (ordinal_natural hy).not_mem_self (he ▸ hxy)
   unfold comparisonColoring
   rw [value_graph_on _ _ (mem_subsetsOfSize_two.mpr ⟨x, hx, y, hy, hne, rfl⟩),
     propext (pair_orientation hx hy hxy (fun p q => r (value e p) (value e q))),
     propext (pair_orientation hx hy hxy (fun p q => r (value e q) (value e p)))]
 
-private theorem zero_ne_two : (empty : V) ≠ vnat 2 := by
-  intro he
-  have h : (0 : Nat) = 2 := finiteOrdinal_eq_iff.mp he
-  omega
+private theorem zero_ne_two : (empty : V) ≠ (vsucc (vsucc empty)) :=
+  (vsucc_ne_empty (vsucc empty)).symm
 
-private theorem one_ne_two : vsucc (empty : V) ≠ vnat 2 := by
-  intro he
-  have h : (1 : Nat) = 2 := finiteOrdinal_eq_iff.mp he
-  omega
+private theorem one_ne_two : vsucc (empty : V) ≠ (vsucc (vsucc empty)) :=
+  natural_ne_vsucc (vsucc_mem_omega empty_mem_omega)
 
 private theorem three_comparison_alternatives (hAC : AxiomOfChoice V)
     (r : V → V → Prop) {P e : V} (he : IsInjectionFrom e omega P) :
@@ -138,7 +134,7 @@ private theorem three_comparison_alternatives (hAC : AxiomOfChoice V)
          ¬ r (value a i) (value a j) ∧ ¬ r (value a j) (value a i))) := by
   let f := comparisonColoring r e
   have hf := comparisonColoring_function r e
-  obtain ⟨H, hH, hHinf, hhom⟩ := ramsey_subset hAC (vnat_mem_omega 2) (vnat_mem_omega 3)
+  obtain ⟨H, hH, hHinf, hhom⟩ := ramsey_subset hAC (vsucc_mem_omega (vsucc_mem_omega empty_mem_omega)) (vsucc_mem_omega (vsucc_mem_omega (vsucc_mem_omega empty_mem_omega)))
     (Subset.refl omega) omega_infiniteSet hf
   have hu := increasingEnumeration_infinite hH hHinf
   have huω : IsFunctionFrom (increasingEnumeration H) omega omega :=
@@ -148,10 +144,10 @@ private theorem three_comparison_alternatives (hAC : AxiomOfChoice V)
   have hv (i : V) (hi : i ∈ˢ (omega : V)) :
       value a i = value e (value (increasingEnumeration H) i) := value_compose_from he.1 huω hi
   obtain ⟨c, hc, hmono⟩ := (homogeneous_iff_monochromatic hf hH
-    (subsetsOfSize_nonempty_of_infinite hHinf (vnat_mem_omega 2))).mp hhom
+    (subsetsOfSize_nonempty_of_infinite hHinf (vsucc_mem_omega (vsucc_mem_omega empty_mem_omega)))).mp hhom
   have hcolor (i : V) (hi : i ∈ˢ (omega : V)) (j : V) (hj : j ∈ˢ (omega : V)) (hij : i ∈ˢ j) :
       (if r (value a i) (value a j) then empty
-        else if r (value a j) (value a i) then vsucc empty else vnat 2) = c := by
+        else if r (value a j) (value a i) then vsucc empty else (vsucc (vsucc empty))) = c := by
     have hip := function_value_mem hu.1.1 hi
     have hjp := function_value_mem hu.1.1 hj
     have hlt := hu.orderPreserving.2 i hi j hj hij
@@ -160,8 +156,8 @@ private theorem three_comparison_alternatives (hAC : AxiomOfChoice V)
     have h := hmono _ (mem_subsetsOfSize_two.mpr ⟨_, hip, _, hjp, hne, rfl⟩)
     rw [comparisonColoring_value r e (hH _ hip) (hH _ hjp) hlt] at h
     simpa only [hv i hi, hv j hj] using h
-  have hcases : c = empty ∨ c = vsucc empty ∨ c = (vnat 2 : V) := by
-    change c ∈ˢ vsucc (vnat 2) at hc
+  have hcases : c = empty ∨ c = vsucc empty ∨ c = (vsucc (vsucc empty) : V) := by
+    change c ∈ˢ vsucc (vsucc (vsucc empty)) at hc
     rcases mem_vsucc.mp hc with hc | heq
     · rcases mem_two_iff.mp hc with heq | heq
       · exact Or.inl heq

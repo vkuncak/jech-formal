@@ -330,17 +330,11 @@ theorem uniform_cofinal_high_coordinate (hAC : AxiomOfChoice V) {k S g F : V}
 
 /-- **Source:** Jech, Chapter 8, cofinal sequences at members of equation (8.4), p.94.
 **Statement:** A nonzero value of the canonical cofinality operation has an increasing cofinal sequence of exactly that length.
-**Proof:** A nonzero value excludes the failed totalization branch of the existing least-length definition; its successful branch supplies the sequence.
-**Formalization:** This is an existence statement extracted from Chapter 3's definition, not a simultaneous selection over many ordinals. -/
+**Proof:** Read the increasing cofinal sequence at the bounded least length.
+**Formalization:** This is existence for one set-coded sequence at the specified ordinal. -/
 theorem cofinality_nonzero_has_sequence {a : V} (hne : cofinality a ≠ empty) :
-    ∃ f, IsIncreasingCofinalSequence f (cofinality a) a := by
-  classical
-  unfold cofinality at hne ⊢
-  split at hne
-  next h =>
-    rw [dite_eq_left h]
-    exact (Classical.choose_spec h).1
-  next h => exact (hne rfl).elim
+    ∃ f, IsIncreasingCofinalSequence f (cofinality a) a :=
+  cofinality_has_increasing_sequence hne
 
 /-!
 ## Lemma 8.8: splitting a fixed cofinality class
