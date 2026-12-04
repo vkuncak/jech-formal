@@ -2,15 +2,15 @@
   "status": "passed",
   "renderer_version": "1.2.0",
   "manifest": "book/chapter02.json",
-  "manifest_sha256": "0300db8b4181c9b4750b5f2cbe450a32c5060ea239614750981d0a7f9eae4953",
+  "manifest_sha256": "97170ead5bb1c3137a6185ab69b5d8d713a6352a4ee8ed2bb4f9fa6d235fb5b7",
   "html_generated": true,
-  "module_count": 20,
-  "narrative_word_count": 19396,
-  "visible_narrative_word_count": 11513,
+  "module_count": 24,
+  "narrative_word_count": 19672,
+  "visible_narrative_word_count": 11789,
   "folded_proof_word_count": 7883,
   "word_count_method": "All narrative Unicode word tokens, excluding mathematical spans, code, and declaration metadata; default-visible text and folded proof text are also counted separately",
-  "narrative_block_count": 126,
-  "formal_group_count": 142,
+  "narrative_block_count": 130,
+  "formal_group_count": 150,
   "proof_disclosure_count": 96,
   "solution_disclosure_count": 18,
   "proof_disclosures": [
@@ -1241,8 +1241,8 @@
       }
     ]
   },
-  "public_declaration_count": 609,
-  "private_declaration_count": 25,
+  "public_declaration_count": 636,
+  "private_declaration_count": 33,
   "public_declarations": [
     "Jech.Chapter02.IsStrictOrderOn",
     "Jech.Chapter02.IsLinearOrderOn",
@@ -1544,6 +1544,33 @@
     "Jech.Chapter02.ordinalMul_mem_omega",
     "Jech.Chapter02.ordinalMul_omega_add_closed",
     "Jech.Chapter02.omegaPower_add_closed",
+    "Jech.Chapter02.boundedGraph",
+    "Jech.Chapter02.kpair_mem_boundedGraph",
+    "Jech.Chapter02.boundedGraph_isFunctionFrom",
+    "Jech.Chapter02.value_boundedGraph",
+    "Jech.Chapter02.functionFrom_restrict_of_subset",
+    "Jech.Chapter02.finiteRecursionRule",
+    "Jech.Chapter02.finiteRecursionRule_isFunctionFrom",
+    "Jech.Chapter02.finiteRecursionGraph",
+    "Jech.Chapter02.finiteRecursionGraph_isFunctionFrom",
+    "Jech.Chapter02.value_finiteRecursionGraph_zero",
+    "Jech.Chapter02.value_finiteRecursionGraph_succ",
+    "Jech.Chapter02.value_finiteRecursionGraph_congr_prefix",
+    "Jech.Chapter02.finiteRecursionGraph_restrict",
+    "Jech.Chapter02.finiteFold",
+    "Jech.Chapter02.finiteFold_mem",
+    "Jech.Chapter02.finiteFold_zero",
+    "Jech.Chapter02.finiteFold_eq_base_of_step_preserves_base",
+    "Jech.Chapter02.finiteFold_succ",
+    "Jech.Chapter02.ordinalAdd_succ_left_finite",
+    "Jech.Chapter02.ordinalAdd_comm_finite",
+    "Jech.Chapter02.ordinalAdd_strictMono_left_finite",
+    "Jech.Chapter02.finiteOrdinalReversal",
+    "Jech.Chapter02.kpair_mem_finiteOrdinalReversal",
+    "Jech.Chapter02.finiteOrdinalReversal_isFunctionFrom",
+    "Jech.Chapter02.finiteOrdinalReversal_value",
+    "Jech.Chapter02.finiteOrdinalReversal_last",
+    "Jech.Chapter02.finiteOrdinalReversal_extend",
     "Jech.Chapter02.pairCoordinates",
     "Jech.Chapter02.pairCoordinates_kpair",
     "Jech.Chapter02.pairFirst",
@@ -1872,6 +1899,14 @@
     "Jech.Chapter02.arithmeticIterate_strictMono",
     "Jech.Chapter02.ordinal_succ_mono",
     "Jech.Chapter02.ordinal_mem_of_subset_of_mem",
+    "Jech.Chapter02.finiteNext",
+    "Jech.Chapter02.finiteNext_mem",
+    "Jech.Chapter02.value_finiteRecursionRule",
+    "Jech.Chapter02.finiteRecursionGraph_solution",
+    "Jech.Chapter02.value_finiteRecursionGraph_stage",
+    "Jech.Chapter02.empty_mem_natural_successor",
+    "Jech.Chapter02.natural_successor_mono",
+    "Jech.Chapter02.mem_of_successor_mem_successor",
     "Jech.Chapter02.mem_sup_image",
     "Jech.Chapter02.one_mem_of_ne_zero_ne_one",
     "Jech.Chapter02.finiteIndex",
@@ -1883,19 +1918,19 @@
   ],
   "missing_attached_metadata": [],
   "source_coverage_exact": true,
-  "source_bytes": 620517,
-  "covered_bytes": 620517,
+  "source_bytes": 649634,
+  "covered_bytes": 649634,
   "source_accounting": "Contiguous, nonoverlapping spans reconstruct every source character exactly; complete original files and exact declaration spans are embedded for copy/download",
   "math_validation": "Complete TeX spans are protected before Markdown/HTML parsing; every source delimiter is accounted for and each exact expression must survive once; browser diagnostics additionally verify KaTeX errors and expected counts",
   "math_coverage": {
     "status": "passed",
     "all_source_math_accounted": true,
     "scope": "Every rendered narrative and attached declaration-metadata Markdown comment; code and escaped/HTML literals are classified separately",
-    "source_expression_count": 1366,
-    "rendered_expression_count": 1366,
+    "source_expression_count": 1392,
+    "rendered_expression_count": 1392,
     "source_dollar_accounting": {
-      "source": 2880,
-      "math": 2880,
+      "source": 2932,
+      "math": 2932,
       "code": 0,
       "html": 0,
       "escaped": 0
@@ -15427,6 +15462,780 @@
         "expressions": []
       },
       {
+        "path": "Jech/Chapter02/BoundedGraphs.lean",
+        "context": "module-jech-chapter02-boundedgraphs-8c3e3011f8-prose-1",
+        "scope": "narrative",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter02/BoundedGraphs.lean",
+        "context": "decl-Jech.Chapter02.boundedGraph-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter02/BoundedGraphs.lean",
+        "context": "decl-Jech.Chapter02.kpair_mem_boundedGraph-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter02/BoundedGraphs.lean",
+        "context": "decl-Jech.Chapter02.boundedGraph_isFunctionFrom-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter02/BoundedGraphs.lean",
+        "context": "decl-Jech.Chapter02.value_boundedGraph-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter02/FiniteSequenceFolds.lean",
+        "context": "module-jech-chapter02-finitesequencefolds-691bc02a5a-prose-1",
+        "scope": "narrative",
+        "inline": 11,
+        "display": 0,
+        "source_expression_count": 11,
+        "rendered_expression_count": 11,
+        "source_dollar_accounting": {
+          "source": 22,
+          "math": 22,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math-initesequencefolds-691bc02a5a-prose-1-jechprotectedmathb84d4ec0f82e8246x0end-526ccb4af9",
+            "start": 52,
+            "end": 63,
+            "delimiter": "$",
+            "display": false,
+            "tex": "n\\times X"
+          },
+          {
+            "id": "math-initesequencefolds-691bc02a5a-prose-1-jechprotectedmathb84d4ec0f82e8246x1end-ae7d4548d7",
+            "start": 130,
+            "end": 138,
+            "delimiter": "$",
+            "display": false,
+            "tex": "z\\in X"
+          },
+          {
+            "id": "math-initesequencefolds-691bc02a5a-prose-1-jechprotectedmathb84d4ec0f82e8246x2end-1de7aa3c73",
+            "start": 163,
+            "end": 168,
+            "delimiter": "$",
+            "display": false,
+            "tex": "n^+"
+          },
+          {
+            "id": "math-initesequencefolds-691bc02a5a-prose-1-jechprotectedmathb84d4ec0f82e8246x3end-4c9bd8e562",
+            "start": 192,
+            "end": 195,
+            "delimiter": "$",
+            "display": false,
+            "tex": "0"
+          },
+          {
+            "id": "math-initesequencefolds-691bc02a5a-prose-1-jechprotectedmathb84d4ec0f82e8246x4end-cefc6914e6",
+            "start": 234,
+            "end": 237,
+            "delimiter": "$",
+            "display": false,
+            "tex": "n"
+          },
+          {
+            "id": "math-initesequencefolds-691bc02a5a-prose-1-jechprotectedmathb84d4ec0f82e8246x5end-f2b8e0640c",
+            "start": 262,
+            "end": 265,
+            "delimiter": "$",
+            "display": false,
+            "tex": "n"
+          },
+          {
+            "id": "math-initesequencefolds-691bc02a5a-prose-1-jechprotectedmathb84d4ec0f82e8246x6end-df5be119ef",
+            "start": 357,
+            "end": 362,
+            "delimiter": "$",
+            "display": false,
+            "tex": "i^+"
+          },
+          {
+            "id": "math-initesequencefolds-691bc02a5a-prose-1-jechprotectedmathb84d4ec0f82e8246x7end-e682803339",
+            "start": 395,
+            "end": 400,
+            "delimiter": "$",
+            "display": false,
+            "tex": "i^+"
+          },
+          {
+            "id": "math-initesequencefolds-691bc02a5a-prose-1-jechprotectedmathb84d4ec0f82e8246x8end-dc5b6082fa",
+            "start": 431,
+            "end": 446,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\bigcup i^+=i"
+          },
+          {
+            "id": "math-initesequencefolds-691bc02a5a-prose-1-jechprotectedmathb84d4ec0f82e8246x9end-2dfeed5ad3",
+            "start": 506,
+            "end": 509,
+            "delimiter": "$",
+            "display": false,
+            "tex": "z"
+          },
+          {
+            "id": "math-nitesequencefolds-691bc02a5a-prose-1-jechprotectedmathb84d4ec0f82e8246x10end-e30a5efb9b",
+            "start": 585,
+            "end": 588,
+            "delimiter": "$",
+            "display": false,
+            "tex": "X"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter02/FiniteSequenceFolds.lean",
+        "context": "decl-Jech.Chapter02.functionFrom_restrict_of_subset-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter02/FiniteSequenceFolds.lean",
+        "context": "decl-Jech.Chapter02.finiteRecursionRule-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter02/FiniteSequenceFolds.lean",
+        "context": "decl-Jech.Chapter02.finiteRecursionRule_isFunctionFrom-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter02/FiniteSequenceFolds.lean",
+        "context": "decl-Jech.Chapter02.finiteRecursionGraph-notes",
+        "scope": "declaration metadata",
+        "inline": 1,
+        "display": 0,
+        "source_expression_count": 1,
+        "rendered_expression_count": 1,
+        "source_dollar_accounting": {
+          "source": 2,
+          "math": 2,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math--chapter02-finiterecursiongraph-notes-jechprotectedmath2614fc6b2e3dca9bx0end-8a71e549ac",
+            "start": 211,
+            "end": 214,
+            "delimiter": "$",
+            "display": false,
+            "tex": "n"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter02/FiniteSequenceFolds.lean",
+        "context": "decl-Jech.Chapter02.finiteRecursionGraph_isFunctionFrom-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter02/FiniteSequenceFolds.lean",
+        "context": "decl-Jech.Chapter02.value_finiteRecursionGraph_zero-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter02/FiniteSequenceFolds.lean",
+        "context": "decl-Jech.Chapter02.value_finiteRecursionGraph_succ-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter02/FiniteSequenceFolds.lean",
+        "context": "decl-Jech.Chapter02.value_finiteRecursionGraph_congr_prefix-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter02/FiniteSequenceFolds.lean",
+        "context": "decl-Jech.Chapter02.finiteRecursionGraph_restrict-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter02/FiniteSequenceFolds.lean",
+        "context": "decl-Jech.Chapter02.finiteFold-notes",
+        "scope": "declaration metadata",
+        "inline": 2,
+        "display": 0,
+        "source_expression_count": 2,
+        "rendered_expression_count": 2,
+        "source_dollar_accounting": {
+          "source": 4,
+          "math": 4,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math-decl-jech-chapter02-finitefold-notes-jechprotectedmath956b83ded5c7bc51x0end-b2b78af9ed",
+            "start": 192,
+            "end": 195,
+            "delimiter": "$",
+            "display": false,
+            "tex": "n"
+          },
+          {
+            "id": "math-decl-jech-chapter02-finitefold-notes-jechprotectedmath956b83ded5c7bc51x1end-6f85065908",
+            "start": 221,
+            "end": 224,
+            "delimiter": "$",
+            "display": false,
+            "tex": "n"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter02/FiniteSequenceFolds.lean",
+        "context": "decl-Jech.Chapter02.finiteFold_mem-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter02/FiniteSequenceFolds.lean",
+        "context": "decl-Jech.Chapter02.finiteFold_zero-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter02/FiniteSequenceFolds.lean",
+        "context": "decl-Jech.Chapter02.finiteFold_eq_base_of_step_preserves_base-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter02/FiniteSequenceFolds.lean",
+        "context": "decl-Jech.Chapter02.finiteFold_succ-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter02/FiniteOrdinalArithmetic.lean",
+        "context": "module-jech-chapter02-finiteordinalarithmetic-2bac12c7e2-prose-1",
+        "scope": "narrative",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter02/FiniteOrdinalArithmetic.lean",
+        "context": "decl-Jech.Chapter02.ordinalAdd_succ_left_finite-notes",
+        "scope": "declaration metadata",
+        "inline": 1,
+        "display": 0,
+        "source_expression_count": 1,
+        "rendered_expression_count": 1,
+        "source_dollar_accounting": {
+          "source": 2,
+          "math": 2,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math-r02-ordinaladd-succ-left-finite-notes-jechprotectedmath5f540c9354e5c830x0end-7e78e6507f",
+            "start": 60,
+            "end": 68,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\omega"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter02/FiniteOrdinalArithmetic.lean",
+        "context": "decl-Jech.Chapter02.ordinalAdd_comm_finite-notes",
+        "scope": "declaration metadata",
+        "inline": 2,
+        "display": 0,
+        "source_expression_count": 2,
+        "rendered_expression_count": 2,
+        "source_dollar_accounting": {
+          "source": 4,
+          "math": 4,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math-hapter02-ordinaladd-comm-finite-notes-jechprotectedmath60f565a1cad0ed78x0end-44eff47698",
+            "start": 60,
+            "end": 68,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\omega"
+          },
+          {
+            "id": "math-hapter02-ordinaladd-comm-finite-notes-jechprotectedmath60f565a1cad0ed78x1end-69581bff9a",
+            "start": 259,
+            "end": 267,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\omega"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter02/FiniteOrdinalArithmetic.lean",
+        "context": "decl-Jech.Chapter02.ordinalAdd_strictMono_left_finite-notes",
+        "scope": "declaration metadata",
+        "inline": 1,
+        "display": 0,
+        "source_expression_count": 1,
+        "rendered_expression_count": 1,
+        "source_dollar_accounting": {
+          "source": 2,
+          "math": 2,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math-dinaladd-strictmono-left-finite-notes-jechprotectedmath54b801a37644ea3ax0end-21ded7a426",
+            "start": 60,
+            "end": 68,
+            "delimiter": "$",
+            "display": false,
+            "tex": "\\omega"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter02/FiniteOrdinalReversal.lean",
+        "context": "module-jech-chapter02-finiteordinalreversal-ef0f5bcb92-prose-1",
+        "scope": "narrative",
+        "inline": 5,
+        "display": 0,
+        "source_expression_count": 5,
+        "rendered_expression_count": 5,
+        "source_dollar_accounting": {
+          "source": 10,
+          "math": 10,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math-iteordinalreversal-ef0f5bcb92-prose-1-jechprotectedmath266a33687b51ecabx0end-89483c92a3",
+            "start": 88,
+            "end": 95,
+            "delimiter": "$",
+            "display": false,
+            "tex": "n=m+1"
+          },
+          {
+            "id": "math-iteordinalreversal-ef0f5bcb92-prose-1-jechprotectedmath266a33687b51ecabx1end-6cc2ef7791",
+            "start": 107,
+            "end": 115,
+            "delimiter": "$",
+            "display": false,
+            "tex": "i\\in n"
+          },
+          {
+            "id": "math-iteordinalreversal-ef0f5bcb92-prose-1-jechprotectedmath266a33687b51ecabx2end-181a4fc6f9",
+            "start": 130,
+            "end": 138,
+            "delimiter": "$",
+            "display": false,
+            "tex": "j\\in n"
+          },
+          {
+            "id": "math-iteordinalreversal-ef0f5bcb92-prose-1-jechprotectedmath266a33687b51ecabx3end-afda5ae312",
+            "start": 144,
+            "end": 151,
+            "delimiter": "$",
+            "display": false,
+            "tex": "i+j=m"
+          },
+          {
+            "id": "math-iteordinalreversal-ef0f5bcb92-prose-1-jechprotectedmath266a33687b51ecabx4end-4972750fb9",
+            "start": 178,
+            "end": 189,
+            "delimiter": "$",
+            "display": false,
+            "tex": "n\\times n"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter02/FiniteOrdinalReversal.lean",
+        "context": "decl-Jech.Chapter02.finiteOrdinalReversal-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter02/FiniteOrdinalReversal.lean",
+        "context": "decl-Jech.Chapter02.kpair_mem_finiteOrdinalReversal-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter02/FiniteOrdinalReversal.lean",
+        "context": "decl-Jech.Chapter02.finiteOrdinalReversal_isFunctionFrom-notes",
+        "scope": "declaration metadata",
+        "inline": 3,
+        "display": 0,
+        "source_expression_count": 3,
+        "rendered_expression_count": 3,
+        "source_dollar_accounting": {
+          "source": 6,
+          "math": 6,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": [
+          {
+            "id": "math-eordinalreversal-isfunctionfrom-notes-jechprotectedmath3f727a9f4c92fc6bx0end-0e0df2b4d6",
+            "start": 157,
+            "end": 164,
+            "delimiter": "$",
+            "display": false,
+            "tex": "n=m+1"
+          },
+          {
+            "id": "math-eordinalreversal-isfunctionfrom-notes-jechprotectedmath3f727a9f4c92fc6bx1end-5d7c4dc2fc",
+            "start": 188,
+            "end": 191,
+            "delimiter": "$",
+            "display": false,
+            "tex": "m"
+          },
+          {
+            "id": "math-eordinalreversal-isfunctionfrom-notes-jechprotectedmath3f727a9f4c92fc6bx2end-d44ef392df",
+            "start": 218,
+            "end": 221,
+            "delimiter": "$",
+            "display": false,
+            "tex": "m"
+          }
+        ]
+      },
+      {
+        "path": "Jech/Chapter02/FiniteOrdinalReversal.lean",
+        "context": "decl-Jech.Chapter02.finiteOrdinalReversal_value-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter02/FiniteOrdinalReversal.lean",
+        "context": "decl-Jech.Chapter02.finiteOrdinalReversal_last-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
+        "path": "Jech/Chapter02/FiniteOrdinalReversal.lean",
+        "context": "decl-Jech.Chapter02.finiteOrdinalReversal_extend-notes",
+        "scope": "declaration metadata",
+        "inline": 0,
+        "display": 0,
+        "source_expression_count": 0,
+        "rendered_expression_count": 0,
+        "source_dollar_accounting": {
+          "source": 0,
+          "math": 0,
+          "code": 0,
+          "html": 0,
+          "escaped": 0
+        },
+        "all_math_accounted": true,
+        "expressions": []
+      },
+      {
         "path": "Jech/Chapter02/GeometricOrders.lean",
         "context": "module-jech-chapter02-geometricorders-21741f7618-prose-1",
         "scope": "narrative",
@@ -26177,8 +26986,8 @@
       }
     ],
     "whole_source_dollar_accounting": {
-      "source": 2880,
-      "rendered_markdown": 2880,
+      "source": 2932,
+      "rendered_markdown": 2932,
       "lean_source_or_plain_comments": 0,
       "exact": true
     }
@@ -26186,7 +26995,7 @@
   "compiled_audit_comparison": {
     "status": "passed",
     "audit_status": "passed",
-    "audit_declaration_count": 609,
+    "audit_declaration_count": 636,
     "missing_from_reader": [],
     "reader_only": []
   },
@@ -37064,6 +37873,1125 @@
       ]
     },
     {
+      "path": "Jech/Chapter02/BoundedGraphs.lean",
+      "title": "Building functions inside a product bound",
+      "kind": "main",
+      "anchor": "module-jech-chapter02-boundedgraphs-8c3e3011f8",
+      "source_sha256": "a02ab2058f4d0bf5010e8e9b59e4aaa167956376b16235283292a05c943bc255",
+      "source_bytes": 3448,
+      "covered_bytes": 3448,
+      "source_characters": 3346,
+      "covered_characters": 3346,
+      "coverage_exact": true,
+      "narrative_blocks": 1,
+      "narrative_word_count": 49,
+      "visible_narrative_word_count": 49,
+      "folded_proof_word_count": 0,
+      "proofs": [],
+      "exercises": [],
+      "narrative_math": {
+        "inline": 0,
+        "display": 0
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter02.boundedGraph",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter02.boundedGraph",
+          "private": false,
+          "start": 762,
+          "end": 874,
+          "line": 24,
+          "metadata_comments": 1,
+          "exact_code_sha256": "de49a17f9f709e023a600d124cd75a5c9c6912313371ffa067c7dd4bb92ac5c4"
+        },
+        {
+          "name": "Jech.Chapter02.kpair_mem_boundedGraph",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter02.kpair_mem_boundedGraph",
+          "private": false,
+          "start": 1217,
+          "end": 1625,
+          "line": 32,
+          "metadata_comments": 1,
+          "exact_code_sha256": "9efd11a7891305789f768ac784ead8edcdf0d371352ef53c65d136f8d6c7d5fc"
+        },
+        {
+          "name": "Jech.Chapter02.boundedGraph_isFunctionFrom",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter02.boundedGraph_isFunctionFrom",
+          "private": false,
+          "start": 1969,
+          "end": 2628,
+          "line": 47,
+          "metadata_comments": 1,
+          "exact_code_sha256": "2d566e90ad7cc0d048468229cb084a5c18d989f53158908fcbc9ab3622d8edac"
+        },
+        {
+          "name": "Jech.Chapter02.value_boundedGraph",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter02.value_boundedGraph",
+          "private": false,
+          "start": 2914,
+          "end": 3327,
+          "line": 68,
+          "metadata_comments": 1,
+          "exact_code_sha256": "6fd0a1355fff9f9d6fc277ab0390015d5fefd853e67c6b63584c4ebc3e35a405"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 33,
+          "bytes": 33
+        },
+        {
+          "kind": "narrative",
+          "start": 33,
+          "end": 326,
+          "bytes": 293
+        },
+        {
+          "kind": "context",
+          "start": 326,
+          "end": 451,
+          "bytes": 125
+        },
+        {
+          "kind": "metadata",
+          "start": 451,
+          "end": 761,
+          "bytes": 310
+        },
+        {
+          "kind": "context",
+          "start": 761,
+          "end": 762,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 762,
+          "end": 874,
+          "bytes": 116
+        },
+        {
+          "kind": "metadata",
+          "start": 874,
+          "end": 1216,
+          "bytes": 342
+        },
+        {
+          "kind": "context",
+          "start": 1216,
+          "end": 1217,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 1217,
+          "end": 1625,
+          "bytes": 447
+        },
+        {
+          "kind": "metadata",
+          "start": 1625,
+          "end": 1968,
+          "bytes": 343
+        },
+        {
+          "kind": "context",
+          "start": 1968,
+          "end": 1969,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 1969,
+          "end": 2628,
+          "bytes": 700
+        },
+        {
+          "kind": "metadata",
+          "start": 2628,
+          "end": 2913,
+          "bytes": 285
+        },
+        {
+          "kind": "context",
+          "start": 2913,
+          "end": 2914,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 2914,
+          "end": 3327,
+          "bytes": 431
+        },
+        {
+          "kind": "context",
+          "start": 3327,
+          "end": 3346,
+          "bytes": 19
+        }
+      ]
+    },
+    {
+      "path": "Jech/Chapter02/FiniteSequenceFolds.lean",
+      "title": "Finite recursion with actual update graphs",
+      "kind": "main",
+      "anchor": "module-jech-chapter02-finitesequencefolds-691bc02a5a",
+      "source_sha256": "0788297783facd349e84f739b6e2965e001eccab7ac0c95934be303e0b17acfc",
+      "source_bytes": 16540,
+      "covered_bytes": 16540,
+      "source_characters": 16251,
+      "covered_characters": 16251,
+      "coverage_exact": true,
+      "narrative_blocks": 1,
+      "narrative_word_count": 143,
+      "visible_narrative_word_count": 143,
+      "folded_proof_word_count": 0,
+      "proofs": [],
+      "exercises": [],
+      "narrative_math": {
+        "inline": 11,
+        "display": 0
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter02.functionFrom_restrict_of_subset",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter02.functionFrom_restrict_of_subset",
+          "private": false,
+          "start": 1476,
+          "end": 1825,
+          "line": 38,
+          "metadata_comments": 1,
+          "exact_code_sha256": "7ae0c920c556c8b631b81e815eef761b5d1551336972582cbcfe9402ca531195"
+        },
+        {
+          "name": "Jech.Chapter02.finiteNext",
+          "kind": "def",
+          "anchor": "decl-jech-chapter02-finitesequencefolds-jech-chapter02-finitenext-f76853d84a",
+          "private": true,
+          "start": 1825,
+          "end": 2004,
+          "line": 46,
+          "metadata_comments": 0,
+          "exact_code_sha256": "ec1b9e7733b6a4732e488ad598c2964af46608d3d0110ec62dd6facea415cec1"
+        },
+        {
+          "name": "Jech.Chapter02.finiteRecursionRule",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter02.finiteRecursionRule",
+          "private": false,
+          "start": 2414,
+          "end": 2542,
+          "line": 58,
+          "metadata_comments": 1,
+          "exact_code_sha256": "dca1058af799523c44e11323960c07599d5f2d027f2bf0535496732f02625759"
+        },
+        {
+          "name": "Jech.Chapter02.finiteNext_mem",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter02-finitesequencefolds-jech-chapter02-finitenext-mem-6b24da5ac4",
+          "private": true,
+          "start": 2542,
+          "end": 3452,
+          "line": 61,
+          "metadata_comments": 0,
+          "exact_code_sha256": "8d283bb76c4a496f4df75313896adf775efe488b942540fe6d9e77d12ff888d5"
+        },
+        {
+          "name": "Jech.Chapter02.finiteRecursionRule_isFunctionFrom",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter02.finiteRecursionRule_isFunctionFrom",
+          "private": false,
+          "start": 3872,
+          "end": 4183,
+          "line": 87,
+          "metadata_comments": 1,
+          "exact_code_sha256": "6241c52b00295ccbee5030502771e20c773bc8bbeb2ab33e27ac8edf5bb0d651"
+        },
+        {
+          "name": "Jech.Chapter02.value_finiteRecursionRule",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter02-finitesequencefolds-jech-chapter02-value-finiterecursionrule-6c0acf1a97",
+          "private": true,
+          "start": 4183,
+          "end": 4504,
+          "line": 93,
+          "metadata_comments": 0,
+          "exact_code_sha256": "1bd63da81d0b87379ac25f4da3ac08d7c7f1cacd08bac40bb8f0f6089e795de0"
+        },
+        {
+          "name": "Jech.Chapter02.finiteRecursionGraph",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter02.finiteRecursionGraph",
+          "private": false,
+          "start": 4903,
+          "end": 5038,
+          "line": 107,
+          "metadata_comments": 1,
+          "exact_code_sha256": "85743833a79b4c83d9e16bded5e47389286afe975d3dc5a2504a3b5a86981a18"
+        },
+        {
+          "name": "Jech.Chapter02.finiteRecursionGraph_solution",
+          "kind": "theorem",
+          "anchor": "decl-h-chapter02-finitesequencefolds-jech-chapter02-finiterecursiongraph-solution-82b6e647ac",
+          "private": true,
+          "start": 5038,
+          "end": 5307,
+          "line": 110,
+          "metadata_comments": 0,
+          "exact_code_sha256": "6c38d6ab07caf717703eafbcd31c8bb169b4888f8f90b9f9b468547466ae4cd5"
+        },
+        {
+          "name": "Jech.Chapter02.finiteRecursionGraph_isFunctionFrom",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter02.finiteRecursionGraph_isFunctionFrom",
+          "private": false,
+          "start": 5639,
+          "end": 6091,
+          "line": 122,
+          "metadata_comments": 1,
+          "exact_code_sha256": "127d5b87969bd06a0050b6269a7ac5e6b12a25a7e08fe2f53425b11cf6347a75"
+        },
+        {
+          "name": "Jech.Chapter02.value_finiteRecursionGraph_stage",
+          "kind": "theorem",
+          "anchor": "decl-hapter02-finitesequencefolds-jech-chapter02-value-finiterecursiongraph-stage-b1c4845483",
+          "private": true,
+          "start": 6091,
+          "end": 6728,
+          "line": 131,
+          "metadata_comments": 0,
+          "exact_code_sha256": "3dae2d6338636a168c0049a8afdd0704209971ddcf89345df7e0b5fce9440126"
+        },
+        {
+          "name": "Jech.Chapter02.empty_mem_natural_successor",
+          "kind": "theorem",
+          "anchor": "decl-ech-chapter02-finitesequencefolds-jech-chapter02-empty-mem-natural-successor-ac5ba5e428",
+          "private": true,
+          "start": 6728,
+          "end": 7009,
+          "line": 143,
+          "metadata_comments": 0,
+          "exact_code_sha256": "edbe445114caca410115d3e2e700be48e31d2db188bef8530bacc9e065640083"
+        },
+        {
+          "name": "Jech.Chapter02.value_finiteRecursionGraph_zero",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter02.value_finiteRecursionGraph_zero",
+          "private": false,
+          "start": 7351,
+          "end": 7734,
+          "line": 156,
+          "metadata_comments": 1,
+          "exact_code_sha256": "65ddd824499e2b122ad9e43a60d25f67e667c9a07e924697cccddbf305c5fe8f"
+        },
+        {
+          "name": "Jech.Chapter02.value_finiteRecursionGraph_succ",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter02.value_finiteRecursionGraph_succ",
+          "private": false,
+          "start": 8122,
+          "end": 9232,
+          "line": 170,
+          "metadata_comments": 1,
+          "exact_code_sha256": "3b2f9f5879c07de5995834c1078a0f857447793b2114244bcc398954da301240"
+        },
+        {
+          "name": "Jech.Chapter02.natural_successor_mono",
+          "kind": "theorem",
+          "anchor": "decl-jech-chapter02-finitesequencefolds-jech-chapter02-natural-successor-mono-577c64ba78",
+          "private": true,
+          "start": 9232,
+          "end": 9630,
+          "line": 189,
+          "metadata_comments": 0,
+          "exact_code_sha256": "c34ff09ee6cfdce59ac5c959f8446a094484c9d403108a0e5b771b172ab2b467"
+        },
+        {
+          "name": "Jech.Chapter02.mem_of_successor_mem_successor",
+          "kind": "theorem",
+          "anchor": "decl--chapter02-finitesequencefolds-jech-chapter02-mem-of-successor-mem-successor-cf27ccffa3",
+          "private": true,
+          "start": 9630,
+          "end": 9889,
+          "line": 198,
+          "metadata_comments": 0,
+          "exact_code_sha256": "d34b65f710f515eba037c3d38a58ff9f3ac3f99364c1b5434c43befe888ef662"
+        },
+        {
+          "name": "Jech.Chapter02.value_finiteRecursionGraph_congr_prefix",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter02.value_finiteRecursionGraph_congr_prefix",
+          "private": false,
+          "start": 10339,
+          "end": 11575,
+          "line": 211,
+          "metadata_comments": 1,
+          "exact_code_sha256": "5316a2f430b932a361bc324aa8c915e56e5ce615da753a43d925dc3922d6a0df"
+        },
+        {
+          "name": "Jech.Chapter02.finiteRecursionGraph_restrict",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter02.finiteRecursionGraph_restrict",
+          "private": false,
+          "start": 11934,
+          "end": 12889,
+          "line": 240,
+          "metadata_comments": 1,
+          "exact_code_sha256": "45d1319177e4caaedc74d0e71802605f478c035208e87e0ca2e6c0eaa801956c"
+        },
+        {
+          "name": "Jech.Chapter02.finiteFold",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter02.finiteFold",
+          "private": false,
+          "start": 13203,
+          "end": 13301,
+          "line": 264,
+          "metadata_comments": 1,
+          "exact_code_sha256": "8034b5c557c78a9907f0477bb9d2d72dd645f5c59681a1dcfd900d610a3e7cb0"
+        },
+        {
+          "name": "Jech.Chapter02.finiteFold_mem",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter02.finiteFold_mem",
+          "private": false,
+          "start": 13555,
+          "end": 13811,
+          "line": 271,
+          "metadata_comments": 1,
+          "exact_code_sha256": "a1c1b3d64909fdedf4677984f6a9efad3e1cae4467dbfd7bceaafaf5cd77c21a"
+        },
+        {
+          "name": "Jech.Chapter02.finiteFold_zero",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter02.finiteFold_zero",
+          "private": false,
+          "start": 14051,
+          "end": 14254,
+          "line": 281,
+          "metadata_comments": 1,
+          "exact_code_sha256": "8f87f8e4822fb1e5c5715d472a5611abd75af91b556c49b6e23af4ca8cfa1d73"
+        },
+        {
+          "name": "Jech.Chapter02.finiteFold_eq_base_of_step_preserves_base",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter02.finiteFold_eq_base_of_step_preserves_base",
+          "private": false,
+          "start": 14552,
+          "end": 15194,
+          "line": 291,
+          "metadata_comments": 1,
+          "exact_code_sha256": "c846036f230a7fedf33465f9fea194a915f4347a3c4ebf94db4ba3f82bc45063"
+        },
+        {
+          "name": "Jech.Chapter02.finiteFold_succ",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter02.finiteFold_succ",
+          "private": false,
+          "start": 15567,
+          "end": 16232,
+          "line": 312,
+          "metadata_comments": 1,
+          "exact_code_sha256": "c60afe75d7ee03df64d1182a70fd24ecc24bc3ee3d73f041fc441bd0db993a4f"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 109,
+          "bytes": 109
+        },
+        {
+          "kind": "narrative",
+          "start": 109,
+          "end": 1006,
+          "bytes": 897
+        },
+        {
+          "kind": "context",
+          "start": 1006,
+          "end": 1131,
+          "bytes": 125
+        },
+        {
+          "kind": "metadata",
+          "start": 1131,
+          "end": 1475,
+          "bytes": 344
+        },
+        {
+          "kind": "context",
+          "start": 1475,
+          "end": 1476,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 1476,
+          "end": 1825,
+          "bytes": 366
+        },
+        {
+          "kind": "declaration",
+          "start": 1825,
+          "end": 2004,
+          "bytes": 179
+        },
+        {
+          "kind": "metadata",
+          "start": 2004,
+          "end": 2413,
+          "bytes": 409
+        },
+        {
+          "kind": "context",
+          "start": 2413,
+          "end": 2414,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 2414,
+          "end": 2542,
+          "bytes": 128
+        },
+        {
+          "kind": "declaration",
+          "start": 2542,
+          "end": 3452,
+          "bytes": 948
+        },
+        {
+          "kind": "metadata",
+          "start": 3452,
+          "end": 3871,
+          "bytes": 419
+        },
+        {
+          "kind": "context",
+          "start": 3871,
+          "end": 3872,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3872,
+          "end": 4183,
+          "bytes": 317
+        },
+        {
+          "kind": "declaration",
+          "start": 4183,
+          "end": 4504,
+          "bytes": 330
+        },
+        {
+          "kind": "metadata",
+          "start": 4504,
+          "end": 4902,
+          "bytes": 398
+        },
+        {
+          "kind": "context",
+          "start": 4902,
+          "end": 4903,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 4903,
+          "end": 5038,
+          "bytes": 135
+        },
+        {
+          "kind": "declaration",
+          "start": 5038,
+          "end": 5307,
+          "bytes": 272
+        },
+        {
+          "kind": "metadata",
+          "start": 5307,
+          "end": 5638,
+          "bytes": 331
+        },
+        {
+          "kind": "context",
+          "start": 5638,
+          "end": 5639,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 5639,
+          "end": 6091,
+          "bytes": 462
+        },
+        {
+          "kind": "declaration",
+          "start": 6091,
+          "end": 6728,
+          "bytes": 650
+        },
+        {
+          "kind": "declaration",
+          "start": 6728,
+          "end": 7009,
+          "bytes": 290
+        },
+        {
+          "kind": "metadata",
+          "start": 7009,
+          "end": 7350,
+          "bytes": 341
+        },
+        {
+          "kind": "context",
+          "start": 7350,
+          "end": 7351,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 7351,
+          "end": 7734,
+          "bytes": 389
+        },
+        {
+          "kind": "metadata",
+          "start": 7734,
+          "end": 8121,
+          "bytes": 387
+        },
+        {
+          "kind": "context",
+          "start": 8121,
+          "end": 8122,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 8122,
+          "end": 9232,
+          "bytes": 1133
+        },
+        {
+          "kind": "declaration",
+          "start": 9232,
+          "end": 9630,
+          "bytes": 414
+        },
+        {
+          "kind": "declaration",
+          "start": 9630,
+          "end": 9889,
+          "bytes": 272
+        },
+        {
+          "kind": "metadata",
+          "start": 9889,
+          "end": 10338,
+          "bytes": 449
+        },
+        {
+          "kind": "context",
+          "start": 10338,
+          "end": 10339,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 10339,
+          "end": 11575,
+          "bytes": 1275
+        },
+        {
+          "kind": "metadata",
+          "start": 11575,
+          "end": 11933,
+          "bytes": 358
+        },
+        {
+          "kind": "context",
+          "start": 11933,
+          "end": 11934,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 11934,
+          "end": 12889,
+          "bytes": 988
+        },
+        {
+          "kind": "metadata",
+          "start": 12889,
+          "end": 13202,
+          "bytes": 313
+        },
+        {
+          "kind": "context",
+          "start": 13202,
+          "end": 13203,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 13203,
+          "end": 13301,
+          "bytes": 98
+        },
+        {
+          "kind": "metadata",
+          "start": 13301,
+          "end": 13554,
+          "bytes": 253
+        },
+        {
+          "kind": "context",
+          "start": 13554,
+          "end": 13555,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 13555,
+          "end": 13811,
+          "bytes": 265
+        },
+        {
+          "kind": "metadata",
+          "start": 13811,
+          "end": 14050,
+          "bytes": 239
+        },
+        {
+          "kind": "context",
+          "start": 14050,
+          "end": 14051,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 14051,
+          "end": 14254,
+          "bytes": 206
+        },
+        {
+          "kind": "metadata",
+          "start": 14254,
+          "end": 14551,
+          "bytes": 297
+        },
+        {
+          "kind": "context",
+          "start": 14551,
+          "end": 14552,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 14552,
+          "end": 15194,
+          "bytes": 662
+        },
+        {
+          "kind": "metadata",
+          "start": 15194,
+          "end": 15566,
+          "bytes": 372
+        },
+        {
+          "kind": "context",
+          "start": 15566,
+          "end": 15567,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 15567,
+          "end": 16232,
+          "bytes": 687
+        },
+        {
+          "kind": "context",
+          "start": 16232,
+          "end": 16251,
+          "bytes": 19
+        }
+      ]
+    },
+    {
+      "path": "Jech/Chapter02/FiniteOrdinalArithmetic.lean",
+      "title": "Addition of finite ordinals",
+      "kind": "main",
+      "anchor": "module-jech-chapter02-finiteordinalarithmetic-2bac12c7e2",
+      "source_sha256": "9578fbf2220e2405af0d5a02c238b2f18c19e447c567ad7cd7aa59a2cce91f68",
+      "source_bytes": 2557,
+      "covered_bytes": 2557,
+      "source_characters": 2523,
+      "covered_characters": 2523,
+      "coverage_exact": true,
+      "narrative_blocks": 1,
+      "narrative_word_count": 44,
+      "visible_narrative_word_count": 44,
+      "folded_proof_word_count": 0,
+      "proofs": [],
+      "exercises": [],
+      "narrative_math": {
+        "inline": 0,
+        "display": 0
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter02.ordinalAdd_succ_left_finite",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter02.ordinalAdd_succ_left_finite",
+          "private": false,
+          "start": 802,
+          "end": 1183,
+          "line": 24,
+          "metadata_comments": 1,
+          "exact_code_sha256": "573c7b46b7fc5651c8a29c8bd9f9240914f982d74f2df1c0b4067b2f6b4d688b"
+        },
+        {
+          "name": "Jech.Chapter02.ordinalAdd_comm_finite",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter02.ordinalAdd_comm_finite",
+          "private": false,
+          "start": 1459,
+          "end": 1841,
+          "line": 35,
+          "metadata_comments": 1,
+          "exact_code_sha256": "0e3d2dcd06e442882747a374b32dfc7a1342dae8562801f4343367299adf4db3"
+        },
+        {
+          "name": "Jech.Chapter02.ordinalAdd_strictMono_left_finite",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter02.ordinalAdd_strictMono_left_finite",
+          "private": false,
+          "start": 2171,
+          "end": 2504,
+          "line": 47,
+          "metadata_comments": 1,
+          "exact_code_sha256": "7e83e3aeb1ca3a2ef7d77d4cc0e868443111842f6d74fda44f86584509414c44"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 34,
+          "bytes": 34
+        },
+        {
+          "kind": "narrative",
+          "start": 34,
+          "end": 329,
+          "bytes": 295
+        },
+        {
+          "kind": "context",
+          "start": 329,
+          "end": 454,
+          "bytes": 125
+        },
+        {
+          "kind": "metadata",
+          "start": 454,
+          "end": 801,
+          "bytes": 349
+        },
+        {
+          "kind": "context",
+          "start": 801,
+          "end": 802,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 802,
+          "end": 1183,
+          "bytes": 386
+        },
+        {
+          "kind": "metadata",
+          "start": 1183,
+          "end": 1458,
+          "bytes": 277
+        },
+        {
+          "kind": "context",
+          "start": 1458,
+          "end": 1459,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 1459,
+          "end": 1841,
+          "bytes": 390
+        },
+        {
+          "kind": "metadata",
+          "start": 1841,
+          "end": 2170,
+          "bytes": 331
+        },
+        {
+          "kind": "context",
+          "start": 2170,
+          "end": 2171,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 2171,
+          "end": 2504,
+          "bytes": 348
+        },
+        {
+          "kind": "context",
+          "start": 2504,
+          "end": 2523,
+          "bytes": 19
+        }
+      ]
+    },
+    {
+      "path": "Jech/Chapter02/FiniteOrdinalReversal.lean",
+      "title": "Reversing a finite ordinal",
+      "kind": "main",
+      "anchor": "module-jech-chapter02-finiteordinalreversal-ef0f5bcb92",
+      "source_sha256": "29c8f8339f2e45308981a07f31b0f7b16212f9bd57e99da8f834eb8f39e0e82c",
+      "source_bytes": 6572,
+      "covered_bytes": 6572,
+      "source_characters": 6415,
+      "covered_characters": 6415,
+      "coverage_exact": true,
+      "narrative_blocks": 1,
+      "narrative_word_count": 40,
+      "visible_narrative_word_count": 40,
+      "folded_proof_word_count": 0,
+      "proofs": [],
+      "exercises": [],
+      "narrative_math": {
+        "inline": 5,
+        "display": 0
+      },
+      "declarations": [
+        {
+          "name": "Jech.Chapter02.finiteOrdinalReversal",
+          "kind": "def",
+          "anchor": "decl-Jech.Chapter02.finiteOrdinalReversal",
+          "private": false,
+          "start": 776,
+          "end": 912,
+          "line": 24,
+          "metadata_comments": 1,
+          "exact_code_sha256": "2b503ed9ce4235a764b0a24085ba6333796e841ae150bff902acd56f3fb23d58"
+        },
+        {
+          "name": "Jech.Chapter02.kpair_mem_finiteOrdinalReversal",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter02.kpair_mem_finiteOrdinalReversal",
+          "private": false,
+          "start": 1247,
+          "end": 1671,
+          "line": 32,
+          "metadata_comments": 1,
+          "exact_code_sha256": "462c023f5c7b3dd4dec6658ed3a81ed6808599070e3e5dc06f321a8b114a58f7"
+        },
+        {
+          "name": "Jech.Chapter02.finiteOrdinalReversal_isFunctionFrom",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter02.finiteOrdinalReversal_isFunctionFrom",
+          "private": false,
+          "start": 2023,
+          "end": 3471,
+          "line": 48,
+          "metadata_comments": 1,
+          "exact_code_sha256": "e1800f80cd775bd4c20850174df9c8e83306af70dba31896fa6cb2a0c1ef94cd"
+        },
+        {
+          "name": "Jech.Chapter02.finiteOrdinalReversal_value",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter02.finiteOrdinalReversal_value",
+          "private": false,
+          "start": 3750,
+          "end": 4095,
+          "line": 86,
+          "metadata_comments": 1,
+          "exact_code_sha256": "78e82348e715d62c9cadd3732e820602b7feffde369be37a188b548f65e9eb28"
+        },
+        {
+          "name": "Jech.Chapter02.finiteOrdinalReversal_last",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter02.finiteOrdinalReversal_last",
+          "private": false,
+          "start": 4383,
+          "end": 4940,
+          "line": 96,
+          "metadata_comments": 1,
+          "exact_code_sha256": "9b2523c8edc161f9014b101005925b342400ddc728662a5c8d609a6beff0ccce"
+        },
+        {
+          "name": "Jech.Chapter02.finiteOrdinalReversal_extend",
+          "kind": "theorem",
+          "anchor": "decl-Jech.Chapter02.finiteOrdinalReversal_extend",
+          "private": false,
+          "start": 5349,
+          "end": 6396,
+          "line": 113,
+          "metadata_comments": 1,
+          "exact_code_sha256": "d8295e6260575cf1cf5957ed39ea032ee329a7873a26aad854e1c86974f579c0"
+        }
+      ],
+      "spans": [
+        {
+          "kind": "context",
+          "start": 0,
+          "end": 34,
+          "bytes": 34
+        },
+        {
+          "kind": "narrative",
+          "start": 34,
+          "end": 323,
+          "bytes": 289
+        },
+        {
+          "kind": "context",
+          "start": 323,
+          "end": 448,
+          "bytes": 125
+        },
+        {
+          "kind": "metadata",
+          "start": 448,
+          "end": 775,
+          "bytes": 327
+        },
+        {
+          "kind": "context",
+          "start": 775,
+          "end": 776,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 776,
+          "end": 912,
+          "bytes": 142
+        },
+        {
+          "kind": "metadata",
+          "start": 912,
+          "end": 1246,
+          "bytes": 334
+        },
+        {
+          "kind": "context",
+          "start": 1246,
+          "end": 1247,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 1247,
+          "end": 1671,
+          "bytes": 465
+        },
+        {
+          "kind": "metadata",
+          "start": 1671,
+          "end": 2022,
+          "bytes": 351
+        },
+        {
+          "kind": "context",
+          "start": 2022,
+          "end": 2023,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 2023,
+          "end": 3471,
+          "bytes": 1506
+        },
+        {
+          "kind": "metadata",
+          "start": 3471,
+          "end": 3749,
+          "bytes": 278
+        },
+        {
+          "kind": "context",
+          "start": 3749,
+          "end": 3750,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 3750,
+          "end": 4095,
+          "bytes": 358
+        },
+        {
+          "kind": "metadata",
+          "start": 4095,
+          "end": 4382,
+          "bytes": 287
+        },
+        {
+          "kind": "context",
+          "start": 4382,
+          "end": 4383,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 4383,
+          "end": 4940,
+          "bytes": 571
+        },
+        {
+          "kind": "metadata",
+          "start": 4940,
+          "end": 5348,
+          "bytes": 408
+        },
+        {
+          "kind": "context",
+          "start": 5348,
+          "end": 5349,
+          "bytes": 1
+        },
+        {
+          "kind": "declaration",
+          "start": 5349,
+          "end": 6396,
+          "bytes": 1072
+        },
+        {
+          "kind": "context",
+          "start": 6396,
+          "end": 6415,
+          "bytes": 19
+        }
+      ]
+    },
+    {
       "path": "Jech/Chapter02/GeometricOrders.lean",
       "title": "Order sums, products, and the meaning of arithmetic",
       "kind": "main",
@@ -47763,8 +49691,8 @@
       ]
     }
   ],
-  "html_bytes": 10499498,
-  "html_sha256": "51a05a0ea08e9f6b475795994788e8b3ca20d511247680f89eb925be47ed1c20",
+  "html_bytes": 11056494,
+  "html_sha256": "84f88979372fa592b2c1b469a736c5bbb55e4e81aabcca177e08f103c0af701b",
   "chapter_progress_status": "completed",
-  "progress_ledger_sha256": "1b493f9c5bf291f2d198e2c3837eaf7aafadd4e16fd6d7817ca990a39a83b6a6"
+  "progress_ledger_sha256": "52825334d05b96080aebf3fc615bb73f41c3b9f5749ca1172c5f82bb875272e1"
 }

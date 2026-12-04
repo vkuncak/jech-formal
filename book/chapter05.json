@@ -207,6 +207,198 @@
       "title": "Uniqueness over the base field"
     },
     {
+      "path": "Jech/Chapter05/FieldGraphs.lean",
+      "title": "A field as a tuple of sets"
+    },
+    {
+      "path": "Jech/Chapter05/FieldGraphEmbeddings.lean",
+      "title": "Embeddings and isomorphisms as function graphs"
+    },
+    {
+      "path": "Jech/Chapter05/FieldGraphBridge.lean",
+      "title": "Comparing field codes and the field on their members"
+    },
+    {
+      "path": "Jech/Chapter05/FieldGraphEmbeddingBridge.lean",
+      "title": "Comparing the two embedding representations"
+    },
+    {
+      "path": "Jech/Chapter05/PolynomialGraphArithmetic.lean",
+      "title": "Normalization and additive polynomial operations"
+    },
+    {
+      "path": "Jech/Chapter05/PolynomialGraphDegree.lean",
+      "title": "Degree and monomials"
+    },
+    {
+      "path": "Jech/Chapter05/FieldGraphFiniteSums.lean",
+      "title": "Finite sums over a field code"
+    },
+    {
+      "path": "Jech/Chapter05/PolynomialGraphMultiplication.lean",
+      "title": "Convolution of finite coefficient graphs"
+    },
+    {
+      "path": "Jech/Chapter05/PolynomialGraphEvaluation.lean",
+      "title": "Horner evaluation as a finite graph"
+    },
+    {
+      "path": "Jech/Chapter05/PolynomialGraphEvaluationLaws.lean",
+      "title": "Arithmetic laws of graph evaluation"
+    },
+    {
+      "path": "Jech/Chapter05/PolynomialGraphEvaluationMultiplicative.lean",
+      "title": "Evaluation of a polynomial product"
+    },
+    {
+      "path": "Jech/Chapter05/PolynomialGraphArithmeticBridge.lean",
+      "title": "Comparing arithmetic on the two polynomial representations"
+    },
+    {
+      "path": "Jech/Chapter05/PolynomialGraphEvaluationBridge.lean",
+      "title": "Comparison with the typed Horner evaluation"
+    },
+    {
+      "path": "Jech/Chapter05/PolynomialGraphDivision.lean",
+      "title": "Division with remainder on coefficient graphs"
+    },
+    {
+      "path": "Jech/Chapter05/PolynomialGraphMinimal.lean",
+      "title": "Least annihilating polynomial graphs"
+    },
+    {
+      "path": "Jech/Chapter05/PolynomialGraphRootBounds.lean",
+      "title": "A nonzero polynomial graph has finitely many roots"
+    },
+    {
+      "path": "Jech/Chapter05/PolynomialGraphBezout.lean",
+      "title": "Bézout identities on coefficient graphs"
+    },
+    {
+      "path": "Jech/Chapter05/PolynomialGraphQuotient.lean",
+      "title": "Functions on sets of equivalence classes"
+    },
+    {
+      "path": "Jech/Chapter05/PrincipalGraphCongruence.lean",
+      "title": "The congruence of a principal ideal"
+    },
+    {
+      "path": "Jech/Chapter05/PrincipalGraphField.lean",
+      "title": "The field of residue classes"
+    },
+    {
+      "path": "Jech/Chapter05/FieldGraphRingMap.lean",
+      "title": "Field embeddings from ring maps"
+    },
+    {
+      "path": "Jech/Chapter05/FieldGraphAdjoinRoot.lean",
+      "title": "The root quotient of a polynomial graph"
+    },
+    {
+      "path": "Jech/Chapter05/PolynomialGraphRingConditions.lean",
+      "title": "The polynomial operation graphs form a ring"
+    },
+    {
+      "path": "Jech/Chapter05/PolynomialGraphAdjoinIrreducible.lean",
+      "title": "Adjoining a root of an irreducible graph polynomial"
+    },
+    {
+      "path": "Jech/Chapter05/FieldGraphAdjoinEvaluation.lean",
+      "title": "Evaluating at the variable residue"
+    },
+    {
+      "path": "Jech/Chapter05/FieldGraphAdjoinBridge.lean",
+      "title": "Comparing the two root quotients"
+    },
+    {
+      "path": "Jech/Chapter05/FieldGraphAlgebraicity.lean",
+      "title": "Algebraicity over a graph embedding"
+    },
+    {
+      "path": "Jech/Chapter05/PolynomialGraphTransport.lean",
+      "title": "Transporting coefficients by an embedding graph"
+    },
+    {
+      "path": "Jech/Chapter05/PolynomialGraphTransportEvaluation.lean",
+      "title": "Evaluation after coefficient transport"
+    },
+    {
+      "path": "Jech/Chapter05/FieldGraphAlgebraicityBridge.lean",
+      "title": "Comparing the algebraicity predicates"
+    },
+    {
+      "path": "Jech/Chapter05/FieldGraphFiniteSpans.lean",
+      "title": "Finite spans and sums of powers"
+    },
+    {
+      "path": "Jech/Chapter05/FieldGraphSpanDependence.lean",
+      "title": "Splitting a finite span at its first generator"
+    },
+    {
+      "path": "Jech/Chapter05/FieldGraphLinearDependence.lean",
+      "title": "Graph linear dependence and annihilating polynomials"
+    },
+    {
+      "path": "Jech/Chapter05/FieldGraphAdjoinSpan.lean",
+      "title": "Spanning all residues by bounded powers"
+    },
+    {
+      "path": "Jech/Chapter05/FieldGraphPolynomialSpans.lean",
+      "title": "Bounding powers of an algebraic element"
+    },
+    {
+      "path": "Jech/Chapter05/FieldGraphAdjoinAlgebraic.lean",
+      "title": "The root quotient is algebraic"
+    },
+    {
+      "path": "Jech/Chapter05/FieldGraphAlgebraicRootExtension.lean",
+      "title": "Finding a root in an algebraic graph extension"
+    },
+    {
+      "path": "Jech/Chapter05/FieldGraphAlgebraicInverse.lean",
+      "title": "Taking reciprocals inside an algebraic subring"
+    },
+    {
+      "path": "Jech/Chapter05/FieldGraphSubfields.lean",
+      "title": "Restricting field operation graphs"
+    },
+    {
+      "path": "Jech/Chapter05/FieldGraphSetSpans.lean",
+      "title": "Spans of finite sets of generators"
+    },
+    {
+      "path": "Jech/Chapter05/FieldGraphAlgebraicTower.lean",
+      "title": "Transitivity of algebraic extensions by graph embeddings"
+    },
+    {
+      "path": "Jech/Chapter05/FiniteFiberBounds.lean",
+      "title": "A size bound from a cover by finite fibers"
+    },
+    {
+      "path": "Jech/Chapter05/FieldGraphChainFunctions.lean",
+      "title": "Combining the operation graphs in a chain"
+    },
+    {
+      "path": "Jech/Chapter05/FieldGraphExtensionPoset.lean",
+      "title": "The order of field codes"
+    },
+    {
+      "path": "Jech/Chapter05/FieldGraphTransport.lean",
+      "title": "Relabeling field codes by graph bijections"
+    },
+    {
+      "path": "Jech/Chapter05/FieldGraphReservoir.lean",
+      "title": "Placing field codes in a common reservoir"
+    },
+    {
+      "path": "Jech/Chapter05/FieldGraphAlgebraicClosureExistence.lean",
+      "title": "Zorn’s lemma for the existence of a closure"
+    },
+    {
+      "path": "Jech/Chapter05/FieldGraphAlgebraicClosureUniqueness.lean",
+      "title": "Extending partial isomorphism graphs"
+    },
+    {
       "path": "Jech/Chapter05/RealVectorSpaces.lean",
       "title": "Real vector spaces and exact algebraic views"
     },

@@ -491,30 +491,58 @@ theorem finiteSet_directImage {f A : V} (hf : IsFunction f) (hA : FiniteSet A) :
 /-- **Source:** Jech, Chapter 3, finite induction underlying Exercise 3.1, p. 34.
 **Statement:** A property true of empty and preserved by adjoining a point
 holds of every finite set.
-**Proof:** Induct through a finite enumeration and identify its constructed
-member set with the original set.
-**Formalization:** The induction supplies finiteness of intermediate sets
-and requires no uniform choices for an infinite family. -/
+**Proof:** Take a counting graph from a finite ordinal onto the given
+set. The image of each successor initial segment adjoins one point to
+the earlier image. **Formalization:** The intermediate images and both
+the final segment and the counting graph are internal sets. -/
 theorem finiteSet_induction (P : V → Prop) (hzero : P empty)
     (hstep : ∀ A a, FiniteSet A → P A → P (binUnion A (sing a)))
     {X : V} (hX : FiniteSet X) : P X := by
-  let F := conLecheFiniteFragment V
-  have hall : ∀ l : List V, FiniteSet (F.listSet l) ∧ P (F.listSet l) := by
-    intro l
-    induction l with
-    | nil => exact ⟨empty_finiteSet, hzero⟩
-    | cons a l ih =>
-      have he : F.listSet (a :: l) = binUnion (F.listSet l) (sing a) := by
+  obtain ⟨n, hn, f, hf⟩ := hX
+  have hfun := hf.1.1
+  have hdom := hf.1.2.1
+  have hfull : directImage f n = X := by
+    apply ext
+    intro x
+    rw [← hf.2.2]
+    constructor
+    · intro h
+      obtain ⟨i, _, hi⟩ := mem_directImage.mp h
+      exact mem_ran.mpr ⟨i, hi⟩
+    · intro h
+      obtain ⟨i, hi⟩ := mem_ran.mp h
+      exact mem_directImage.mpr ⟨i, hdom ▸ mem_dom.mpr ⟨x, hi⟩, hi⟩
+  have hprefix : ∀ k, k ∈ˢ (omega : V) → k ⊆ˢ n → P (directImage f k) := by
+    apply natural_induction (fun k => k ⊆ˢ n → P (directImage f k))
+    · intro _
+      have hempty : directImage f empty = empty := by
+        apply eq_empty
+        intro x hx
+        obtain ⟨i, hi, _⟩ := mem_directImage.mp hx
+        exact not_mem_empty i hi
+      rw [hempty]
+      exact hzero
+    · intro k hk ih hkn
+      have hkdom : k ∈ˢ dom f := hdom.symm ▸ hkn _ (self_mem_vsucc k)
+      have he : directImage f (vsucc k) = binUnion (directImage f k) (sing (value f k)) := by
         apply ext
         intro x
-        change x ∈ˢ binUnion (sing a) (F.listSet l) ↔ x ∈ˢ binUnion (F.listSet l) (sing a)
-        rw [mem_binUnion, mem_binUnion]
-        exact Or.comm
+        constructor
+        · intro hx
+          obtain ⟨i, hi, hix⟩ := mem_directImage.mp hx
+          rcases mem_vsucc.mp hi with hi | rfl
+          · exact mem_binUnion.mpr (Or.inl (mem_directImage.mpr ⟨i, hi, hix⟩))
+          · exact mem_binUnion.mpr (Or.inr (mem_sing.mpr (value_eq_of_pair hfun hix).symm))
+        · intro hx
+          rcases mem_binUnion.mp hx with hx | hx
+          · obtain ⟨i, hi, hix⟩ := mem_directImage.mp hx
+            exact mem_directImage.mpr ⟨i, mem_vsucc.mpr (Or.inl hi), hix⟩
+          · have hex := mem_sing.mp hx
+            exact mem_directImage.mpr ⟨k, self_mem_vsucc k, hex.symm ▸ pair_value_mem hfun hkdom⟩
       rw [he]
-      exact ⟨finiteSet_adjoin ih.1 a, hstep _ a ih.1 ih.2⟩
-  obtain ⟨l, _, henum⟩ := finiteSet_iff_finite_list.mp hX
-  have he : X = F.listSet l := ext (fun x => (henum x).trans (F.mem_listSet l x).symm)
-  exact he.symm ▸ (hall l).2
+      exact hstep _ _ (finiteSet_directImage hfun (natural_finiteSet hk))
+        (ih (fun i hi => hkn i (mem_vsucc.mpr (Or.inl hi))))
+  exact hfull ▸ hprefix n hn (Subset.refl n)
 
 /-- **Source:** Jech, Chapter 3, Exercise 3.1(ii), p. 34, two-set case.
 **Statement:** The union of two finite sets is finite.

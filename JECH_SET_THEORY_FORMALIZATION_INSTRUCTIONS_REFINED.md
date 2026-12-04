@@ -604,6 +604,8 @@ The public textbook theorem should normally be stated at the internal level.
 
 Follow the [set-theoretic migration plan](docs/SET_THEORETIC_MIGRATION.md) when moving an existing development to the internal level. Keep the current APIs available during the transition and use comparison theorems to check each replacement.
 
+The migration applies to the mathematical objects, operations, and witnesses of the textbook development. Use Lean's inductive types and natural-number indices for Chapter 1's formula syntax and interpretation, which present the axiom schemas at the metatheoretic level.
+
 ---
 
 ## 8. Chapter-by-chapter objectives

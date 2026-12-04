@@ -60,6 +60,14 @@ gives a pattern for moving `Nat` -indexed mathematics into `ω` one operation at
 
 ## Rollout across the chapters
 
+The Chapter 5 checkpoint proves root adjunction, existence, and uniqueness on actual field and
+embedding graphs. It includes the native finite-span, tower, and root-bound proofs and comparisons
+with the earlier field, polynomial, and quotient APIs. The representation audit follows the
+selected declarations' types and proof bodies. Some graphs of values determined by internal
+data still use Chapter 1's Replacement-based `graph` constructor. The schema-level boundary
+is described below. [Chapter 5 inventory](../Jech/Chapter05/README.md#polynomial-graphs) ·
+[Representation audit](../Jech/Audit.lean)
+
 Use the chapter inventories and compiled dependency reports to list the remaining host
 representations and their callers. Record the current declaration, its proposed internal
 counterpart, the bridge, and the dependencies that must migrate first. Start with shared
@@ -82,6 +90,10 @@ inventory and generated reader evidence for textbook-facing changes.
 · [Verification](../README.md#build-and-verify)
 
 ## First-order portability
+
+Chapter 1's formulas and syntax indices describe the axiom schemas at the metatheoretic level.
+Use Lean's inductive syntax and `Nat` indices for this layer. The representation audit concerns
+the mathematical objects and witnesses defined inside the universe.
 
 Track first-order certification separately from the representation migration. ConLeche's primitive
 image accepts arbitrary Lean functions, and the current Separation interface accepts Lean

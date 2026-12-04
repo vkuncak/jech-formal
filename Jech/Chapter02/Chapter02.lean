@@ -9,6 +9,10 @@ import Jech.Chapter02.Sequences
 import Jech.Chapter02.Recursion
 import Jech.Chapter02.NormalFunctions
 import Jech.Chapter02.Arithmetic
+import Jech.Chapter02.BoundedGraphs
+import Jech.Chapter02.FiniteSequenceFolds
+import Jech.Chapter02.FiniteOrdinalArithmetic
+import Jech.Chapter02.FiniteOrdinalReversal
 import Jech.Chapter02.GeometricOrders
 import Jech.Chapter02.ArithmeticExercises
 import Jech.Chapter02.CantorNormalForm

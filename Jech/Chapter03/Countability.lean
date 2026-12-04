@@ -471,14 +471,16 @@ theorem finiteSequences_congr {A B : V} (hAB : EquinumerousSets A B) :
 
 /-- **Source:** Jech, Chapter 3, Exercise 3.4(ii), p. 34.
 **Statement:** A singleton is finite.
-**Proof:** Its one-element list enumerates it without repetition.
-**Formalization:** The proved list-to-internal-counting bridge supplies the
-actual finite cardinal witness. -/
+**Proof:** Adjoin its unique element to the empty finite set.
+**Formalization:** The resulting finite cardinal witness is an internal
+counting graph. -/
 theorem finiteSet_singleton (a : V) : FiniteSet (sing a) := by
-  apply finiteSet_iff_finite_list.mpr
-  refine ⟨[a], by simp, ?_⟩
-  intro x
-  simp only [mem_sing, List.mem_cons, List.not_mem_nil, or_false]
+  have he : binUnion (empty : V) (sing a) = sing a := by
+    apply ext
+    intro x
+    rw [mem_binUnion]
+    exact ⟨fun h => h.elim (fun hn => (not_mem_empty x hn).elim) id, Or.inr⟩
+  exact he ▸ finiteSet_adjoin empty_finiteSet a
 
 /-- **Source:** Jech, Chapter 3, Exercises 3.4(ii) and 3.8, p. 34.
 **Statement:** The range of a finite sequence in a carrier is a finite

@@ -4,8 +4,8 @@
   "chapter": 7,
   "scope": "Manifest-selected view of the passed overall audit; not an independent compilation",
   "parent_audit": "verification/overall-audit-report.json",
-  "parent_audit_sha256": "a9f7cd4e715dc86f7b8ac524b41a143695c96294ec09a07cb46d91e1b6f8c2be",
-  "parent_declaration_count": 8102,
+  "parent_audit_sha256": "e28c00161f765fa2a972e8527716e67c65869ac70f253592dbce35ba3f4f3415",
+  "parent_declaration_count": 8564,
   "declaration_count": 1317,
   "declarations": [
     {
@@ -140,7 +140,8 @@
         "ConLeche.SetTheory.mem_image": [
           "Jech.Chapter07.AlmostSubset.finite_familyInter",
           "Jech.Chapter03.finiteSet_induction",
-          "Jech.Foundations.conLecheFiniteFragment",
+          "Jech.Chapter01.mem_directImage",
+          "ConLeche.SetTheory.mem_sep",
           "ConLeche.SetTheory.mem_image"
         ],
         "ConLeche.SetTheory.image": [
@@ -175,7 +176,8 @@
         "ConLeche.SetTheory.mem_image": [
           "Jech.Chapter07.AlmostSubset.finite_familyInter",
           "Jech.Chapter03.finiteSet_induction",
-          "Jech.Foundations.conLecheFiniteFragment",
+          "Jech.Chapter01.mem_directImage",
+          "ConLeche.SetTheory.mem_sep",
           "ConLeche.SetTheory.mem_image"
         ],
         "ConLeche.SetTheory.image": [
@@ -18731,7 +18733,8 @@
           "Jech.Chapter07.IsBooleanFilter.finiteIntersectionProperty",
           "Jech.Chapter07.IsBooleanFilter.finite_inf_mem",
           "Jech.Chapter03.finiteSet_induction",
-          "Jech.Foundations.conLecheFiniteFragment",
+          "Jech.Chapter01.mem_directImage",
+          "ConLeche.SetTheory.mem_sep",
           "ConLeche.SetTheory.mem_image"
         ],
         "ConLeche.SetTheory.image": [
@@ -18768,14 +18771,16 @@
           "Jech.Chapter07.IsBooleanFilter.finiteIntersectionProperty",
           "Jech.Chapter07.IsBooleanFilter.finite_inf_mem",
           "Jech.Chapter03.finiteSet_induction",
-          "Jech.Foundations.conLecheFiniteFragment",
+          "Jech.Chapter01.mem_directImage",
+          "ConLeche.SetTheory.mem_sep",
           "ConLeche.SetTheory.mem_image"
         ],
         "ConLeche.SetTheory.image": [
           "Jech.Chapter07.IsBooleanFilter.finiteIntersectionProperty",
           "Jech.Chapter07.IsBooleanFilter.finite_inf_mem",
           "Jech.Chapter03.finiteSet_induction",
-          "Jech.Foundations.conLecheFiniteFragment",
+          "Jech.Chapter01.directImage",
+          "ConLeche.SetTheory.sep",
           "ConLeche.SetTheory.image"
         ],
         "Classical.propDecidable": [
@@ -18834,19 +18839,22 @@
         "ConLeche.SetTheory.mem_image": [
           "Jech.Chapter07.IsBooleanFilter.finite_inf_mem",
           "Jech.Chapter03.finiteSet_induction",
-          "Jech.Foundations.conLecheFiniteFragment",
+          "Jech.Chapter01.mem_directImage",
+          "ConLeche.SetTheory.mem_sep",
           "ConLeche.SetTheory.mem_image"
         ],
         "ConLeche.SetTheory.image": [
           "Jech.Chapter07.IsBooleanFilter.finite_inf_mem",
           "Jech.Chapter03.finiteSet_induction",
-          "Jech.Foundations.conLecheFiniteFragment",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.sep",
           "ConLeche.SetTheory.image"
         ],
         "Classical.propDecidable": [
           "Jech.Chapter07.IsBooleanFilter.finite_inf_mem",
           "Jech.Chapter03.finiteSet_induction",
-          "Jech.Chapter01.finiteSet_adjoin",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.sep",
           "Classical.propDecidable"
         ],
         "Classical.choose": [
@@ -18871,19 +18879,22 @@
         "ConLeche.SetTheory.mem_image": [
           "Jech.Chapter07.IsBooleanFilter.finite_inf_mem",
           "Jech.Chapter03.finiteSet_induction",
-          "Jech.Foundations.conLecheFiniteFragment",
+          "Jech.Chapter01.mem_directImage",
+          "ConLeche.SetTheory.mem_sep",
           "ConLeche.SetTheory.mem_image"
         ],
         "ConLeche.SetTheory.image": [
           "Jech.Chapter07.IsBooleanFilter.finite_inf_mem",
           "Jech.Chapter03.finiteSet_induction",
-          "Jech.Foundations.conLecheFiniteFragment",
+          "Jech.Chapter01.directImage",
+          "ConLeche.SetTheory.sep",
           "ConLeche.SetTheory.image"
         ],
         "Classical.propDecidable": [
           "Jech.Chapter07.IsBooleanFilter.finite_inf_mem",
           "Jech.Chapter03.finiteSet_induction",
-          "Jech.Chapter01.finiteSet_adjoin",
+          "Jech.Chapter01.directImage",
+          "ConLeche.SetTheory.sep",
           "Classical.propDecidable"
         ],
         "Classical.choose": [
@@ -20858,19 +20869,22 @@
         "ConLeche.SetTheory.mem_image": [
           "Jech.Chapter07.IsBooleanIdeal.finite_sup_mem",
           "Jech.Chapter03.finiteSet_induction",
-          "Jech.Foundations.conLecheFiniteFragment",
+          "Jech.Chapter01.mem_directImage",
+          "ConLeche.SetTheory.mem_sep",
           "ConLeche.SetTheory.mem_image"
         ],
         "ConLeche.SetTheory.image": [
           "Jech.Chapter07.IsBooleanIdeal.finite_sup_mem",
           "Jech.Chapter03.finiteSet_induction",
-          "Jech.Foundations.conLecheFiniteFragment",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.sep",
           "ConLeche.SetTheory.image"
         ],
         "Classical.propDecidable": [
           "Jech.Chapter07.IsBooleanIdeal.finite_sup_mem",
           "Jech.Chapter03.finiteSet_induction",
-          "Jech.Chapter01.finiteSet_adjoin",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.sep",
           "Classical.propDecidable"
         ],
         "Classical.choose": [
@@ -20895,19 +20909,22 @@
         "ConLeche.SetTheory.mem_image": [
           "Jech.Chapter07.IsBooleanIdeal.finite_sup_mem",
           "Jech.Chapter03.finiteSet_induction",
-          "Jech.Foundations.conLecheFiniteFragment",
+          "Jech.Chapter01.mem_directImage",
+          "ConLeche.SetTheory.mem_sep",
           "ConLeche.SetTheory.mem_image"
         ],
         "ConLeche.SetTheory.image": [
           "Jech.Chapter07.IsBooleanIdeal.finite_sup_mem",
           "Jech.Chapter03.finiteSet_induction",
-          "Jech.Foundations.conLecheFiniteFragment",
+          "Jech.Chapter01.directImage",
+          "ConLeche.SetTheory.sep",
           "ConLeche.SetTheory.image"
         ],
         "Classical.propDecidable": [
           "Jech.Chapter07.IsBooleanIdeal.finite_sup_mem",
           "Jech.Chapter03.finiteSet_induction",
-          "Jech.Chapter01.finiteSet_adjoin",
+          "Jech.Chapter01.directImage",
+          "ConLeche.SetTheory.sep",
           "Classical.propDecidable"
         ],
         "Classical.choose": [
@@ -23761,19 +23778,22 @@
         "ConLeche.SetTheory.mem_image": [
           "Jech.Chapter07.IsBooleanSubalgebra.finite_bounds",
           "Jech.Chapter03.finiteSet_induction",
-          "Jech.Foundations.conLecheFiniteFragment",
+          "Jech.Chapter01.mem_directImage",
+          "ConLeche.SetTheory.mem_sep",
           "ConLeche.SetTheory.mem_image"
         ],
         "ConLeche.SetTheory.image": [
           "Jech.Chapter07.IsBooleanSubalgebra.finite_bounds",
           "Jech.Chapter03.finiteSet_induction",
-          "Jech.Foundations.conLecheFiniteFragment",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.sep",
           "ConLeche.SetTheory.image"
         ],
         "Classical.propDecidable": [
           "Jech.Chapter07.IsBooleanSubalgebra.finite_bounds",
           "Jech.Chapter03.finiteSet_induction",
-          "Jech.Chapter01.finiteSet_adjoin",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.sep",
           "Classical.propDecidable"
         ],
         "Classical.choose": [
@@ -23798,19 +23818,22 @@
         "ConLeche.SetTheory.mem_image": [
           "Jech.Chapter07.IsBooleanSubalgebra.finite_bounds",
           "Jech.Chapter03.finiteSet_induction",
-          "Jech.Foundations.conLecheFiniteFragment",
+          "Jech.Chapter01.mem_directImage",
+          "ConLeche.SetTheory.mem_sep",
           "ConLeche.SetTheory.mem_image"
         ],
         "ConLeche.SetTheory.image": [
           "Jech.Chapter07.IsBooleanSubalgebra.finite_bounds",
           "Jech.Chapter03.finiteSet_induction",
-          "Jech.Foundations.conLecheFiniteFragment",
+          "Jech.Chapter01.directImage",
+          "ConLeche.SetTheory.sep",
           "ConLeche.SetTheory.image"
         ],
         "Classical.propDecidable": [
           "Jech.Chapter07.IsBooleanSubalgebra.finite_bounds",
           "Jech.Chapter03.finiteSet_induction",
-          "Jech.Chapter01.finiteSet_adjoin",
+          "Jech.Chapter01.directImage",
+          "ConLeche.SetTheory.sep",
           "Classical.propDecidable"
         ],
         "Classical.choose": [
@@ -23870,14 +23893,16 @@
           "Jech.Chapter07.IsBooleanSubalgebra.finite_product_mem",
           "Jech.Chapter07.IsBooleanSubalgebra.finite_bounds",
           "Jech.Chapter03.finiteSet_induction",
-          "Jech.Foundations.conLecheFiniteFragment",
+          "Jech.Chapter01.mem_directImage",
+          "ConLeche.SetTheory.mem_sep",
           "ConLeche.SetTheory.mem_image"
         ],
         "ConLeche.SetTheory.image": [
           "Jech.Chapter07.IsBooleanSubalgebra.finite_product_mem",
           "Jech.Chapter07.IsBooleanSubalgebra.finite_bounds",
           "Jech.Chapter03.finiteSet_induction",
-          "Jech.Foundations.conLecheFiniteFragment",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.sep",
           "ConLeche.SetTheory.image"
         ],
         "Classical.propDecidable": [
@@ -23907,14 +23932,16 @@
           "Jech.Chapter07.IsBooleanSubalgebra.finite_product_mem",
           "Jech.Chapter07.IsBooleanSubalgebra.finite_bounds",
           "Jech.Chapter03.finiteSet_induction",
-          "Jech.Foundations.conLecheFiniteFragment",
+          "Jech.Chapter01.mem_directImage",
+          "ConLeche.SetTheory.mem_sep",
           "ConLeche.SetTheory.mem_image"
         ],
         "ConLeche.SetTheory.image": [
           "Jech.Chapter07.IsBooleanSubalgebra.finite_product_mem",
           "Jech.Chapter07.IsBooleanSubalgebra.finite_bounds",
           "Jech.Chapter03.finiteSet_induction",
-          "Jech.Foundations.conLecheFiniteFragment",
+          "Jech.Chapter01.directImage",
+          "ConLeche.SetTheory.sep",
           "ConLeche.SetTheory.image"
         ],
         "Classical.propDecidable": [
@@ -23978,14 +24005,16 @@
           "Jech.Chapter07.IsBooleanSubalgebra.finite_sum_mem",
           "Jech.Chapter07.IsBooleanSubalgebra.finite_bounds",
           "Jech.Chapter03.finiteSet_induction",
-          "Jech.Foundations.conLecheFiniteFragment",
+          "Jech.Chapter01.mem_directImage",
+          "ConLeche.SetTheory.mem_sep",
           "ConLeche.SetTheory.mem_image"
         ],
         "ConLeche.SetTheory.image": [
           "Jech.Chapter07.IsBooleanSubalgebra.finite_sum_mem",
           "Jech.Chapter07.IsBooleanSubalgebra.finite_bounds",
           "Jech.Chapter03.finiteSet_induction",
-          "Jech.Foundations.conLecheFiniteFragment",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.sep",
           "ConLeche.SetTheory.image"
         ],
         "Classical.propDecidable": [
@@ -24015,14 +24044,16 @@
           "Jech.Chapter07.IsBooleanSubalgebra.finite_sum_mem",
           "Jech.Chapter07.IsBooleanSubalgebra.finite_bounds",
           "Jech.Chapter03.finiteSet_induction",
-          "Jech.Foundations.conLecheFiniteFragment",
+          "Jech.Chapter01.mem_directImage",
+          "ConLeche.SetTheory.mem_sep",
           "ConLeche.SetTheory.mem_image"
         ],
         "ConLeche.SetTheory.image": [
           "Jech.Chapter07.IsBooleanSubalgebra.finite_sum_mem",
           "Jech.Chapter07.IsBooleanSubalgebra.finite_bounds",
           "Jech.Chapter03.finiteSet_induction",
-          "Jech.Foundations.conLecheFiniteFragment",
+          "Jech.Chapter01.directImage",
+          "ConLeche.SetTheory.sep",
           "ConLeche.SetTheory.image"
         ],
         "Classical.propDecidable": [
@@ -24086,21 +24117,24 @@
           "Jech.Chapter07.IsBooleanSubalgebra.finite_supremum_ambient",
           "Jech.Chapter07.IsBooleanSubalgebra.finite_bounds",
           "Jech.Chapter03.finiteSet_induction",
-          "Jech.Foundations.conLecheFiniteFragment",
+          "Jech.Chapter01.mem_directImage",
+          "ConLeche.SetTheory.mem_sep",
           "ConLeche.SetTheory.mem_image"
         ],
         "ConLeche.SetTheory.image": [
           "Jech.Chapter07.IsBooleanSubalgebra.finite_supremum_ambient",
           "Jech.Chapter07.IsBooleanSubalgebra.finite_bounds",
           "Jech.Chapter03.finiteSet_induction",
-          "Jech.Foundations.conLecheFiniteFragment",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.sep",
           "ConLeche.SetTheory.image"
         ],
         "Classical.propDecidable": [
           "Jech.Chapter07.IsBooleanSubalgebra.finite_supremum_ambient",
           "Jech.Chapter07.IsBooleanSubalgebra.finite_bounds",
           "Jech.Chapter03.finiteSet_induction",
-          "Jech.Chapter01.finiteSet_adjoin",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.sep",
           "Classical.propDecidable"
         ],
         "Classical.choose": [
@@ -24128,21 +24162,24 @@
           "Jech.Chapter07.IsBooleanSubalgebra.finite_supremum_ambient",
           "Jech.Chapter07.IsBooleanSubalgebra.finite_bounds",
           "Jech.Chapter03.finiteSet_induction",
-          "Jech.Foundations.conLecheFiniteFragment",
+          "Jech.Chapter01.mem_directImage",
+          "ConLeche.SetTheory.mem_sep",
           "ConLeche.SetTheory.mem_image"
         ],
         "ConLeche.SetTheory.image": [
           "Jech.Chapter07.IsBooleanSubalgebra.finite_supremum_ambient",
           "Jech.Chapter07.IsBooleanSubalgebra.finite_bounds",
           "Jech.Chapter03.finiteSet_induction",
-          "Jech.Foundations.conLecheFiniteFragment",
+          "Jech.Chapter01.directImage",
+          "ConLeche.SetTheory.sep",
           "ConLeche.SetTheory.image"
         ],
         "Classical.propDecidable": [
           "Jech.Chapter07.IsBooleanSubalgebra.finite_supremum_ambient",
           "Jech.Chapter07.IsBooleanSubalgebra.finite_bounds",
           "Jech.Chapter03.finiteSet_induction",
-          "Jech.Chapter01.finiteSet_adjoin",
+          "Jech.Chapter01.directImage",
+          "ConLeche.SetTheory.sep",
           "Classical.propDecidable"
         ],
         "Classical.choose": [
@@ -29398,7 +29435,8 @@
           "Jech.Chapter07.IsFilterOn.finiteIntersectionProperty",
           "Jech.Chapter07.IsFilterOn.finite_familyInter",
           "Jech.Chapter03.finiteSet_induction",
-          "Jech.Foundations.conLecheFiniteFragment",
+          "Jech.Chapter01.mem_directImage",
+          "ConLeche.SetTheory.mem_sep",
           "ConLeche.SetTheory.mem_image"
         ],
         "ConLeche.SetTheory.image": [
@@ -29436,7 +29474,8 @@
           "Jech.Chapter07.IsFilterOn.finiteIntersectionProperty",
           "Jech.Chapter07.IsFilterOn.finite_familyInter",
           "Jech.Chapter03.finiteSet_induction",
-          "Jech.Foundations.conLecheFiniteFragment",
+          "Jech.Chapter01.mem_directImage",
+          "ConLeche.SetTheory.mem_sep",
           "ConLeche.SetTheory.mem_image"
         ],
         "ConLeche.SetTheory.image": [
@@ -29503,7 +29542,8 @@
         "ConLeche.SetTheory.mem_image": [
           "Jech.Chapter07.IsFilterOn.finite_familyInter",
           "Jech.Chapter03.finiteSet_induction",
-          "Jech.Foundations.conLecheFiniteFragment",
+          "Jech.Chapter01.mem_directImage",
+          "ConLeche.SetTheory.mem_sep",
           "ConLeche.SetTheory.mem_image"
         ],
         "ConLeche.SetTheory.image": [
@@ -29540,7 +29580,8 @@
         "ConLeche.SetTheory.mem_image": [
           "Jech.Chapter07.IsFilterOn.finite_familyInter",
           "Jech.Chapter03.finiteSet_induction",
-          "Jech.Foundations.conLecheFiniteFragment",
+          "Jech.Chapter01.mem_directImage",
+          "ConLeche.SetTheory.mem_sep",
           "ConLeche.SetTheory.mem_image"
         ],
         "ConLeche.SetTheory.image": [
@@ -36782,16 +36823,14 @@
       "raw_body_paths": {
         "ConLeche.SetTheory.univChain_tg": [
           "Jech.Chapter07.IsRamseyUltrafilterOn.toIsPPointOn",
-          "Jech.Chapter01.inter",
-          "ConLeche.SetTheory.sep",
+          "Jech.Chapter03.finiteSet_singleton",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.univChain_tg"
         ],
         "ConLeche.SetTheory.univChain_mem": [
           "Jech.Chapter07.IsRamseyUltrafilterOn.toIsPPointOn",
-          "Jech.Chapter01.inter",
-          "ConLeche.SetTheory.sep",
+          "Jech.Chapter03.finiteSet_singleton",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.univChain_mem"
@@ -36805,8 +36844,7 @@
         "ConLeche.SetTheory.schoice": null,
         "ConLeche.SetTheory.regularity": [
           "Jech.Chapter07.IsRamseyUltrafilterOn.toIsPPointOn",
-          "Jech.Chapter01.inter",
-          "ConLeche.SetTheory.sep",
+          "Jech.Chapter03.finiteSet_singleton",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.regularity"
@@ -36814,8 +36852,10 @@
         "ConLeche.SetTheory.mem_image": [
           "Jech.Chapter07.IsRamseyUltrafilterOn.toIsPPointOn",
           "Jech.Chapter03.finiteSet_singleton",
-          "Jech.Chapter03.finiteSet_iff_finite_list",
-          "Jech.Foundations.conLecheFiniteFragment",
+          "Jech.Chapter01.finiteSet_adjoin",
+          "Jech.Chapter01.hasSize_adjoin",
+          "Jech.Chapter01.natural_not_mem_self",
+          "ConLeche.SetTheory.mem_sep",
           "ConLeche.SetTheory.mem_image"
         ],
         "ConLeche.SetTheory.image": [
@@ -36853,8 +36893,10 @@
         "ConLeche.SetTheory.mem_image": [
           "Jech.Chapter07.IsRamseyUltrafilterOn.toIsPPointOn",
           "Jech.Chapter03.finiteSet_singleton",
-          "Jech.Chapter03.finiteSet_iff_finite_list",
-          "Jech.Foundations.conLecheFiniteFragment",
+          "Jech.Chapter01.finiteSet_adjoin",
+          "Jech.Chapter01.hasSize_adjoin",
+          "Jech.Chapter01.natural_not_mem_self",
+          "ConLeche.SetTheory.mem_sep",
           "ConLeche.SetTheory.mem_image"
         ],
         "ConLeche.SetTheory.image": [
@@ -38933,13 +38975,15 @@
         "ConLeche.SetTheory.mem_image": [
           "Jech.Chapter07.IsUltrafilterOn.finite_union_mem",
           "Jech.Chapter03.finiteSet_induction",
-          "Jech.Foundations.conLecheFiniteFragment",
+          "Jech.Chapter01.mem_directImage",
+          "ConLeche.SetTheory.mem_sep",
           "ConLeche.SetTheory.mem_image"
         ],
         "ConLeche.SetTheory.image": [
           "Jech.Chapter07.IsUltrafilterOn.finite_union_mem",
           "Jech.Chapter03.finiteSet_induction",
-          "Jech.Foundations.conLecheFiniteFragment",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.sep",
           "ConLeche.SetTheory.image"
         ],
         "Classical.propDecidable": [
@@ -38968,13 +39012,15 @@
         "ConLeche.SetTheory.mem_image": [
           "Jech.Chapter07.IsUltrafilterOn.finite_union_mem",
           "Jech.Chapter03.finiteSet_induction",
-          "Jech.Foundations.conLecheFiniteFragment",
+          "Jech.Chapter01.mem_directImage",
+          "ConLeche.SetTheory.mem_sep",
           "ConLeche.SetTheory.mem_image"
         ],
         "ConLeche.SetTheory.image": [
           "Jech.Chapter07.IsUltrafilterOn.finite_union_mem",
           "Jech.Chapter03.finiteSet_induction",
-          "Jech.Foundations.conLecheFiniteFragment",
+          "Jech.Chapter01.directImage",
+          "ConLeche.SetTheory.sep",
           "ConLeche.SetTheory.image"
         ],
         "Classical.propDecidable": [
@@ -39320,14 +39366,14 @@
       "raw_body_paths": {
         "ConLeche.SetTheory.univChain_tg": [
           "Jech.Chapter07.IsUltrafilterOn.nonprincipal_iff_infinite_members",
-          "Jech.Chapter07.IsPrincipalFilterOn",
+          "Jech.Chapter03.finiteSet_singleton",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.univChain_tg"
         ],
         "ConLeche.SetTheory.univChain_mem": [
           "Jech.Chapter07.IsUltrafilterOn.nonprincipal_iff_infinite_members",
-          "Jech.Chapter07.IsPrincipalFilterOn",
+          "Jech.Chapter03.finiteSet_singleton",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.univChain_mem"
@@ -39342,7 +39388,7 @@
         "ConLeche.SetTheory.schoice": null,
         "ConLeche.SetTheory.regularity": [
           "Jech.Chapter07.IsUltrafilterOn.nonprincipal_iff_infinite_members",
-          "Jech.Chapter07.IsPrincipalFilterOn",
+          "Jech.Chapter03.finiteSet_singleton",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.regularity"
@@ -39359,20 +39405,20 @@
         ],
         "Classical.propDecidable": [
           "Jech.Chapter07.IsUltrafilterOn.nonprincipal_iff_infinite_members",
-          "Jech.Chapter07.mem_principalFilter",
-          "ConLeche.SetTheory.mem_sep",
+          "Jech.Chapter03.finiteSet_singleton",
+          "Jech.Chapter01.finiteSet_adjoin",
           "Classical.propDecidable"
         ],
         "Classical.choose": [
           "Jech.Chapter07.IsUltrafilterOn.nonprincipal_iff_infinite_members",
-          "Jech.Chapter07.IsPrincipalFilterOn",
+          "Jech.Chapter03.finiteSet_singleton",
           "ConLeche.SetTheory.empty",
           "Classical.choose"
         ],
         "Classical.choice": [
           "Jech.Chapter07.IsUltrafilterOn.nonprincipal_iff_infinite_members",
-          "Jech.Chapter07.mem_principalFilter",
-          "ConLeche.SetTheory.mem_sep",
+          "Jech.Chapter03.finiteSet_singleton",
+          "Jech.Chapter01.finiteSet_adjoin",
           "Classical.propDecidable",
           "Classical.choice"
         ]
@@ -39395,20 +39441,20 @@
         ],
         "Classical.propDecidable": [
           "Jech.Chapter07.IsUltrafilterOn.nonprincipal_iff_infinite_members",
-          "Jech.Chapter07.mem_principalFilter",
-          "ConLeche.SetTheory.mem_sep",
+          "Jech.Chapter03.finiteSet_singleton",
+          "Jech.Chapter01.finiteSet_adjoin",
           "Classical.propDecidable"
         ],
         "Classical.choose": [
           "Jech.Chapter07.IsUltrafilterOn.nonprincipal_iff_infinite_members",
-          "Jech.Chapter07.IsPrincipalFilterOn",
+          "Jech.Chapter03.finiteSet_singleton",
           "ConLeche.SetTheory.empty",
           "Classical.choose"
         ],
         "Classical.choice": [
           "Jech.Chapter07.IsUltrafilterOn.nonprincipal_iff_infinite_members",
-          "Jech.Chapter07.mem_principalFilter",
-          "ConLeche.SetTheory.mem_sep",
+          "Jech.Chapter03.finiteSet_singleton",
+          "Jech.Chapter01.finiteSet_adjoin",
           "Classical.propDecidable",
           "Classical.choice"
         ]
@@ -40094,14 +40140,16 @@
           "Jech.Chapter07.IsUltrafilterOn.small_partition_infinite",
           "Jech.Chapter07.IsUltrafilterOn.finite_union_mem",
           "Jech.Chapter03.finiteSet_induction",
-          "Jech.Foundations.conLecheFiniteFragment",
+          "Jech.Chapter01.mem_directImage",
+          "ConLeche.SetTheory.mem_sep",
           "ConLeche.SetTheory.mem_image"
         ],
         "ConLeche.SetTheory.image": [
           "Jech.Chapter07.IsUltrafilterOn.small_partition_infinite",
           "Jech.Chapter07.IsUltrafilterOn.finite_union_mem",
           "Jech.Chapter03.finiteSet_induction",
-          "Jech.Foundations.conLecheFiniteFragment",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.sep",
           "ConLeche.SetTheory.image"
         ],
         "Classical.propDecidable": [
@@ -40134,14 +40182,16 @@
           "Jech.Chapter07.IsUltrafilterOn.small_partition_infinite",
           "Jech.Chapter07.IsUltrafilterOn.finite_union_mem",
           "Jech.Chapter03.finiteSet_induction",
-          "Jech.Foundations.conLecheFiniteFragment",
+          "Jech.Chapter01.mem_directImage",
+          "ConLeche.SetTheory.mem_sep",
           "ConLeche.SetTheory.mem_image"
         ],
         "ConLeche.SetTheory.image": [
           "Jech.Chapter07.IsUltrafilterOn.small_partition_infinite",
           "Jech.Chapter07.IsUltrafilterOn.finite_union_mem",
           "Jech.Chapter03.finiteSet_induction",
-          "Jech.Foundations.conLecheFiniteFragment",
+          "Jech.Chapter01.directImage",
+          "ConLeche.SetTheory.sep",
           "ConLeche.SetTheory.image"
         ],
         "Classical.propDecidable": [
@@ -56159,18 +56209,14 @@
       "raw_body_paths": {
         "ConLeche.SetTheory.univChain_tg": [
           "Jech.Chapter07.booleanLiterals_subset_monomials",
-          "Jech.Chapter01.FiniteSet",
-          "ConLeche.SetTheory.omega",
-          "ConLeche.SetTheory.Inductive",
+          "Jech.Chapter03.finiteSet_singleton",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.univChain_tg"
         ],
         "ConLeche.SetTheory.univChain_mem": [
           "Jech.Chapter07.booleanLiterals_subset_monomials",
-          "Jech.Chapter01.FiniteSet",
-          "ConLeche.SetTheory.omega",
-          "ConLeche.SetTheory.Inductive",
+          "Jech.Chapter03.finiteSet_singleton",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.univChain_mem"
@@ -56184,9 +56230,7 @@
         "ConLeche.SetTheory.schoice": null,
         "ConLeche.SetTheory.regularity": [
           "Jech.Chapter07.booleanLiterals_subset_monomials",
-          "Jech.Chapter01.FiniteSet",
-          "ConLeche.SetTheory.omega",
-          "ConLeche.SetTheory.Inductive",
+          "Jech.Chapter03.finiteSet_singleton",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.regularity"
@@ -56548,16 +56592,16 @@
       "raw_body_paths": {
         "ConLeche.SetTheory.univChain_tg": [
           "Jech.Chapter07.booleanMonomials_neg_normalForm",
-          "Jech.Chapter07.finite_boolean_values",
-          "Jech.Chapter07.finite_boolean_bounds",
+          "Jech.Chapter07.booleanLiterals_subset_monomials",
+          "Jech.Chapter03.finiteSet_singleton",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.univChain_tg"
         ],
         "ConLeche.SetTheory.univChain_mem": [
           "Jech.Chapter07.booleanMonomials_neg_normalForm",
-          "Jech.Chapter07.finite_boolean_values",
-          "Jech.Chapter07.finite_boolean_bounds",
+          "Jech.Chapter07.booleanLiterals_subset_monomials",
+          "Jech.Chapter03.finiteSet_singleton",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.univChain_mem"
@@ -56571,8 +56615,8 @@
         "ConLeche.SetTheory.schoice": null,
         "ConLeche.SetTheory.regularity": [
           "Jech.Chapter07.booleanMonomials_neg_normalForm",
-          "Jech.Chapter07.finite_boolean_values",
-          "Jech.Chapter07.finite_boolean_bounds",
+          "Jech.Chapter07.booleanLiterals_subset_monomials",
+          "Jech.Chapter03.finiteSet_singleton",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.regularity"
@@ -56748,18 +56792,14 @@
       "raw_body_paths": {
         "ConLeche.SetTheory.univChain_tg": [
           "Jech.Chapter07.booleanMonomials_subset_normalForms",
-          "Jech.Chapter01.FiniteSet",
-          "ConLeche.SetTheory.omega",
-          "ConLeche.SetTheory.Inductive",
+          "Jech.Chapter03.finiteSet_singleton",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.univChain_tg"
         ],
         "ConLeche.SetTheory.univChain_mem": [
           "Jech.Chapter07.booleanMonomials_subset_normalForms",
-          "Jech.Chapter01.FiniteSet",
-          "ConLeche.SetTheory.omega",
-          "ConLeche.SetTheory.Inductive",
+          "Jech.Chapter03.finiteSet_singleton",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.univChain_mem"
@@ -56773,9 +56813,7 @@
         "ConLeche.SetTheory.schoice": null,
         "ConLeche.SetTheory.regularity": [
           "Jech.Chapter07.booleanMonomials_subset_normalForms",
-          "Jech.Chapter01.FiniteSet",
-          "ConLeche.SetTheory.omega",
-          "ConLeche.SetTheory.Inductive",
+          "Jech.Chapter03.finiteSet_singleton",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.regularity"
@@ -57255,8 +57293,8 @@
         ],
         "ConLeche.SetTheory.mem_image": [
           "Jech.Chapter07.booleanNormalForms_finite_product",
-          "Jech.Chapter03.finiteSet_induction",
-          "Jech.Foundations.conLecheFiniteFragment",
+          "Jech.Chapter07.booleanNormalForms_meet_closed",
+          "Jech.Chapter03.finiteSet_image",
           "ConLeche.SetTheory.mem_image"
         ],
         "ConLeche.SetTheory.image": [
@@ -57289,8 +57327,8 @@
         "ConLeche.SetTheory.regularity": null,
         "ConLeche.SetTheory.mem_image": [
           "Jech.Chapter07.booleanNormalForms_finite_product",
-          "Jech.Chapter03.finiteSet_induction",
-          "Jech.Foundations.conLecheFiniteFragment",
+          "Jech.Chapter07.booleanNormalForms_meet_closed",
+          "Jech.Chapter03.finiteSet_image",
           "ConLeche.SetTheory.mem_image"
         ],
         "ConLeche.SetTheory.image": [
@@ -78988,14 +79026,14 @@
       "raw_body_paths": {
         "ConLeche.SetTheory.univChain_tg": [
           "Jech.Chapter07.exercise_7_2",
-          "Jech.Chapter07.finiteSubsets_tailFilter",
+          "Jech.Chapter03.finiteSet_singleton",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.univChain_tg"
         ],
         "ConLeche.SetTheory.univChain_mem": [
           "Jech.Chapter07.exercise_7_2",
-          "Jech.Chapter07.finiteSubsets_tailFilter",
+          "Jech.Chapter03.finiteSet_singleton",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.univChain_mem"
@@ -79009,7 +79047,7 @@
         "ConLeche.SetTheory.schoice": null,
         "ConLeche.SetTheory.regularity": [
           "Jech.Chapter07.exercise_7_2",
-          "Jech.Chapter07.finiteSubsets_tailFilter",
+          "Jech.Chapter03.finiteSet_singleton",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.regularity"
@@ -83121,19 +83159,22 @@
         "ConLeche.SetTheory.mem_image": [
           "Jech.Chapter07.finite_boolean_bounds",
           "Jech.Chapter03.finiteSet_induction",
-          "Jech.Foundations.conLecheFiniteFragment",
+          "Jech.Chapter01.mem_directImage",
+          "ConLeche.SetTheory.mem_sep",
           "ConLeche.SetTheory.mem_image"
         ],
         "ConLeche.SetTheory.image": [
           "Jech.Chapter07.finite_boolean_bounds",
           "Jech.Chapter03.finiteSet_induction",
-          "Jech.Foundations.conLecheFiniteFragment",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.sep",
           "ConLeche.SetTheory.image"
         ],
         "Classical.propDecidable": [
           "Jech.Chapter07.finite_boolean_bounds",
           "Jech.Chapter03.finiteSet_induction",
-          "Jech.Chapter01.finiteSet_adjoin",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.sep",
           "Classical.propDecidable"
         ],
         "Classical.choose": [
@@ -83158,19 +83199,22 @@
         "ConLeche.SetTheory.mem_image": [
           "Jech.Chapter07.finite_boolean_bounds",
           "Jech.Chapter03.finiteSet_induction",
-          "Jech.Foundations.conLecheFiniteFragment",
+          "Jech.Chapter01.mem_directImage",
+          "ConLeche.SetTheory.mem_sep",
           "ConLeche.SetTheory.mem_image"
         ],
         "ConLeche.SetTheory.image": [
           "Jech.Chapter07.finite_boolean_bounds",
           "Jech.Chapter03.finiteSet_induction",
-          "Jech.Foundations.conLecheFiniteFragment",
+          "Jech.Chapter01.directImage",
+          "ConLeche.SetTheory.sep",
           "ConLeche.SetTheory.image"
         ],
         "Classical.propDecidable": [
           "Jech.Chapter07.finite_boolean_bounds",
           "Jech.Chapter03.finiteSet_induction",
-          "Jech.Chapter01.finiteSet_adjoin",
+          "Jech.Chapter01.directImage",
+          "ConLeche.SetTheory.sep",
           "Classical.propDecidable"
         ],
         "Classical.choose": [
@@ -83225,13 +83269,15 @@
         "ConLeche.SetTheory.mem_image": [
           "Jech.Chapter07.finite_boolean_family_minimal",
           "Jech.Chapter03.finiteSet_induction",
-          "Jech.Foundations.conLecheFiniteFragment",
+          "Jech.Chapter01.mem_directImage",
+          "ConLeche.SetTheory.mem_sep",
           "ConLeche.SetTheory.mem_image"
         ],
         "ConLeche.SetTheory.image": [
           "Jech.Chapter07.finite_boolean_family_minimal",
           "Jech.Chapter03.finiteSet_induction",
-          "Jech.Foundations.conLecheFiniteFragment",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.sep",
           "ConLeche.SetTheory.image"
         ],
         "Classical.propDecidable": [
@@ -83258,13 +83304,15 @@
         "ConLeche.SetTheory.mem_image": [
           "Jech.Chapter07.finite_boolean_family_minimal",
           "Jech.Chapter03.finiteSet_induction",
-          "Jech.Foundations.conLecheFiniteFragment",
+          "Jech.Chapter01.mem_directImage",
+          "ConLeche.SetTheory.mem_sep",
           "ConLeche.SetTheory.mem_image"
         ],
         "ConLeche.SetTheory.image": [
           "Jech.Chapter07.finite_boolean_family_minimal",
           "Jech.Chapter03.finiteSet_induction",
-          "Jech.Foundations.conLecheFiniteFragment",
+          "Jech.Chapter01.directImage",
+          "ConLeche.SetTheory.sep",
           "ConLeche.SetTheory.image"
         ],
         "Classical.propDecidable": [
@@ -83326,14 +83374,16 @@
           "Jech.Chapter07.finite_boolean_values",
           "Jech.Chapter07.finite_boolean_bounds",
           "Jech.Chapter03.finiteSet_induction",
-          "Jech.Foundations.conLecheFiniteFragment",
+          "Jech.Chapter01.mem_directImage",
+          "ConLeche.SetTheory.mem_sep",
           "ConLeche.SetTheory.mem_image"
         ],
         "ConLeche.SetTheory.image": [
           "Jech.Chapter07.finite_boolean_values",
           "Jech.Chapter07.finite_boolean_bounds",
           "Jech.Chapter03.finiteSet_induction",
-          "Jech.Foundations.conLecheFiniteFragment",
+          "ConLeche.SetTheory.omega",
+          "ConLeche.SetTheory.sep",
           "ConLeche.SetTheory.image"
         ],
         "Classical.propDecidable": [
@@ -83363,14 +83413,16 @@
           "Jech.Chapter07.finite_boolean_values",
           "Jech.Chapter07.finite_boolean_bounds",
           "Jech.Chapter03.finiteSet_induction",
-          "Jech.Foundations.conLecheFiniteFragment",
+          "Jech.Chapter01.mem_directImage",
+          "ConLeche.SetTheory.mem_sep",
           "ConLeche.SetTheory.mem_image"
         ],
         "ConLeche.SetTheory.image": [
           "Jech.Chapter07.finite_boolean_values",
           "Jech.Chapter07.finite_boolean_bounds",
           "Jech.Chapter03.finiteSet_induction",
-          "Jech.Foundations.conLecheFiniteFragment",
+          "Jech.Chapter01.directImage",
+          "ConLeche.SetTheory.sep",
           "ConLeche.SetTheory.image"
         ],
         "Classical.propDecidable": [
@@ -86350,16 +86402,14 @@
       "raw_body_paths": {
         "ConLeche.SetTheory.univChain_tg": [
           "Jech.Chapter07.frechetFilter_delete_point",
-          "ConLeche.SetTheory.sep_subset",
-          "ConLeche.SetTheory.mem_sep",
+          "Jech.Chapter03.finiteSet_singleton",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.univChain_tg"
         ],
         "ConLeche.SetTheory.univChain_mem": [
           "Jech.Chapter07.frechetFilter_delete_point",
-          "ConLeche.SetTheory.sep_subset",
-          "ConLeche.SetTheory.mem_sep",
+          "Jech.Chapter03.finiteSet_singleton",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.univChain_mem"
@@ -86373,8 +86423,7 @@
         "ConLeche.SetTheory.schoice": null,
         "ConLeche.SetTheory.regularity": [
           "Jech.Chapter07.frechetFilter_delete_point",
-          "ConLeche.SetTheory.sep_subset",
-          "ConLeche.SetTheory.mem_sep",
+          "Jech.Chapter03.finiteSet_singleton",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.regularity"
@@ -87589,16 +87638,14 @@
       "raw_body_paths": {
         "ConLeche.SetTheory.univChain_tg": [
           "Jech.Chapter07.generatedBooleanFilter_contains",
-          "Jech.Chapter07.generatedBooleanFilter",
-          "ConLeche.SetTheory.sep",
+          "Jech.Chapter03.finiteSet_singleton",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.univChain_tg"
         ],
         "ConLeche.SetTheory.univChain_mem": [
           "Jech.Chapter07.generatedBooleanFilter_contains",
-          "Jech.Chapter07.generatedBooleanFilter",
-          "ConLeche.SetTheory.sep",
+          "Jech.Chapter03.finiteSet_singleton",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.univChain_mem"
@@ -87612,8 +87659,7 @@
         "ConLeche.SetTheory.schoice": null,
         "ConLeche.SetTheory.regularity": [
           "Jech.Chapter07.generatedBooleanFilter_contains",
-          "Jech.Chapter07.generatedBooleanFilter",
-          "ConLeche.SetTheory.sep",
+          "Jech.Chapter03.finiteSet_singleton",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.regularity"
@@ -89050,16 +89096,16 @@
       "raw_body_paths": {
         "ConLeche.SetTheory.univChain_tg": [
           "Jech.Chapter07.generatedBooleanSubalgebra_normalForms",
-          "Jech.Chapter07.booleanNormalForms_isSubalgebra",
-          "Jech.Chapter07.zero_mem_booleanNormalForms",
+          "Jech.Chapter07.booleanLiterals_subset_monomials",
+          "Jech.Chapter03.finiteSet_singleton",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.univChain_tg"
         ],
         "ConLeche.SetTheory.univChain_mem": [
           "Jech.Chapter07.generatedBooleanSubalgebra_normalForms",
-          "Jech.Chapter07.booleanNormalForms_isSubalgebra",
-          "Jech.Chapter07.zero_mem_booleanNormalForms",
+          "Jech.Chapter07.booleanLiterals_subset_monomials",
+          "Jech.Chapter03.finiteSet_singleton",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.univChain_mem"
@@ -89073,8 +89119,8 @@
         "ConLeche.SetTheory.schoice": null,
         "ConLeche.SetTheory.regularity": [
           "Jech.Chapter07.generatedBooleanSubalgebra_normalForms",
-          "Jech.Chapter07.booleanNormalForms_isSubalgebra",
-          "Jech.Chapter07.zero_mem_booleanNormalForms",
+          "Jech.Chapter07.booleanLiterals_subset_monomials",
+          "Jech.Chapter03.finiteSet_singleton",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.regularity"
@@ -89659,16 +89705,14 @@
       "raw_body_paths": {
         "ConLeche.SetTheory.univChain_tg": [
           "Jech.Chapter07.generatedFilter_contains",
-          "Jech.Chapter04.familyInter",
-          "ConLeche.SetTheory.sep",
+          "Jech.Chapter03.finiteSet_singleton",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.univChain_tg"
         ],
         "ConLeche.SetTheory.univChain_mem": [
           "Jech.Chapter07.generatedFilter_contains",
-          "Jech.Chapter04.familyInter",
-          "ConLeche.SetTheory.sep",
+          "Jech.Chapter03.finiteSet_singleton",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.univChain_mem"
@@ -89682,8 +89726,7 @@
         "ConLeche.SetTheory.schoice": null,
         "ConLeche.SetTheory.regularity": [
           "Jech.Chapter07.generatedFilter_contains",
-          "Jech.Chapter04.familyInter",
-          "ConLeche.SetTheory.sep",
+          "Jech.Chapter03.finiteSet_singleton",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.regularity"
@@ -89702,20 +89745,20 @@
         ],
         "Classical.propDecidable": [
           "Jech.Chapter07.generatedFilter_contains",
-          "Jech.Chapter04.familyInter",
-          "ConLeche.SetTheory.sep",
+          "Jech.Chapter03.finiteSet_singleton",
+          "Jech.Chapter01.finiteSet_adjoin",
           "Classical.propDecidable"
         ],
         "Classical.choose": [
           "Jech.Chapter07.generatedFilter_contains",
-          "Jech.Chapter04.familyInter",
-          "ConLeche.SetTheory.sep",
+          "Jech.Chapter03.finiteSet_singleton",
+          "ConLeche.SetTheory.empty",
           "Classical.choose"
         ],
         "Classical.choice": [
           "Jech.Chapter07.generatedFilter_contains",
-          "Jech.Chapter04.familyInter",
-          "ConLeche.SetTheory.sep",
+          "Jech.Chapter03.finiteSet_singleton",
+          "Jech.Chapter01.finiteSet_adjoin",
           "Classical.propDecidable",
           "Classical.choice"
         ]
@@ -89740,20 +89783,20 @@
         ],
         "Classical.propDecidable": [
           "Jech.Chapter07.generatedFilter_contains",
-          "Jech.Chapter04.familyInter",
-          "ConLeche.SetTheory.sep",
+          "Jech.Chapter03.finiteSet_singleton",
+          "Jech.Chapter01.finiteSet_adjoin",
           "Classical.propDecidable"
         ],
         "Classical.choose": [
           "Jech.Chapter07.generatedFilter_contains",
-          "Jech.Chapter04.familyInter",
-          "ConLeche.SetTheory.sep",
+          "Jech.Chapter03.finiteSet_singleton",
+          "ConLeche.SetTheory.empty",
           "Classical.choose"
         ],
         "Classical.choice": [
           "Jech.Chapter07.generatedFilter_contains",
-          "Jech.Chapter04.familyInter",
-          "ConLeche.SetTheory.sep",
+          "Jech.Chapter03.finiteSet_singleton",
+          "Jech.Chapter01.finiteSet_adjoin",
           "Classical.propDecidable",
           "Classical.choice"
         ]
@@ -115807,16 +115850,14 @@
       "raw_body_paths": {
         "ConLeche.SetTheory.univChain_tg": [
           "Jech.Chapter07.singleton_mem_smallCardinalSubsets",
-          "Jech.Chapter05.mem_smallCardinalSubsets",
-          "ConLeche.SetTheory.mem_sep",
+          "Jech.Chapter03.finiteSet_singleton",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.univChain_tg"
         ],
         "ConLeche.SetTheory.univChain_mem": [
           "Jech.Chapter07.singleton_mem_smallCardinalSubsets",
-          "Jech.Chapter05.mem_smallCardinalSubsets",
-          "ConLeche.SetTheory.mem_sep",
+          "Jech.Chapter03.finiteSet_singleton",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.univChain_mem"
@@ -115830,8 +115871,7 @@
         "ConLeche.SetTheory.schoice": null,
         "ConLeche.SetTheory.regularity": [
           "Jech.Chapter07.singleton_mem_smallCardinalSubsets",
-          "Jech.Chapter05.mem_smallCardinalSubsets",
-          "ConLeche.SetTheory.mem_sep",
+          "Jech.Chapter03.finiteSet_singleton",
           "ConLeche.SetTheory.empty",
           "ConLeche.SetTheory.empty_exists",
           "ConLeche.SetTheory.regularity"
@@ -115850,20 +115890,20 @@
         ],
         "Classical.propDecidable": [
           "Jech.Chapter07.singleton_mem_smallCardinalSubsets",
-          "Jech.Chapter05.mem_smallCardinalSubsets",
-          "ConLeche.SetTheory.mem_sep",
+          "Jech.Chapter03.finiteSet_singleton",
+          "Jech.Chapter01.finiteSet_adjoin",
           "Classical.propDecidable"
         ],
         "Classical.choose": [
           "Jech.Chapter07.singleton_mem_smallCardinalSubsets",
-          "Jech.Chapter05.cardinality",
-          "Jech.Chapter03.cardinalOf",
+          "Jech.Chapter03.finiteSet_singleton",
+          "ConLeche.SetTheory.empty",
           "Classical.choose"
         ],
         "Classical.choice": [
           "Jech.Chapter07.singleton_mem_smallCardinalSubsets",
-          "Jech.Chapter05.mem_smallCardinalSubsets",
-          "ConLeche.SetTheory.mem_sep",
+          "Jech.Chapter03.finiteSet_singleton",
+          "Jech.Chapter01.finiteSet_adjoin",
           "Classical.propDecidable",
           "Classical.choice"
         ]
@@ -115888,20 +115928,20 @@
         ],
         "Classical.propDecidable": [
           "Jech.Chapter07.singleton_mem_smallCardinalSubsets",
-          "Jech.Chapter05.mem_smallCardinalSubsets",
-          "ConLeche.SetTheory.mem_sep",
+          "Jech.Chapter03.finiteSet_singleton",
+          "Jech.Chapter01.finiteSet_adjoin",
           "Classical.propDecidable"
         ],
         "Classical.choose": [
           "Jech.Chapter07.singleton_mem_smallCardinalSubsets",
-          "Jech.Chapter05.cardinality",
-          "Jech.Chapter03.cardinalOf",
+          "Jech.Chapter03.finiteSet_singleton",
+          "ConLeche.SetTheory.empty",
           "Classical.choose"
         ],
         "Classical.choice": [
           "Jech.Chapter07.singleton_mem_smallCardinalSubsets",
-          "Jech.Chapter05.mem_smallCardinalSubsets",
-          "ConLeche.SetTheory.mem_sep",
+          "Jech.Chapter03.finiteSet_singleton",
+          "Jech.Chapter01.finiteSet_adjoin",
           "Classical.propDecidable",
           "Classical.choice"
         ]

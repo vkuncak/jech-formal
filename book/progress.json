@@ -224,7 +224,7 @@
         "Actual arbitrary-field Hamel basis and extension of every independent set, with finite-character maximality, finite span witnesses, and the zero-space boundary",
         "Full Tychonoff theorem for the actual least product topology, arbitrary compact factors without Hausdorffness, and both empty-factor and empty-index cases",
         "Real Hahn–Banach dominated extension, seminorm/norm-bound extension, actual operator norm and exact norm-preserving extension, including the zero domain and without completeness",
-        "Named Zorn application: internal root adjunction, existence of an algebraic closure, and uniqueness up to an internal base-preserving field isomorphism"
+        "Named Zorn application: single-root quotient fields, existence of an algebraic closure, and uniqueness by a base-preserving isomorphism, all over set-coded fields, polynomial graphs, and embedding graphs, with comparison to the typed development"
       ],
       "pending_items": [],
       "manifest": "book/chapter05.json",
