@@ -1,4 +1,4 @@
-ℹ [1285/1320] Replayed Jech.Chapter01.Audit
+ℹ [1315/1326] Replayed Jech.Chapter01.Audit
 info: Jech/Chapter01/Audit.lean:14:0: Jech.Chapter01.ordered_pair_eq_iff.{u} {V : Type u} [ConLeche.SetTheory V] {a b c d : V} :
   ConLeche.SetTheory.kpair a b = ConLeche.SetTheory.kpair c d ↔ a = c ∧ b = d
 info: Jech/Chapter01/Audit.lean:15:0: Jech.Chapter01.Formula : Nat → Type
@@ -29,24 +29,12 @@ info: Jech/Chapter01/Audit.lean:32:0: 'Jech.Chapter01.replacement_of_weak_replac
 info: Jech/Chapter01/Audit.lean:34:0: Jech audit passed: 304 public mathematical declarations; kernel axioms [propext,
  Classical.choice,
  Quot.sound]; 178 retain documented universe-bootstrap paths; zero universe paths survive the bootstrap cut. Report: verification/audit-report.json
-✔ [1287/1320] Built Jech.Chapter05.FieldPolynomialRing (1.6s)
-✔ [1289/1320] Built Jech.Chapter05.FieldPolynomials (1.3s)
-✔ [1291/1320] Built Jech.Chapter05.AlgebraicFieldExtensions (1.3s)
-✔ [1293/1320] Built Jech.Chapter05.AdjoinFieldRoot (1.4s)
-✔ [1295/1320] Built Jech.Chapter05.PolynomialFieldSpans (1.4s)
-✔ [1297/1320] Built Jech.Chapter05.FieldPolynomialRoots (1.5s)
-✔ [1299/1320] Built Jech.Chapter05.AlgebraicSpanDependence (1.1s)
-✔ [1301/1320] Built Jech.Chapter05.AlgebraicExtensionSize (1.4s)
-✔ [1303/1320] Built Jech.Chapter05.AdjoinFieldRootAlgebraic (861ms)
-✔ [1305/1320] Built Jech.Chapter05.AlgebraicTowerSpan (1.1s)
-✔ [1307/1320] Built Jech.Chapter05.InternalAdjoinRoot (892ms)
-✔ [1309/1320] Built Jech.Chapter05.AlgebraicClosureUniqueness (864ms)
-✔ [1311/1320] Built Jech.Chapter05.AlgebraicClosureExistence (934ms)
-✔ [1313/1320] Built Jech.Chapter05.Chapter05 (611ms)
-✔ [1315/1320] Built Jech (678ms)
-ℹ [1318/1320] Built Jech.Audit (101s)
-info: Jech/Audit.lean:16:0: Jech audit passed: 8083 public mathematical declarations; kernel axioms [propext,
+✔ [1317/1326] Built Jech.Chapter05.PolynomialGraphBridge (1.1s)
+✔ [1319/1326] Built Jech.Chapter05.Chapter05 (718ms)
+✔ [1321/1326] Built Jech (772ms)
+ℹ [1324/1326] Built Jech.Audit (109s)
+info: Jech/Audit.lean:16:0: Jech audit passed: 8102 public mathematical declarations; kernel axioms [propext,
  Classical.choice,
- Quot.sound]; 7147 retain documented universe-bootstrap paths; zero universe paths survive the bootstrap cut. Report: verification/overall-audit-report.json
+ Quot.sound]; 7166 retain documented universe-bootstrap paths; zero universe paths survive the bootstrap cut. Report: verification/overall-audit-report.json
 info: Jech/Audit.lean:18:0: Finite-fragment audit passed: 4 roots; no ConLeche or full-foundation dependencies in types or bodies. Report: verification/finite-fragment-audit.json
-Build completed successfully (1320 jobs).
+Build completed successfully (1326 jobs).

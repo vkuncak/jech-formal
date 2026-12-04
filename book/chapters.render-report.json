@@ -4,9 +4,9 @@
   "progress_ledger": "book/progress.json",
   "progress_ledger_sha256": "1b493f9c5bf291f2d198e2c3837eaf7aafadd4e16fd6d7817ca990a39a83b6a6",
   "compiled_audit": "verification/overall-audit-report.json",
-  "compiled_audit_sha256": "c906155872a97fc1d857cdee9adf1bdb8e8a6d36f37c62ba00d228e0a6bd0d92",
-  "compiled_declaration_count": 8083,
-  "reader_declaration_union_count": 8083,
+  "compiled_audit_sha256": "a9f7cd4e715dc86f7b8ac524b41a143695c96294ec09a07cb46d91e1b6f8c2be",
+  "compiled_declaration_count": 8102,
+  "reader_declaration_union_count": 8102,
   "all_compiled_declarations_in_readers": true,
   "chapters": [
     {
@@ -40,9 +40,9 @@
     {
       "chapter": 5,
       "status": "completed",
-      "public_declarations": 752,
-      "html_sha256": "4cc5841175eead9398c0370ee57964c2100e1d46e55321fc796c55b37dfd846a",
-      "source_bytes": 1009992
+      "public_declarations": 771,
+      "html_sha256": "5eb72aa8b51a4c50935717a858072c7358f761ae2faa8b8cc5bb3eefc6460d14",
+      "source_bytes": 1032813
     },
     {
       "chapter": 6,

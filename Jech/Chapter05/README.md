@@ -21,6 +21,20 @@ extension and norm-preserving corollary are now checked, including the actual
 operator norm, the zero domain and spaces without completeness. The reader
 and progress ledger retain this boundary.
 
+## Polynomial graphs
+
+The set-coded polynomial carrier consists of finite coefficient graphs on
+ordinals in omega, with a nonzero last coefficient for each nonempty graph.
+Padded coefficient equality gives graph equality. Multiplication by the
+variable uses the ordinal successor to shift the graph and preserves its
+normalized form. [Polynomial graph definitions](PolynomialGraphs.lean) ·
+[Coefficient shift](PolynomialGraphShift.lean)
+
+The two inverse comparison maps connect these graphs to `FieldPolynomial`
+and commute with multiplication by the variable. The numeral translation
+is in the bridge. This lets subsequent algebraic proofs move to graph
+operations one theorem at a time. [Representation bridge](PolynomialGraphBridge.lean)
+
 ## Source hierarchy
 
 | Heading | Printed pages | PDF pages |
